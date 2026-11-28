@@ -113,7 +113,7 @@ Guessing better is not enough to win more: the information arrives when the mark
 
 A bot with fixed settings is a target: when it is numerous at the table, its copies compete with each other and a different player profits. Hence phase 5, a bot that adapts its play during the game.
 
-A bandit learning from its profits sees only noise: a round's profit varies by about $65 from one deal to the next. Recognizing how the others play works better. But when every copy of the bot recognizes the same table, they switch settings together and fall back into the same price war.
+A bandit learning from its profits sees only noise: a round's profit varies by about $70 from one deal to the next. Recognizing how the others play works better. But when every copy of the bot recognizes the same table, they switch settings together and fall back into the same price war.
 
 Training against its own copies fixes that price war, but each version fixes the previous one's weakness and opens another. And logs of real games show the simulator is far from the site: 53 trades per round on figgie.com, between 6 and 22 at our tables.
 

@@ -113,7 +113,7 @@ Mieux deviner ne suffit pas à mieux gagner : l'information arrive quand le marc
 
 Un bot à réglages fixes est une cible : quand il est nombreux à la table, ses copies se font concurrence et un joueur différent en profite. D'où la phase 5, un bot qui adapte son jeu en cours de partie.
 
-Un bandit qui apprend sur ses gains ne voit que du bruit : le gain d'une manche varie d'environ 65 $ d'une donne à l'autre. Reconnaître la façon de jouer des autres marche mieux. Mais quand toutes les copies du bot reconnaissent la même table, elles changent de réglage ensemble et retombent dans la même guerre des prix.
+Un bandit qui apprend sur ses gains ne voit que du bruit : le gain d'une manche varie d'environ 70 $ d'une donne à l'autre. Reconnaître la façon de jouer des autres marche mieux. Mais quand toutes les copies du bot reconnaissent la même table, elles changent de réglage ensemble et retombent dans la même guerre des prix.
 
 S'entraîner contre ses propres copies corrige cette guerre des prix, mais chaque version corrige la faiblesse de la précédente et en rouvre une autre. Et les journaux de vraies parties montrent que le simulateur est loin du site : 53 échanges par manche sur figgie.com, entre 6 et 22 sur nos tables.
 
