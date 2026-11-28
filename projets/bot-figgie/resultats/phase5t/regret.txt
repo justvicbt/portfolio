@@ -1,0 +1,7 @@
+38 tables d'entraînement de la v4c (une sur 5), Hard v3, lecteur de la 5s, 40 donnes, parties de 3 manches ; gain moyen par manche
+  fixe       +12.54
+  choisi     +15.37
+  meilleur   +18.77
+  regret (meilleur - choisi) +3.40 [+2.20 ; +4.59]
+  choisi - fixe              +2.83 [+0.26 ; +5.39]
+Règle d'arrêt (regret moyen sous 1 $) : on continue

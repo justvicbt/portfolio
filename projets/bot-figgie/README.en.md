@@ -40,6 +40,7 @@ The project moves in phases. Each one has its own doc, in French and English, an
 | 5q. A simulated Hard bot whose bids point to the goal | The Hard bots' consensus measured on the real rounds and added to the simulated Hard bot's tuning, and what a stronger reading changes | [FR](docs/phase5q.fr.md) · [EN](docs/phase5q.en.md) | Done (no Hard bot kept) |
 | 5r. A simulated Hard bot with a private hint | What the site's bots react to, a Hard v3 that receives a hint about the goal that grows surer, its tuning, and the reduced tournament with it at the mixed table | [FR](docs/phase5r.fr.md) · [EN](docs/phase5r.en.md) | Done (Hard v3 is the mixed table's filler) |
 | 5s. Learning the site reading again with the Hard v3 | Where the gains against the Hard v3 come from, the signal model learned again on its tables, a criterion set on the real rounds, and the reduced and full tournaments | [FR](docs/phase5s.fr.md) · [EN](docs/phase5s.en.md) | Done (v4c_achat_v3 promoted) |
+| 5t. Learning the v4c's settings again with the Hard v3 and the new reading | What the current settings lose on the replayed tables, the 188 training tables replayed with the Hard v3 and the 5s reader, and the reduced and full tournaments | [FR](docs/phase5t.fr.md) · [EN](docs/phase5t.en.md) | Done (v4c_achat_v4 promoted) |
 | 6. Real site | Only with Jane Street's written consent, otherwise a training and analysis tool | | Upcoming |
 
 figgie.com publishes no terms of use and says nothing about bots. I will not automate any ranked game without written consent from Jane Street.
@@ -90,6 +91,8 @@ In phase 5r, I look at what the site's Hard bots react to: almost nothing public
 
 In phase 5s, I learn the site reading's signal model again on tables where the Hard v3 plays. On the 60 real rounds, which are never used for learning, the new reading finds the goal at the bell in 98% of the rounds, against 85%. The "buying" v4c with this reading passes the entry rule in the reduced and the full tournament, with 4 and with 5 players, and makes $10.33 and $10.96 per round more than the "buying" v4c at the same table. It becomes the reference bot. On the other hand, it makes $4 to $8 less against the old simulated Hard bots. These gains are measured against simulated bots.
 
+In phase 5t, I replay the 188 training tables of the v4c's settings with the Hard v3 and the reader of `v4c_achat_v3`, then learn the settings again. In cross-validation, the chosen setting makes $4.92 per round more than the fixed setting, against $2.61 in phase 5m. The new bot, `v4c_achat_v4`, passes the entry rule in the reduced and the full tournament, with 4 and with 5 players. At the same table as `v4c_achat_v3`, it ties with 4 players and makes $5.75 per round more with 5. It becomes the reference bot. These gains are measured against simulated bots.
+
 Full tables are in each phase's doc.
 
 ## What I took away
@@ -128,11 +131,11 @@ Python 3.14, no external dependencies.
 
 ```bash
 cd projets/bot-figgie
-python3 -m unittest                      # 149 tests, about 15 seconds
+python3 -m unittest                      # 150 tests, about 15 seconds
 python3 -m figgie.evaluate --candidate marginal --deals 1000 --seed 1
 ```
 
-One candidate against the whole zoo takes a few minutes, the phase 4 tournament (`python3 -m figgie.tournoi`) about 1 h 15 on 10 cores. Each phase has a git tag (`phase0-figgie` to `phase5s-figgie`) to get the exact code back.
+One candidate against the whole zoo takes a few minutes, the phase 4 tournament (`python3 -m figgie.tournoi`) about 1 h 15 on 10 cores. Each phase has a git tag (`phase0-figgie` to `phase5t-figgie`) to get the exact code back.
 
 ## Stack
 
@@ -141,4 +144,4 @@ One candidate against the whole zoo takes a few minutes, the phase 4 tournament 
 
 ## Status
 
-In progress: phases 0 to 5s done. Next step to be chosen: learn the v4c's settings again with the new reading, or fix the Hard v3, which overpays for non-goal cards. Phase 6 (real site) waits for written consent from Jane Street.
+In progress: phases 0 to 5t done. Next step to be chosen: fix the Hard v3, which overpays for non-goal cards, or understand why the new settings only help with 5 players. Phase 6 (real site) waits for written consent from Jane Street.

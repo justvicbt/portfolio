@@ -1,0 +1,6 @@
+188 tables de la v4c, Hard v3, lecteur de la 5s ; gain moyen par manche
+  fixe       +10.02
+  ancien     +13.34
+  choisi     +14.94
+  meilleur   +16.47
+  nouveau (validation croisée) - ancien +1.61 [+1.11 ; +2.10]

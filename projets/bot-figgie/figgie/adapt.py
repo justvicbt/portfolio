@@ -18,7 +18,7 @@ import statistics
 from multiprocessing import Pool
 from pathlib import Path
 
-from figgie.bots import ABNORMAL, MODELS_DIR, ZOO, HardBot, MarginalBot, SiteReaderBot, load_model
+from figgie.bots import ABNORMAL, MODELS_DIR, ZOO, HardBot, HardBotV3, MarginalBot, SiteReaderBot, load_model
 from figgie.engine import SUITS, play_round
 from figgie.valuation import goal_probabilities
 
@@ -317,6 +317,13 @@ class BuyTimedV4cHardV3Bot(BuyTimedV4cBot):
     name = "v4c_achat_v3"
     signals_file = "signaux_site_v3.json"
 
+
+class BuyTimedV4cHardV4Bot(BuyTimedV4cHardV3Bot):
+    """Phase 5t. v4c_achat_v3, avec des réglages réappris sur les mêmes 188 tables que la v4c, où le Hard v3 remplace
+    le Hard de la phase 5c et où les réglages sont joués avec sa lecture et son poids de majorité à l'achat."""
+    name = "v4c_achat_v4"
+    model_file = "adaptation_v4c_v3.json"
+
 # --- Apprentissage hors ligne -------------------------------------------------------------------
 
 TRAIN_SEED, VALID_SEED = 9, 10
@@ -352,6 +359,8 @@ def version_bot(name):
         return AdaptiveV3Bot
     if name == HardBot.name:
         return HardBot
+    if name == HardBotV3.name:
+        return HardBotV3
     if name == AdaptiveV4bBot.name:
         return AdaptiveV4bBot
     version, k = re.fullmatch(r"adaptatif_(v[34])_(\d+)", name).groups()
@@ -371,22 +380,34 @@ def table_opponents_v3(i, base, previous):
     return seed, [rng.choice(CHOICES + previous * 2) for _ in range(n - 1)]
 
 
-def _table_v3(job):
-    """Pour une table : le gain de chaque réglage, séparé selon que ma donne est forte ou plate, et
-    quelques profils d'une manche vus avec chaque réglage. Parties de `rounds` manches, rejouées à
-    chaque siège sur les mêmes donnes pour tous les réglages ; la première manche, où les versions
-    adaptatives ne se sont pas encore adaptées, ne compte pas dans les gains."""
-    i, base, deals, rounds, previous, arms, site, *timed = job  # site (phase 5d) : règle du site, tables de la v4,
-    # réglages joués par le lecteur du site ; "full" (phase 5e) : les tables pleines de la v4b ;
-    # "symmetric" (phase 5f) : un seul autre joueur, toutes les autres places au réglage mesuré ;
-    # timed (phase 5l) : (T, k), les réglages sont joués avec la part de majorité pondérée par le temps
+def table_players(job):
+    """Une table d'entraînement : (graine, noms des adversaires, joueur des réglages, classes des adversaires).
+    job = (i, base, donnes, manches, versions, réglages, site, timed, reader, hard), les trois derniers facultatifs.
+    site (phase 5d) : règle du site, tables de la v4, réglages joués par le lecteur du site ; "full" (phase 5e) : les
+    tables pleines de la v4b ; "symmetric" (phase 5f) : un seul autre joueur, toutes les autres places au réglage
+    mesuré. timed (phase 5l) : (T, k), les réglages sont joués avec la part de majorité pondérée par le temps.
+    reader (phase 5t) : d'autres attributs du joueur, comme sa lecture (signals_file) ; hard (phase 5t) : le Hard
+    simulé qui prend la place de celui de la phase 5c, aux mêmes places."""
+    i, base, _deals, _rounds, previous, _arms, site, *extra = job
+    timed, reader, hard = (*extra, *(None, {}, HardBot.name)[len(extra):])
     player = SiteReaderBot if site else MarginalBot
-    if timed and timed[0]:
-        player = type("TimedPlayer", (player,), {"majority_time": tuple(timed[0])})
+    attributes = {**({"majority_time": tuple(timed)} if timed else {}), **reader}
+    if attributes:
+        player = type("TimedPlayer", (player,), attributes)
     tables = {"full": table_opponents_full, "symmetric": table_opponents_symmetric}.get(
         site, table_opponents_v4 if site else table_opponents_v3)
     seed, names = tables(i, base, previous)
-    opponents = [version_bot(n) for n in names if n != SELF]
+    names = [hard if n == HardBot.name else n for n in names]
+    return seed, names, player, [version_bot(n) for n in names if n != SELF]
+
+
+def _table_v3(job):
+    """Pour une table (voir table_players) : le gain de chaque réglage, séparé selon que ma donne est forte ou plate,
+    et quelques profils d'une manche vus avec chaque réglage. Parties de `rounds` manches, rejouées à
+    chaque siège sur les mêmes donnes pour tous les réglages ; la première manche, où les versions
+    adaptatives ne se sont pas encore adaptées, ne compte pas dans les gains."""
+    _i, _base, deals, rounds, _previous, arms, site, *_extra = job
+    seed, names, player, opponents = table_players(job)
     n = len(names) + 1
     gains, samples = {}, []
     for arm in map(tuple, arms):
@@ -540,14 +561,14 @@ V4C_RECIPE = [(True, V4_SEED + 2, 80, ["adaptatif_v3", "adaptatif_v4_1"]), ("ful
               ("symmetric", V4C_SEED, 84, [])]
 
 
-def build_v4t(majority_time, deals, rounds, arms=ARMS_V3, out=None):
+def build_v4t(majority_time, deals, rounds, arms=ARMS_V3, out=None, reader=None, hard=HardBot.name):
     """La v4c réentraînée : les mêmes tables que son modèle, jouées avec la part de majorité pondérée par le temps
     (majority_time = (T, k)). Écrit modeles/adaptation_v4t.json (ou `out`). Renvoie (tables mesurées, chemin).
     Sans poids (majority_time = None, phase 5m), ce sont les tables de la v4c rejouées telles quelles : écrit alors
-    modeles/adaptation_v4c.json."""
+    modeles/adaptation_v4c.json. reader, hard (phase 5t) : voir table_players."""
     import sys
     import time
-    jobs = [(i, seed, deals, rounds, previous, arms, kind, majority_time)
+    jobs = [(i, seed, deals, rounds, previous, arms, kind, majority_time, reader or {}, hard)
             for kind, seed, n, previous in V4C_RECIPE for i in range(n)]
     measured, start = [], time.time()
     with Pool() as pool:
@@ -646,6 +667,11 @@ def main():
     parser.add_argument("--v4c", metavar="RAPPORT", help="phase 5f : la v4b du rapport, plus --tables tables symétriques")
     parser.add_argument("--v4t", metavar="T,k", help="phase 5l : les tables de la v4c, jouées avec la part de majorité "
                         "pondérée par min(1, t / T) ** k ; « sans » (phase 5m) : la v4c réentraînée, sans poids")
+    parser.add_argument("--signals", help="phase 5t, avec --v4t : la lecture du joueur des réglages (signals_file)")
+    parser.add_argument("--buy-only", action="store_true",
+                        help="phase 5t, avec --v4t : le poids de majorité ne vaut qu'à l'achat, comme la v4c « achat »")
+    parser.add_argument("--hard", default=HardBot.name, choices=[HardBot.name, HardBotV3.name],
+                        help="phase 5t, avec --v4t : le Hard simulé des tables d'entraînement")
     parser.add_argument("--previous", nargs="*", default=[], help="versions précédentes, placées aux tables (avec --v3)")
     parser.add_argument("--rounds", type=int, default=3, help="manches par partie (avec --v3)")
     parser.add_argument("--arms", nargs="+", help="réglages possibles, « spread,marge,spread fin,marge fin » (avec --v3)")
@@ -667,9 +693,17 @@ def main():
             print(f"v4b : {args.v4b}, plus {args.tables} tables pleines, {args.deals} donnes, parties de {args.rounds} manches")
         elif args.v4t:
             timed = None if args.v4t == "sans" else tuple(map(float, args.v4t.split(",")))
-            measured, path = build_v4t(timed, args.deals, args.rounds, arms)
+            reader = {**({"signals_file": args.signals} if args.signals else {}),
+                      **({"majority_on_sell": False} if args.buy_only else {})}
+            default_out = args.out == str(MODELS_DIR / AdaptiveBot.model_file)
+            if (reader or args.hard != HardBot.name) and default_out:
+                parser.error("--signals, --buy-only ou --hard : donner --out, pour ne pas écraser un modèle existant")
+            measured, path = build_v4t(timed, args.deals, args.rounds, arms, None if default_out else args.out,
+                                       reader, args.hard)
             weight = f"majorité pondérée par min(1, t / {timed[0]:g}) ** {timed[1]:g}" if timed else "sans poids"
-            print(f"{'v4t' if timed else 'v4c'} : les {len(measured)} tables de la v4c, {weight}, {args.deals} donnes, parties de {args.rounds} manches")
+            print(f"{'v4t' if timed else 'v4c'} : les {len(measured)} tables de la v4c, {weight}, {args.deals} donnes, parties de {args.rounds} manches"
+                  + (f", lecture {args.signals or SiteReaderBot.signals_file}{', poids à l’achat seulement' if args.buy_only else ''}, {args.hard}"
+                     if reader or args.hard != HardBot.name else ""))
         elif args.v4c:
             measured, path = build_v4b(args.v4c, args.tables, args.deals, args.rounds, arms, kind="symmetric")
             print(f"v4c : {args.v4c}, plus {args.tables} tables symétriques, {args.deals} donnes, parties de {args.rounds} manches")

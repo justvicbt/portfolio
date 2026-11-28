@@ -276,5 +276,31 @@ class TestMeanProfile(unittest.TestCase):
             self.assertEqual(tuple(memory["arms"][1]), tuple(v4c.choose(memory["profiles"][:1])))
 
 
+class TestRetrainTables(unittest.TestCase):
+    """Phase 5t, seam « les tables de la v4c rejouées avec le Hard v3 et le lecteur de v4c_achat_v3 » : mêmes graines,
+    mêmes adversaires, sauf le Hard de la phase 5c remplacé par le Hard v3 ; et c'est le lecteur demandé qui joue."""
+
+    def test_same_tables_with_the_hard_replaced_and_the_requested_reader(self):
+        from figgie.adapt import V4C_RECIPE, table_players
+        from figgie.bots import HardBot, HardBotV3, SiteReaderBot
+        reader = {"signals_file": "signaux_site_v3.json", "majority_on_sell": False}
+        replaced = 0
+        for kind, seed, n, previous in V4C_RECIPE:
+            for i in range(n):
+                old = table_players((i, seed, 1, 3, previous, [], kind, (240.0, 0.5)))
+                new = table_players((i, seed, 1, 3, previous, [], kind, (240.0, 0.5), reader, HardBotV3.name))
+                self.assertEqual(new[0], old[0])
+                old_names = [b.name for b in old[3]]
+                self.assertEqual([b.name for b in new[3]],
+                                 [HardBotV3.name if b == HardBot.name else b for b in old_names])
+                replaced += old_names.count(HardBot.name)
+                self.assertTrue(issubclass(new[2], SiteReaderBot))
+                self.assertEqual((new[2].signals_file, new[2].majority_on_sell, new[2].majority_time),
+                                 ("signaux_site_v3.json", False, (240.0, 0.5)))
+                self.assertEqual((old[2].signals_file, old[2].majority_on_sell, old[2].majority_time),
+                                 (SiteReaderBot.signals_file, True, (240.0, 0.5)))
+        self.assertGreater(replaced, 50)  # le Hard est bien aux tables : le test ne passe pas à vide
+
+
 if __name__ == "__main__":
     unittest.main()

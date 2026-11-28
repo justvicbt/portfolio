@@ -40,6 +40,7 @@ Le projet avance par phases. Chacune a sa propre doc, en français et en anglais
 | 5q. Un Hard simulé dont les offres désignent l'objectif | Le consensus des bots Hard mesuré sur les vraies manches et ajouté au réglage du Hard simulé, et ce que change une lecture plus forte | [FR](docs/phase5q.fr.md) · [EN](docs/phase5q.en.md) | Terminée (aucun Hard retenu) |
 | 5r. Un Hard simulé avec un indice privé | Ce à quoi réagissent les bots du site, un Hard v3 qui reçoit un indice sur l'objectif de plus en plus sûr, son réglage, et le tournoi réduit avec lui à la table mixte | [FR](docs/phase5r.fr.md) · [EN](docs/phase5r.en.md) | Terminée (Hard v3 remplaçant de la table mixte) |
 | 5s. Réapprendre la lecture du site avec le Hard v3 | D'où viennent les gains contre le Hard v3, le modèle de signaux réappris sur ses tables, un critère fixé sur les vraies manches, et les tournois réduit et complet | [FR](docs/phase5s.fr.md) · [EN](docs/phase5s.en.md) | Terminée (v4c_achat_v3 promu) |
+| 5t. Réapprendre les réglages de la v4c avec le Hard v3 et la nouvelle lecture | Ce que perdent les réglages actuels sur les tables rejouées, les 188 tables d'entraînement rejouées avec le Hard v3 et le lecteur de la 5s, et les tournois réduit et complet | [FR](docs/phase5t.fr.md) · [EN](docs/phase5t.en.md) | Terminée (v4c_achat_v4 promu) |
 | 6. Site réel | Seulement avec l'accord écrit de Jane Street, sinon outil d'entraînement et d'analyse | | À venir |
 
 Le site figgie.com ne publie pas de conditions d'utilisation et ne dit rien des bots. Je n'automatiserai aucune partie classée sans un accord écrit de Jane Street.
@@ -90,6 +91,8 @@ En phase 5r, je regarde à quoi réagissent les bots Hard du site : presque à r
 
 En phase 5s, je réapprends le modèle de signaux de la lecture du site sur des tables où joue le Hard v3. Sur les 60 vraies manches, qui ne servent jamais à apprendre, la nouvelle lecture trouve l'objectif à la cloche dans 98 % des manches, contre 85 %. La v4c « achat » avec cette lecture passe la règle d'entrée au tournoi réduit et au tournoi complet, à 4 et à 5 joueurs, et gagne 10,33 $ et 10,96 $ par manche de plus que la v4c « achat » à la même table. Elle devient le bot de référence. Elle gagne en revanche 4 à 8 $ de moins face aux anciens Hard simulés. Ces gains sont mesurés contre des bots simulés.
 
+En phase 5t, je rejoue les 188 tables d'entraînement des réglages de la v4c avec le Hard v3 et le lecteur de `v4c_achat_v3`, puis je réapprends les réglages. En validation croisée, le réglage choisi gagne 4,92 $ par manche de plus que le réglage fixe, contre 2,61 $ en phase 5m. Le nouveau bot, `v4c_achat_v4`, passe la règle d'entrée au tournoi réduit et au tournoi complet, à 4 et à 5 joueurs. À la même table que `v4c_achat_v3`, il fait jeu égal à 4 joueurs et gagne 5,75 $ par manche de plus à 5. Il devient le bot de référence. Ces gains sont mesurés contre des bots simulés.
+
 Les tableaux complets sont dans les docs de chaque phase.
 
 ## Ce que j'en retiens
@@ -128,11 +131,11 @@ Python 3.14, sans aucune dépendance externe.
 
 ```bash
 cd projets/bot-figgie
-python3 -m unittest                      # 149 tests, environ 15 secondes
+python3 -m unittest                      # 150 tests, environ 15 secondes
 python3 -m figgie.evaluate --candidate marginal --deals 1000 --seed 1
 ```
 
-Un candidat contre tout le zoo prend quelques minutes, le tournoi de la phase 4 (`python3 -m figgie.tournoi`) environ 1 h 15 sur 10 cœurs. Chaque phase a son étiquette git (`phase0-figgie` à `phase5s-figgie`) pour retrouver le code exact.
+Un candidat contre tout le zoo prend quelques minutes, le tournoi de la phase 4 (`python3 -m figgie.tournoi`) environ 1 h 15 sur 10 cœurs. Chaque phase a son étiquette git (`phase0-figgie` à `phase5t-figgie`) pour retrouver le code exact.
 
 ## Stack
 
@@ -141,4 +144,4 @@ Un candidat contre tout le zoo prend quelques minutes, le tournoi de la phase 4 
 
 ## Statut
 
-En cours : phases 0 à 5s terminées. Prochaine étape à choisir : réapprendre les réglages de la v4c avec la nouvelle lecture, ou corriger le Hard v3, qui paie trop cher les cartes hors objectif. La phase 6 (site réel) attend un accord écrit de Jane Street.
+En cours : phases 0 à 5t terminées. Prochaine étape à choisir : corriger le Hard v3, qui paie trop cher les cartes hors objectif, ou comprendre pourquoi les nouveaux réglages n'aident qu'à 5 joueurs. La phase 6 (site réel) attend un accord écrit de Jane Street.
