@@ -22,7 +22,7 @@ Ce qu'il apprend en jouant s'arrête à la partie en cours : à qui se fier, et 
 
 ### 1. Un simulateur et une façon de mesurer (phases 0 et 1)
 
-Avant d'écrire un bon bot, il fallait savoir le mesurer. Le gain d'une manche varie d'environ 65 $ d'une donne à l'autre : une moyenne sur quelques parties ne dit rien. Chaque comparaison joue donc les mêmes donnes pour tous les bots (donnes dupliquées), et chaque gain vient avec son intervalle de confiance à 95 %. La phase 1 passe au temps continu, avec une seule cotation par joueur et un temps de réaction. La vitesse y pèse lourd : le sniper, qui ne fait que prendre les cotations mal placées, devient le deuxième meilleur bot.
+Avant d'écrire un bon bot, il fallait savoir le mesurer. Le gain d'une manche varie d'environ 70 $ d'une donne à l'autre : une moyenne sur quelques parties ne dit rien. Chaque comparaison joue donc les mêmes donnes pour tous les bots (donnes dupliquées), et chaque gain vient avec son intervalle de confiance à 95 %. La phase 1 passe au temps continu, avec une seule cotation par joueur et un temps de réaction. La vitesse y pèse lourd : le sniper, qui ne fait que prendre les cotations mal placées, devient le deuxième meilleur bot.
 
 ### 2. La valeur des cartes (phases 2 et 3)
 

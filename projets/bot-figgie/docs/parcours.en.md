@@ -22,7 +22,7 @@ What it learns while playing stops at the current game: whom to trust, and which
 
 ### 1. A simulator and a way to measure (phases 0 and 1)
 
-Before writing a good bot, I needed to know how to measure one. A round's gain varies by about $65 from one deal to another: a mean over a few games says nothing. So each comparison plays the same deals for all bots (duplicate deals), and each gain comes with its 95% confidence interval. Phase 1 moves to continuous time, with a single quote per player and a reaction time. Speed weighs heavily there: the sniper, which only takes badly placed quotes, becomes the second best bot.
+Before writing a good bot, I needed to know how to measure one. A round's gain varies by about $70 from one deal to another: a mean over a few games says nothing. So each comparison plays the same deals for all bots (duplicate deals), and each gain comes with its 95% confidence interval. Phase 1 moves to continuous time, with a single quote per player and a reaction time. Speed weighs heavily there: the sniper, which only takes badly placed quotes, becomes the second best bot.
 
 ### 2. The value of cards (phases 2 and 3)
 
