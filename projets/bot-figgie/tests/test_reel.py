@@ -283,5 +283,21 @@ class TestSiteReading(unittest.TestCase):
         self.assertFalse(not_worse_than_the_hand("lecture"))  # le test sait dire non : la lecture de la phase 3
 
 
+class TestRoundStory(unittest.TestCase):
+    """Phase 5v, seam « raconter une vraie manche » : une seule manche rejouée donne exactement ce que donne le
+    rejeu de toutes les manches (même score, mêmes prises, même lecture), mémoire de la session comprise."""
+
+    def test_one_round_is_told_as_the_full_replay_plays_it(self):
+        from figgie.adapt import BuyTimedV4cHardV4Bot as Bot
+        from figgie.reel import CHECK_TIMES, goal_calibration, load_rasmus, paper_report, round_story
+        rounds = load_rasmus()[:4]  # une même session : la 4e manche hérite de la mémoire des 3 premières
+        story = round_story(rounds, 3, Bot.name)
+        scores, takes = paper_report([Bot.name], rounds, majority=True)[Bot.name]
+        self.assertEqual(story["score"], scores[3])
+        self.assertEqual(len(story["takes"]), takes[3])
+        cal = goal_calibration(rounds, per_round=True, signals_file=Bot.signals_file)["lecture site"]
+        self.assertEqual(story["reading"], {t: cal[t][3][0] for t in CHECK_TIMES})
+
+
 if __name__ == "__main__":
     unittest.main()

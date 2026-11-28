@@ -1,0 +1,5 @@
+60 vraies manches rejouées sur le papier, majorité estimée. Écart v4c_achat_v4 moins l'autre bot, en dollars par manche [IC 95 %], apparié manche par manche :
+  v4c_achat_v4 - v4c_achat_v3     +9.74 [+4.00 ; +15.49]
+  v4c_achat_v4 - v4c_achat       +18.58 [+5.10 ; +32.06]
+  v4c_achat_v4 - marginal        +55.99 [+40.22 ; +71.75]
+  v4c_achat_v4 - bayesien        +55.57 [+38.78 ; +72.37]

@@ -12,7 +12,7 @@ Le but final est un bot dont le gain moyen par manche reste positif contre tous 
 
 ## Ce que j'ai fait
 
-Le projet avance par phases. Chacune a sa propre doc, en français et en anglais, et se termine par un tournoi chiffré comparé à la phase précédente.
+Le projet avance par phases. Chacune a sa propre doc, en français et en anglais, et se termine par un tournoi chiffré comparé à la phase précédente. Le parcours en entier et les chiffres clés sont réunis dans [docs/parcours.fr.md](docs/parcours.fr.md).
 
 | Phase | Contenu | Doc | Statut |
 |---|---|---|---|
@@ -42,6 +42,7 @@ Le projet avance par phases. Chacune a sa propre doc, en français et en anglais
 | 5s. Réapprendre la lecture du site avec le Hard v3 | D'où viennent les gains contre le Hard v3, le modèle de signaux réappris sur ses tables, un critère fixé sur les vraies manches, et les tournois réduit et complet | [FR](docs/phase5s.fr.md) · [EN](docs/phase5s.en.md) | Terminée (v4c_achat_v3 promu) |
 | 5t. Réapprendre les réglages de la v4c avec le Hard v3 et la nouvelle lecture | Ce que perdent les réglages actuels sur les tables rejouées, les 188 tables d'entraînement rejouées avec le Hard v3 et le lecteur de la 5s, et les tournois réduit et complet | [FR](docs/phase5t.fr.md) · [EN](docs/phase5t.en.md) | Terminée (v4c_achat_v4 promu) |
 | 5u. Un Hard v4, avec une valeur qui donne moins aux couleurs peu probables | Un paramètre de forme pour la valeur des cartes du Hard, réglé sur la table réelle, et un test de robustesse de `v4c_achat_v4` avec ce Hard à la table mixte | [FR](docs/phase5u.fr.md) · [EN](docs/phase5u.en.md) | Terminée (Hard v3 conservé) |
+| 5v. Synthèse et version finale | Le bot `v4c_achat_v4` figé, le parcours en entier, les chiffres clés au même endroit, les vraies manches rejouées sur le papier, et une commande qui raconte une vraie manche | [FR](docs/parcours.fr.md) · [EN](docs/parcours.en.md) | Terminée (version finale) |
 | 6. Site réel | Seulement avec l'accord écrit de Jane Street, sinon outil d'entraînement et d'analyse | | À venir |
 
 Le site figgie.com ne publie pas de conditions d'utilisation et ne dit rien des bots. Je n'automatiserai aucune partie classée sans un accord écrit de Jane Street.
@@ -96,6 +97,8 @@ En phase 5t, je rejoue les 188 tables d'entraînement des réglages de la v4c av
 
 En phase 5u, j'ajoute un paramètre de forme à la valeur des cartes du Hard, pour qu'il ne prenne plus trop d'offres hors objectif à 4-6 $. Le défaut visé est corrigé, mais sur des manches jamais vues le nouveau Hard n'est pas plus proche du site que le Hard v3 (écart moyen 22,76 contre 22,72) : le Hard v3 reste celui de la table mixte. Quand ce nouveau Hard remplit la table mixte du tournoi réduit, `v4c_achat_v4` passe toujours la règle d'entrée, mais son avance à 5 joueurs sur `v4c_achat_v3` disparaît (-0,55 $ [-1,44 ; +0,33]). Le gain de la phase 5t dépend donc du Hard qui remplit la table mixte. Ces chiffres sont mesurés contre des bots simulés.
 
+En phase 5v, je fige `v4c_achat_v4` comme version finale et je rassemble le parcours dans une seule doc. Rejoué sur le papier à la place du bot de Rasmus, sur les 60 vraies manches, il fait à peu près jeu égal avec lui (+0,37 $ par manche [-14,72 ; +15,47]) et 9,74 $ de mieux que `v4c_achat_v3` en écart apparié ([+4,00 ; +15,49]). Le rejeu est optimiste : chaque prise est servie et les bots du site ne réagissent pas. `python3 -m figgie.reel --story K` raconte une vraie manche jouée par le bot figé.
+
 Les tableaux complets sont dans les docs de chaque phase.
 
 ## Ce que j'en retiens
@@ -134,11 +137,12 @@ Python 3.14, sans aucune dépendance externe.
 
 ```bash
 cd projets/bot-figgie
-python3 -m unittest                      # 151 tests, environ 15 secondes
+python3 -m unittest                      # 152 tests, environ 15 secondes
 python3 -m figgie.evaluate --candidate marginal --deals 1000 --seed 1
+python3 -m figgie.reel --story 3          # une vraie manche, rejouée par le bot figé
 ```
 
-Un candidat contre tout le zoo prend quelques minutes, le tournoi de la phase 4 (`python3 -m figgie.tournoi`) environ 1 h 15 sur 10 cœurs. Chaque phase a son étiquette git (`phase0-figgie` à `phase5u-figgie`) pour retrouver le code exact.
+Un candidat contre tout le zoo prend quelques minutes, le tournoi de la phase 4 (`python3 -m figgie.tournoi`) environ 1 h 15 sur 10 cœurs. Chaque phase a son étiquette git (`phase0-figgie` à `phase5v-figgie`) pour retrouver le code exact. La version finale porte aussi l'étiquette `version-finale-figgie`.
 
 ## Stack
 
@@ -147,4 +151,4 @@ Un candidat contre tout le zoo prend quelques minutes, le tournoi de la phase 4 
 
 ## Statut
 
-En cours : phases 0 à 5u terminées. Prochaine étape : une phase de synthèse, qui fige le bot de référence et rassemble le parcours et les chiffres clés. La phase 6 (site réel) attend un accord écrit de Jane Street.
+Version finale : phases 0 à 5v terminées, bot figé `v4c_achat_v4`. La phase 6 (site réel) attend un accord écrit de Jane Street.

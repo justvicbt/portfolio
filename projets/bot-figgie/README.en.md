@@ -12,7 +12,7 @@ The end goal is a bot whose average profit per round stays positive against ever
 
 ## What I did
 
-The project moves in phases. Each one has its own doc, in French and English, and ends with a tournament compared against the previous phase.
+The project moves in phases. Each one has its own doc, in French and English, and ends with a tournament compared against the previous phase. The whole journey and the key numbers are gathered in [docs/parcours.en.md](docs/parcours.en.md).
 
 | Phase | Content | Doc | Status |
 |---|---|---|---|
@@ -42,6 +42,7 @@ The project moves in phases. Each one has its own doc, in French and English, an
 | 5s. Learning the site reading again with the Hard v3 | Where the gains against the Hard v3 come from, the signal model learned again on its tables, a criterion set on the real rounds, and the reduced and full tournaments | [FR](docs/phase5s.fr.md) · [EN](docs/phase5s.en.md) | Done (v4c_achat_v3 promoted) |
 | 5t. Learning the v4c's settings again with the Hard v3 and the new reading | What the current settings lose on the replayed tables, the 188 training tables replayed with the Hard v3 and the 5s reader, and the reduced and full tournaments | [FR](docs/phase5t.fr.md) · [EN](docs/phase5t.en.md) | Done (v4c_achat_v4 promoted) |
 | 5u. A Hard v4, with a value that gives less to unlikely suits | A shape parameter for the Hard's card value, calibrated on the real table, and a robustness test of `v4c_achat_v4` with this Hard at the mixed table | [FR](docs/phase5u.fr.md) · [EN](docs/phase5u.en.md) | Done (Hard v3 kept) |
+| 5v. Synthesis and final version | The `v4c_achat_v4` bot frozen, the whole journey, the key numbers in one place, the real rounds replayed on paper, and a command that tells a real round | [FR](docs/parcours.fr.md) · [EN](docs/parcours.en.md) | Done (final version) |
 | 6. Real site | Only with Jane Street's written consent, otherwise a training and analysis tool | | Upcoming |
 
 figgie.com publishes no terms of use and says nothing about bots. I will not automate any ranked game without written consent from Jane Street.
@@ -96,6 +97,8 @@ In phase 5t, I replay the 188 training tables of the v4c's settings with the Har
 
 In phase 5u, I add a shape parameter to the Hard's card value, so that it no longer takes too many non-goal offers at $4-6. The targeted flaw is fixed, but on rounds never seen the new Hard is not closer to the site than the Hard v3 (mean gap 22.76 against 22.72): the Hard v3 stays the one at the mixed table. When this new Hard fills the mixed table of the reduced tournament, `v4c_achat_v4` still passes the entry rule, but its lead over `v4c_achat_v3` with 5 players disappears (-$0.55 [-1.44; +0.33]). Phase 5t's gain therefore depends on the Hard that fills the mixed table. These numbers are measured against simulated bots.
 
+In phase 5v, I freeze `v4c_achat_v4` as the final version and gather the journey in a single doc. Replayed on paper in place of Rasmus's bot, over the 60 real rounds, it roughly ties with it (+$0.37 per round [-14.72; +15.47]) and does $9.74 better than `v4c_achat_v3` as a paired gap ([+4.00; +15.49]). The replay is optimistic: every take is served and the site's bots do not react. `python3 -m figgie.reel --story K` tells a real round played by the frozen bot.
+
 Full tables are in each phase's doc.
 
 ## What I took away
@@ -134,11 +137,12 @@ Python 3.14, no external dependencies.
 
 ```bash
 cd projets/bot-figgie
-python3 -m unittest                      # 151 tests, about 15 seconds
+python3 -m unittest                      # 152 tests, about 15 seconds
 python3 -m figgie.evaluate --candidate marginal --deals 1000 --seed 1
+python3 -m figgie.reel --story 3          # a real round, replayed by the frozen bot
 ```
 
-One candidate against the whole zoo takes a few minutes, the phase 4 tournament (`python3 -m figgie.tournoi`) about 1 h 15 on 10 cores. Each phase has a git tag (`phase0-figgie` to `phase5u-figgie`) to get the exact code back.
+One candidate against the whole zoo takes a few minutes, the phase 4 tournament (`python3 -m figgie.tournoi`) about 1 h 15 on 10 cores. Each phase has a git tag (`phase0-figgie` to `phase5v-figgie`) to get the exact code back. The final version also has the `version-finale-figgie` tag.
 
 ## Stack
 
@@ -147,4 +151,4 @@ One candidate against the whole zoo takes a few minutes, the phase 4 tournament 
 
 ## Status
 
-In progress: phases 0 to 5u done. Next step: a synthesis phase, which freezes the reference bot and gathers the journey and the key numbers. Phase 6 (real site) waits for written consent from Jane Street.
+Final version: phases 0 to 5v done, frozen bot `v4c_achat_v4`. Phase 6 (real site) waits for written consent from Jane Street.

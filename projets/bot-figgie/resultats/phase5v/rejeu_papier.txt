@@ -1,0 +1,9 @@
+60 vraies manches (journaux de Rasmus Suonio, son bot contre 3 bots Hard de figgie.com)
+
+Rejeu sur le papier, notre bot à la place de celui de Rasmus : score moyen par manche [IC 95 %]
+(argent des prises + 10 $ par carte objectif de plus ; majorité estimée sur des mains possibles des autres, toutes les prises sont servies)
+  v4c_achat_v4       +0.37 [-14.72 ; +15.47]   prises par manche 17.5
+  v4c_achat_v3       -9.37 [-25.09 ; +6.35]   prises par manche 19.1
+  v4c_achat         -18.21 [-29.49 ; -6.93]   prises par manche 13.8
+  marginal          -55.61 [-72.24 ; -38.98]   prises par manche 24.3
+  bayesien          -55.20 [-70.68 ; -39.72]   prises par manche 23.5

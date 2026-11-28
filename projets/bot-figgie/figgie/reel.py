@@ -1,6 +1,7 @@
 """Phase 5c : les vraies manches de figgie.com, et les mêmes mesures sur nos manches simulées.
 
     python3 -m figgie.reel --paper marginal lecteur sniper --calibration
+    python3 -m figgie.reel --story 3            # phase 5v : une vraie manche racontée par le bot de référence
 
 Les journaux viennent de Rasmus Suonio (donnees/rasmus, licence MIT) : 60 manches de son bot contre
 trois bots « Hard » du site, avec chaque cotation, retrait et échange, à la seconde près. Le site
@@ -20,6 +21,7 @@ from figgie.valuation import CONFIGS
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "donnees" / "rasmus"
 NAMES = {"spades": "S", "clubs": "C", "hearts": "H", "diamonds": "D"}
+FRENCH = {"S": "pique", "C": "trèfle", "H": "cœur", "D": "carreau"}  # phase 5v, pour --story
 KINDS = {"b": "bid", "o": "ask", "xb": "cancel", "xo": "cancel"}
 
 
@@ -420,6 +422,24 @@ def paper_report(names, rounds, seed=0, majority=False):
     return out
 
 
+def round_story(rounds, k, name):
+    """Phase 5v : la manche `k` rejouée sur le papier par le bot `name`, avec la majorité estimée, comme dans
+    paper_report(majority=True) : sa mémoire et la confiance de sa lecture viennent des manches précédentes de la
+    même session. {score, takes : (instant, acheteur, vendeur, couleur, prix), reading : {instant : P de la vraie
+    couleur selon sa lecture, vue du siège de Rasmus avec les vrais échanges}}."""
+    from figgie.evaluate import CANDIDATES
+    bot = CANDIDATES[name]
+    session = [i for i in range(k + 1) if rounds[i].get("session") == rounds[k].get("session")]
+    memory = {}
+    for i in session[:-1]:
+        paper_replay(rounds[i], bot, seed=i, memory=memory)
+    r = {**rounds[k], "hidden": hidden_goal_counts(rounds[k], seed=k)}
+    score, takes = paper_replay(r, bot, seed=k, memory=memory, majority=True)
+    cal = goal_calibration([rounds[i] for i in session], per_round=True,
+                           signals_file=getattr(bot, "signals_file", None))["lecture site"]
+    return {"score": score, "takes": takes, "reading": {t: v[-1][0] for t, v in cal.items()}}
+
+
 def main():
     from figgie.evaluate import CANDIDATES, mean_ci
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -428,8 +448,12 @@ def main():
     parser.add_argument("--majority", action="store_true", help="phase 5e : compter la majorité estimée au rejeu")
     parser.add_argument("--stats", action="store_true", help="mesures du marché des vraies manches")
     parser.add_argument("--signals", help="phase 5s : avec --calibration, un autre modèle de la lecture du site (modeles/<fichier>)")
+    parser.add_argument("--story", type=int, metavar="K", help="phase 5v : raconter la vraie manche K (0 à 59), rejouée par --bot")
+    parser.add_argument("--bot", default="v4c_achat_v4", choices=sorted(CANDIDATES), help="phase 5v : le bot de --story")
     args = parser.parse_args()
     rounds = load_rasmus()
+    if args.story is not None and not 0 <= args.story < len(rounds):
+        parser.error(f"--story va de 0 à {len(rounds) - 1}")
     print(f"{len(rounds)} vraies manches (journaux de Rasmus Suonio, son bot contre 3 bots Hard de figgie.com)")
     if args.stats:
         print("\nMesures du marché (bots Hard seulement) :")
@@ -442,6 +466,21 @@ def main():
         for name, (scores, takes) in paper_report(args.paper, rounds, majority=args.majority).items():
             m, lo, hi = mean_ci(scores)
             print(f"  {name:16s} {m:+7.2f} [{lo:+.2f} ; {hi:+.2f}]   prises par manche {statistics.fmean(takes):.1f}")
+    if args.story is not None:
+        r = rounds[args.story]
+        story = round_story(rounds, args.story, args.bot)
+        print(f"\nManche {args.story} ({r['session']}), rejouée sur le papier par {args.bot} au siège {r['me']} de Rasmus, "
+              f"face aux 3 bots Hard du site. Objectif : {FRENCH[r['goal']]}. "
+              f"Sa donne : {', '.join(f'{FRENCH[s]} {n}' for s, n in r['dealt'].items())}.")
+        print("Ce que sa lecture croit de la vraie couleur objectif (vue du siège de Rasmus, avec les vrais échanges) :")
+        print("  " + "   ".join(f"t={t:3d} s : {p:.0%}" for t, p in story["reading"].items()))
+        print(f"Ses prises sur le papier ({len(story['takes'])}) :")
+        for t, buyer, seller, suit, price in story["takes"]:
+            what, who = ("achète", seller) if buyer == r["me"] else ("vend", buyer)
+            print(f"  t={t:3d} s  {what} un {FRENCH[suit]} à {price} $ (siège {who})"
+                  + ("  <- objectif" if suit == r["goal"] else ""))
+        print(f"Score sur le papier : {story['score']:+.2f} $ de plus que le vrai bot de Rasmus sur cette manche (ses prises, "
+              "10 $ par carte objectif en plus à la cloche, et la part de majorité estimée moins la vraie)")
     if args.calibration:
         print("\nProbabilité de la vraie couleur objectif, vue du siège de Rasmus : P moyenne / part des manches où elle est la plus probable / perte log")
         for method, by_t in goal_calibration(rounds, signals_file=args.signals).items():
