@@ -131,6 +131,24 @@ class TestHardHint(unittest.TestCase):
         for s in "SCD":
             self.assertAlmostEqual(values[s], HardBotV3.base, places=9)
 
+    def test_the_worth_power_lowers_unlikely_suits_and_keeps_the_goal(self):
+        """Phase 5u, seam « la forme de la valeur » : valeur = base + goal_worth x P ** worth_power. À 1, c'est le Hard
+        v3 ; au-dessus, une couleur peu probable vaut moins, et une couleur sûre garde sa valeur."""
+        from figgie.bots import HardBotV3
+        def values(power, t):
+            bot = type("ShapedHard", (HardBotV3,), {"worth_power": power})()
+            bot.goal = "H"
+            return bot.values(self.view(t))
+        v3 = HardBotV3()
+        v3.goal = "H"
+        self.assertEqual(values(1, 100.0), v3.values(self.view(100.0)))
+        flat, shaped = values(1, 100.0), values(2, 100.0)
+        for s in "SCHD":
+            p = (flat[s] - HardBotV3.base) / HardBotV3.goal_worth
+            self.assertAlmostEqual(shaped[s], HardBotV3.base + HardBotV3.goal_worth * p ** 2, places=9)
+        self.assertLess(shaped["S"], flat["S"] - 1)  # une couleur à moins de 40 % perd plus d'un dollar
+        self.assertAlmostEqual(values(2, HardBotV3.hint_time)["H"], HardBotV3.base + HardBotV3.goal_worth, places=9)
+
     def test_the_engine_gives_the_goal_only_to_bots_that_ask(self):
         from figgie.engine import play_round
         seen = []

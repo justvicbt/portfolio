@@ -1,0 +1,13 @@
+80 réglages autour du Hard v3, 90 manches (graine 32)
+  écart   19.43  worth_power 1.5, goal_worth 20, base 1
+  écart   21.21  worth_power 2, goal_worth 25, base 2
+  écart   22.09  worth_power 2, goal_worth 30, base 2
+  écart   23.48  worth_power 1, goal_worth 16, base 1
+  écart   25.09  worth_power 1, goal_worth 16, base 0
+  écart   27.05  worth_power 1.5, goal_worth 20, base 2
+  écart   28.48  worth_power 1.5, goal_worth 16, base 2
+  écart   29.02  worth_power 2, goal_worth 20, base 3
+  meilleur à worth_power 1 : écart 23.48 (goal_worth 16, base 1)
+  meilleur à worth_power 1.5 : écart 19.43 (goal_worth 20, base 1)
+  meilleur à worth_power 2 : écart 21.21 (goal_worth 25, base 2)
+  meilleur à worth_power 3 : écart 51.61 (goal_worth 30, base 3)

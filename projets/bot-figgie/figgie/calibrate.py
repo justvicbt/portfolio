@@ -15,6 +15,9 @@ manches, ce consensus trouve l'objectif à la cloche dans 91 % des manches, entr
 
 Phase 5r, --hint : on règle le Hard v3 (bots.HardBotV3), qui reçoit un indice privé sur l'objectif, avec en plus
 l'instant où l'indice devient sûr (hint_time) et sa forme (hint_power).
+
+Phase 5u, --shape (avec --hint) : la valeur d'une carte devient base + goal_worth x P ** worth_power. Le Hard v3 prenait
+trop d'offres hors objectif à 4-6 $ ; au-dessus de 1, les couleurs peu probables valent moins.
 """
 import argparse
 import json
@@ -47,6 +50,7 @@ LIFT_SCALE = 0.05  # phase 5j : 5 points de part d'offres prises = une unité d'
 CONSENSUS_SCALE = 0.05  # phase 5q : 5 points de manches où le consensus désigne l'objectif = une unité d'erreur
 CONSENSUS_READ = [0.6, 0.8, 1.2]  # phase 5q : forces de lecture ajoutées à SPACE avec --consensus
 HINT_SPACE = {"hint_time": [60, 120, 180, 240, 300, 400], "hint_power": [0.5, 1, 2, 3]}  # phase 5r, avec --hint
+SHAPE_SPACE = {"worth_power": [1, 1.5, 2, 3]}  # phase 5u, avec --shape ; 1 redonne la valeur du Hard v3
 
 
 def hard_bot(params, hint=False):
@@ -93,11 +97,14 @@ def main():
     parser.add_argument("--consensus", action="store_true",
                         help="phase 5q : compter aussi la part des manches où le consensus des Hard désigne l'objectif")
     parser.add_argument("--hint", action="store_true", help="phase 5r : régler le Hard v3, avec son indice privé")
+    parser.add_argument("--shape", action="store_true", help="phase 5u, avec --hint : régler aussi la forme de la valeur")
     args = parser.parse_args()
+    if args.shape and not args.hint:
+        parser.error("--shape va avec --hint")
     real = measures(load_rasmus())
     space = {**SPACE, "read": SPACE["read"] + CONSENSUS_READ} if args.consensus else SPACE
     if args.hint:
-        space = {**space, **HINT_SPACE}
+        space = {**space, **HINT_SPACE, **(SHAPE_SPACE if args.shape else {})}
     settings = sample_settings(space, args.settings, random.Random(SEARCH_SEED))
     with Pool() as pool:
         scored = sorted(_map(pool, _score, [(p, args.rounds, SEARCH_SEED, real, args.lift, args.consensus, args.hint) for p in settings], "recherche"), key=lambda x: x[0])

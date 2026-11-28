@@ -619,6 +619,7 @@ class HardBot:
     open_bid, open_ask = 1, 20  # premiers prix, quand personne n'a encore coté
     noise = 6
     read = 0.05
+    worth_power = 1  # phase 5u : valeur = base + goal_worth x P ** worth_power ; au-dessus de 1, les couleurs peu probables valent moins
 
     def __init__(self):
         self.next_time = 0.0
@@ -641,7 +642,7 @@ class HardBot:
             weights = {s: (weights[s] if weights else 1.0) * hint[s] for s in SUITS}
         p = goal_probabilities(view.hand, known_minimums(view.trades, view.n_players), view.seat, goal_weights=weights,
                                drawn=initial_hand(view.hand, view.trades, view.seat))
-        self._key, self._values = key, {s: self.base + self.goal_worth * p[s] for s in SUITS}
+        self._key, self._values = key, {s: self.base + self.goal_worth * p[s] ** self.worth_power for s in SUITS}
         return self._values
 
     def hint(self, view):
@@ -721,6 +722,15 @@ class HardBotV3(HardBotV2):
         # shortcut: poids arrondi au vingtième, pour ne recalculer la valeur qu'une vingtaine de fois par manche
         lam = round(min(1.0, view.time / self.hint_time) ** self.hint_power * 20) / 20
         return {s: (1 - lam) / len(SUITS) + (lam if s == self.goal else 0.0) for s in SUITS}
+
+
+class HardBotShaped(HardBotV3):
+    """Phase 5u : le Hard v3, avec une valeur base + goal_worth x P ** 1,5 (resultats/phase5u/autour_v3.txt). Il ne
+    prend plus trop d'offres hors objectif à 4-6 $, mais n'est pas plus proche du site au total : il sert seulement à
+    vérifier que les gains du bot ne tiennent pas à ce défaut du Hard v3, il ne le remplace pas."""
+    name = "hard_simule_forme"
+    base, goal_worth = 1, 20
+    worth_power = 1.5
 
 
 class LeagueReaderBot(ReaderBot):
