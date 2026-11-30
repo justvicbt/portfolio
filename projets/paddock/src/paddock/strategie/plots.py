@@ -1,11 +1,7 @@
 """Graphiques PNG dans docs/ ; palette testée pour les daltoniens, chaque point porte aussi une étiquette."""
-import os
+from .config import DOCS_DIR
 
-from .config import DATA_DIR, DOCS_DIR
-
-# Cache de polices matplotlib dans le projet plutôt que dans ~/.matplotlib.
-os.environ.setdefault("MPLCONFIGDIR", str(DATA_DIR / ".matplotlib"))
-
+# .config passe par le socle, qui place le cache de polices matplotlib dans data/ : à importer avant matplotlib.
 import matplotlib  # noqa: E402
 
 matplotlib.use("Agg")

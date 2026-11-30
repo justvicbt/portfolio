@@ -4,13 +4,14 @@ import warnings
 import pandas as pd
 import pytest
 
-from paddock.undercut.config import DB_PATH, MAIN_CIRCUITS, ROOT
+from paddock.socle.db import chemin_base
+from paddock.undercut.config import MAIN_CIRCUITS, ROOT
 
 P1_RESULTS = ROOT / "docs" / "strategie" / "results" / "degradation.csv"
 
 
-@pytest.mark.skipif(not DB_PATH.exists() or not P1_RESULTS.exists(),
-                    reason="base de ce projet ou résultats du moteur de stratégie absents")
+@pytest.mark.skipif(not chemin_base().exists() or not P1_RESULTS.exists(),
+                    reason="base Paddock ou résultats du moteur de stratégie absents")
 def test_slopes_match_project_1():
     from paddock.strategie.degradation import fit_race, summarize
 

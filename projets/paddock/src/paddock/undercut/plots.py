@@ -1,5 +1,5 @@
 """Graphiques PNG dans docs/, style du moteur de stratégie sans sa fonction d'enregistrement (son propre dossier)."""
-from . import config  # noqa: F401  (fixe MPLCONFIGDIR avant l'import de matplotlib)
+from . import config  # noqa: F401  (passe par le socle, qui fixe MPLCONFIGDIR avant matplotlib)
 
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402

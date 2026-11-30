@@ -12,6 +12,9 @@ DATA_DIR = ROOT / "data"
 RAW_DIR = DATA_DIR / "raw"      # cache des réponses OpenF1, partagé par tous les modules
 SQL_DIR = ROOT / "sql"
 
+# Avant tout import de matplotlib : son cache reste dans data/, pas dans le dossier personnel.
+os.environ.setdefault("MPLCONFIGDIR", str(DATA_DIR / ".matplotlib"))
+
 DRY_COMPOUNDS = ("SOFT", "MEDIUM", "HARD")
 
 
@@ -31,7 +34,7 @@ class CleaningRules:
 
 
 def database_url() -> str:
-    url = os.getenv("DATABASE_URL", "sqlite:///data/strategie/f1.db")
+    url = os.getenv("DATABASE_URL", "sqlite:///data/paddock.db")
     # Rend le chemin SQLite relatif à la racine du projet, quel que soit le dossier courant.
     if url.startswith("sqlite:///") and not url.startswith("sqlite:////"):
         url = f"sqlite:///{ROOT / url.removeprefix('sqlite:///')}"

@@ -1,11 +1,7 @@
 """Figures PNG dans docs/ : carte colorée selon la vitesse, carte des zones, profil de vitesse."""
-import os
+from .config import DOCS_DIR, Seuils
 
-from .config import DATA_DIR, DOCS_DIR, Seuils
-
-# Cache de polices matplotlib dans le projet plutôt que dans ~/.matplotlib.
-os.environ.setdefault("MPLCONFIGDIR", str(DATA_DIR / ".matplotlib"))
-
+# .config passe par le socle, qui place le cache de polices matplotlib dans data/ : à importer avant matplotlib.
 import matplotlib  # noqa: E402
 
 matplotlib.use("Agg")

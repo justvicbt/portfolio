@@ -1,4 +1,4 @@
-"""Ingestion OpenF1 -> nettoyage -> SQLite ; réponses gardées dans le cache partagé data/raw/."""
+"""Ingestion OpenF1 -> nettoyage -> base Paddock, une course à la fois ; réponses gardées dans le cache data/raw/."""
 import pandas as pd
 from sqlalchemy.engine import Engine
 
@@ -11,8 +11,7 @@ from .cleaning import (
     mark_clean,
     neutralisation_windows,
 )
-from .config import circuits, season
-from .db import create_schema, get_engine
+from .db import supprimer_course
 
 
 def _dt(series: pd.Series) -> pd.Series:
@@ -83,7 +82,8 @@ def build_telemetry(lap: pd.Series, car_data: list[dict]) -> pd.DataFrame:
 
 def ingest_race(engine: Engine, year: int, circuit: str, rules: CleaningRules = CleaningRules(),
                 telemetrie: bool = True, rejets: list | None = None) -> dict:
-    """Charge une course. telemetrie=False : pas de car_data (table telemetry vide pour cette course).
+    """Charge une course, ou la remplace si elle est déjà dans la base (le reste de la base ne bouge pas).
+    telemetrie=False : pas de car_data (table telemetry vide pour cette course).
     Les relais incohérents sont retirés et ajoutés à rejets si la liste est fournie."""
     race = find_race(year, circuit)
     sk = race["session_key"]
@@ -132,6 +132,7 @@ def ingest_race(engine: Engine, year: int, circuit: str, rules: CleaningRules = 
     telemetry = pd.concat(tel_frames, ignore_index=True) if tel_frames else pd.DataFrame()
 
     with engine.begin() as conn:
+        supprimer_course(conn, sk)
         pd.DataFrame([{
             "session_key": sk, "meeting_key": race["meeting_key"], "year": race["year"],
             "circuit": race["circuit_short_name"], "country": race["country_name"],
@@ -161,15 +162,7 @@ def ingest_race(engine: Engine, year: int, circuit: str, rules: CleaningRules = 
             "stints": len(stints), "pit_stops": len(pits), "telemetry_rows": len(telemetry)}
 
 
-def main() -> None:
-    engine = get_engine()
-    create_schema(engine)
-    year = season()
-    for circuit in circuits():
-        print(f"Chargement {circuit} {year}...", flush=True)
-        stats = ingest_race(engine, year, circuit)
-        print("  " + ", ".join(f"{k}={v}" for k, v in stats.items()), flush=True)
-
-
-if __name__ == "__main__":
-    main()
+def courses_saison(year: int) -> list[str]:
+    """Circuits de toutes les courses d'une saison, dans l'ordre du calendrier."""
+    races = openf1.get("sessions", year=year, session_name="Race")
+    return [r["circuit_short_name"] for r in sorted(races, key=lambda r: r["date_start"])]

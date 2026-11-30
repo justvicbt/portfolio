@@ -1,18 +1,18 @@
 """Point d'entrée : python -m paddock.strategie <commande>
 
-  ingest    télécharge les courses (OpenF1) et reconstruit la base
+Lit les courses F1_SEASON / F1_CIRCUITS (2025 : Sakhir, Catalunya, Hungaroring, Monza) dans la base Paddock.
+
   queries   exécute les requêtes SQL et enregistre les CSV
   analyze   modèle de dégradation, simulateur, graphiques
-  all       les trois à la suite
+  all       les deux à la suite
 """
 import argparse
 
 import numpy as np
 import pandas as pd
 
-from paddock.socle import ingest
-from paddock.socle.config import fuel_model
-from paddock.socle.db import get_engine, read_sql
+from paddock.socle.config import circuits, fuel_model, season
+from paddock.socle.db import read_sql, selection
 
 from . import queries
 from .config import RESULTS_DIR, SQL_DIR
@@ -21,8 +21,7 @@ from .plots import COMPOUND_LABEL, degradation_chart, fr, strategy_chart, teleme
 from .strategy import compare
 
 
-def analyze(duel_circuit: str = "Monza", duel_drivers: tuple[str, str] = ("VER", "NOR")) -> None:
-    engine = get_engine()
+def analyze(engine, duel_circuit: str = "Monza", duel_drivers: tuple[str, str] = ("VER", "NOR")) -> None:
     fuel = fuel_model()
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     pd.set_option("display.width", 200)
@@ -85,14 +84,13 @@ def analyze(duel_circuit: str = "Monza", duel_drivers: tuple[str, str] = ("VER",
 def main() -> None:
     parser = argparse.ArgumentParser(prog="python -m paddock.strategie", description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("command", choices=["ingest", "queries", "analyze", "all"])
+    parser.add_argument("command", choices=["queries", "analyze", "all"])
     args = parser.parse_args()
-    if args.command in ("ingest", "all"):
-        ingest.main()
+    engine = selection(season(), circuits())
     if args.command in ("queries", "all"):
-        queries.run_all()
+        queries.run_all(engine)
     if args.command in ("analyze", "all"):
-        analyze()
+        analyze(engine)
 
 
 if __name__ == "__main__":

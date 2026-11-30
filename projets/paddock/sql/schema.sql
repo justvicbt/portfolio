@@ -1,15 +1,9 @@
--- Schéma de la base F1 (SQLite), entièrement reconstruit à chaque ingestion : les DROP sont voulus.
+-- Schéma de la base Paddock (SQLite). Rien n'est jamais effacé ici : recharger une course remplace
+-- seulement ses lignes (socle/db.py, supprimer_course), et la base grandit course après course.
 
-DROP TABLE IF EXISTS telemetry;
-DROP TABLE IF EXISTS laps;
-DROP TABLE IF EXISTS pit_stops;
-DROP TABLE IF EXISTS stints;
-DROP TABLE IF EXISTS race_control;
-DROP TABLE IF EXISTS drivers;
-DROP TABLE IF EXISTS sessions;
 
 -- Une ligne par course chargée.
-CREATE TABLE sessions (
+CREATE TABLE IF NOT EXISTS sessions (
     session_key   INTEGER PRIMARY KEY,
     meeting_key   INTEGER NOT NULL,
     year          INTEGER NOT NULL CHECK (year >= 2023),
@@ -19,7 +13,7 @@ CREATE TABLE sessions (
     total_laps    INTEGER NOT NULL CHECK (total_laps > 0)
 );
 
-CREATE TABLE drivers (
+CREATE TABLE IF NOT EXISTS drivers (
     session_key   INTEGER NOT NULL REFERENCES sessions (session_key),
     driver_number INTEGER NOT NULL,
     acronym       TEXT    NOT NULL,
@@ -29,7 +23,7 @@ CREATE TABLE drivers (
 );
 
 -- Relais : un train de pneus entre deux arrêts.
-CREATE TABLE stints (
+CREATE TABLE IF NOT EXISTS stints (
     session_key       INTEGER NOT NULL,
     driver_number     INTEGER NOT NULL,
     stint_number      INTEGER NOT NULL CHECK (stint_number >= 1),
@@ -43,7 +37,7 @@ CREATE TABLE stints (
     CHECK (lap_end >= lap_start)
 );
 
-CREATE TABLE pit_stops (
+CREATE TABLE IF NOT EXISTS pit_stops (
     session_key     INTEGER NOT NULL,
     driver_number   INTEGER NOT NULL,
     lap_number      INTEGER NOT NULL,
@@ -54,7 +48,7 @@ CREATE TABLE pit_stops (
 );
 
 -- Messages de la direction de course, utilisés par le nettoyage.
-CREATE TABLE race_control (
+CREATE TABLE IF NOT EXISTS race_control (
     session_key INTEGER NOT NULL REFERENCES sessions (session_key),
     msg_id      INTEGER NOT NULL,
     date        TEXT    NOT NULL,
@@ -68,7 +62,7 @@ CREATE TABLE race_control (
 );
 
 -- Une ligne par tour et par pilote, enrichie par le nettoyage (cleaning.py).
-CREATE TABLE laps (
+CREATE TABLE IF NOT EXISTS laps (
     session_key    INTEGER NOT NULL,
     driver_number  INTEGER NOT NULL,
     lap_number     INTEGER NOT NULL CHECK (lap_number >= 1),
@@ -95,7 +89,7 @@ CREATE TABLE laps (
 );
 
 -- Télémétrie limitée au tour le plus rapide (drapeau vert) de chaque pilote, ~3,7 Hz.
-CREATE TABLE telemetry (
+CREATE TABLE IF NOT EXISTS telemetry (
     session_key   INTEGER NOT NULL,
     driver_number INTEGER NOT NULL,
     lap_number    INTEGER NOT NULL,
@@ -115,7 +109,69 @@ CREATE TABLE telemetry (
 );
 
 -- Index pensés pour les requêtes de sql/queries/ et le modèle.
-CREATE INDEX idx_laps_clean_compound ON laps (session_key, is_clean, compound, tyre_age);
-CREATE INDEX idx_laps_session_lap    ON laps (session_key, lap_number);
-CREATE INDEX idx_stints_compound     ON stints (session_key, compound);
-CREATE INDEX idx_telemetry_sector    ON telemetry (session_key, driver_number, sector);
+CREATE INDEX IF NOT EXISTS idx_laps_clean_compound ON laps (session_key, is_clean, compound, tyre_age);
+CREATE INDEX IF NOT EXISTS idx_laps_session_lap    ON laps (session_key, lap_number);
+CREATE INDEX IF NOT EXISTS idx_stints_compound     ON stints (session_key, compound);
+CREATE INDEX IF NOT EXISTS idx_telemetry_sector    ON telemetry (session_key, driver_number, sector);
+
+-- Tables d'enrichissement (météo, classement, conditions par tour, contrôles), utilisées par le tableau de bord.
+
+
+-- Mesures météo validées (environ une par minute), valeurs hors plage remplacées par NULL.
+CREATE TABLE IF NOT EXISTS weather (
+    session_key        INTEGER NOT NULL REFERENCES sessions (session_key),
+    date               TEXT    NOT NULL,
+    air_temp_c         REAL CHECK (air_temp_c BETWEEN -10 AND 50),
+    track_temp_c       REAL CHECK (track_temp_c BETWEEN 5 AND 70),
+    humidity_pct       REAL CHECK (humidity_pct BETWEEN 0 AND 100),
+    pressure_hpa       REAL CHECK (pressure_hpa BETWEEN 800 AND 1100),
+    wind_speed_ms      REAL CHECK (wind_speed_ms BETWEEN 0 AND 40),
+    wind_direction_deg REAL CHECK (wind_direction_deg BETWEEN 0 AND 360),
+    rainfall           INTEGER CHECK (rainfall IN (0, 1)),
+    PRIMARY KEY (session_key, date)
+);
+
+-- Classement officiel OpenF1, contrôle des positions recalculées.
+CREATE TABLE IF NOT EXISTS results (
+    session_key    INTEGER NOT NULL,
+    driver_number  INTEGER NOT NULL,
+    position       INTEGER CHECK (position >= 1),
+    number_of_laps INTEGER CHECK (number_of_laps >= 0),
+    status         TEXT    NOT NULL CHECK (status IN ('FINISHED', 'DNF', 'DNS', 'DSQ')),
+    points         REAL    CHECK (points >= 0),
+    PRIMARY KEY (session_key, driver_number),
+    FOREIGN KEY (session_key, driver_number) REFERENCES drivers (session_key, driver_number)
+);
+
+-- Une ligne par tour : position et écart recalculés aux passages sur la ligne, météo au milieu du tour.
+CREATE TABLE IF NOT EXISTS lap_conditions (
+    session_key     INTEGER NOT NULL,
+    driver_number   INTEGER NOT NULL,
+    lap_number      INTEGER NOT NULL,
+    lap_end         TEXT,
+    timing_repaired INTEGER NOT NULL DEFAULT 0 CHECK (timing_repaired IN (0, 1)),
+    position        INTEGER CHECK (position >= 1),
+    gap_to_leader_s REAL    CHECK (gap_to_leader_s >= 0),
+    air_temp_c      REAL,
+    track_temp_c    REAL,
+    humidity_pct    REAL,
+    wind_speed_ms   REAL,
+    rain            INTEGER CHECK (rain IN (0, 1)),
+    weather_status  TEXT    NOT NULL CHECK (weather_status IN ('measured', 'interpolated', 'missing')),
+    PRIMARY KEY (session_key, driver_number, lap_number),
+    FOREIGN KEY (session_key, driver_number, lap_number)
+        REFERENCES laps (session_key, driver_number, lap_number)
+);
+
+-- Résultats des contrôles de cohérence de l'ETL, affichés dans le tableau de bord.
+CREATE TABLE IF NOT EXISTS etl_checks (
+    session_key INTEGER NOT NULL REFERENCES sessions (session_key),
+    check_name  TEXT    NOT NULL,
+    status      TEXT    NOT NULL CHECK (status IN ('ok', 'warning', 'fail')),
+    value       REAL,
+    detail      TEXT    NOT NULL,
+    PRIMARY KEY (session_key, check_name)
+);
+
+CREATE INDEX IF NOT EXISTS idx_weather_date       ON weather (session_key, date);
+CREATE INDEX IF NOT EXISTS idx_conditions_lap     ON lap_conditions (session_key, lap_number);

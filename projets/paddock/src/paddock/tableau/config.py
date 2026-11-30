@@ -1,15 +1,11 @@
-"""Chemins et réglages ; ceux de paddock.strategie et paddock.undercut sont redirigés vers data/ de ce projet."""
+"""Chemins et réglages du tableau de bord ; ses courses sont copiées depuis la base Paddock dans DEFAULT_DB."""
 import os
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[3]
-DATA_DIR = ROOT / "data" / "tableau"
-DEFAULT_DB = DATA_DIR / "f1cc.db"      # F1CC_DB permet d'en choisir une autre (tests)
-SQL_DIR = ROOT / "sql" / "tableau"
+from paddock.socle.config import ROOT
 
-# Avant paddock.strategie et paddock.undercut : sinon MPLCONFIGDIR et DATABASE_URL pointeraient vers leurs propres dossiers.
-os.environ["MPLCONFIGDIR"] = str(DATA_DIR / ".matplotlib")
-os.environ["DATABASE_URL"] = f"sqlite:///{DEFAULT_DB}"
+DATA_DIR = ROOT / "data" / "tableau"
+DEFAULT_DB = DATA_DIR / "tableau.db"   # copie des courses affichées ; TABLEAU_DB permet d'en lire une autre (tests)
 
 # Résultats versionnés du projet Risque d'undercut F1 (paramètres de saison estimés sur 24 courses), lus seulement.
 P2_RESULTS = ROOT / "docs" / "undercut" / "results"
@@ -19,7 +15,7 @@ SEED = 2025
 
 
 def circuits() -> list[str]:
-    raw = os.getenv("F1CC_CIRCUITS", "Sakhir,Hungaroring,Monza,Silverstone")
+    raw = os.getenv("TABLEAU_CIRCUITS", "Sakhir,Hungaroring,Monza,Silverstone")
     return [c.strip() for c in raw.split(",") if c.strip()]
 
 
@@ -38,11 +34,9 @@ MAX_UNDERCUT_GAP_S = 3.0     # domaine de validation du simulateur d'undercut
 
 
 def db_path() -> Path:
-    return Path(os.getenv("F1CC_DB", DEFAULT_DB))
+    return Path(os.getenv("TABLEAU_DB", DEFAULT_DB))
 
 
 def get_engine():
-    """Moteur SQLite de ce projet, via la fonction du moteur de stratégie (clés étrangères activées)."""
-    from paddock.socle import db
-    os.environ["DATABASE_URL"] = f"sqlite:///{db_path()}"
-    return db.get_engine()
+    from paddock.socle.db import get_engine
+    return get_engine(db_path())

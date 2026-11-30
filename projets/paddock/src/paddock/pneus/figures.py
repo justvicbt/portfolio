@@ -1,10 +1,6 @@
-import os
+from .config import NOMS_GOMMES
 
-from .config import DATA_DIR, NOMS_GOMMES
-
-# Cache de polices matplotlib dans le projet plutôt que dans ~/.matplotlib.
-os.environ.setdefault("MPLCONFIGDIR", str(DATA_DIR / ".matplotlib"))
-
+# .config passe par le socle, qui place le cache de polices matplotlib dans data/ : à importer avant matplotlib.
 import matplotlib  # noqa: E402
 
 matplotlib.use("Agg")

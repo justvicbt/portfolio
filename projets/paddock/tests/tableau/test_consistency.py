@@ -10,7 +10,7 @@ P1_RESULTS = ROOT / "docs" / "strategie" / "results" / "degradation.csv"
 @pytest.mark.skipif(not DEFAULT_DB.exists() or not P1_RESULTS.exists(),
                     reason="base de ce projet ou résultats du moteur de stratégie absents")
 def test_slopes_match_project_1(monkeypatch):
-    monkeypatch.delenv("F1CC_DB", raising=False)
+    monkeypatch.delenv("TABLEAU_DB", raising=False)
     from paddock.tableau import data
     from paddock.tableau.analysis import degradation
     from paddock.tableau.config import get_engine

@@ -40,11 +40,13 @@ def load(name: str, *args):
 def sidebar() -> tuple[pd.Series, int] | tuple[None, None]:
     """Sélection de la course et du tour courant, partagée par toutes les pages."""
     if not db_path().exists():
-        st.error("Base absente. Lancez d'abord `python -m paddock.tableau etl` (voir le README).")
+        st.error("Base absente. Chargez des courses (`python -m paddock charger`), "
+                 "puis lancez `python -m paddock tableau app` (voir le README).")
         st.stop()
     sessions = load("sessions")
     if sessions.empty:
-        st.error("La base ne contient aucune course. Relancez `python -m paddock.tableau etl`.")
+        st.error("La base ne contient aucune course. Chargez-les avec `python -m paddock charger`, "
+                 "puis relancez `python -m paddock tableau app`.")
         st.stop()
     labels = {r.circuit: f"{CIRCUIT_LABEL.get(r.circuit, r.circuit)}, {r.date_start[:10]}"
               for r in sessions.itertuples()}

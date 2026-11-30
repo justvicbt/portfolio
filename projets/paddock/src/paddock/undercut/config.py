@@ -1,16 +1,9 @@
-"""Chemins et réglages ; ceux du moteur de stratégie (paddock.strategie) sont redirigés vers data/ de ce projet."""
-import os
-from pathlib import Path
+"""Chemins et réglages de l'analyse d'undercut ; ses données viennent de la base Paddock (toute la saison)."""
+from paddock.socle.config import ROOT
 
-ROOT = Path(__file__).resolve().parents[3]
-DATA_DIR = ROOT / "data" / "undercut"
-DB_PATH = DATA_DIR / "f1_2025.db"
 DOCS_DIR = ROOT / "docs" / "undercut"
 RESULTS_DIR = DOCS_DIR / "results"
 SQL_DIR = ROOT / "sql" / "undercut"
-
-# Doit être fixé avant le premier import de matplotlib (y compris via paddock.strategie.plots).
-os.environ.setdefault("MPLCONFIGDIR", str(DATA_DIR / ".matplotlib"))
 
 SEASON = 2025
 SEED = 2025
@@ -21,7 +14,6 @@ MAIN_CIRCUITS = ("Sakhir", "Catalunya", "Hungaroring", "Monza")
 
 
 def get_engine():
-    """Moteur SQLite de ce projet, via la fonction du moteur de stratégie (clés étrangères activées)."""
-    from paddock.socle import db
-    os.environ["DATABASE_URL"] = f"sqlite:///{DB_PATH}"
-    return db.get_engine()
+    """Toutes les courses de la saison présentes dans la base Paddock, copiées en mémoire dans l'ordre du calendrier."""
+    from paddock.socle.db import selection
+    return selection(SEASON)

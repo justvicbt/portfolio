@@ -1,8 +1,7 @@
 from dataclasses import dataclass
-from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[3]
-DATA_DIR = ROOT / "data" / "carte"
+from paddock.socle.config import ROOT
+
 DOCS_DIR = ROOT / "docs" / "carte"
 RESULTS_DIR = DOCS_DIR / "results"
 

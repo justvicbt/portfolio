@@ -3,6 +3,7 @@ import numpy as np
 import pandas as pd
 import pytest
 from paddock.socle.cleaning import assign_track_status, mark_clean, neutralisation_windows
+from paddock.socle.db import create_schema
 
 from paddock.tableau import etl
 from paddock.tableau.config import DATA_DIR
@@ -61,7 +62,7 @@ def synthetic_weather(end: pd.Timestamp) -> list[dict]:
 def build_db(path):
     from paddock.tableau.config import get_engine
     engine = get_engine()
-    etl.create_all_tables(engine)
+    create_schema(engine)
     laps, rc = synthetic_race()
     total = laps.groupby("driver_number")["lap_time_s"].sum().sort_values()
     with engine.begin() as conn:
@@ -107,13 +108,13 @@ def synthetic_db():
     path = DATA_DIR / "test" / "synthetic.db"
     path.parent.mkdir(parents=True, exist_ok=True)
     path.unlink(missing_ok=True)
-    previous = os.environ.get("F1CC_DB")
-    os.environ["F1CC_DB"] = str(path)
+    previous = os.environ.get("TABLEAU_DB")
+    os.environ["TABLEAU_DB"] = str(path)
     try:
         build_db(path)
     finally:
         if previous is None:
-            os.environ.pop("F1CC_DB")
+            os.environ.pop("TABLEAU_DB")
         else:
-            os.environ["F1CC_DB"] = previous
+            os.environ["TABLEAU_DB"] = previous
     return path

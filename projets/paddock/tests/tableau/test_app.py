@@ -22,16 +22,16 @@ def run_page(page: str, circuit: str | None = None) -> AppTest:
 
 @pytest.mark.parametrize("page", PAGES)
 def test_page_loads_on_synthetic_db(page, synthetic_db, monkeypatch):
-    monkeypatch.setenv("F1CC_DB", str(synthetic_db))
+    monkeypatch.setenv("TABLEAU_DB", str(synthetic_db))
     at = run_page(page)
     assert not at.exception, at.exception
     assert at.title
 
 
-@pytest.mark.skipif(not DEFAULT_DB.exists(), reason="base réelle absente (lancer python -m paddock.tableau etl)")
+@pytest.mark.skipif(not DEFAULT_DB.exists(), reason="base réelle absente (lancer python -m paddock tableau preparer)")
 @pytest.mark.parametrize("page", PAGES)
 def test_page_loads_on_real_db_for_every_race(page, monkeypatch):
-    monkeypatch.delenv("F1CC_DB", raising=False)
+    monkeypatch.delenv("TABLEAU_DB", raising=False)
     from paddock.tableau import data
     from paddock.tableau.config import get_engine
     for circuit in data.sessions(get_engine())["circuit"]:

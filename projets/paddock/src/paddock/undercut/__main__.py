@@ -1,8 +1,7 @@
-"""Point d'entrée : python -m paddock.undercut <commande>
+"""Point d'entrée : python -m paddock.undercut
 
-  ingest    télécharge la saison (OpenF1, code du moteur de stratégie) et construit la base
-  analyze   paramètres, simulations, validation, graphiques et CSV
-  all       les deux à la suite
+Lit toutes les courses de la saison 2025 présentes dans la base Paddock, puis calcule paramètres, simulations,
+validation, graphiques et CSV.
 """
 import argparse
 from dataclasses import replace
@@ -10,7 +9,6 @@ from dataclasses import replace
 import numpy as np
 import pandas as pd
 
-from . import ingest
 from .config import MAIN_CIRCUITS, N_SIMS, RESULTS_DIR, SEED, get_engine
 from .params import (circuit_params, load_season, neutralisation_events, neutralised_pit_ratios,
                      season_params, typical_duel)
@@ -173,12 +171,8 @@ def analyze() -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(prog="python -m paddock.undercut", description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("command", choices=["ingest", "analyze", "all"])
-    args = parser.parse_args()
-    if args.command in ("ingest", "all"):
-        ingest.main()
-    if args.command in ("analyze", "all"):
-        analyze()
+    parser.parse_args()
+    analyze()
 
 
 if __name__ == "__main__":

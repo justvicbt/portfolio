@@ -1,25 +1,15 @@
-"""ETL : OpenF1 (code du moteur de stratégie, météo, classement) -> transformation -> SQLite, base reconstruite."""
+"""Enrichissement d'une course chargée (météo, classement, conditions par tour, contrôles) et copie des courses du tableau."""
 import pandas as pd
-from paddock.socle import ingest as p1_ingest
-from paddock.socle import openf1
-from paddock.socle.db import create_schema, read_sql, split_statements
+from paddock.socle.db import read_sql, selection
 from sqlalchemy import text
 
 from . import transform
-from .config import SEASON, SQL_DIR, circuits, get_engine
+from .config import DEFAULT_DB, SEASON, circuits
 from .text import plural
 
 
 def _iso(series: pd.Series) -> pd.Series:
     return series.dt.strftime("%Y-%m-%dT%H:%M:%S.%fZ")
-
-
-def create_all_tables(engine) -> None:
-    # Tables de ce projet d'abord (voir l'en-tête de schema_cc.sql), puis celles du moteur de stratégie.
-    with engine.begin() as conn:
-        for stmt in split_statements((SQL_DIR / "schema_cc.sql").read_text()):
-            conn.execute(text(stmt))
-    create_schema(engine)
 
 
 def load_laps(engine, session_key: int) -> pd.DataFrame:
@@ -46,7 +36,7 @@ def build_conditions(laps: pd.DataFrame, weather: pd.DataFrame) -> pd.DataFrame:
 
 
 def transform_and_load(engine, session_key: int, raw_weather: list[dict], raw_results: list[dict]) -> dict:
-    """Étapes 3 et 4 pour une course déjà chargée par le code du moteur de stratégie."""
+    """Étapes 3 et 4 pour une course déjà chargée par le socle ; remplace un enrichissement précédent."""
     known = set(read_sql(engine, "SELECT driver_number FROM drivers WHERE session_key = :sk",
                          sk=session_key)["driver_number"])
     weather, rejected = transform.validate_weather(pd.DataFrame(raw_weather, columns=[
@@ -62,6 +52,8 @@ def transform_and_load(engine, session_key: int, raw_weather: list[dict], raw_re
                              f" avec les tours voisins, {'corrigées' if n_rep > 1 else 'corrigée'} à partir du tour précédent"})
 
     with engine.begin() as conn:
+        for table in ("etl_checks", "lap_conditions", "results", "weather"):
+            conn.execute(text(f"DELETE FROM {table} WHERE session_key = :sk"), {"sk": session_key})
         weather.assign(session_key=session_key, date=_iso(weather["date"])).to_sql(
             "weather", conn, if_exists="append", index=False)
         results.assign(session_key=session_key).to_sql("results", conn, if_exists="append", index=False)
@@ -73,26 +65,12 @@ def transform_and_load(engine, session_key: int, raw_weather: list[dict], raw_re
             "checks_not_ok": sum(c["status"] != "ok" for c in checks)}
 
 
-def main() -> None:
-    engine = get_engine()
-    create_all_tables(engine)
-    skipped = []
-    for circuit in circuits():
-        print(f"Chargement {circuit} {SEASON}...", flush=True)
-        try:
-            stats = p1_ingest.ingest_race(engine, SEASON, circuit)
-            sk = stats["session_key"]
-            stats |= transform_and_load(engine, sk, openf1.get("weather", session_key=sk),
-                                        openf1.get("session_result", session_key=sk))
-            print("  " + ", ".join(f"{k}={v}" for k, v in stats.items()), flush=True)
-        except Exception as exc:   # course incomplète : on garde la trace et on continue
-            skipped.append(circuit)
-            print(f"  ignorée : {type(exc).__name__}: {str(exc).splitlines()[0]}", flush=True)
+def preparer() -> None:
+    """Copie les courses du tableau depuis la base Paddock dans DEFAULT_DB et signale les contrôles à regarder."""
+    engine = selection(SEASON, circuits(), DEFAULT_DB)
     checks = read_sql(engine, """
         SELECT s.circuit, c.check_name, c.status, c.detail FROM etl_checks c JOIN sessions s USING (session_key)
         WHERE c.status != 'ok' ORDER BY s.circuit""")
     if len(checks):
         print("\nContrôles à regarder :")
         print(checks.to_string(index=False))
-    if skipped:
-        print("Courses ignorées :", ", ".join(skipped))
