@@ -77,9 +77,15 @@ def selection(annee: int, circuits: list[str] | None = None, chemin: Path | None
             raise ValueError(f"Courses {annee} absentes de la base : {', '.join(missing)}. "
                              f"Chargez-les : python -m paddock charger --saison {annee} --courses {' '.join(missing)}")
         keys = [by_circuit[c] for c in circuits]
+    return copie(keys, chemin)
 
+
+def copie(keys: list[int], chemin: Path | None = None, source: Path | None = None) -> Engine:
+    """Copie des courses keys (session_key) de source (la base Paddock par défaut), en mémoire ou dans chemin."""
+    source = source or chemin_base()
     if chemin is None:
-        target = _engine("sqlite://", poolclass=StaticPool)   # une seule connexion : la base en mémoire survit
+        # Une seule connexion, pour que la base en mémoire survive ; partagée entre fils (Streamlit), en lecture.
+        target = _engine("sqlite://", poolclass=StaticPool, connect_args={"check_same_thread": False})
     else:
         Path(chemin).unlink(missing_ok=True)
         target = get_engine(chemin)

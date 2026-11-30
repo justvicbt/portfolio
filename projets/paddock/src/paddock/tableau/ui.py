@@ -1,7 +1,10 @@
 """Éléments communs aux pages ; chaque page appelle sidebar() et fonctionne donc seule (tests AppTest)."""
+from pathlib import Path
+
 import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
+from paddock.socle.db import copie
 
 from . import data, text
 from .config import CIRCUIT_LABEL, db_path, get_engine
@@ -23,43 +26,47 @@ def engine(path: str):
     return get_engine()
 
 
-def _eng():
-    return engine(str(db_path()))
+# Les calculs repris des autres modules supposent une saison et une course par circuit :
+# chaque page lit une copie en mémoire de la seule course affichée.
+# shortcut: une course rechargée pendant que le tableau tourne reste en cache, relancer le tableau pour la voir.
+@st.cache_resource(show_spinner="Lecture de la course...")
+def race_engine(path: str, sk: int):
+    return copie([sk], source=Path(path))
 
 
 # Le chemin de la base fait partie de la clé de cache : les tests utilisent une base séparée.
 @st.cache_data(show_spinner=False)
-def cached(name: str, path: str, *args):
-    return getattr(data, name)(_eng(), *args)
+def cached(name: str, path: str, sk: int, *args):
+    return getattr(data, name)(race_engine(path, sk), sk, *args)
 
 
-def load(name: str, *args):
-    return cached(name, str(db_path()), *args)
+def load(name: str, sk: int, *args):
+    return cached(name, str(db_path()), sk, *args)
 
 
 def sidebar() -> tuple[pd.Series, int] | tuple[None, None]:
     """Sélection de la course et du tour courant, partagée par toutes les pages."""
     if not db_path().exists():
         st.error("Base absente. Chargez des courses (`python -m paddock charger`), "
-                 "puis lancez `python -m paddock tableau app` (voir le README).")
+                 "puis lancez `python -m paddock tableau` (voir le README).")
         st.stop()
-    sessions = load("sessions")
+    sessions = data.sessions(engine(str(db_path())))   # sans cache : une course chargée apparaît aussitôt
     if sessions.empty:
         st.error("La base ne contient aucune course. Chargez-les avec `python -m paddock charger`, "
-                 "puis relancez `python -m paddock tableau app`.")
+                 "puis relancez `python -m paddock tableau`.")
         st.stop()
-    labels = {r.circuit: f"{CIRCUIT_LABEL.get(r.circuit, r.circuit)}, {r.date_start[:10]}"
-              for r in sessions.itertuples()}
     with st.sidebar:
         st.caption("Rejeu d'une course passée, données OpenF1. Pas de temps réel.")
-        circuit = st.selectbox("Course", list(labels), format_func=labels.get, key="circuit")
-        race = sessions.set_index("circuit").loc[circuit]
+        years = sorted(sessions["year"].unique(), reverse=True)
+        year = st.selectbox("Saison", years, key="saison")
+        races = sessions[sessions["year"] == year].set_index("session_key")
+        labels = {sk: f"{CIRCUIT_LABEL.get(r.circuit, r.circuit)}, {r.date_start[:10]}" for sk, r in races.iterrows()}
+        sk = st.selectbox("Course", list(labels), index=len(labels) - 1, format_func=labels.get, key="course")
+        race = races.loc[sk].copy()
         total = int(race["total_laps"])
-        key = f"lap_{circuit}"
-        lap = st.slider("Tour courant", 1, total, total, key=key,
+        lap = st.slider("Tour courant", 1, total, total, key=f"lap_{sk}",
                         help="Les vues s'arrêtent à ce tour. Les modèles, eux, sont estimés sur toute la course.")
-    race = race.copy()
-    race["circuit"] = circuit
+    race["session_key"] = sk
     return race, lap
 
 
@@ -131,12 +138,17 @@ def stop_windows(path: str, sk: int, pit_loss_s: float):
 
 
 @st.cache_resource(show_spinner="Paramètres du simulateur d'undercut...")
-def undercut_params(path: str, circuit: str):
-    """Paramètres du circuit (code de Risque d'undercut F1, base de ce projet) et de saison (ses CSV versionnés)."""
+def undercut_params(path: str, sk: int):
+    """Paramètres du circuit (code de Risque d'undercut F1, sur cette course) et de saison (ses CSV versionnés)."""
     from paddock.undercut.params import circuit_params, load_season, typical_duel
 
     from .strategy import season_params_from_p2
-    season = load_season(_eng())
+    season = load_season(race_engine(path, sk))
+    circuit = season.sessions["circuit"].iloc[0]
+    first = int(season.laps["lap_number"].min())
+    if first > 1:   # Miami 2025 : OpenF1 commence au tour 25
+        return None, None, None, (f"{text.plural(first - 1, 'tour manque', 'tours manquent')} au début de la course "
+                                  "dans les données OpenF1, l'âge des pneus au départ est inconnu")
     try:
         cp = circuit_params(season, circuit)
     except (ValueError, IndexError) as exc:

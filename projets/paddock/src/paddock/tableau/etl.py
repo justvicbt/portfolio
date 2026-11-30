@@ -1,10 +1,9 @@
-"""Enrichissement d'une course chargée (météo, classement, conditions par tour, contrôles) et copie des courses du tableau."""
+"""Enrichissement d'une course chargée (météo, classement, conditions par tour, contrôles)."""
 import pandas as pd
-from paddock.socle.db import read_sql, selection
+from paddock.socle.db import read_sql
 from sqlalchemy import text
 
 from . import transform
-from .config import DEFAULT_DB, SEASON, circuits
 from .text import plural
 
 
@@ -64,13 +63,3 @@ def transform_and_load(engine, session_key: int, raw_weather: list[dict], raw_re
     return {"weather_samples": len(weather), "weather_rejected": rejected,
             "checks_not_ok": sum(c["status"] != "ok" for c in checks)}
 
-
-def preparer() -> None:
-    """Copie les courses du tableau depuis la base Paddock dans DEFAULT_DB et signale les contrôles à regarder."""
-    engine = selection(SEASON, circuits(), DEFAULT_DB)
-    checks = read_sql(engine, """
-        SELECT s.circuit, c.check_name, c.status, c.detail FROM etl_checks c JOIN sessions s USING (session_key)
-        WHERE c.status != 'ok' ORDER BY s.circuit""")
-    if len(checks):
-        print("\nContrôles à regarder :")
-        print(checks.to_string(index=False))

@@ -18,7 +18,7 @@ On peut les lire dans cet ordre, du plus simple au plus complet :
 | [Usure des pneus](docs/pneus/README.md) | La stratégie à deux arrêts a-t-elle coûté du temps à Piastri en Hongrie ? | Une course, deux pilotes | Les données ne permettent pas de le dire, et la page explique pourquoi |
 | [Moteur de stratégie](docs/strategie/README.md) | À quelle vitesse les pneus s'usent-ils, et vaut-il mieux 1 ou 2 arrêts ? | 4 Grands Prix 2025 | Le modèle retrouve la stratégie dominante sur 3 courses ; en Hongrie, il ne tranche pas |
 | [Risque d'undercut](docs/undercut/README.md) | Quelle chance a un undercut de réussir, et que risque-t-on ? | Les 24 Grands Prix 2025 | À pneus du même âge, plus d'une chance sur deux sous 0,75 à 1 s d'écart à Bahreïn, en Espagne et en Hongrie, sous 0,25 à 0,5 s seulement à Monza |
-| [Tableau de bord](docs/tableau/README.md) | Que dit chaque modèle, tour par tour, sur une vraie course ? | 4 Grands Prix 2025 | Chaque enseignement s'affiche avec son incertitude, ou avec un « données insuffisantes » |
+| [Tableau de bord](docs/tableau/README.md) | Que dit chaque modèle, tour par tour, sur une vraie course ? | Toute course chargée (les 24 Grands Prix 2025) | Chaque enseignement s'affiche avec son incertitude, ou avec un « données insuffisantes » |
 
 Chaque module garde sa page, avec sa démarche, ses résultats et ses limites.
 
@@ -37,7 +37,7 @@ OpenF1 ──► cache data/raw/ ──► socle : ingestion + nettoyage ──�
                                                                          ▼
                               sélection (une saison, des courses) copiée pour chaque analyse
                                                                          │
-                   strategie (4 GP) · undercut (24 GP) · tableau (4 GP) ◄┘
+                   strategie (4 GP) · undercut (24 GP) · tableau (1 GP) ◄┘
                    carte et pneus lisent OpenF1 directement, avec le même cache
 ```
 
@@ -111,7 +111,7 @@ python -m paddock charger --saison 2024 --sans-telemetrie             # pareil, 
 
 Les noms de courses sont les noms courts d'OpenF1 (`circuit_short_name`). Le chargement affiche sa progression course par course, avec une estimation du temps restant. Une course dont les données sont incomplètes est signalée et passée, sans arrêter les autres.
 
-Les analyses lisent ensuite ce qui est dans la base : l'undercut prend toutes les courses de sa saison, et le moteur de stratégie et le tableau de bord prennent les courses qu'on leur donne (variables `F1_SEASON` et `F1_CIRCUITS` dans `.env`, ou `TABLEAU_CIRCUITS`).
+Les analyses lisent ensuite ce qui est dans la base : l'undercut prend toutes les courses de sa saison, le moteur de stratégie prend les courses qu'on lui donne (variables `F1_SEASON` et `F1_CIRCUITS` dans `.env`), et le tableau de bord propose toutes les courses chargées, saison par saison.
 
 ### Organisation
 
@@ -152,4 +152,4 @@ projets/paddock/
 
 ## Statut
 
-En cours (v1 du hub). Pistes pour la suite : des analyses sur plusieurs saisons (en commençant par valider l'undercut sur 2026 avec des paramètres estimés sur 2025), un dossier de sortie au choix pour ne pas écraser les résultats publiés, un tableau de bord ouvert à toutes les courses chargées, et une décision sur le nettoyage des tours, chiffres à l'appui.
+En cours (v1 du hub). Pistes pour la suite : des analyses sur plusieurs saisons (en commençant par valider l'undercut sur 2026 avec des paramètres estimés sur 2025), un dossier de sortie au choix pour ne pas écraser les résultats publiés, et une décision sur le nettoyage des tours, chiffres à l'appui.

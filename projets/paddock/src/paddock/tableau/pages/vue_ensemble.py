@@ -12,7 +12,7 @@ laps = ui.load("race_laps", sk)
 windows = ui.load("neutralisations", sk, laps)
 results = ui.load("results", sk)
 
-st.title(f"{ui.CIRCUIT_LABEL.get(race['circuit'], race['circuit'])} 2025")
+st.title(f"{ui.CIRCUIT_LABEL.get(race['circuit'], race['circuit'])} {race['year']}")
 st.caption("Rejeu à partir des données OpenF1 de la course. Positions et écarts recalculés à partir des heures "
            "de passage sur la ligne.")
 

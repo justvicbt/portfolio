@@ -1,4 +1,4 @@
-"""Tableau de bord : streamlit run src/paddock/tableau/app.py (ou python -m paddock tableau app)."""
+"""Tableau de bord : streamlit run src/paddock/tableau/app.py (ou python -m paddock tableau)."""
 import streamlit as st
 
 st.set_page_config(page_title="Centre de commande F1", layout="wide")

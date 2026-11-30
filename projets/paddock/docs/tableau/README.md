@@ -18,9 +18,9 @@ Je voulais aussi un vrai pipeline ETL, avec ce que ça demande : des sources qui
 - du moteur de stratégie (`paddock.strategie`, dont le socle commun `paddock.socle` est issu) : le client OpenF1 avec cache, l'ingestion complète d'une course, le nettoyage des tours (safety cars, trafic, tours aberrants), la correction carburant, le schéma SQL, le modèle de dégradation et le simulateur 1 contre 2 arrêts ;
 - du projet Risque d'undercut F1 (`paddock.undercut`) : le filtre des relais incohérents, l'estimation des paramètres d'un circuit et le simulateur d'undercut.
 
-Le tableau de bord lit une copie de ses quatre courses, tirée de la base Paddock (`data/tableau/tableau.db`). Il lit aussi deux CSV versionnés du projet Risque d'undercut F1 (`docs/undercut/results/season_parameters.csv` et `neutralised_pit_losses.csv`), qui contiennent les taux de safety car et le coût de l'air sale estimés sur les 24 courses de 2025. Quatre courses ne suffiraient pas à les estimer.
+Le tableau de bord lit la base Paddock et propose toutes les courses chargées, saison par saison. Chaque page travaille sur une copie en mémoire de la seule course affichée : le code repris des autres modules suppose une course par circuit, il tourne donc sans modification. Il lit aussi deux CSV versionnés du projet Risque d'undercut F1 (`docs/undercut/results/season_parameters.csv` et `neutralised_pit_losses.csv`), qui contiennent les taux de safety car et le coût de l'air sale estimés sur les 24 courses de 2025. Quatre courses ne suffiraient pas à les estimer.
 
-**Les données.** Quatre courses de 2025, choisies pour leurs conditions :
+**Les données.** Le tableau rejoue n'importe quelle course chargée. Les résultats de cette page portent sur quatre courses de 2025, choisies pour leurs conditions :
 - Bahreïn (Sakhir), Hongrie (Hungaroring) et Italie (Monza), déjà étudiées dans le moteur de stratégie, ce qui permet de vérifier que je retrouve les mêmes pentes ;
 - Grande-Bretagne (Silverstone), une course sous la pluie, pour voir comment l'outil réagit quand les modèles ne tiennent plus.
 
@@ -189,28 +189,29 @@ Pour l'undercut, la page choisit par défaut la paire de pilotes qui a passé le
 
 ## Lancer le projet
 
-L'installation et le chargement des courses sont décrits dans le [README de Paddock](../../README.md#lancer-le-projet). Le tableau de bord rejoue Bahreïn (Sakhir), la Hongrie (Hungaroring), Monza et Silverstone 2025, chargés avec leur télémétrie. On lance la commande depuis `projets/paddock/` :
+L'installation et le chargement des courses sont décrits dans le [README de Paddock](../../README.md#lancer-le-projet). On lance le tableau de bord depuis `projets/paddock/` :
 
 ```bash
-python -m paddock tableau            # copie les 4 courses dans data/tableau/tableau.db, puis lance Streamlit
-python -m paddock tableau preparer   # seulement la copie
+python -m paddock tableau
 ```
 
 Il faut ensuite ouvrir http://localhost:8501 dans un navigateur, puis arrêter avec Ctrl+C. Streamlit lit `.streamlit/config.toml` dans le dossier d'où on le lance : il n'écoute que sur `localhost`, n'ouvre pas le navigateur tout seul et n'envoie pas de statistiques d'usage.
 
-Pour rejouer d'autres courses, il faut les charger, avec leur télémétrie pour la page Duel, puis lancer par exemple `TABLEAU_CIRCUITS=Monza,Spa-Francorchamps python -m paddock tableau`.
+La barre latérale propose toutes les courses de la base : on choisit la saison, puis la course (la dernière de la saison par défaut). Une course chargée pendant que le tableau tourne apparaît dans la liste au clic suivant. En revanche, une course déjà affichée puis rechargée reste en cache : il faut relancer le tableau pour voir la nouvelle version. La page Duel a besoin de la télémétrie, que `python -m paddock charger` télécharge sauf avec `--sans-telemetrie`. Sans elle, la page le dit et donne la commande à lancer.
 
-Sans la copie `data/tableau/tableau.db`, `pytest` saute 7 tests du tableau : les pages sur les vraies courses et la cohérence avec le moteur de stratégie. Les autres tournent sur une course fictive construite à la main dans `tests/tableau/conftest.py`.
+Sur les 24 courses de 2025, chaque page s'ouvre sans erreur (test `test_app.py`). Quand un modèle ne tient pas, la page affiche « données insuffisantes » avec la raison : la pluie à Melbourne, à Silverstone et à Spa, trop peu d'arrêts sous drapeau vert à Zandvoort, ou Miami, où les données OpenF1 commencent au 25e tour.
+
+Sans la base Paddock, `pytest` saute 7 tests du tableau : les pages sur les vraies courses et la cohérence avec le moteur de stratégie. Les autres tournent sur une course fictive construite à la main dans `tests/tableau/conftest.py`.
 
 ```
 src/paddock/tableau/
-├── config.py      # chemins, courses affichées, seuils
-├── etl.py         # enrichissement d'une course chargée, copie des courses du tableau
+├── config.py      # chemins, noms des circuits, seuils
+├── etl.py         # enrichissement d'une course chargée (météo, classement, contrôles)
 ├── transform.py   # validation météo, alignement sur les tours, positions, contrôles
 ├── analysis.py    # écarts A à D, dégradation, température et rythme
 ├── strategy.py    # fenêtre d'arrêt (moteur de stratégie) et undercut (simulateur d'undercut)
 ├── data.py        # lectures de la base pour le tableau de bord
-├── ui.py          # cache Streamlit, barre latérale, couleurs
+├── ui.py          # copie de la course affichée, cache Streamlit, barre latérale, couleurs
 ├── app.py         # navigation
 └── pages/         # une page par vue
 ```

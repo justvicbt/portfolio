@@ -85,7 +85,10 @@ else:
 st.subheader("Le long du tour le plus rapide (télémétrie)")
 tel = ui.load("telemetry", sk)
 ta, tb = tel[tel["driver"] == a], tel[tel["driver"] == b]
-if ta.empty or tb.empty:
+if tel.empty:
+    ui.insufficient("comparer la télémétrie", "la télémétrie de cette course n'est pas chargée "
+                    f"(`python -m paddock charger --saison {race['year']} --courses \"{race['circuit']}\"`)")
+elif ta.empty or tb.empty:
     ui.insufficient("comparer la télémétrie", "pas de tour le plus rapide enregistré pour l'un des deux pilotes")
 else:
     def info(t):

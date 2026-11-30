@@ -2,13 +2,14 @@
 import pandas as pd
 import pytest
 
-from paddock.tableau.config import DEFAULT_DB, ROOT
+from paddock.socle.db import chemin_base
+from paddock.tableau.config import ROOT
 
 P1_RESULTS = ROOT / "docs" / "strategie" / "results" / "degradation.csv"
 
 
-@pytest.mark.skipif(not DEFAULT_DB.exists() or not P1_RESULTS.exists(),
-                    reason="base de ce projet ou résultats du moteur de stratégie absents")
+@pytest.mark.skipif(not chemin_base().exists() or not P1_RESULTS.exists(),
+                    reason="base Paddock ou résultats du moteur de stratégie absents")
 def test_slopes_match_project_1(monkeypatch):
     monkeypatch.delenv("TABLEAU_DB", raising=False)
     from paddock.tableau import data
@@ -18,8 +19,8 @@ def test_slopes_match_project_1(monkeypatch):
     engine = get_engine()
     p1 = pd.read_csv(P1_RESULTS)
     p1 = p1[p1["model"] == "A"]
-    common = data.sessions(engine).query("circuit in @p1.circuit")
-    assert len(common) == 3   # Sakhir, Hungaroring, Monza
+    common = data.sessions(engine).query("year == 2025 and circuit in @p1.circuit")
+    assert len(common) == 4   # Sakhir, Catalunya, Hungaroring, Monza
     mine = pd.concat([degradation(data.clean_laps(engine, sk)).value[1] for sk in common["session_key"]])
     m = mine.merge(p1, on=["circuit", "compound"], suffixes=("", "_p1"))
     assert len(m) == len(p1[p1["circuit"].isin(common["circuit"])])

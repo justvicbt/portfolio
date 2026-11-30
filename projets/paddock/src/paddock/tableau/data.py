@@ -13,7 +13,7 @@ def _dt(s: pd.Series) -> pd.Series:
 
 
 def sessions(engine) -> pd.DataFrame:
-    return read_sql(engine, "SELECT session_key, circuit, country, date_start, total_laps FROM sessions "
+    return read_sql(engine, "SELECT session_key, year, circuit, country, date_start, total_laps FROM sessions "
                             "ORDER BY date_start")
 
 
@@ -115,6 +115,6 @@ def pit_losses(engine, circuit: str) -> pd.DataFrame:
     return df[df["circuit"] == circuit]
 
 
-def pit_loss_summary(engine) -> pd.DataFrame:
-    """Médiane par course (requête 04 du moteur de stratégie)."""
+def pit_loss_summary(engine, sk: int) -> pd.DataFrame:
+    """Médiane par course (requête 04 du moteur de stratégie) ; engine ne contient que la course sk (ui.race_engine)."""
     return read_sql(engine, (P1_SQL_DIR / "queries" / "04_pit_loss.sql").read_text())

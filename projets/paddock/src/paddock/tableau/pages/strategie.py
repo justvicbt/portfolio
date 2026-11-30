@@ -23,7 +23,7 @@ st.warning("Analyse a posteriori. Les paramètres sont estimés sur toute la cou
 
 st.header("1 ou 2 arrêts, et quand (simulateur du moteur de stratégie)")
 deg = ui.degradation(path, sk)
-loss_table = ui.load("pit_loss_summary").set_index("circuit")
+loss_table = ui.load("pit_loss_summary", sk).set_index("circuit")
 if not deg.ok:
     ui.insufficient("simuler les stratégies", deg.reason)
 elif negative_slopes(deg.value[1]):
@@ -93,7 +93,7 @@ else:
 
 st.header("Undercut sur un rival (simulateur d'undercut)")
 drivers = results["driver"].tolist() or sorted(laps["driver"].unique())
-cp, td, sp, err = ui.undercut_params(path, circuit)
+cp, td, sp, err = ui.undercut_params(path, sk)
 
 
 def default_pair() -> tuple[str, str]:
@@ -112,9 +112,9 @@ def default_pair() -> tuple[str, str]:
 
 a0, r0 = default_pair()
 c1, c2 = st.columns(2)
-attacker = c1.selectbox("Attaquant (derrière)", drivers, index=drivers.index(a0) if a0 in drivers else 0, key=f"uc_a_{circuit}")
+attacker = c1.selectbox("Attaquant (derrière)", drivers, index=drivers.index(a0) if a0 in drivers else 0, key=f"uc_a_{sk}")
 others = [d for d in drivers if d != attacker]
-rival = c2.selectbox("Rival (devant)", others, index=others.index(r0) if r0 in others else 0, key=f"uc_r_{circuit}")
+rival = c2.selectbox("Rival (devant)", others, index=others.index(r0) if r0 in others else 0, key=f"uc_r_{sk}")
 st.caption("Paire proposée par défaut : celle qui a passé le plus de tours de la fenêtre d'arrêt à moins de 3 s "
            "l'une de l'autre.")
 
@@ -152,7 +152,7 @@ def situations() -> tuple[pd.DataFrame, list[str]]:
 
 
 @st.cache_data(show_spinner="Simulation de l'undercut...")
-def simulate(path: str, circuit: str, attacker: str, rival: str, lap: int, table: pd.DataFrame, new: str):
+def simulate(path: str, sk: int, attacker: str, rival: str, lap: int, table: pd.DataFrame, new: str):
     return undercut_by_lap(cp, sp, table, new)
 
 
@@ -165,7 +165,7 @@ if table.empty:
 else:
     old = table["attacker_compound"].iloc[0]
     new = td.new if td.new != old else next(c for c in cp.compounds if c != old)
-    res = simulate(path, circuit, attacker, rival, lap, table, new)
+    res = simulate(path, sk, attacker, rival, lap, table, new)
     fig = go.Figure(go.Scatter(
         x=res["stop_lap"], y=res["p_success"], mode="markers+lines", name="P(réussite)",
         line=dict(color=ui.DUEL_COLOR[0], width=2), marker=dict(size=9, line=dict(color="white", width=1.5)),
