@@ -4,7 +4,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 DATA_DIR = ROOT / "data" / "tableau"
-RAW_DIR = DATA_DIR / "raw"
 DEFAULT_DB = DATA_DIR / "f1cc.db"      # F1CC_DB permet d'en choisir une autre (tests)
 SQL_DIR = ROOT / "sql" / "tableau"
 
@@ -44,6 +43,6 @@ def db_path() -> Path:
 
 def get_engine():
     """Moteur SQLite de ce projet, via la fonction du moteur de stratégie (clés étrangères activées)."""
-    from paddock.strategie import db
+    from paddock.socle import db
     os.environ["DATABASE_URL"] = f"sqlite:///{db_path()}"
     return db.get_engine()

@@ -3,7 +3,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 DATA_DIR = ROOT / "data" / "pneus"
-RAW_DIR = DATA_DIR / "raw"
 DOCS_DIR = ROOT / "docs" / "pneus"
 RESULTS_DIR = DOCS_DIR / "results"
 

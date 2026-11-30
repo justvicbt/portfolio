@@ -10,9 +10,12 @@ import argparse
 import numpy as np
 import pandas as pd
 
-from . import ingest, queries
-from .config import RESULTS_DIR, SQL_DIR, fuel_model
-from .db import get_engine, read_sql
+from paddock.socle import ingest
+from paddock.socle.config import fuel_model
+from paddock.socle.db import get_engine, read_sql
+
+from . import queries
+from .config import RESULTS_DIR, SQL_DIR
 from .degradation import fit_all, robustness
 from .plots import COMPOUND_LABEL, degradation_chart, fr, strategy_chart, telemetry_chart
 from .strategy import compare

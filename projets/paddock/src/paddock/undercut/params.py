@@ -4,9 +4,9 @@ from dataclasses import dataclass
 import numpy as np
 import pandas as pd
 import statsmodels.api as sm
-from paddock.strategie.cleaning import neutralisation_windows
-from paddock.strategie.config import DRY_COMPOUNDS, FuelModel
-from paddock.strategie.db import read_sql
+from paddock.socle.cleaning import neutralisation_windows
+from paddock.socle.config import DRY_COMPOUNDS, FuelModel
+from paddock.socle.db import read_sql
 from paddock.strategie.degradation import RaceFit, fit_race, load_clean_laps
 
 from .config import SQL_DIR

@@ -152,7 +152,7 @@ Je m'y attendais en partie, mais pas à ce point. Sur une course, la températur
 | Monza | 1 arrêt dans 100 % des tirages | tours 19 à 24 | tour 33 |
 | Silverstone | pas de simulation (pente négative, piste qui sèche) | | |
 
-Pour la Hongrie, ces 68 % viennent de la simulation du centre de commande (1 000 tirages). Le [Moteur de stratégie F1](../moteur-strategie-f1) annonce lui aussi 68 % (2 000 tirages), avec deux simulations différentes du même modèle. La page ne désigne ni un nombre d'arrêts ni une fenêtre : les deux familles de stratégies sont trop proches pour que le modèle tranche.
+Pour la Hongrie, ces 68 % viennent de la simulation du centre de commande (1 000 tirages). Le [Moteur de stratégie F1](../moteur-strategie-f1) annonce 69 % (2 000 tirages) : ce sont deux simulations différentes du même modèle. La page ne désigne ni un nombre d'arrêts ni une fenêtre : les deux familles de stratégies sont trop proches pour que le modèle tranche.
 
 Là où le modèle tranche, à Bahreïn et à Monza, le nombre d'arrêts correspond à ce qui s'est passé, comme dans le moteur de stratégie. Le moment de l'arrêt, lui, ne correspond nulle part. À Bahreïn, les pilotes se sont arrêtés de six à neuf tours plus tôt que le modèle ne l'aurait voulu. À Monza, ils se sont arrêtés dix tours plus tard. Le modèle ne connaît ni la chute brutale du pneu, ni la position en piste, ni les safety cars, et à Monza la dégradation est si faible que le moment de l'arrêt n'y change presque rien. La page signale ce désaccord au lieu de présenter la fenêtre du modèle comme le bon moment.
 

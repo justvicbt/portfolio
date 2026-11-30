@@ -2,7 +2,7 @@ import pytest
 from sqlalchemy import create_engine, text
 from sqlalchemy.exc import IntegrityError
 
-from paddock.strategie.db import create_schema, split_statements
+from paddock.socle.db import create_schema, split_statements
 
 
 @pytest.fixture

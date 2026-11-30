@@ -1,10 +1,10 @@
 """Lectures de la base pour le tableau de bord, sans Streamlit (le cache est dans ui.py, pour les tests)."""
 import numpy as np
 import pandas as pd
-from paddock.strategie.cleaning import neutralisation_windows
+from paddock.socle.cleaning import neutralisation_windows
 from paddock.strategie.config import SQL_DIR as P1_SQL_DIR
 from paddock.strategie.degradation import load_clean_laps
-from paddock.strategie.db import read_sql
+from paddock.socle.db import read_sql
 from paddock.undercut.config import SQL_DIR as P2_SQL_DIR
 
 

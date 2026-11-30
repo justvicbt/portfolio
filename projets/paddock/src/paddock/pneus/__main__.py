@@ -8,7 +8,7 @@ import re
 import sys
 from pathlib import Path
 
-from . import openf1
+from paddock.socle import openf1
 from .analyse import decompositions, fr, scenarios
 from .config import DOCS_DIR, Carburant, Seuils
 from .decomposition import ecart_final

@@ -2,7 +2,7 @@
 import numpy as np
 import pandas as pd
 
-from paddock.strategie.config import DRY_COMPOUNDS
+from paddock.socle.config import DRY_COMPOUNDS
 
 from .params import SeasonData, circuit_params, neutralisation_events, neutralised_pit_ratios, season_params
 from .simulator import Duel, draw, final_gap

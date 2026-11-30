@@ -2,7 +2,7 @@
 import numpy as np
 import pandas as pd
 import pytest
-from paddock.strategie.cleaning import assign_track_status, mark_clean, neutralisation_windows
+from paddock.socle.cleaning import assign_track_status, mark_clean, neutralisation_windows
 
 from paddock.tableau import etl
 from paddock.tableau.config import DATA_DIR

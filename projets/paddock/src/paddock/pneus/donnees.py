@@ -1,6 +1,6 @@
 import pandas as pd
 
-from . import openf1
+from paddock.socle import openf1
 from .config import Seuils
 from .nettoyage import (ajouter_meteo, construire_tours, ecart_openf1, ecart_physique, etat_piste,
                         fenetres_neutralisation, marquer, tours_annules)

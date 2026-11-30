@@ -4,7 +4,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 DATA_DIR = ROOT / "data" / "undercut"
-RAW_DIR = DATA_DIR / "raw"
 DB_PATH = DATA_DIR / "f1_2025.db"
 DOCS_DIR = ROOT / "docs" / "undercut"
 RESULTS_DIR = DOCS_DIR / "results"
@@ -23,6 +22,6 @@ MAIN_CIRCUITS = ("Sakhir", "Catalunya", "Hungaroring", "Monza")
 
 def get_engine():
     """Moteur SQLite de ce projet, via la fonction du moteur de stratégie (clés étrangères activées)."""
-    from paddock.strategie import db
+    from paddock.socle import db
     os.environ["DATABASE_URL"] = f"sqlite:///{DB_PATH}"
     return db.get_engine()

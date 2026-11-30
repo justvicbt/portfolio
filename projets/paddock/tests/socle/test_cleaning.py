@@ -2,7 +2,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from paddock.strategie.cleaning import (
+from paddock.socle.cleaning import (
     assign_track_status,
     attach_tyres,
     fuel_corrected,
@@ -10,7 +10,7 @@ from paddock.strategie.cleaning import (
     mark_clean,
     neutralisation_windows,
 )
-from paddock.strategie.config import CleaningRules, FuelModel
+from paddock.socle.config import CleaningRules, FuelModel
 
 T0 = pd.Timestamp("2025-04-13T15:00:00Z")
 

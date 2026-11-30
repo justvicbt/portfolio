@@ -1,38 +1,17 @@
 """ETL : OpenF1 (code du moteur de stratégie, météo, classement) -> transformation -> SQLite, base reconstruite."""
-from contextlib import contextmanager
-
 import pandas as pd
-from paddock.strategie import ingest as p1_ingest
-from paddock.strategie import openf1
-from paddock.strategie.db import create_schema, read_sql, split_statements
-from paddock.undercut.ingest import valid_stint
+from paddock.socle import ingest as p1_ingest
+from paddock.socle import openf1
+from paddock.socle.db import create_schema, read_sql, split_statements
 from sqlalchemy import text
 
 from . import transform
-from .config import RAW_DIR, SEASON, SQL_DIR, circuits, get_engine
+from .config import SEASON, SQL_DIR, circuits, get_engine
 from .text import plural
 
 
 def _iso(series: pd.Series) -> pd.Series:
     return series.dt.strftime("%Y-%m-%dT%H:%M:%S.%fZ")
-
-
-@contextmanager
-def project3_openf1():
-    """Cache OpenF1 dans ce projet ; relais incohérents retirés (même filtre que Risque d'undercut F1)."""
-    original_get, original_dir = openf1.get, openf1.RAW_DIR
-
-    def patched_get(endpoint, **params):
-        data = original_get(endpoint, **params)
-        if endpoint == "stints":
-            data = [s for s in data if valid_stint(s)]
-        return data
-
-    openf1.RAW_DIR, openf1.get = RAW_DIR, patched_get
-    try:
-        yield
-    finally:
-        openf1.RAW_DIR, openf1.get = original_dir, original_get
 
 
 def create_all_tables(engine) -> None:
@@ -98,18 +77,17 @@ def main() -> None:
     engine = get_engine()
     create_all_tables(engine)
     skipped = []
-    with project3_openf1():
-        for circuit in circuits():
-            print(f"Chargement {circuit} {SEASON}...", flush=True)
-            try:
-                stats = p1_ingest.ingest_race(engine, SEASON, circuit)
-                sk = stats["session_key"]
-                stats |= transform_and_load(engine, sk, openf1.get("weather", session_key=sk),
-                                            openf1.get("session_result", session_key=sk))
-                print("  " + ", ".join(f"{k}={v}" for k, v in stats.items()), flush=True)
-            except Exception as exc:   # course incomplète : on garde la trace et on continue
-                skipped.append(circuit)
-                print(f"  ignorée : {type(exc).__name__}: {str(exc).splitlines()[0]}", flush=True)
+    for circuit in circuits():
+        print(f"Chargement {circuit} {SEASON}...", flush=True)
+        try:
+            stats = p1_ingest.ingest_race(engine, SEASON, circuit)
+            sk = stats["session_key"]
+            stats |= transform_and_load(engine, sk, openf1.get("weather", session_key=sk),
+                                        openf1.get("session_result", session_key=sk))
+            print("  " + ", ".join(f"{k}={v}" for k, v in stats.items()), flush=True)
+        except Exception as exc:   # course incomplète : on garde la trace et on continue
+            skipped.append(circuit)
+            print(f"  ignorée : {type(exc).__name__}: {str(exc).splitlines()[0]}", flush=True)
     checks = read_sql(engine, """
         SELECT s.circuit, c.check_name, c.status, c.detail FROM etl_checks c JOIN sessions s USING (session_key)
         WHERE c.status != 'ok' ORDER BY s.circuit""")

@@ -11,7 +11,7 @@ from datetime import UTC, datetime
 
 import numpy as np
 
-from . import openf1
+from paddock.socle import openf1
 from .config import RESULTS_DIR, Seuils
 from .tour import aligner, indicateurs, parse_date, sections_rapides, tour_le_plus_rapide, tours_annules, zones_freinage
 

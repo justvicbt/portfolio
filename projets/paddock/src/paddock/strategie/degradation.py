@@ -6,9 +6,10 @@ import pandas as pd
 import statsmodels.formula.api as smf
 from sqlalchemy.engine import Engine
 
-from .cleaning import fuel_corrected
-from .config import DRY_COMPOUNDS, FuelModel
-from .db import read_sql
+from paddock.socle.cleaning import fuel_corrected
+from paddock.socle.config import DRY_COMPOUNDS, FuelModel
+from paddock.socle.db import read_sql
+
 
 MIN_LAPS = 30
 MIN_STINTS = 3

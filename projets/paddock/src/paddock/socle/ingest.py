@@ -1,4 +1,4 @@
-"""Ingestion OpenF1 -> nettoyage -> SQLite ; base reconstruite à chaque lancement, réponses gardées dans data/raw/."""
+"""Ingestion OpenF1 -> nettoyage -> SQLite ; réponses gardées dans le cache partagé data/raw/."""
 import pandas as pd
 from sqlalchemy.engine import Engine
 
@@ -21,6 +21,12 @@ def _dt(series: pd.Series) -> pd.Series:
 
 def _iso(series: pd.Series) -> pd.Series:
     return series.dt.strftime("%Y-%m-%dT%H:%M:%S.%fZ")  # UTC, lisible par julianday()
+
+
+# Quelques relais finissent avant de commencer (Melbourne, Monaco, Sakhir) : le schéma rejetterait toute la course.
+def valid_stint(stint: dict) -> bool:
+    start, end = stint.get("lap_start"), stint.get("lap_end")
+    return start is None or end is None or end >= start
 
 
 def find_race(year: int, circuit: str) -> dict:
@@ -75,11 +81,17 @@ def build_telemetry(lap: pd.Series, car_data: list[dict]) -> pd.DataFrame:
     })
 
 
-def ingest_race(engine: Engine, year: int, circuit: str, rules: CleaningRules = CleaningRules()) -> dict:
+def ingest_race(engine: Engine, year: int, circuit: str, rules: CleaningRules = CleaningRules(),
+                telemetrie: bool = True, rejets: list | None = None) -> dict:
+    """Charge une course. telemetrie=False : pas de car_data (table telemetry vide pour cette course).
+    Les relais incohérents sont retirés et ajoutés à rejets si la liste est fournie."""
     race = find_race(year, circuit)
     sk = race["session_key"]
     raw = {name: openf1.get(name, session_key=sk)
            for name in ("drivers", "laps", "stints", "pit", "race_control", "intervals")}
+    if rejets is not None:
+        rejets.extend(s for s in raw["stints"] if not valid_stint(s))
+    raw["stints"] = [s for s in raw["stints"] if valid_stint(s)]
 
     drivers = pd.DataFrame(raw["drivers"]).drop_duplicates("driver_number")
     known = set(drivers["driver_number"])
@@ -112,7 +124,7 @@ def ingest_race(engine: Engine, year: int, circuit: str, rules: CleaningRules = 
     fastest = (laps[eligible & laps["s1_s"].notna() & laps["s2_s"].notna()]
                .sort_values("lap_time_s").drop_duplicates("driver_number"))
     tel_frames = []
-    for lap in fastest.to_dict("records"):
+    for lap in fastest.to_dict("records") if telemetrie else []:
         end = lap["date_start"] + pd.to_timedelta(float(lap["lap_time_s"]), unit="s")
         car = openf1.get("car_data", session_key=sk, driver_number=lap["driver_number"],
                          **{"date>": lap["date_start"].isoformat(), "date<": end.isoformat()})

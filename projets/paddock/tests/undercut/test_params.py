@@ -2,7 +2,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from paddock.undercut.ingest import valid_stint
+from paddock.socle.ingest import valid_stint
 from paddock.undercut.params import traffic_cost
 
 

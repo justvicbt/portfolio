@@ -1,8 +1,9 @@
 """Exécute les requêtes de sql/queries/ et enregistre les résultats en CSV (docs/results/)."""
 import pandas as pd
 
+from paddock.socle.db import get_engine, read_sql
+
 from .config import RESULTS_DIR, SQL_DIR
-from .db import get_engine, read_sql
 
 
 def run_all(show: int = 8) -> dict[str, pd.DataFrame]:
