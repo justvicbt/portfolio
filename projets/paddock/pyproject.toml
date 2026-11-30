@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "paddock"
+version = "0.1.0"
+description = "Paddock : hub d'analyse F1 sur les données OpenF1 (stratégie, undercut, pneus, carte de vitesse, tableau de bord)"
+requires-python = ">=3.11"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"paddock.tableau" = ["pages/*.py"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# Les avertissements de rang de statsmodels sont gérés explicitement dans le code.
+# Émis par pandas 2.3 avec numpy 2.5 sur les timedelta « generic », sans effet sur les valeurs.
+filterwarnings = [
+    "ignore::statsmodels.tools.sm_exceptions.SingularMatrixWarning",
+    "ignore:The 'generic' unit for NumPy timedelta is deprecated:DeprecationWarning",
+]
