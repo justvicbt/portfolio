@@ -11,7 +11,7 @@ P2_RESULTS = ROOT / "docs" / "undercut" / "results"
 
 SEED = 2025
 
-# Nom affiché ; un circuit absent de la liste (nouvelle saison) s'affiche sous son nom OpenF1.
+# Nom affiché ; un circuit absent de la liste s'affiche sous son nom OpenF1.
 CIRCUIT_LABEL = {
     "Melbourne": "Australie (Melbourne)", "Shanghai": "Chine (Shanghai)", "Suzuka": "Japon (Suzuka)",
     "Sakhir": "Bahreïn (Sakhir)", "Jeddah": "Arabie saoudite (Djeddah)", "Miami": "Miami",
@@ -21,7 +21,7 @@ CIRCUIT_LABEL = {
     "Hungaroring": "Hongrie (Hungaroring)", "Zandvoort": "Pays-Bas (Zandvoort)", "Monza": "Italie (Monza)",
     "Baku": "Azerbaïdjan (Bakou)", "Singapore": "Singapour", "Austin": "États-Unis (Austin)",
     "Mexico City": "Mexique (Mexico)", "Interlagos": "Brésil (Interlagos)", "Las Vegas": "Las Vegas",
-    "Lusail": "Qatar (Lusail)", "Yas Marina Circuit": "Abou Dhabi (Yas Marina)",
+    "Lusail": "Qatar (Lusail)", "Yas Marina Circuit": "Abou Dhabi (Yas Marina)", "Madring": "Espagne (Madrid)",
 }
 
 WEATHER_TOLERANCE_S = 90     # mesure la plus proche du milieu du tour, au plus à 90 s

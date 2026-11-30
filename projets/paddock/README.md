@@ -18,7 +18,7 @@ On peut les lire dans cet ordre, du plus simple au plus complet :
 | [Usure des pneus](docs/pneus/README.md) | La stratégie à deux arrêts a-t-elle coûté du temps à Piastri en Hongrie ? | Une course, deux pilotes | Les données ne permettent pas de le dire, et la page explique pourquoi |
 | [Moteur de stratégie](docs/strategie/README.md) | À quelle vitesse les pneus s'usent-ils, et vaut-il mieux 1 ou 2 arrêts ? | 4 Grands Prix 2025 | Le modèle retrouve la stratégie dominante sur 3 courses ; en Hongrie, il ne tranche pas |
 | [Risque d'undercut](docs/undercut/README.md) | Quelle chance a un undercut de réussir, et que risque-t-on ? | Les 24 Grands Prix 2025 | À pneus du même âge, plus d'une chance sur deux sous 0,75 à 1 s d'écart à Bahreïn, en Espagne et en Hongrie, sous 0,25 à 0,5 s seulement à Monza |
-| [Tableau de bord](docs/tableau/README.md) | Que dit chaque modèle, tour par tour, sur une vraie course ? | Toute course chargée (les 24 Grands Prix 2025) | Chaque enseignement s'affiche avec son incertitude, ou avec un « données insuffisantes » |
+| [Tableau de bord](docs/tableau/README.md) | Que dit chaque modèle, tour par tour, sur une vraie course ? | Toute course chargée (46 Grands Prix, 2025 et 2026) | Chaque enseignement s'affiche avec son incertitude, ou avec un « données insuffisantes » |
 
 Chaque module garde sa page, avec sa démarche, ses résultats et ses limites.
 
@@ -70,7 +70,8 @@ Avant : 3 bases, 5 caches (157 Mo au total, avec des doublons), 5 environnements
 - **Les analyses écrivent dans `docs/<module>/`.** Relancer le moteur de stratégie sur d'autres courses remplace ses résultats publiés. Git garde l'ancienne version, mais il faut le savoir.
 - **Deux nettoyages des tours coexistent.** Celui du socle (moteur de stratégie, undercut, tableau de bord) et celui de l'usure des pneus, plus fin sur le trafic et les tours aberrants. Les unifier changerait les résultats publiés de l'un des deux : c'est une décision à prendre plus tard, chiffres à l'appui.
 - **La carte et l'usure des pneus ne passent pas par la base.** Elles lisent OpenF1 directement, avec le même cache. La carte travaille sur une séance de qualification, que la base ne charge pas.
-- **Les données d'OpenF1 peuvent changer.** Comme on l'a vu avec les relais corrigés, un nouveau téléchargement peut déplacer légèrement des résultats.
+- **Les données d'OpenF1 peuvent changer.** Comme on l'a vu avec les relais corrigés, un nouveau téléchargement peut déplacer légèrement des résultats. À l'inverse, le cache garde la version téléchargée : une course chargée le lendemain de sa date ne reçoit pas les corrections faites ensuite par OpenF1.
+- **Le modèle de carburant date de 2025.** Il suppose 100 kg au départ, brûlés à débit constant. Le tableau de bord l'applique aussi aux courses de 2026, sans vérifier que l'hypothèse tient avec le nouveau règlement (réglable avec `FUEL_START_KG` dans `.env`).
 
 ## Lancer le projet
 
@@ -94,7 +95,7 @@ python -m paddock pneus       # usure des pneus (Hongrie, Norris contre Piastri)
 python -m paddock carte       # carte de vitesse (Monza, qualifications)
 python -m paddock tableau     # tableau de bord sur http://localhost:8501
 
-pytest                        # 114 tests ; 8 demandent la base locale et sont sautés sans elle
+pytest                        # 115 tests ; 8 demandent la base locale et sont sautés sans elle
 ```
 
 La première commande charge les 24 courses de 2025 sans la télémétrie. La seconde recharge les cinq courses dont les analyses ont besoin, avec la télémétrie de chaque pilote sur son tour le plus rapide. Le premier chargement télécharge environ 300 réponses d'OpenF1. À cause de la limite de débit de l'API (environ 2 s par requête), il faut compter une dizaine de minutes. Les lancements suivants lisent le cache dans `data/raw/` : recharger toute la saison prend alors une dizaine de secondes. Pendant une session de F1 en direct, OpenF1 refuse les requêtes anonymes, même sur les courses passées (erreur 401, « Live F1 session in progress ») : il faut relancer le chargement après la fin de la session.
@@ -109,7 +110,9 @@ python -m paddock charger --saison 2024                               # toute un
 python -m paddock charger --saison 2024 --sans-telemetrie             # pareil, en beaucoup plus rapide
 ```
 
-Les noms de courses sont les noms courts d'OpenF1 (`circuit_short_name`). Le chargement affiche sa progression course par course, avec une estimation du temps restant. Une course dont les données sont incomplètes est signalée et passée, sans arrêter les autres.
+Les noms de courses sont les noms courts d'OpenF1 (`circuit_short_name`). Le chargement affiche sa progression course par course, avec une estimation du temps restant. Une course dont les données sont incomplètes est signalée et passée, sans arrêter les autres. Une course pas encore terminée est passée avant tout téléchargement : le cache garderait sinon ses réponses vides pour toujours.
+
+La saison 2026 est chargée sans la télémétrie : 22 courses en 7 minutes, le 30 novembre 2026. Abou Dhabi (6 décembre) n'avait pas encore eu lieu. Pour Bahreïn et Djeddah, OpenF1 connaît les pilotes mais n'a ni tours ni classement (erreur 404). Ces erreurs ne sont pas mises en cache : relancer `python -m paddock charger --saison 2026 --courses Sakhir Jeddah "Yas Marina Circuit"` suffira si les données apparaissent.
 
 Les analyses lisent ensuite ce qui est dans la base : l'undercut prend toutes les courses de sa saison, le moteur de stratégie prend les courses qu'on lui donne (variables `F1_SEASON` et `F1_CIRCUITS` dans `.env`), et le tableau de bord propose toutes les courses chargées, saison par saison.
 

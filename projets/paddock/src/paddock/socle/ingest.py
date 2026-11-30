@@ -86,6 +86,9 @@ def ingest_race(engine: Engine, year: int, circuit: str, rules: CleaningRules = 
     telemetrie=False : pas de car_data (table telemetry vide pour cette course).
     Les relais incohérents sont retirés et ajoutés à rejets si la liste est fournie."""
     race = find_race(year, circuit)
+    # Le cache garde chaque réponse pour toujours : une course pas encore courue y resterait vide.
+    if pd.Timestamp(race["date_end"]) > pd.Timestamp.now(tz="UTC"):
+        raise ValueError(f"course pas encore terminée (fin prévue le {race['date_end'][:10]}), rien n'est téléchargé")
     sk = race["session_key"]
     raw = {name: openf1.get(name, session_key=sk)
            for name in ("drivers", "laps", "stints", "pit", "race_control", "intervals")}
