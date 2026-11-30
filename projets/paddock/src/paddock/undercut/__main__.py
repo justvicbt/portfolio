@@ -1,4 +1,4 @@
-"""Point d'entrée : python -m paddock.undercut
+"""Point d'entrée : python -m paddock undercut
 
 Lit toutes les courses de la saison 2025 présentes dans la base Paddock, puis calcule paramètres, simulations,
 validation, graphiques et CSV.
@@ -169,7 +169,7 @@ def analyze() -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(prog="python -m paddock.undercut", description=__doc__,
+    parser = argparse.ArgumentParser(prog="python -m paddock undercut", description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.parse_args()
     analyze()

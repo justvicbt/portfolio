@@ -1,0 +1,155 @@
+# Paddock
+
+Mon hub d'analyse de la Formule 1, construit sur les données publiques d'OpenF1. Une seule base, chargée course par course, et cinq études qui s'appuient dessus : la dégradation des pneus et le choix du nombre d'arrêts, le risque d'un undercut, l'usure des pneus dans un duel, la carte de vitesse d'un tour et un tableau de bord qui rejoue les courses.
+
+## Pourquoi ce projet
+
+Ces cinq études sont nées l'une après l'autre, comme des projets séparés. Le deuxième réutilisait le code du premier, le troisième celui des deux premiers. À la fin, j'avais trois bases SQLite, trois copies du même client OpenF1, des listes de courses écrites en dur et des rustines pour que chaque projet garde ses données chez lui. Ajouter une course voulait dire tout recharger, projet par projet.
+
+Je veux continuer à ajouter des courses, des saisons et des analyses. J'ai donc réuni les cinq projets dans un seul hub, avec une règle : aucun chiffre déjà publié ne devait bouger sans raison. À chaque étape, j'ai relancé les tests, régénéré tous les résultats et vérifié qu'ils étaient identiques, fichier par fichier.
+
+## Ce qu'il y a dedans
+
+On peut les lire dans cet ordre, du plus simple au plus complet :
+
+| Module | La question | Données | Ce que ça donne |
+|---|---|---|---|
+| [Carte de vitesse](docs/carte/README.md) | À quelle vitesse roule une F1 sur un tour ? | Un tour de qualification, Monza 2025 | 348 km/h au maximum, 78,1 % du temps à fond, 6 zones de freinage |
+| [Usure des pneus](docs/pneus/README.md) | La stratégie à deux arrêts a-t-elle coûté du temps à Piastri en Hongrie ? | Une course, deux pilotes | Les données ne permettent pas de le dire, et la page explique pourquoi |
+| [Moteur de stratégie](docs/strategie/README.md) | À quelle vitesse les pneus s'usent-ils, et vaut-il mieux 1 ou 2 arrêts ? | 4 Grands Prix 2025 | Le modèle retrouve la stratégie dominante sur 3 courses ; en Hongrie, il ne tranche pas |
+| [Risque d'undercut](docs/undercut/README.md) | Quelle chance a un undercut de réussir, et que risque-t-on ? | Les 24 Grands Prix 2025 | À pneus du même âge, plus d'une chance sur deux sous 0,75 à 1 s d'écart à Bahreïn, en Espagne et en Hongrie, sous 0,25 à 0,5 s seulement à Monza |
+| [Tableau de bord](docs/tableau/README.md) | Que dit chaque modèle, tour par tour, sur une vraie course ? | 4 Grands Prix 2025 | Chaque enseignement s'affiche avec son incertitude, ou avec un « données insuffisantes » |
+
+Chaque module garde sa page, avec sa démarche, ses résultats et ses limites.
+
+## Ce que j'ai fait
+
+**Le socle commun** (`src/paddock/socle/`). C'est le code que le moteur de stratégie avait écrit pour lui seul, et que les autres modules réutilisaient en le détournant. Il est maintenant partagé :
+- un seul client OpenF1, avec un seul cache disque (`data/raw/`) et la limite de débit de l'API ;
+- l'ingestion d'une course et le nettoyage des tours (safety cars, trafic, tours aberrants, carburant) ;
+- le schéma SQL et l'accès à la base.
+
+**Une base unique, qui grandit course par course** (`data/paddock.db`). `python -m paddock charger` ajoute une course, ou la remplace si elle y est déjà, sans toucher aux autres. Le schéma ne contient plus aucun `DROP TABLE`. Recharger une course supprime ses lignes et insère les nouvelles dans la même transaction : si quelque chose échoue, l'ancienne version reste. Chaque course chargée reçoit aussi la météo, le classement officiel et les contrôles de cohérence du tableau de bord.
+
+```
+OpenF1 ──► cache data/raw/ ──► socle : ingestion + nettoyage ──► data/paddock.db
+                                     + météo, classement, contrôles      │
+                                                                         ▼
+                              sélection (une saison, des courses) copiée pour chaque analyse
+                                                                         │
+                   strategie (4 GP) · undercut (24 GP) · tableau (4 GP) ◄┘
+                   carte et pneus lisent OpenF1 directement, avec le même cache
+```
+
+**Une sélection par analyse.** Le code des analyses suppose une seule saison et une course par circuit : les requêtes regroupent par circuit. Plutôt que de réécrire des dizaines de requêtes, chaque analyse travaille sur une copie des courses qu'elle étudie, tirée de la base unique. Cette copie a exactement la forme des anciennes bases de chaque projet, avec les mêmes lignes dans le même ordre. Le code des analyses n'a donc pas changé, et j'ai pu vérifier l'équivalence ligne par ligne.
+
+**Une seule commande** (`python -m paddock`), un seul paquet Python, un seul environnement et une seule suite de tests.
+
+## Ce que ça donne
+
+La fusion s'est faite en quatre étapes, avec le même contrôle à chaque fois : tous les tests, puis tous les résultats régénérés et comparés aux versions publiées.
+
+| Étape | Ce qui change | Contrôle |
+|---|---|---|
+| 1. Déménagement | Les 5 projets deviennent des sous-paquets de `paddock`, seuls les imports changent | Les 51 fichiers de résultats et figures identiques à l'octet près |
+| 2. Socle commun | Un seul client OpenF1, un seul cache, les rustines deviennent des options de l'ingestion | Identique, sauf le moteur de stratégie (voir ci-dessous) |
+| 3. Base unique | `data/paddock.db` chargée course par course, une sélection par analyse | Les 3 sélections identiques ligne à ligne aux anciennes bases ; résultats identiques |
+| 4. Hub | Une seule commande, ces pages, suppression des anciens dossiers | 114 tests verts |
+
+Avant : 3 bases, 5 caches (157 Mo au total, avec des doublons), 5 environnements Python (environ 2 Go). Après : 1 base de 11 Mo pour les 24 courses de 2025, 1 cache de 108 Mo, 1 environnement.
+
+## Ce que j'en retiens
+
+- **Un cache n'est pas une vérité figée.** En fusionnant les caches, j'ai trouvé deux versions des relais pour quatre courses. OpenF1 avait corrigé l'âge au départ de 5 relais (des pneus déjà utilisés, comptés comme neufs) entre le 28 et le 29 octobre 2026. Le moteur de stratégie avait téléchargé ses données juste avant. Un cache unique ne garde qu'une version : j'ai pris la corrigée, régénéré les résultats du moteur et mis à jour les chiffres de sa page. Aucune conclusion ne change. Sans la fusion, je ne l'aurais jamais vu.
+- **Comparer les résultats à l'octet près rend le travail de fond sûr.** Les cinq projets se régénéraient déjà à l'identique depuis leur cache, figures comprises. Ça m'a permis de déplacer beaucoup de code en sachant exactement quand un chiffre bougeait, et pourquoi.
+- **Le plus gros reste à faire, c'est l'hypothèse « une saison par analyse ».** La copie par analyse la contourne proprement, mais une étude qui compare Monza 2024 et Monza 2025 demandera de revoir les requêtes.
+
+## Limites
+
+- **Une saison à la fois.** Chaque analyse travaille sur une seule saison, et identifie une course par son circuit.
+- **Les analyses écrivent dans `docs/<module>/`.** Relancer le moteur de stratégie sur d'autres courses remplace ses résultats publiés. Git garde l'ancienne version, mais il faut le savoir.
+- **Deux nettoyages des tours coexistent.** Celui du socle (moteur de stratégie, undercut, tableau de bord) et celui de l'usure des pneus, plus fin sur le trafic et les tours aberrants. Les unifier changerait les résultats publiés de l'un des deux : c'est une décision à prendre plus tard, chiffres à l'appui.
+- **La carte et l'usure des pneus ne passent pas par la base.** Elles lisent OpenF1 directement, avec le même cache. La carte travaille sur une séance de qualification, que la base ne charge pas.
+- **Les données d'OpenF1 peuvent changer.** Comme on l'a vu avec les relais corrigés, un nouveau téléchargement peut déplacer légèrement des résultats.
+
+## Lancer le projet
+
+Il faut Python 3.11 ou plus récent (testé avec 3.14.10 sur macOS arm64). Il n'y a ni compte, ni clé d'API, ni base distante. Toutes les commandes se lancent depuis `projets/paddock/`.
+
+```bash
+cd projets/paddock
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+pip install -e .
+
+# 1. Charger les courses (une fois ; ensuite, tout est en cache)
+python -m paddock charger --saison 2025 --sans-telemetrie
+python -m paddock charger --saison 2025 --courses Sakhir Catalunya Hungaroring Monza Silverstone
+
+# 2. Lancer les analyses
+python -m paddock strategie   # moteur de stratégie (4 GP)
+python -m paddock undercut    # risque d'undercut (24 GP)
+python -m paddock pneus       # usure des pneus (Hongrie, Norris contre Piastri)
+python -m paddock carte       # carte de vitesse (Monza, qualifications)
+python -m paddock tableau     # tableau de bord sur http://localhost:8501
+
+pytest                        # 114 tests ; 8 demandent la base locale et sont sautés sans elle
+```
+
+La première commande charge les 24 courses de 2025 sans la télémétrie. La seconde recharge les cinq courses dont les analyses ont besoin, avec la télémétrie de chaque pilote sur son tour le plus rapide. Le premier chargement télécharge environ 300 réponses d'OpenF1. À cause de la limite de débit de l'API (environ 2 s par requête), il faut compter une dizaine de minutes. Les lancements suivants lisent le cache dans `data/raw/` : recharger toute la saison prend alors une dizaine de secondes. Pendant une session de F1 en direct, OpenF1 refuse les requêtes anonymes, même sur les courses passées (erreur 401, « Live F1 session in progress ») : il faut relancer le chargement après la fin de la session.
+
+Chaque commande a son aide : `python -m paddock <commande> -h`. Les options propres à chaque analyse sont décrites sur sa page.
+
+### Ajouter une course ou une saison
+
+```bash
+python -m paddock charger --saison 2025 --courses Spa-Francorchamps   # une course de plus
+python -m paddock charger --saison 2024                               # toute une saison
+python -m paddock charger --saison 2024 --sans-telemetrie             # pareil, en beaucoup plus rapide
+```
+
+Les noms de courses sont les noms courts d'OpenF1 (`circuit_short_name`). Le chargement affiche sa progression course par course, avec une estimation du temps restant. Une course dont les données sont incomplètes est signalée et passée, sans arrêter les autres.
+
+Les analyses lisent ensuite ce qui est dans la base : l'undercut prend toutes les courses de sa saison, et le moteur de stratégie et le tableau de bord prennent les courses qu'on leur donne (variables `F1_SEASON` et `F1_CIRCUITS` dans `.env`, ou `TABLEAU_CIRCUITS`).
+
+### Organisation
+
+```
+projets/paddock/
+├── README.md             # cette page
+├── pyproject.toml        # un seul paquet : paddock
+├── requirements.txt      # versions testées
+├── .env.example          # réglages facultatifs (base, courses du moteur, carburant)
+├── .streamlit/           # réglages du tableau de bord (localhost, sans statistiques d'usage)
+├── sql/
+│   ├── schema.sql        # le schéma commun, sans DROP
+│   ├── strategie/        # les 8 requêtes du moteur de stratégie
+│   └── undercut/         # la requête des pertes aux stands
+├── src/paddock/
+│   ├── __main__.py       # python -m paddock <commande>
+│   ├── charger.py        # chargement des courses dans la base
+│   ├── socle/            # client OpenF1, config, base, ingestion, nettoyage
+│   ├── strategie/        # moteur de stratégie
+│   ├── undercut/         # risque d'undercut
+│   ├── pneus/            # usure des pneus
+│   ├── carte/            # carte de vitesse
+│   └── tableau/          # tableau de bord Streamlit
+├── tests/                # une suite par module, plus le socle
+├── docs/<module>/        # la page de chaque module, ses figures et ses résultats CSV
+└── data/                 # cache OpenF1 et bases (non versionnés, régénérables)
+```
+
+## Stack
+
+- Python 3.14
+- OpenF1 (API publique)
+- SQLite via SQLAlchemy
+- pandas et numpy pour la préparation des données
+- statsmodels et scipy pour les régressions et les intervalles
+- matplotlib pour les figures, Plotly et Streamlit pour le tableau de bord
+- pytest
+
+## Statut
+
+En cours (v1 du hub). Pistes pour la suite : des analyses sur plusieurs saisons (en commençant par valider l'undercut sur 2026 avec des paramètres estimés sur 2025), un dossier de sortie au choix pour ne pas écraser les résultats publiés, un tableau de bord ouvert à toutes les courses chargées, et une décision sur le nettoyage des tours, chiffres à l'appui.

@@ -1,4 +1,4 @@
-"""Point d'entrée : python -m paddock.carte [--annee 2025] [--circuit Monza] [--pilote VER]
+"""Point d'entrée : python -m paddock carte [--annee 2025] [--circuit Monza] [--pilote VER]
 
 Télécharge le tour de qualification le plus rapide (OpenF1), aligne vitesse et positions,
 calcule les indicateurs du tour et trace trois figures dans docs/.
@@ -46,7 +46,7 @@ def _ecrire_csv(path, rows: list[dict]) -> None:
 
 
 def main() -> None:
-    p = argparse.ArgumentParser(prog="python -m paddock.carte", description=__doc__,
+    p = argparse.ArgumentParser(prog="python -m paddock carte", description=__doc__,
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
     d = Seuils()
     p.add_argument("--annee", type=int, default=2025)

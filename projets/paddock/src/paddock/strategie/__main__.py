@@ -1,10 +1,10 @@
-"""Point d'entrée : python -m paddock.strategie <commande>
+"""Point d'entrée : python -m paddock strategie [commande]
 
 Lit les courses F1_SEASON / F1_CIRCUITS (2025 : Sakhir, Catalunya, Hungaroring, Monza) dans la base Paddock.
 
-  queries   exécute les requêtes SQL et enregistre les CSV
-  analyze   modèle de dégradation, simulateur, graphiques
-  all       les deux à la suite
+  requetes  exécute les requêtes SQL et enregistre les CSV
+  analyse   modèle de dégradation, simulateur, graphiques
+  tout      les deux à la suite (par défaut)
 """
 import argparse
 
@@ -82,14 +82,14 @@ def analyze(engine, duel_circuit: str = "Monza", duel_drivers: tuple[str, str] =
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(prog="python -m paddock.strategie", description=__doc__,
+    parser = argparse.ArgumentParser(prog="python -m paddock strategie", description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("command", choices=["queries", "analyze", "all"])
+    parser.add_argument("command", nargs="?", default="tout", choices=["requetes", "analyse", "tout"])
     args = parser.parse_args()
     engine = selection(season(), circuits())
-    if args.command in ("queries", "all"):
+    if args.command in ("requetes", "tout"):
         queries.run_all(engine)
-    if args.command in ("analyze", "all"):
+    if args.command in ("analyse", "tout"):
         analyze(engine)
 
 

@@ -1,10 +1,12 @@
 # Carte de vitesse F1
 
+> Ce module fait partie de [Paddock](../../README.md), le hub F1 de ce portfolio. Il est né comme un projet séparé, puis a rejoint le hub. Les chemins cités partent de la racine de Paddock (`projets/paddock/`).
+
 À quelle vitesse roule vraiment une F1 sur un tour ? Je trace la carte d'un circuit à partir des positions enregistrées sur un tour de qualification. Je colore le tracé selon la vitesse et je repère les sections rapides et les zones de freinage.
 
 ## Pourquoi ce projet
 
-Dans le [Moteur de stratégie F1](../moteur-strategie-f1), je regardais la vitesse en fonction de la distance. C'est précis, mais on ne voit pas le circuit. Je voulais un projet plus simple, centré sur une seule question, avec une figure qu'on lit sans légende compliquée : où la voiture va vite, où elle freine, et combien de temps elle passe à fond.
+Dans le [Moteur de stratégie F1](../strategie/README.md), je regardais la vitesse en fonction de la distance. C'est précis, mais on ne voit pas le circuit. Je voulais un projet plus simple, centré sur une seule question, avec une figure qu'on lit sans légende compliquée : où la voiture va vite, où elle freine, et combien de temps elle passe à fond.
 
 C'est aussi un exercice de données que je n'avais pas encore fait : aligner deux flux mesurés à des instants différents.
 
@@ -67,11 +69,11 @@ Le tour retenu est le tour 17 de Verstappen, en 1:18,792. C'est son temps en Q3 
 
 Verstappen passe plus des trois quarts du tour à fond, et environ un septième sur les freins. La vitesse maximale mesurée vaut exactement la vitesse au piège à vitesse qu'OpenF1 donne pour ce tour (348 km/h), qui est une mesure séparée. La vitesse moyenne recalculée avec la longueur officielle (5,793 km, [formula1.com](https://www.formula1.com/en/racing/2025/italy)) et le temps du tour donne 264,7 km/h, soit 1,7 km/h de plus que la mienne : l'écart vient de la distance intégrée (voir plus bas).
 
-![Vitesse sur le tour, Monza 2025](docs/monza_2025_ver_carte_vitesse.png)
+![Vitesse sur le tour, Monza 2025](monza_2025_ver_carte_vitesse.png)
 
 ### Les freinages
 
-![Sections rapides et zones de freinage, Monza 2025](docs/monza_2025_ver_carte_zones.png)
+![Sections rapides et zones de freinage, Monza 2025](monza_2025_ver_carte_zones.png)
 
 | N° | Virage (d'après la carte) | Début du freinage | Vitesse avant | Vitesse au point bas | Baisse |
 |---|---|---|---|---|---|
@@ -84,7 +86,7 @@ Verstappen passe plus des trois quarts du tour à fond, et environ un septième 
 
 Les distances sont comptées depuis la ligne. Le premier freinage est de loin le plus violent : 269 km/h perdus à l'entrée de la première chicane. La vitesse minimale du tour (73 km/h) est un peu plus loin, dans la seconde partie de cette chicane, après une courte réaccélération. Les quatre sections rapides sont les lignes droites qui précèdent les freinages 1, 2, 5 et 6.
 
-![Profil de vitesse, Monza 2025](docs/monza_2025_ver_profil_vitesse.png)
+![Profil de vitesse, Monza 2025](monza_2025_ver_profil_vitesse.png)
 
 ### La qualité des mesures
 
@@ -125,20 +127,13 @@ L'unité des coordonnées n'est qu'une estimation. Si c'est bien le décimètre,
 
 ## Lancer le projet
 
-Il faut Python 3.11 ou plus récent (testé avec 3.14.10 sur macOS arm64). Il n'y a ni compte, ni clé d'API, ni base de données.
+L'installation et le chargement des courses sont décrits dans le [README de Paddock](../../README.md#lancer-le-projet). La carte ne passe pas par la base : elle lit directement OpenF1, avec le cache commun `data/raw/`.
 
 ```bash
-cd projets/carte-vitesse-f1
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-pip install -e .
-
-python -m f1carte   # Monza 2025, tour le plus rapide des qualifications
-pytest              # 10 tests, sans réseau
+python -m paddock carte   # Monza 2025, tour le plus rapide des qualifications
 ```
 
-Le premier lancement fait six requêtes à OpenF1 (281 Ko) et prend une vingtaine de secondes : une douzaine pour la limite de débit de l'API, le reste pour le cache de polices de matplotlib, construit une seule fois. Les réponses sont gardées dans `data/raw/`, et les lancements suivants n'appellent plus l'API. Pendant une session de F1 en direct, OpenF1 refuse les requêtes anonymes, même sur les séances passées (erreur 401, « Live F1 session in progress ») : il faut relancer la commande après la fin de la session.
+Le premier lancement fait six requêtes à OpenF1 (281 Ko) et prend une vingtaine de secondes : une douzaine pour la limite de débit de l'API, le reste pour le cache de polices de matplotlib, construit une seule fois. Les lancements suivants n'appellent plus l'API.
 
 Options utiles :
 - `--circuit Suzuka --annee 2025` : autre circuit (nom court OpenF1, par exemple `Spa-Francorchamps`) ;
@@ -146,20 +141,16 @@ Options utiles :
 - `--seuil-fond`, `--seuil-rapide`, `--duree-rapide`, `--freinage-baisse`, `--freinage-mesures` : les seuils du tableau des définitions.
 
 Ce qui est produit, avec un préfixe `<circuit>_<année>_<pilote>` :
-- `docs/*_carte_vitesse.png`, `docs/*_carte_zones.png` et `docs/*_profil_vitesse.png` : les trois figures ;
-- `docs/results/*_indicateurs.csv` : les indicateurs du tour ;
-- `docs/results/*_zones.csv` : chaque zone de freinage et chaque section rapide, avec sa position et ses vitesses.
+- `docs/carte/*_carte_vitesse.png`, `docs/carte/*_carte_zones.png` et `docs/carte/*_profil_vitesse.png` : les trois figures ;
+- `docs/carte/results/*_indicateurs.csv` : les indicateurs du tour ;
+- `docs/carte/results/*_zones.csv` : chaque zone de freinage et chaque section rapide, avec sa position et ses vitesses.
 
 ```
-carte-vitesse-f1/
-├── src/f1carte/
-│   ├── openf1.py      # client API avec cache et limite de débit
-│   ├── config.py      # chemins et seuils par défaut
-│   ├── tour.py        # choix du tour, tours annulés, alignement, distance, zones, indicateurs
-│   ├── carte.py       # les trois figures
-│   └── __main__.py    # la commande et ses options
-├── tests/             # alignement, freinages, sections rapides, choix du tour, tours annulés, indicateurs
-└── docs/              # figures et résultats CSV
+src/paddock/carte/
+├── config.py      # chemins et seuils par défaut
+├── tour.py        # choix du tour, tours annulés, alignement, distance, zones, indicateurs
+├── carte.py       # les trois figures
+└── __main__.py    # la commande et ses options
 ```
 
 ## Stack

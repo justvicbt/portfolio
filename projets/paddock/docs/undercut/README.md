@@ -1,23 +1,25 @@
 # Risque d'undercut F1
 
+> Ce module fait partie de [Paddock](../../README.md), le hub F1 de ce portfolio. Il est né comme un projet séparé, puis a rejoint le hub. Les chemins cités partent de la racine de Paddock (`projets/paddock/`).
+
 Un pilote roule une seconde et demie derrière son rival. S'il s'arrête un tour avant lui pour profiter de pneus neufs, quelle est la probabilité qu'il ressorte devant, combien gagne-t-il en moyenne, et combien peut-il perdre dans les mauvais scénarios ? Je réponds avec un Monte Carlo calibré sur les 24 Grands Prix de la saison 2025, puis je confronte ses prédictions aux vraies tentatives de la saison.
 
 ## Pourquoi ce projet
 
-Dans le [Moteur de stratégie F1](../moteur-strategie-f1), je comparais des stratégies avec des paramètres moyens. Le projet notait lui-même la limite : il ignorait les safety cars, alors qu'en course elles pèsent beaucoup sur le moment de l'arrêt. Je voulais traiter la décision comme on traite un risque : je regarde toute la distribution des résultats (probabilité de succès, pire cas), et pas seulement l'espérance de gain.
+Dans le [Moteur de stratégie F1](../strategie/README.md), je comparais des stratégies avec des paramètres moyens. Le projet notait lui-même la limite : il ignorait les safety cars, alors qu'en course elles pèsent beaucoup sur le moment de l'arrêt. Je voulais traiter la décision comme on traite un risque : je regarde toute la distribution des résultats (probabilité de succès, pire cas), et pas seulement l'espérance de gain.
 
 C'est le cadre de mon métier dans les risques : une décision prise sous incertitude, avec un gain probable modeste et une perte rare mais lourde. Ici, le terrain de jeu est plus simple et les données sont publiques, ce qui permet de vérifier si le modèle colle à la réalité.
 
 ## Ce que j'ai fait
 
-**Dépendance au moteur de stratégie.** Ce projet réutilise le code du moteur de stratégie (le paquet `f1engine`), installé en mode éditable dans l'environnement de ce projet :
+**Ce qui vient du moteur de stratégie.** Ce module réutilise le code du moteur de stratégie (`paddock.strategie`) et le socle commun de Paddock (`paddock.socle`) :
 - le client OpenF1 ;
 - l'ingestion et le nettoyage des tours ;
 - le schéma SQL ;
 - la reconstruction des safety cars à partir des messages de la direction de course ;
 - le modèle de dégradation.
 
-Il ne lit ni n'écrit rien dans le dossier de données du moteur de stratégie : il a sa propre base (`data/f1_2025.db`) et son propre cache. Il faut donc que le dossier `projets/moteur-strategie-f1` soit présent à côté de celui-ci.
+Ses données viennent de la base Paddock : il travaille sur une copie de toutes les courses 2025 qu'elle contient.
 
 **Les données.** J'ai chargé les 24 courses de 2025 depuis OpenF1, sans la télémétrie. Deux points d'attention dans les données :
 - Melbourne et Monaco contenaient quelques relais incohérents (fin avant le début), 9 au total. Je les retire avant l'insertion, sinon le schéma du moteur de stratégie rejette toute la course.
@@ -67,7 +69,7 @@ Un vrai « leave-one-race-out » n'est pas possible pour les paramètres du circ
 
 ### La carte de décision
 
-![Carte de décision](docs/decision_map.png)
+![Carte de décision](decision_map.png)
 
 La frontière des 50 % se déplace beaucoup d'un circuit à l'autre. À pneus du même âge, l'undercut a plus d'une chance sur deux de passer :
 - sous 0,75 à 1 s d'écart à Bahreïn, en Espagne et en Hongrie ;
@@ -79,7 +81,7 @@ Avoir des pneus plus frais que le rival compte surtout là où ils s'usent vite.
 
 ### Risque et gain selon le tour d'arrêt
 
-![Risque et gain par tour d'arrêt](docs/risk_reward.png)
+![Risque et gain par tour d'arrêt](risk_reward.png)
 
 Au tour d'arrêt médian de chaque circuit, avec un écart initial de 1,5 s (l'écart médian des vraies tentatives) et des pneus du même âge :
 
@@ -98,7 +100,7 @@ Deux colonnes sont à lire avec prudence :
 
 ### Ce qui fait bouger le résultat
 
-![Analyse de sensibilité](docs/sensitivity.png)
+![Analyse de sensibilité](sensitivity.png)
 
 Écart de probabilité de réussite entre le réglage bas et le réglage haut de chaque hypothèse, en moyenne sur les 4 circuits :
 
@@ -114,7 +116,7 @@ Deux colonnes sont à lire avec prudence :
 | Perte aux stands sous SC, 13 % ou 101 % de la normale | 1 point |
 | Évolution de la piste, nulle ou triplée | 0 point |
 
-**Pourquoi l'évolution de la piste ne change rien.** La piste gagne bien du temps au fil de la course : 0,023 s par tour à Bahreïn, l'estimation la plus forte. Mais les deux voitures roulent les mêmes tours, donc ce gain s'ajoute des deux côtés de l'écart et s'annule exactement dans le modèle. En réalité, A passe à un point donné au plus 25 s après R (écart initial plus perte aux stands). Sur la fenêtre de 3 tours, la piste a donc évolué pour lui d'au plus 3 × 0,023 × 25 / 98 = 0,018 s. C'est 2 % du gain moyen d'un undercut à Bahreïn, et c'est encore moins ailleurs (fichier `docs/results/track_evolution.csv`). J'ai gardé le terme dans le modèle, et un test vérifie qu'il ne modifie pas l'écart.
+**Pourquoi l'évolution de la piste ne change rien.** La piste gagne bien du temps au fil de la course : 0,023 s par tour à Bahreïn, l'estimation la plus forte. Mais les deux voitures roulent les mêmes tours, donc ce gain s'ajoute des deux côtés de l'écart et s'annule exactement dans le modèle. En réalité, A passe à un point donné au plus 25 s après R (écart initial plus perte aux stands). Sur la fenêtre de 3 tours, la piste a donc évolué pour lui d'au plus 3 × 0,023 × 25 / 98 = 0,018 s. C'est 2 % du gain moyen d'un undercut à Bahreïn, et c'est encore moins ailleurs (fichier `docs/undercut/results/track_evolution.csv`). J'ai gardé le terme dans le modèle, et un test vérifie qu'il ne modifie pas l'écart.
 
 ### Confrontation avec les vraies tentatives
 
@@ -135,7 +137,7 @@ J'ai trouvé 43 tentatives d'undercut en 2025. Le simulateur en évalue 36. Les 
 | 50 à 75 % | 13 | 59 % | 77 % |
 | 75 à 100 % | 1 | 83 % | 0 % |
 
-Le nombre total de réussites (17) reste dans ce qu'annonce le simulateur (15,6, intervalle [11 ; 20]), et son score de Brier est un peu meilleur que celui des deux références naïves. Mais avec 36 cas, cette différence n'est pas significative, et les tranches de calibration contiennent trop peu de tentatives pour dire si le modèle est bien calibré. Une seule tentative dépasse 75 % de probabilité prédite (Norris sur Russell à Bahreïn, 83 %), et elle a échoué. Je ne peux pas conclure que le simulateur prédit bien. Je peux seulement dire que les données de 2025 ne le contredisent pas. Le graphique de chaque tentative est dans [`docs/validation.png`](docs/validation.png).
+Le nombre total de réussites (17) reste dans ce qu'annonce le simulateur (15,6, intervalle [11 ; 20]), et son score de Brier est un peu meilleur que celui des deux références naïves. Mais avec 36 cas, cette différence n'est pas significative, et les tranches de calibration contiennent trop peu de tentatives pour dire si le modèle est bien calibré. Une seule tentative dépasse 75 % de probabilité prédite (Norris sur Russell à Bahreïn, 83 %), et elle a échoué. Je ne peux pas conclure que le simulateur prédit bien. Je peux seulement dire que les données de 2025 ne le contredisent pas. Le graphique de chaque tentative est dans [`docs/undercut/validation.png`](validation.png).
 
 ## Ce que j'en retiens
 
@@ -143,7 +145,7 @@ Le nombre total de réussites (17) reste dans ce qu'annonce le simulateur (15,6,
 - **La safety car pèse moins que je ne le pensais sur cette décision précise.** Dans le simulateur, une neutralisation (safety car ou VSC) tombe dans la fenêtre de 3 tours dans 5,6 % des cas. Le calcul direct avec les taux observés (26 neutralisations sur 1 421 tours) donne 5,4 % : l'écart vient de l'a priori de Jeffreys, qui ajoute une demi-neutralisation à chacun des deux taux avant de les tirer. Sur les 20 000 tirages de chaque circuit, la fréquence obtenue va de 5,6 à 5,8 %, un peu au-dessus de 5,6 % par le seul hasard des tirages (écart-type de 0,15 point). Quand c'est le cas entre les deux arrêts, c'est grave : A perd de 8 à 10 s de plus que sans neutralisation, selon le circuit. Mais c'est rare. Le risque de safety car compte bien plus pour le choix de la fenêtre d'arrêt sur toute la course, une question que je ne traite pas ici.
 - **À Monza, l'undercut ne fonctionne presque pas.** Les pneus s'y usent à 0,021 s/tour. Un tour de pneus neufs y rapporte donc moins que la dispersion des arrêts aux stands. Quand je fixe la perte aux stands à sa médiane, la probabilité de réussite tombe de 29 % à 2 %. Presque toutes les chances de l'attaquant viennent donc d'un arrêt plus rapide que celui du rival. Comme cette conclusion repose sur 16 arrêts, je la considère comme fragile.
 - **Après les arrêts, c'est le rythme propre des pilotes qui compte le plus.** Deux dixièmes par tour d'écart de rythme pèsent plus que l'incertitude sur les pneus. Le modèle suppose deux voitures de même rythme, ce qui est rarement vrai dans un duel réel.
-- **Les ratios de perte sous safety car sont très bruités.** Brut, ils allaient de −1,7 à 4,2. Les valeurs extrêmes venaient d'arrêts au premier tour avec des dégâts, d'un accrochage (Sainz et Lawson à Zandvoort) ou d'une safety car déclenchée pendant le tour d'entrée. J'ai écarté les arrêts des tours 1 et 2 et les ratios hors de [0 ; 1,5]. C'est un choix de ma part, et la table complète est gardée dans `docs/results/neutralised_pit_losses.csv`.
+- **Les ratios de perte sous safety car sont très bruités.** Brut, ils allaient de −1,7 à 4,2. Les valeurs extrêmes venaient d'arrêts au premier tour avec des dégâts, d'un accrochage (Sainz et Lawson à Zandvoort) ou d'une safety car déclenchée pendant le tour d'entrée. J'ai écarté les arrêts des tours 1 et 2 et les ratios hors de [0 ; 1,5]. C'est un choix de ma part, et la table complète est gardée dans `docs/undercut/results/neutralised_pit_losses.csv`.
 
 ## Limites
 
@@ -159,39 +161,26 @@ Le nombre total de réussites (17) reste dans ce qu'annonce le simulateur (15,6,
 
 ## Lancer le projet
 
-Il faut Python 3.11 ou plus récent (testé avec 3.14.10 sur macOS arm64) et le dossier du moteur de stratégie à côté de celui-ci (`projets/moteur-strategie-f1`), dont le code est réutilisé. Il n'y a ni compte, ni clé d'API, ni base distante. La base du moteur de stratégie n'est pas nécessaire.
+L'installation et le chargement des courses sont décrits dans le [README de Paddock](../../README.md#lancer-le-projet). L'undercut lit toutes les courses 2025 de la base Paddock. Il n'a pas besoin de la télémétrie :
 
 ```bash
-cd projets/risque-undercut-f1
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-pip install -e ../moteur-strategie-f1   # code du moteur de stratégie (dépendance)
-pip install -e .
-
-python -m f1risk all   # ingestion de la saison + paramètres, simulations, validation, graphiques
-pytest                 # 16 tests ; celui de cohérence avec le moteur de stratégie demande la base locale
+python -m paddock undercut   # paramètres, simulations, validation, graphiques
 ```
 
-Le premier lancement télécharge environ 170 réponses d'OpenF1 (près de 100 Mo, gardés dans `data/raw/`). À cause de la limite de débit de l'API, cela prend de 6 à 7 minutes. Les lancements suivants lisent le cache, et `python -m f1risk all` prend environ 7 secondes. Le premier lancement depuis le cache est plus long, environ 34 secondes : matplotlib construit son cache de polices une seule fois, et Python compile le code. On peut lancer les étapes séparément : `python -m f1risk ingest` ou `analyze`. Pendant une session de F1 en direct, OpenF1 refuse les requêtes anonymes, même sur les courses passées (erreur 401, « Live F1 session in progress ») : il faut relancer `python -m f1risk ingest` après la fin de la session.
+Depuis la base, l'analyse prend environ 7 secondes.
 
 Ce qui est produit :
-- `data/f1_2025.db` : la base SQLite de la saison, avec le schéma du moteur de stratégie (non versionnée, régénérable) ;
-- `docs/*.png` : les quatre graphiques ;
-- `docs/results/*.csv` : paramètres estimés, résultats par tour d'arrêt, carte de décision, sensibilité, neutralisations et validation.
+- `docs/undercut/*.png` : les quatre graphiques ;
+- `docs/undercut/results/*.csv` : paramètres estimés, résultats par tour d'arrêt, carte de décision, sensibilité, neutralisations et validation.
 
 ```
-risque-undercut-f1/
-├── sql/queries/
-│   └── pit_losses.sql   # perte de chaque arrêt sous drapeau vert
-├── src/f1risk/
-│   ├── ingest.py        # saison 2025 via le code du moteur de stratégie, sans télémétrie
-│   ├── params.py        # estimation des paramètres (circuit et saison)
-│   ├── simulator.py     # Monte Carlo du duel
-│   ├── validation.py    # vraies tentatives et calibration
-│   └── plots.py         # graphiques
-├── tests/               # simulateur, paramètres, détection des tentatives, cohérence avec le moteur de stratégie
-└── docs/                # graphiques et résultats CSV
+sql/undercut/queries/
+└── pit_losses.sql   # perte de chaque arrêt sous drapeau vert
+src/paddock/undercut/
+├── params.py        # estimation des paramètres (circuit et saison)
+├── simulator.py     # Monte Carlo du duel
+├── validation.py    # vraies tentatives et calibration
+└── plots.py         # graphiques
 ```
 
 ## Stack
@@ -204,7 +193,7 @@ risque-undercut-f1/
 - SQLite via SQLAlchemy
 - matplotlib pour les graphiques
 - pytest
-- Code d'ingestion, de nettoyage et de dégradation repris du moteur de stratégie (`f1engine`)
+- Code d'ingestion, de nettoyage et de dégradation repris du moteur de stratégie (`paddock.strategie` et le socle de Paddock)
 
 ## Statut
 

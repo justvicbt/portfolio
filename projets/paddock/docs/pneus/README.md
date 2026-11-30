@@ -1,5 +1,7 @@
 # Usure des pneus F1
 
+> Ce module fait partie de [Paddock](../../README.md), le hub F1 de ce portfolio. Il est né comme un projet séparé, puis a rejoint le hub. Les chemins cités partent de la racine de Paddock (`projets/paddock/`).
+
 Au Grand Prix de Hongrie 2025, Norris gagne avec un seul arrêt et Piastri finit 0,70 s derrière avec deux. La stratégie à deux arrêts a-t-elle coûté du temps à Piastri ? Je mesure l'usure des pneus tour par tour, en traitant un par un tout ce qui ralentit une voiture sans que le pneu y soit pour quelque chose. Je dis ensuite ce que les données permettent de conclure, et ce qu'elles ne permettent pas.
 
 Réponse courte : les données ne permettent pas de trancher, car l'hypothèse sur le carburant suffit à faire basculer le signe, d'une perte de 3,9 s à un gain de 7,9 s pour Piastri.
@@ -8,7 +10,7 @@ Réponse courte : les données ne permettent pas de trancher, car l'hypothèse s
 
 Un tour plus lent ne prouve pas que le pneu s'use. La voiture peut être derrière une autre, la piste peut changer, le réservoir se vide, une neutralisation ou une consigne d'équipe peut casser le rythme. Si je trace le temps au tour contre l'âge des pneus sans rien corriger, je mesure un mélange de tout ça.
 
-Le [Moteur de stratégie F1](../moteur-strategie-f1) estime déjà une pente de dégradation par gomme sur quatre courses, et le projet [Risque d'undercut F1](../risque-undercut-f1) s'en sert. Ici, je change d'échelle : une seule course, deux pilotes, une question précise. Ce qui m'intéresse, c'est la façon dont la pente bouge quand on change chaque hypothèse, et si la réponse à la question tient malgré ça.
+Le [Moteur de stratégie F1](../strategie/README.md) estime déjà une pente de dégradation par gomme sur quatre courses, et le projet [Risque d'undercut F1](../undercut/README.md) s'en sert. Ici, je change d'échelle : une seule course, deux pilotes, une question précise. Ce qui m'intéresse, c'est la façon dont la pente bouge quand on change chaque hypothèse, et si la réponse à la question tient malgré ça.
 
 ## Ce que j'ai fait
 
@@ -40,7 +42,7 @@ OpenF1 donne aussi un écart, mais avec la voiture qui précède au classement, 
 | Gomme pluie ou inconnue | intermédiaires, pluie, gomme absente | 0, 0, 0 |
 | Valeur aberrante | plus de 1,0 s d'écart à la médiane glissante sur 7 tours du même relais | 0, 2, 46 |
 
-Il reste 66 tours pour Norris, 63 pour Piastri et 1 229 pour le peloton. Les deux drapeaux jaunes de la course tombent avant le départ et ne touchent aucun tour. Pour les valeurs aberrantes, une médiane sur tout le relais aurait été plus simple, mais elle aurait rejeté les tours de fin d'un long relais, c'est-à-dire justement l'usure que je cherche. Le tableau complet par pilote est dans `docs/results/hungaroring_2025_retraits.csv`.
+Il reste 66 tours pour Norris, 63 pour Piastri et 1 229 pour le peloton. Les deux drapeaux jaunes de la course tombent avant le départ et ne touchent aucun tour. Pour les valeurs aberrantes, une médiane sur tout le relais aurait été plus simple, mais elle aurait rejeté les tours de fin d'un long relais, c'est-à-dire justement l'usure que je cherche. Le tableau complet par pilote est dans `docs/pneus/results/hungaroring_2025_retraits.csv`.
 
 Le trafic n'est pas un retrait. Un tour compte comme « dans le trafic » si l'écart avec la voiture devant est sous 1,5 s. Selon l'hypothèse testée, ces tours sont retirés, gardés, ou gardés avec une variable qui mesure leur coût. Dans la version de référence, je les retire : il reste 40 tours en air libre pour Norris, 41 pour Piastri et 685 pour le peloton.
 
@@ -77,24 +79,24 @@ L'incertitude vient d'un bootstrap : 2 000 tirages, dans lesquels je tire au has
 
 ### Le rythme sur la course
 
-![Rythme de Norris et Piastri sur la course](docs/hungaroring_2025_rythme_course.png)
+![Rythme de Norris et Piastri sur la course](hungaroring_2025_rythme_course.png)
 
 Après le premier tour, Piastri est 2e et Norris 5e. Norris passe une grande partie de son premier relais à moins de 1,5 s de la voiture devant (ronds vides). Piastri s'arrête au tour 18, Norris prolonge jusqu'au tour 31 et ressort devant. Le second arrêt de Piastri, au tour 45, le renvoie à 12 s. Avec des pneus neufs, il reprend environ 0,6 s par tour pendant 19 tours, puis l'écart se fige entre 0,7 et 0,9 s dans les six derniers tours, quand il roule dans le sillage de Norris.
 
 ### La dégradation
 
-![Temps au tour selon l'âge des pneus](docs/hungaroring_2025_nuage_age_pneus.png)
+![Temps au tour selon l'âge des pneus](hungaroring_2025_nuage_age_pneus.png)
 
 | Gomme | Pente (s/tour) | IC 95 % | Tours en air libre | Relais | Pilotes |
 |---|---|---|---|---|---|
 | Medium | 0,049 | [0,037 ; 0,060] | 234 | 17 | 16 |
 | Dur | 0,050 | [0,036 ; 0,063] | 440 | 24 | 19 |
 
-Avec 0,03 s/kg, un tour d'âge coûte environ 0,05 s, sur le medium comme sur le dur. Les relais pris un par un vont de −0,02 à 0,17 s/tour (36 relais d'au moins 8 tours, figure `docs/hungaroring_2025_pentes_relais.png`). Le relais en dur de Norris est l'un des plus bas : 0,029 s/tour [0,014 ; 0,045] sur 28 tours en air libre, contre 0,052 [0,028 ; 0,076] pour le premier relais en dur de Piastri.
+Avec 0,03 s/kg, un tour d'âge coûte environ 0,05 s, sur le medium comme sur le dur. Les relais pris un par un vont de −0,02 à 0,17 s/tour (36 relais d'au moins 8 tours, figure `docs/pneus/hungaroring_2025_pentes_relais.png`). Le relais en dur de Norris est l'un des plus bas : 0,029 s/tour [0,014 ; 0,045] sur 28 tours en air libre, contre 0,052 [0,028 ; 0,076] pour le premier relais en dur de Piastri.
 
 ### Ce qui bouge et ce qui ne bouge pas
 
-Une hypothèse change à la fois, les autres restent à la référence (figure `docs/hungaroring_2025_effet_corrections.png`, fichier `docs/results/hungaroring_2025_scenarios_pentes.csv`) :
+Une hypothèse change à la fois, les autres restent à la référence (figure `docs/pneus/hungaroring_2025_effet_corrections.png`, fichier `docs/pneus/results/hungaroring_2025_scenarios_pentes.csv`) :
 
 | Hypothèse | Medium (s/tour) | Dur (s/tour) |
 |---|---|---|
@@ -121,7 +123,7 @@ Une hypothèse change à la fois, les autres restent à la référence (figure `
 
 ### La stratégie a-t-elle coûté du temps à Piastri ?
 
-![Décomposition de l'écart entre Norris et Piastri](docs/hungaroring_2025_nor_pia_decomposition.png)
+![Décomposition de l'écart entre Norris et Piastri](hungaroring_2025_nor_pia_decomposition.png)
 
 Décomposition de référence (niveaux par pilote et gomme, 0,03 s/kg). Un nombre positif est du temps perdu par Piastri sur Norris :
 
@@ -190,20 +192,13 @@ Trois points rendent la décomposition encore plus fragile que ces chiffres :
 
 ## Lancer le projet
 
-Il faut Python 3.11 ou plus récent (testé avec 3.14.10 sur macOS arm64). Il n'y a ni compte, ni clé d'API, ni base de données.
+L'installation et le chargement des courses sont décrits dans le [README de Paddock](../../README.md#lancer-le-projet). L'analyse des pneus ne passe pas par la base : elle lit directement OpenF1, avec le cache commun `data/raw/`, et garde son propre nettoyage des tours (voir plus haut).
 
 ```bash
-cd projets/usure-pneus-f1
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-pip install -e .
-
-python -m f1pneus   # Hongrie 2025, Norris contre Piastri
-pytest              # 19 tests, sans réseau
+python -m paddock pneus   # Hongrie 2025, Norris contre Piastri
 ```
 
-Le premier lancement fait neuf requêtes à OpenF1 (4,7 Mo), en une vingtaine de secondes. Les réponses sont gardées dans `data/raw/`, et les lancements suivants n'appellent plus l'API. L'analyse prend ensuite environ 45 secondes, surtout pour les 7 × 2 000 tirages du bootstrap (`--tirages 200` la ramène à moins de 10 secondes). Le premier lancement depuis le cache est plus long, environ 72 secondes : matplotlib construit son cache de polices une seule fois, et Python compile le code. Pendant une session de F1 en direct, OpenF1 refuse les requêtes anonymes, même sur les courses passées (erreur 401, « Live F1 session in progress ») : il faut relancer la commande après la fin de la session.
+Le premier lancement fait neuf requêtes à OpenF1 (4,7 Mo), en une vingtaine de secondes. Les lancements suivants n'appellent plus l'API. L'analyse prend ensuite environ 45 secondes, surtout pour les 7 × 2 000 tirages du bootstrap (`--tirages 200` la ramène à moins de 10 secondes).
 
 Options utiles :
 - `--circuit "Yas Marina Circuit" --annee 2025 --pilotes PIA NOR` : autre course et autres pilotes (nom court OpenF1 ; l'écart est celui du second sur le premier) ;
@@ -213,29 +208,25 @@ Options utiles :
 - `--tirages`, `--sortie` : nombre de tirages et dossier des résultats.
 
 Ce qui est produit, avec un préfixe `<circuit>_<année>` :
-- `docs/*.png` : les cinq figures (rythme, nuage par relais, pentes par relais, effet des corrections, décomposition) ;
-- `docs/results/*_retraits.csv` : les tours retirés par motif et par pilote ;
-- `docs/results/*_pentes_gommes.csv` et `*_pentes_relais.csv` : les pentes de référence ;
-- `docs/results/*_scenarios_pentes.csv` : les pentes sous chaque hypothèse ;
-- `docs/results/*_decomposition.csv` et `*_arrets.csv` : la décomposition sous chaque hypothèse et la perte de chaque arrêt.
+- `docs/pneus/*.png` : les cinq figures (rythme, nuage par relais, pentes par relais, effet des corrections, décomposition) ;
+- `docs/pneus/results/*_retraits.csv` : les tours retirés par motif et par pilote ;
+- `docs/pneus/results/*_pentes_gommes.csv` et `*_pentes_relais.csv` : les pentes de référence ;
+- `docs/pneus/results/*_scenarios_pentes.csv` : les pentes sous chaque hypothèse ;
+- `docs/pneus/results/*_decomposition.csv` et `*_arrets.csv` : la décomposition sous chaque hypothèse et la perte de chaque arrêt.
 
 ```
-usure-pneus-f1/
-├── src/f1pneus/
-│   ├── openf1.py         # client API avec cache et limite de débit
-│   ├── config.py         # chemins, seuils et hypothèse de carburant par défaut
-│   ├── donnees.py        # téléchargement et assemblage des tours
-│   ├── nettoyage.py      # pneus, écarts, météo, neutralisations, tours annulés, filtres, carburant
-│   ├── modele.py         # pentes par gomme et par relais, modèles de niveaux
-│   ├── decomposition.py  # écart entre deux pilotes et bootstrap
-│   ├── analyse.py        # hypothèses testées une à une
-│   ├── figures.py        # les cinq figures
-│   └── __main__.py       # la commande et ses options
-├── tests/                # filtres, écarts, âge des pneus, carburant, pentes connues sur courses simulées, décomposition
-└── docs/                 # figures et résultats CSV
+src/paddock/pneus/
+├── config.py         # chemins, seuils et hypothèse de carburant par défaut
+├── donnees.py        # téléchargement et assemblage des tours
+├── nettoyage.py      # pneus, écarts, météo, neutralisations, tours annulés, filtres, carburant
+├── modele.py         # pentes par gomme et par relais, modèles de niveaux
+├── decomposition.py  # écart entre deux pilotes et bootstrap
+├── analyse.py        # hypothèses testées une à une
+├── figures.py        # les cinq figures
+└── __main__.py       # la commande et ses options
 ```
 
-Les tests de modèle construisent des courses simulées où la vraie dégradation est connue, avec du bruit, du carburant et du trafic en début de relais. Ils vérifient que l'estimation la retrouve, et qu'elle est biaisée quand on oublie le carburant ou qu'on garde le trafic.
+Les tests de modèle (`tests/pneus/`) construisent des courses simulées où la vraie dégradation est connue, avec du bruit, du carburant et du trafic en début de relais. Ils vérifient que l'estimation la retrouve, et qu'elle est biaisée quand on oublie le carburant ou qu'on garde le trafic.
 
 ## Stack
 

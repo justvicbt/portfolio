@@ -1,4 +1,4 @@
-"""Point d'entrée : python -m paddock.pneus [--annee 2025] [--circuit Hungaroring] [--pilotes NOR PIA]
+"""Point d'entrée : python -m paddock pneus [--annee 2025] [--circuit Hungaroring] [--pilotes NOR PIA]
 
 Télécharge une course (OpenF1), nettoie les tours, estime la dégradation des pneus sous plusieurs hypothèses
 et décompose l'écart final entre deux pilotes. Figures dans docs/, tableaux dans docs/results/.
@@ -18,7 +18,7 @@ from .nettoyage import corriger_carburant, tableau_retraits
 
 
 def main() -> None:
-    p = argparse.ArgumentParser(prog="python -m paddock.pneus", description=__doc__,
+    p = argparse.ArgumentParser(prog="python -m paddock pneus", description=__doc__,
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
     s, c = Seuils(), Carburant()
     p.add_argument("--annee", type=int, default=2025)

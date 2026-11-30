@@ -1,10 +1,12 @@
 # Centre de commande F1
 
+> Ce module fait partie de [Paddock](../../README.md), le hub F1 de ce portfolio. Il est né comme un projet séparé, puis a rejoint le hub. Les chemins cités partent de la racine de Paddock (`projets/paddock/`).
+
 Un tableau de bord qui rejoue quatre Grands Prix 2025 tour par tour : positions, écarts, météo, pneus et enseignements de stratégie. Chaque chiffre s'affiche avec son incertitude, et le tableau de bord dit quand les données ne suffisent pas.
 
 ## Pourquoi ce projet
 
-Dans les projets [Moteur de stratégie F1](../moteur-strategie-f1) et [Risque d'undercut F1](../risque-undercut-f1), j'ai construit des modèles : dégradation des pneus, simulateur 1 contre 2 arrêts, Monte Carlo d'un undercut. Leurs résultats tiennent dans des CSV et quelques graphiques fixes. Il me manquait l'étape où quelqu'un s'en sert pour lire une course : passer d'un tour à l'autre, comparer deux pilotes, voir si la météo bouge le rythme.
+Dans les projets [Moteur de stratégie F1](../strategie/README.md) et [Risque d'undercut F1](../undercut/README.md), j'ai construit des modèles : dégradation des pneus, simulateur 1 contre 2 arrêts, Monte Carlo d'un undercut. Leurs résultats tiennent dans des CSV et quelques graphiques fixes. Il me manquait l'étape où quelqu'un s'en sert pour lire une course : passer d'un tour à l'autre, comparer deux pilotes, voir si la météo bouge le rythme.
 
 Je voulais aussi un vrai pipeline ETL, avec ce que ça demande : des sources qui ne s'alignent pas d'elles-mêmes (une mesure météo par minute, des tours d'environ 90 secondes), des trous, des contrôles de cohérence. Et je voulais tenir une règle que j'applique dans mon métier : pas de conclusion sans les chiffres qui la fondent. Si les données sont trop minces, l'outil doit le dire au lieu de recommander quelque chose.
 
@@ -12,11 +14,11 @@ Je voulais aussi un vrai pipeline ETL, avec ce que ça demande : des sources qui
 
 ## Ce que j'ai fait
 
-**Dépendance aux projets Moteur de stratégie F1 et Risque d'undercut F1.** Je réutilise leur code tel quel, installé en mode éditable (`pip install -e`) dans l'environnement de ce projet :
-- du moteur de stratégie (`f1engine`) : le client OpenF1 avec cache, l'ingestion complète d'une course, le nettoyage des tours (safety cars, trafic, tours aberrants), la correction carburant, le schéma SQL, le modèle de dégradation et le simulateur 1 contre 2 arrêts ;
-- du projet Risque d'undercut F1 (`f1risk`) : le filtre des relais incohérents, l'estimation des paramètres d'un circuit et le simulateur d'undercut.
+**Ce qui vient du Moteur de stratégie F1 et du Risque d'undercut F1.** Je réutilise leur code tel quel :
+- du moteur de stratégie (`paddock.strategie`, dont le socle commun `paddock.socle` est issu) : le client OpenF1 avec cache, l'ingestion complète d'une course, le nettoyage des tours (safety cars, trafic, tours aberrants), la correction carburant, le schéma SQL, le modèle de dégradation et le simulateur 1 contre 2 arrêts ;
+- du projet Risque d'undercut F1 (`paddock.undercut`) : le filtre des relais incohérents, l'estimation des paramètres d'un circuit et le simulateur d'undercut.
 
-Le centre de commande a sa propre base (`data/f1cc.db`) et son propre cache (`data/raw/`). Il ne lit ni n'écrit rien dans les dossiers `data/` des deux autres projets. Leurs chemins par défaut sont redirigés dans `src/f1cc/config.py`. Il lit seulement deux CSV versionnés du projet Risque d'undercut F1 (`docs/results/season_parameters.csv` et `neutralised_pit_losses.csv`), qui contiennent les taux de safety car et le coût de l'air sale estimés sur les 24 courses de 2025. Quatre courses ne suffiraient pas à les estimer.
+Le tableau de bord lit une copie de ses quatre courses, tirée de la base Paddock (`data/tableau/tableau.db`). Il lit aussi deux CSV versionnés du projet Risque d'undercut F1 (`docs/undercut/results/season_parameters.csv` et `neutralised_pit_losses.csv`), qui contiennent les taux de safety car et le coût de l'air sale estimés sur les 24 courses de 2025. Quatre courses ne suffiraient pas à les estimer.
 
 **Les données.** Quatre courses de 2025, choisies pour leurs conditions :
 - Bahreïn (Sakhir), Hongrie (Hungaroring) et Italie (Monza), déjà étudiées dans le moteur de stratégie, ce qui permet de vérifier que je retrouve les mêmes pentes ;
@@ -24,7 +26,7 @@ Le centre de commande a sa propre base (`data/f1cc.db`) et son propre cache (`da
 
 Elles représentent 4 301 tours, dont 1 959 propres, 593 mesures météo et environ 24 800 points de télémétrie. Les endpoints OpenF1 utilisés sont `sessions`, `drivers`, `laps`, `stints`, `pit`, `race_control`, `intervals`, `car_data` (moteur de stratégie), plus `weather` et `session_result`. Cela fait 112 réponses et 22 Mo en cache. OpenF1 n'a pas d'endpoint d'état de la piste : je le reconstruis à partir des messages de la direction de course (code du moteur de stratégie) et de la température de piste.
 
-**L'ETL** (`python -m f1cc etl`) :
+**L'ETL** (`python -m paddock charger`, qui fait ces étapes pour chaque course chargée dans Paddock) :
 
 ```
 OpenF1 ──► extraction ──► transformation ──► chargement (SQLite)
@@ -43,7 +45,7 @@ OpenF1 ──► extraction ──► transformation ──► chargement (SQLit
    - météo rattachée au milieu de chaque tour
    - contrôles de cohérence
                                       ──► weather, results, lap_conditions,
-                                          etl_checks (sql/schema_cc.sql)
+                                          etl_checks (sql/schema.sql)
 ```
 
 Le rattachement de la météo suit trois cas, et chaque tour garde l'étiquette du cas qui s'applique :
@@ -103,17 +105,17 @@ Le tableau de bord a six pages. La course et le tour courant se choisissent dans
 | Stratégie | 1 ou 2 arrêts et fenêtre du premier arrêt (moteur de stratégie), probabilité de réussite d'un undercut par tour (simulateur d'undercut) |
 | Qualité des données | contrôles de l'ETL, motifs d'exclusion des tours, source de la météo |
 
-![Vue d'ensemble, Hongrie](docs/vue_ensemble.png)
+![Vue d'ensemble, Hongrie](vue_ensemble.png)
 
-![Rythme et pneus, Bahreïn](docs/rythme_pneus.png)
+![Rythme et pneus, Bahreïn](rythme_pneus.png)
 
-![Météo et piste, Monza](docs/meteo_piste.png)
+![Météo et piste, Monza](meteo_piste.png)
 
-![Duel, Hongrie](docs/duel.png)
+![Duel, Hongrie](duel.png)
 
-![Stratégie, Hongrie](docs/strategie.png)
+![Stratégie, Hongrie](strategie.png)
 
-![Données insuffisantes, Silverstone](docs/silverstone_insuffisant.png)
+![Données insuffisantes, Silverstone](silverstone_insuffisant.png)
 
 ### Les données
 
@@ -152,7 +154,7 @@ Je m'y attendais en partie, mais pas à ce point. Sur une course, la températur
 | Monza | 1 arrêt dans 100 % des tirages | tours 19 à 24 | tour 33 |
 | Silverstone | pas de simulation (pente négative, piste qui sèche) | | |
 
-Pour la Hongrie, ces 68 % viennent de la simulation du centre de commande (1 000 tirages). Le [Moteur de stratégie F1](../moteur-strategie-f1) annonce 69 % (2 000 tirages) : ce sont deux simulations différentes du même modèle. La page ne désigne ni un nombre d'arrêts ni une fenêtre : les deux familles de stratégies sont trop proches pour que le modèle tranche.
+Pour la Hongrie, ces 68 % viennent de la simulation du centre de commande (1 000 tirages). Le [Moteur de stratégie F1](../strategie/README.md) annonce 69 % (2 000 tirages) : ce sont deux simulations différentes du même modèle. La page ne désigne ni un nombre d'arrêts ni une fenêtre : les deux familles de stratégies sont trop proches pour que le modèle tranche.
 
 Là où le modèle tranche, à Bahreïn et à Monza, le nombre d'arrêts correspond à ce qui s'est passé, comme dans le moteur de stratégie. Le moment de l'arrêt, lui, ne correspond nulle part. À Bahreïn, les pilotes se sont arrêtés de six à neuf tours plus tôt que le modèle ne l'aurait voulu. À Monza, ils se sont arrêtés dix tours plus tard. Le modèle ne connaît ni la chute brutale du pneu, ni la position en piste, ni les safety cars, et à Monza la dégradation est si faible que le moment de l'arrêt n'y change presque rien. La page signale ce désaccord au lieu de présenter la fenêtre du modèle comme le bon moment.
 
@@ -161,7 +163,7 @@ Pour l'undercut, la page choisit par défaut la paire de pilotes qui a passé le
 ## Ce que j'en retiens
 
 - **Le plus long a été de rendre les chiffres honnêtes.** La règle « pas d'enseignement sans base chiffrée » m'a obligé à écrire autant de code pour les cas insuffisants que pour les cas normaux. C'est aussi ce qui m'a montré que l'undercut ne permettait jamais de désigner un tour.
-- **Réutiliser le code des projets précédents a été rentable, à condition de lire ce qu'un module fait à son importation.** Ils écrivent par défaut dans leurs propres dossiers : une simple importation de `f1risk` aurait placé le cache de matplotlib dans le dossier du projet Risque d'undercut F1.
+- **Réutiliser le code des projets précédents a été rentable, à condition de lire ce qu'un module fait à son importation.** Ils écrivent par défaut dans leurs propres dossiers : une simple importation du projet Risque d'undercut F1 aurait placé le cache de matplotlib dans son dossier. Dans Paddock, le socle règle ce point une fois pour toutes.
 - **Les contrôles de cohérence m'ont appris quelque chose sur les données.** Je pensais que la durée d'un tour et l'écart entre deux passages sur la ligne étaient la même mesure. Ils diffèrent de 0,05 à 0,06 s en médiane selon la course, de façon systématique.
 - **Silverstone casse les modèles.** Le modèle du moteur de stratégie y trouve une pente de −0,47 s par tour en medium : la piste séchait plus vite que les pneus ne s'usaient. Sans le contrôle des pentes négatives, le simulateur aurait cru à un pneu qui rajeunit.
 - Si je recommençais, j'aurais choisi des courses où la température varie au milieu de la course (une course de jour qui se couvre, par exemple) pour la question de la météo. Avec ces quatre courses, elle ne pouvait pas trouver de réponse.
@@ -187,43 +189,30 @@ Pour l'undercut, la page choisit par défaut la paire de pilotes qui a passé le
 
 ## Lancer le projet
 
-Il faut Python 3.11 ou plus récent (testé avec 3.14.10 sur macOS arm64), et les dossiers des projets Moteur de stratégie F1 et Risque d'undercut F1 à côté de celui-ci (`projets/moteur-strategie-f1` et `projets/risque-undercut-f1`), dont le code est réutilisé. Leurs bases de données ne sont pas nécessaires. Il n'y a ni compte, ni clé d'API, ni service distant.
+L'installation et le chargement des courses sont décrits dans le [README de Paddock](../../README.md#lancer-le-projet). Le tableau de bord rejoue Bahreïn (Sakhir), la Hongrie (Hungaroring), Monza et Silverstone 2025, chargés avec leur télémétrie. On lance la commande depuis `projets/paddock/` :
 
 ```bash
-cd projets/centre-commande-f1
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-pip install -e ../moteur-strategie-f1  # Moteur de stratégie F1 (dépendance)
-pip install -e ../risque-undercut-f1   # Risque d'undercut F1 (dépendance)
-pip install -e .
-
-python -m f1cc etl   # télécharge les 4 courses et construit data/f1cc.db
-pytest               # 39 tests, dont 7 qui demandent la base locale
-python -m f1cc app   # tableau de bord sur http://localhost:8501
+python -m paddock tableau            # copie les 4 courses dans data/tableau/tableau.db, puis lance Streamlit
+python -m paddock tableau preparer   # seulement la copie
 ```
 
-Le premier `etl` télécharge 112 réponses d'OpenF1 (22 Mo, gardées dans `data/raw/`). À cause de la limite de débit de l'API (environ 30 requêtes par minute), cela prend de 4 à 5 minutes. Les lancements suivants lisent le cache et prennent quelques secondes. Le premier lancement depuis le cache est plus long, environ 11 secondes : matplotlib construit son cache de polices une seule fois, et Python compile le code. On peut changer de courses avec la variable `F1CC_CIRCUITS` (noms courts OpenF1 séparés par des virgules), par exemple `F1CC_CIRCUITS=Monza,Spa-Francorchamps python -m f1cc etl`. Pendant une session de F1 en direct, OpenF1 refuse les requêtes anonymes, même sur les courses passées (erreur 401, « Live F1 session in progress ») : il faut relancer `python -m f1cc etl` après la fin de la session.
+Il faut ensuite ouvrir http://localhost:8501 dans un navigateur, puis arrêter avec Ctrl+C. Streamlit lit `.streamlit/config.toml` dans le dossier d'où on le lance : il n'écoute que sur `localhost`, n'ouvre pas le navigateur tout seul et n'envoie pas de statistiques d'usage.
 
-Le tableau de bord se lance depuis ce dossier, pour que Streamlit lise `.streamlit/config.toml` : il n'écoute que sur `localhost`, n'ouvre pas le navigateur tout seul et n'envoie pas de statistiques d'usage. Ouvrir http://localhost:8501 dans un navigateur, puis arrêter avec Ctrl+C.
+Pour rejouer d'autres courses, il faut les charger, avec leur télémétrie pour la page Duel, puis lancer par exemple `TABLEAU_CIRCUITS=Monza,Spa-Francorchamps python -m paddock tableau`.
 
-Sans base locale, `pytest` saute 7 tests (pages sur les vraies courses et cohérence avec le moteur de stratégie). Les autres tournent sur une course fictive construite à la main dans `tests/conftest.py`.
+Sans la copie `data/tableau/tableau.db`, `pytest` saute 7 tests du tableau : les pages sur les vraies courses et la cohérence avec le moteur de stratégie. Les autres tournent sur une course fictive construite à la main dans `tests/tableau/conftest.py`.
 
 ```
-centre-commande-f1/
-├── sql/schema_cc.sql       # tables de ce projet (météo, classement, conditions par tour, contrôles)
-├── src/f1cc/
-│   ├── config.py           # chemins, seuils, redirection des deux projets réutilisés
-│   ├── etl.py              # extraction (code du moteur de stratégie + météo), chargement
-│   ├── transform.py        # validation météo, alignement sur les tours, positions, contrôles
-│   ├── analysis.py         # écarts A à D, dégradation, température et rythme
-│   ├── strategy.py         # fenêtre d'arrêt (moteur de stratégie) et undercut (simulateur d'undercut)
-│   ├── data.py             # lectures de la base pour le tableau de bord
-│   ├── ui.py               # cache Streamlit, barre latérale, couleurs
-│   ├── app.py              # navigation
-│   └── pages/              # une page par vue
-├── tests/                  # transformation, calculs, pages (AppTest), cohérence avec le moteur de stratégie
-└── docs/                   # captures d'écran
+src/paddock/tableau/
+├── config.py      # chemins, courses affichées, seuils
+├── etl.py         # enrichissement d'une course chargée, copie des courses du tableau
+├── transform.py   # validation météo, alignement sur les tours, positions, contrôles
+├── analysis.py    # écarts A à D, dégradation, température et rythme
+├── strategy.py    # fenêtre d'arrêt (moteur de stratégie) et undercut (simulateur d'undercut)
+├── data.py        # lectures de la base pour le tableau de bord
+├── ui.py          # cache Streamlit, barre latérale, couleurs
+├── app.py         # navigation
+└── pages/         # une page par vue
 ```
 
 ## Stack
@@ -236,7 +225,7 @@ centre-commande-f1/
 - Streamlit pour le tableau de bord, avec son cache et `streamlit.testing.v1.AppTest` pour les tests de pages
 - Plotly pour les graphiques interactifs
 - pytest
-- Code d'ingestion, de nettoyage, de dégradation et de simulation repris du moteur de stratégie (`f1engine`) et du projet Risque d'undercut F1 (`f1risk`)
+- Code d'ingestion, de nettoyage, de dégradation et de simulation repris du moteur de stratégie (`paddock.strategie`, `paddock.socle`) et du projet Risque d'undercut F1 (`paddock.undercut`)
 
 ## Statut
 

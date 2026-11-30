@@ -1,7 +1,7 @@
-"""Point d'entrée : python -m paddock.tableau <commande>
+"""Point d'entrée : python -m paddock tableau [commande]
 
   preparer   copie les courses du tableau depuis la base Paddock (data/tableau/tableau.db)
-  app        prépare puis lance le tableau de bord Streamlit (src/paddock/tableau/app.py)
+  app        prépare puis lance le tableau de bord Streamlit (src/paddock/tableau/app.py), par défaut
 """
 import argparse
 import subprocess
@@ -12,9 +12,9 @@ from . import etl
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(prog="python -m paddock.tableau", description=__doc__,
+    parser = argparse.ArgumentParser(prog="python -m paddock tableau", description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("command", choices=["preparer", "app"])
+    parser.add_argument("command", nargs="?", default="app", choices=["preparer", "app"])
     args = parser.parse_args()
     etl.preparer()
     if args.command == "app":

@@ -10,11 +10,7 @@ Je l'enrichis au fur et à mesure, donc repassez de temps en temps.
 
 | Projet | En deux mots | Domaine | Stack | Statut |
 |---|---|---|---|---|
-| [Moteur de stratégie F1](./projets/moteur-strategie-f1) | Données réelles de 4 Grands Prix 2025 : base SQL, modèle de dégradation des pneus et simulateur 1 contre 2 arrêts | Data | Python, SQL (SQLite), pandas, statsmodels | Terminé (v1) |
-| [Risque d'undercut F1](./projets/risque-undercut-f1) | Monte Carlo sur la saison 2025 : probabilité de réussite, gain et pire cas d'un undercut, avec safety cars, arrêts et trafic, confronté aux vraies tentatives | Risque | Python, numpy, pandas, statsmodels, SQLite | Terminé (v1) |
-| [Centre de commande F1](./projets/centre-commande-f1) | Tableau de bord qui rejoue 4 Grands Prix 2025 (pipeline ETL météo et tours, écarts au tour, pneus, stratégie), chaque enseignement avec son incertitude | Data | Python, Streamlit, Plotly, pandas, SQLite | Terminé (v1) |
-| [Carte de vitesse F1](./projets/carte-vitesse-f1) | Le tracé d'un circuit coloré selon la vitesse sur un tour de qualification, avec ses sections rapides et ses zones de freinage | Data | Python, numpy, matplotlib | Terminé (v1) |
-| [Usure des pneus F1](./projets/usure-pneus-f1) | Hongrie 2025, Norris contre Piastri : la dégradation des pneus une fois retirés carburant, trafic et neutralisations, et pourquoi les données ne permettent pas de dire si les deux arrêts ont coûté du temps | Data | Python, pandas, statsmodels, matplotlib | Terminé (v1) |
+| [Paddock, le hub F1](./projets/paddock) | Mes analyses de Formule 1 réunies sur une seule base, chargée course par course : dégradation des pneus et 1 contre 2 arrêts, risque d'undercut en Monte Carlo, usure des pneus dans un duel, carte de vitesse d'un tour et tableau de bord qui rejoue les courses | Data | Python, SQL (SQLite), pandas, statsmodels, Streamlit, Plotly | En cours (v1 du hub) |
 | [Bot Figgie](./projets/bot-figgie) | Un bot pour Figgie, le jeu de marché de Jane Street : simulateur testé, adversaires variés et mesure par donnes dupliquées, avant un bot qui apprend de chaque partie | IA | Python | Version finale (phase 5v) |
 
 ## Comment c'est rangé
@@ -24,11 +20,7 @@ Je l'enrichis au fur et à mesure, donc repassez de temps en temps.
 ├── README.md                    # cette page
 ├── .gitignore
 ├── projets/                     # un dossier par projet
-│   ├── moteur-strategie-f1/     # Moteur de stratégie F1
-│   ├── risque-undercut-f1/      # Risque d'undercut F1 (réutilise le Moteur de stratégie F1)
-│   ├── centre-commande-f1/      # Centre de commande F1 (réutilise les deux précédents)
-│   ├── carte-vitesse-f1/        # Carte de vitesse F1 (autonome)
-│   ├── usure-pneus-f1/          # Usure des pneus F1 (autonome)
+│   ├── paddock/                 # Paddock, le hub F1 (cinq analyses, une base commune)
 │   └── bot-figgie/              # Bot Figgie (autonome)
 └── modele-projet/
     └── README.md                # le modèle de README que je recopie pour chaque nouveau projet
