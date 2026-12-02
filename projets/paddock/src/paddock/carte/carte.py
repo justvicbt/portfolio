@@ -1,4 +1,4 @@
-"""Figures PNG dans docs/ : carte colorée selon la vitesse, carte des zones, profil de vitesse."""
+"""Figures PNG (docs/carte/ par défaut) : carte colorée selon la vitesse, carte des zones, profil de vitesse."""
 from .config import DOCS_DIR, Seuils
 
 # .config passe par le socle, qui place le cache de polices matplotlib dans data/ : à importer avant matplotlib.
@@ -24,9 +24,9 @@ plt.rcParams.update({
 })
 
 
-def _save(fig, name: str) -> str:
-    DOCS_DIR.mkdir(exist_ok=True)
-    path = DOCS_DIR / name
+def _save(fig, name: str, dossier=DOCS_DIR) -> str:
+    dossier.mkdir(parents=True, exist_ok=True)
+    path = dossier / name
     fig.savefig(path, dpi=160, bbox_inches="tight")
     plt.close(fig)
     return str(path)
@@ -100,7 +100,7 @@ def _depart_et_sens(ax, tour: Tour, span: float) -> list[np.ndarray]:
     return [p0, p0 + off, (p0 + pk) / 2 + off, pk + off, lab]
 
 
-def carte_vitesse(tour: Tour, titre: str, source: str, nom: str) -> str:
+def carte_vitesse(tour: Tour, titre: str, source: str, nom: str, dossier=DOCS_DIR) -> str:
     fig, ax, span = _carte_vide(tour, titre, extra_largeur=1.3)
     ax.plot(tour.x, tour.y, color=INK_2, lw=6.5, solid_capstyle="round", zorder=1)
     # Vitesse moyenne de chaque segment, pour que la couleur suive le trait.
@@ -114,11 +114,11 @@ def carte_vitesse(tour: Tour, titre: str, source: str, nom: str) -> str:
     cb.outline.set_edgecolor(AXIS)
     fig.text(0.02, 0.0, f"Flèche : sens du tour. Coordonnées OpenF1 brutes, non géoréférencées.\n{source}",
              fontsize=8, color=MUTED, va="top")
-    return _save(fig, nom)
+    return _save(fig, nom, dossier)
 
 
 def carte_zones(tour: Tour, rapides: list, freinages: list[dict], titre: str, source: str, seuils: Seuils,
-                nom: str) -> str:
+                nom: str, dossier=DOCS_DIR) -> str:
     fig, ax, span = _carte_vide(tour, titre, bas=0.09)
     ax.plot(tour.x, tour.y, color=AXIS, lw=5, solid_capstyle="round", zorder=1)
     for a, b in rapides:
@@ -146,10 +146,11 @@ def carte_zones(tour: Tour, rapides: list, freinages: list[dict], titre: str, so
               handlelength=3)
     fig.text(0.02, 0.005, f"Numéros dans l'ordre du tour, placés au début du freinage.\n{source}",
              fontsize=8, color=MUTED, va="top")
-    return _save(fig, nom)
+    return _save(fig, nom, dossier)
 
 
-def profil_vitesse(tour: Tour, rapides: list, freinages: list[dict], titre: str, source: str, nom: str) -> str:
+def profil_vitesse(tour: Tour, rapides: list, freinages: list[dict], titre: str, source: str, nom: str,
+                   dossier=DOCS_DIR) -> str:
     fig, ax = plt.subplots(figsize=(10, 4.4))
     d = tour.distance - tour.distance[0]
     for a, b in rapides:
@@ -180,4 +181,4 @@ def profil_vitesse(tour: Tour, rapides: list, freinages: list[dict], titre: str,
     ax.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, -0.17), frameon=False, ncol=3, fontsize=9)
     fig.text(0.01, -0.06, source, fontsize=8, color=MUTED)
     fig.tight_layout()
-    return _save(fig, nom)
+    return _save(fig, nom, dossier)

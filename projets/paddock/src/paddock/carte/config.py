@@ -3,7 +3,6 @@ from dataclasses import dataclass
 from paddock.socle.config import ROOT
 
 DOCS_DIR = ROOT / "docs" / "carte"
-RESULTS_DIR = DOCS_DIR / "results"
 
 
 @dataclass(frozen=True)

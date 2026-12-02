@@ -1,18 +1,20 @@
-"""Point d'entrée : python -m paddock carte [--annee 2025] [--circuit Monza] [--pilote VER]
+"""Point d'entrée : python -m paddock carte [--annee 2025] [--circuit Monza] [--pilote VER] [--sortie DOSSIER]
 
 Télécharge le tour de qualification le plus rapide (OpenF1), aligne vitesse et positions,
-calcule les indicateurs du tour et trace trois figures dans docs/.
+calcule les indicateurs du tour et trace trois figures dans DOSSIER, CSV dans DOSSIER/results
+(par défaut docs/carte/, la page publiée).
 """
 import argparse
 import csv
 import re
 import sys
 from datetime import UTC, datetime
+from pathlib import Path
 
 import numpy as np
 
 from paddock.socle import openf1
-from .config import RESULTS_DIR, Seuils
+from .config import DOCS_DIR, Seuils
 from .tour import aligner, indicateurs, parse_date, sections_rapides, tour_le_plus_rapide, tours_annules, zones_freinage
 
 MARGE_S = 1.0  # demandée de chaque côté du tour, pour interpoler sans extrapoler
@@ -57,6 +59,8 @@ def main() -> None:
     p.add_argument("--duree-rapide", type=float, default=d.rapide_duree_s, help="durée minimale d'une section rapide (s)")
     p.add_argument("--freinage-baisse", type=float, default=d.freinage_baisse_kmh, help="baisse de vitesse minimale (km/h)")
     p.add_argument("--freinage-mesures", type=int, default=d.freinage_mesures, help="mesures de frein consécutives minimales")
+    p.add_argument("--sortie", type=Path, default=DOCS_DIR,
+                   help="dossier des figures, CSV dans DOSSIER/results (défaut : docs/carte, la page publiée)")
     args = p.parse_args()
     seuils = Seuils(fond_pct=args.seuil_fond, rapide_ratio=args.seuil_rapide, rapide_duree_s=args.duree_rapide,
                     freinage_mesures=args.freinage_mesures, freinage_baisse_kmh=args.freinage_baisse)
@@ -101,11 +105,12 @@ def run(args, seuils: Seuils) -> None:
     freinages = zones_freinage(tour, seuils)
 
     prefixe = f"{re.sub(r'[^a-z0-9]+', '-', args.circuit.lower())}_{args.annee}_{code.lower()}"
-    RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+    results = args.sortie / "results"
+    results.mkdir(parents=True, exist_ok=True)
     resume = {"circuit": args.circuit, "annee": args.annee, "pilote": code, "tour": lap["lap_number"],
               "temps_s": duree, **{k: round(v, 4) for k, v in ind.items()},
               "zones_freinage": len(freinages), "sections_rapides": len(rapides)}
-    _ecrire_csv(RESULTS_DIR / f"{prefixe}_indicateurs.csv", [resume])
+    _ecrire_csv(results / f"{prefixe}_indicateurs.csv", [resume])
     d0 = tour.distance[0]
     zones = [{"type": "freinage", "numero": i, "debut_m": round(z["distance_m"] - d0),
               "fin_m": round(tour.distance[z["fin"]] - d0), "vitesse_entree_kmh": round(z["vitesse_entree"]),
@@ -116,7 +121,7 @@ def run(args, seuils: Seuils) -> None:
                "vitesse_min_kmh": round(tour.vitesse[a:b + 1].min()), "vitesse_max_kmh": round(tour.vitesse[a:b + 1].max())}
               for i, (a, b) in enumerate(rapides, start=1)]
     if zones:
-        _ecrire_csv(RESULTS_DIR / f"{prefixe}_zones.csv", zones)
+        _ecrire_csv(results / f"{prefixe}_zones.csv", zones)
 
     print(f"Vitesse max {fr(ind['vitesse_max_kmh'], 0)} km/h, min {fr(ind['vitesse_min_kmh'], 0)} km/h, "
           f"moyenne {fr(ind['vitesse_moyenne_kmh'])} km/h")
@@ -135,10 +140,11 @@ def run(args, seuils: Seuils) -> None:
               f"par seconde en moyenne.\nPics de vitesse et débuts de freinage approximatifs.")
     sujet = f"\n{nom_circuit} {args.annee}, qualifications : {code}, tour {lap['lap_number']}, {chrono(duree)}"
     paths = [
-        carte_vitesse(tour, f"Vitesse sur le tour{sujet}", source, f"{prefixe}_carte_vitesse.png"),
+        carte_vitesse(tour, f"Vitesse sur le tour{sujet}", source, f"{prefixe}_carte_vitesse.png", args.sortie),
         carte_zones(tour, rapides, freinages, f"Sections rapides et zones de freinage{sujet}", source, seuils,
-                    f"{prefixe}_carte_zones.png"),
-        profil_vitesse(tour, rapides, freinages, f"Profil de vitesse le long du tour{sujet}", source, f"{prefixe}_profil_vitesse.png"),
+                    f"{prefixe}_carte_zones.png", args.sortie),
+        profil_vitesse(tour, rapides, freinages, f"Profil de vitesse le long du tour{sujet}", source,
+                       f"{prefixe}_profil_vitesse.png", args.sortie),
     ]
     print("Figures :", *paths, sep="\n  ")
 

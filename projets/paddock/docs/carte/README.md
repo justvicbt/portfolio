@@ -138,6 +138,7 @@ Le premier lancement fait six requêtes à OpenF1 (281 Ko) et prend une vingtain
 Options utiles :
 - `--circuit Suzuka --annee 2025` : autre circuit (nom court OpenF1, par exemple `Spa-Francorchamps`) ;
 - `--pilote LEC` : meilleur tour d'un pilote donné ;
+- `--sortie DOSSIER` : figures dans ce dossier et CSV dans `DOSSIER/results`, au lieu de les ajouter à cette page ;
 - `--seuil-fond`, `--seuil-rapide`, `--duree-rapide`, `--freinage-baisse`, `--freinage-mesures` : les seuils du tableau des définitions.
 
 Ce qui est produit, avec un préfixe `<circuit>_<année>_<pilote>` :

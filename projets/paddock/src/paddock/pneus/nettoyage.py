@@ -2,6 +2,7 @@ import re
 
 import numpy as np
 import pandas as pd
+from paddock.socle.cleaning import est_vsc
 
 from .config import GOMMES_SECHES, Carburant, Seuils
 
@@ -111,9 +112,9 @@ def fenetres_neutralisation(rc: list[dict], seuils: Seuils = Seuils()) -> pd.Dat
         t, msg = pd.Timestamp(r["date"]), str(r.get("message") or "").upper()
         flag, scope = r.get("flag"), r.get("scope")
         if r.get("category") == "SafetyCar":
-            if "VIRTUAL" in msg and "DEPLOYED" in msg:
+            if est_vsc(msg) and "DEPLOYED" in msg:
                 vsc = t
-            elif "VIRTUAL" in msg and "ENDING" in msg and vsc is not None:
+            elif est_vsc(msg) and "ENDING" in msg and vsc is not None:
                 fen.append((vsc, t + marge, "VSC"))
                 vsc = None
             elif "DEPLOYED" in msg and sc is None:

@@ -169,6 +169,11 @@ python -m paddock undercut   # paramètres, simulations, validation, graphiques
 
 Depuis la base, l'analyse prend environ 7 secondes.
 
+Options :
+- `--saison 2026` : paramètres de saison et validation sur toutes les courses de cette saison présentes dans la base ;
+- `--courses Catalunya Hungaroring Silverstone` : circuits simulés, une colonne par circuit dans les graphiques (par défaut Sakhir, Catalunya, Hungaroring et Monza) ;
+- `--sortie DOSSIER` : graphiques dans ce dossier et CSV dans `DOSSIER/results`, au lieu de remplacer ceux de cette page.
+
 Ce qui est produit :
 - `docs/undercut/*.png` : les quatre graphiques ;
 - `docs/undercut/results/*.csv` : paramètres estimés, résultats par tour d'arrêt, carte de décision, sensibilité, neutralisations et validation.

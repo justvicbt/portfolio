@@ -109,7 +109,7 @@ python -m paddock strategie            # requêtes SQL, puis modèle, simulateur
 python -m paddock strategie requetes   # ou une seule étape : requetes, analyse
 ```
 
-Depuis la base, l'analyse prend quelques secondes. Pour changer de courses, de saison ou d'hypothèse carburant, on copie `.env.example` en `.env` et on règle `F1_SEASON`, `F1_CIRCUITS`, `FUEL_START_KG` et `FUEL_SEC_PER_KG`. Les courses doivent d'abord être chargées.
+Depuis la base, l'analyse prend quelques secondes. Pour d'autres courses ou une autre saison : `--saison 2026 --courses Catalunya Hungaroring Monza Silverstone` (ou `F1_SEASON` et `F1_CIRCUITS` dans `.env`, copié de `.env.example`). L'hypothèse carburant se règle avec `FUEL_START_KG` et `FUEL_SEC_PER_KG`. Les courses doivent d'abord être chargées. Avec `--sortie DOSSIER`, graphiques et CSV vont dans ce dossier au lieu de remplacer ceux de cette page. Si les courses choisies n'ont pas la télémétrie de VER et NOR à Monza, le graphique de télémétrie est sauté, avec un message.
 
 Ce qui est produit :
 - `docs/strategie/*.png` : les trois graphiques ;

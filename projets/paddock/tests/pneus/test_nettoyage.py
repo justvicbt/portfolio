@@ -49,12 +49,13 @@ def test_aberrants_ne_rejettent_pas_la_fin_d_un_relais_use():
     assert not marquer(df, set())["retrait"].eq("aberrant").any()
 
 
-def test_fenetres_de_neutralisation_et_tour_de_relance():
+@pytest.mark.parametrize("vsc", ["VIRTUAL SAFETY CAR", "VSC"])   # libellé jusqu'en 2025, puis en 2026
+def test_fenetres_de_neutralisation_et_tour_de_relance(vsc):
     rc = [{"date": _t(100), "category": "SafetyCar", "message": "SAFETY CAR DEPLOYED"},
           {"date": _t(300), "category": "SafetyCar", "message": "SAFETY CAR IN THIS LAP"},
           {"date": _t(380), "category": "Flag", "flag": "GREEN", "scope": "Track", "message": "TRACK CLEAR"},
-          {"date": _t(600), "category": "SafetyCar", "message": "VIRTUAL SAFETY CAR DEPLOYED"},
-          {"date": _t(650), "category": "SafetyCar", "message": "VIRTUAL SAFETY CAR ENDING"},
+          {"date": _t(600), "category": "SafetyCar", "message": f"{vsc} DEPLOYED"},
+          {"date": _t(650), "category": "SafetyCar", "message": f"{vsc} ENDING"},
           {"date": _t(900), "category": "Flag", "flag": "YELLOW", "scope": "Sector", "sector": 4,
            "message": "YELLOW IN TRACK SECTOR 4"}]
     f = fenetres_neutralisation(rc, Seuils(marge_neutralisation_s=30))

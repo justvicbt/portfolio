@@ -1,10 +1,17 @@
 """Nettoyage des tours : état de la piste, pneus, trafic, tours aberrants, carburant."""
+import re
+
 import numpy as np
 import pandas as pd
 
 from .config import DRY_COMPOUNDS, CleaningRules, FuelModel
 
 STATUS_PRIORITY = {"GREEN": 0, "YELLOW": 1, "VSC": 2, "SC": 3, "RED": 4}
+
+
+def est_vsc(msg: str) -> bool:
+    """« VIRTUAL SAFETY CAR DEPLOYED » jusqu'en 2025, « VSC DEPLOYED » en 2026 (message en majuscules)."""
+    return "VIRTUAL" in msg or re.search(r"\bVSC\b", msg) is not None
 
 
 def neutralisation_windows(rc: pd.DataFrame, rules: CleaningRules = CleaningRules()) -> pd.DataFrame:
@@ -22,9 +29,9 @@ def neutralisation_windows(rc: pd.DataFrame, rules: CleaningRules = CleaningRule
         t = row.date
 
         if row.category == "SafetyCar":
-            if "VIRTUAL" in msg and "DEPLOYED" in msg:
+            if est_vsc(msg) and "DEPLOYED" in msg:
                 open_vsc = t
-            elif "VIRTUAL" in msg and "ENDING" in msg and open_vsc is not None:
+            elif est_vsc(msg) and "ENDING" in msg and open_vsc is not None:
                 windows.append((open_vsc, t + buffer, "VSC"))
                 open_vsc = None
             elif "DEPLOYED" in msg and open_sc is None:

@@ -1,25 +1,23 @@
-"""Point d'entrée : python -m paddock undercut
+"""Point d'entrée : python -m paddock undercut [--saison 2025] [--courses ...] [--sortie DOSSIER]
 
-Lit toutes les courses de la saison 2025 présentes dans la base Paddock, puis calcule paramètres, simulations,
-validation, graphiques et CSV.
+Lit toutes les courses de la saison présentes dans la base Paddock : paramètres de saison et validation sur
+toutes, simulations sur les courses étudiées (par défaut Sakhir, Catalunya, Hungaroring et Monza 2025).
+Graphiques dans DOSSIER, CSV dans DOSSIER/results (par défaut docs/undercut/, la page publiée).
 """
 import argparse
 from dataclasses import replace
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
-from .config import MAIN_CIRCUITS, N_SIMS, RESULTS_DIR, SEED, get_engine
+from .config import DOCS_DIR, MAIN_CIRCUITS, N_SIMS, SEASON, SEED, get_engine
 from .params import (circuit_params, load_season, neutralisation_events, neutralised_pit_ratios,
                      season_params, typical_duel)
 from .simulator import SCENARIOS, Assumptions, Duel, run, summarize
 from .validation import calibration, find_attempts, predict
 
 REFERENCE = "undercut_rival_responds"
-
-
-def save(df: pd.DataFrame, name: str) -> None:
-    df.to_csv(RESULTS_DIR / name, index=False, float_format="%.4g")
 
 
 def sensitivity_factors(sp) -> dict[str, tuple[dict, dict]]:
@@ -42,12 +40,21 @@ def simulate(cp, sp, duel, seed, a=Assumptions(), n=N_SIMS) -> dict[str, np.ndar
     return run(cp, sp, duel, n, np.random.default_rng(seed), a)
 
 
-def analyze() -> None:
+def analyze(saison: int = SEASON, courses=MAIN_CIRCUITS, sortie: Path = DOCS_DIR) -> None:
     from .plots import decision_map_chart, risk_reward_chart, sensitivity_chart, validation_chart
 
-    RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+    results = sortie / "results"
+    results.mkdir(parents=True, exist_ok=True)
+
+    def save(df: pd.DataFrame, name: str) -> None:
+        df.to_csv(results / name, index=False, float_format="%.4g")
+
     pd.set_option("display.width", 200)
-    data = load_season(get_engine())
+    data = load_season(get_engine(saison))
+    absentes = [c for c in courses if c not in set(data.sessions["circuit"])]
+    if absentes:
+        raise SystemExit(f"Courses {saison} absentes de la base : {', '.join(absentes)}. "
+                         f"Chargez-les : python -m paddock charger --saison {saison} --courses {' '.join(absentes)}")
 
     events, ratios = neutralisation_events(data), neutralised_pit_ratios(data)
     sp = season_params(data, events=events, ratios=ratios)
@@ -69,7 +76,7 @@ def analyze() -> None:
     ref_gap = float(np.round(attempts["gap_s"].median() * 2) / 2)
 
     circuits, rows = {}, []
-    for c in MAIN_CIRCUITS:
+    for c in courses:
         cp = circuit_params(data, c)
         td = typical_duel(data, cp)
         circuits[c] = (cp, td)
@@ -163,16 +170,21 @@ def analyze() -> None:
     if len(skipped):
         print("Tentatives non évaluées :\n" + skipped.to_string())
 
-    paths = [risk_reward_chart(by_lap, circuits, ref_gap), decision_map_chart(grid),
-             sensitivity_chart(sens), validation_chart(pred, calib)]
+    paths = [risk_reward_chart(by_lap, circuits, ref_gap, saison, sortie), decision_map_chart(grid, sortie),
+             sensitivity_chart(sens, sortie), validation_chart(pred, calib, saison, sortie)]
     print("\nGraphiques :", *paths, sep="\n  ")
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(prog="python -m paddock undercut", description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.parse_args()
-    analyze()
+    parser.add_argument("--saison", type=int, default=SEASON)
+    parser.add_argument("--courses", nargs="+", default=list(MAIN_CIRCUITS), metavar="CIRCUIT",
+                        help="circuits simulés (noms courts OpenF1) ; défaut : " + " ".join(MAIN_CIRCUITS))
+    parser.add_argument("--sortie", type=Path, default=DOCS_DIR,
+                        help="dossier des graphiques, CSV dans DOSSIER/results (défaut : docs/undercut, la page publiée)")
+    args = parser.parse_args()
+    analyze(args.saison, args.courses, args.sortie)
 
 
 if __name__ == "__main__":

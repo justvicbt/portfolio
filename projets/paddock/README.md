@@ -62,12 +62,14 @@ Avant : 3 bases, 5 caches (157 Mo au total, avec des doublons), 5 environnements
 
 - **Un cache n'est pas une vérité figée.** En fusionnant les caches, j'ai trouvé deux versions des relais pour quatre courses. OpenF1 avait corrigé l'âge au départ de 5 relais (des pneus déjà utilisés, comptés comme neufs) entre le 28 et le 29 octobre 2026. Le moteur de stratégie avait téléchargé ses données juste avant. Un cache unique ne garde qu'une version : j'ai pris la corrigée, régénéré les résultats du moteur et mis à jour les chiffres de sa page. Aucune conclusion ne change. Sans la fusion, je ne l'aurais jamais vu.
 - **Comparer les résultats à l'octet près rend le travail de fond sûr.** Les cinq projets se régénéraient déjà à l'identique depuis leur cache, figures comprises. Ça m'a permis de déplacer beaucoup de code en sachant exactement quand un chiffre bougeait, et pourquoi.
+- **Les libellés d'OpenF1 changent d'une saison à l'autre.** En 2026, la direction de course écrit « VSC DEPLOYED » au lieu de « VIRTUAL SAFETY CAR DEPLOYED ». Le code prenait donc chaque VSC pour une safety car, qui restait ouverte jusqu'au message de rentrée suivant : 4 725 tours de 2026 passaient pour des tours sous safety car, contre 1 748 en réalité (plus 1 101 sous VSC). Rien ne plantait. Je l'ai vu en lançant l'undercut sur 2026, qui ne trouvait aucune VSC dans toute la saison. 2025 n'est pas touchée : ses données sont identiques ligne à ligne après le correctif.
 - **Le plus gros reste à faire, c'est l'hypothèse « une saison par analyse ».** La copie par analyse la contourne proprement, mais une étude qui compare Monza 2024 et Monza 2025 demandera de revoir les requêtes.
 
 ## Limites
 
 - **Une saison à la fois.** Chaque analyse travaille sur une seule saison, et identifie une course par son circuit.
-- **Les analyses écrivent dans `docs/<module>/`.** Relancer le moteur de stratégie sur d'autres courses remplace ses résultats publiés. Git garde l'ancienne version, mais il faut le savoir.
+- **Sans `--sortie`, les analyses écrivent dans `docs/<module>/`.** C'est ce qui régénère les pages publiées. Lancer une autre saison sans `--sortie` les remplace : git garde l'ancienne version, mais il faut le savoir.
+- **Les graphiques sont mis en page pour les courses publiées.** Sur d'autres courses, ils restent lisibles, mais une légende peut chevaucher une étiquette (dégradation 2026 avec Silverstone, par exemple).
 - **Deux nettoyages des tours coexistent.** Celui du socle (moteur de stratégie, undercut, tableau de bord) et celui de l'usure des pneus, plus fin sur le trafic et les tours aberrants. Les unifier changerait les résultats publiés de l'un des deux : c'est une décision à prendre plus tard, chiffres à l'appui.
 - **La carte et l'usure des pneus ne passent pas par la base.** Elles lisent OpenF1 directement, avec le même cache. La carte travaille sur une séance de qualification, que la base ne charge pas.
 - **Les données d'OpenF1 peuvent changer.** Comme on l'a vu avec les relais corrigés, un nouveau téléchargement peut déplacer légèrement des résultats. À l'inverse, le cache garde la version téléchargée : une course chargée le lendemain de sa date ne reçoit pas les corrections faites ensuite par OpenF1.
@@ -95,12 +97,25 @@ python -m paddock pneus       # usure des pneus (Hongrie, Norris contre Piastri)
 python -m paddock carte       # carte de vitesse (Monza, qualifications)
 python -m paddock tableau     # tableau de bord sur http://localhost:8501
 
-pytest                        # 115 tests ; 8 demandent la base locale et sont sautés sans elle
+pytest                        # 117 tests ; 8 demandent la base locale et sont sautés sans elle
 ```
 
 La première commande charge les 24 courses de 2025 sans la télémétrie. La seconde recharge les cinq courses dont les analyses ont besoin, avec la télémétrie de chaque pilote sur son tour le plus rapide. Le premier chargement télécharge environ 300 réponses d'OpenF1. À cause de la limite de débit de l'API (environ 2 s par requête), il faut compter une dizaine de minutes. Les lancements suivants lisent le cache dans `data/raw/` : recharger toute la saison prend alors une dizaine de secondes. Pendant une session de F1 en direct, OpenF1 refuse les requêtes anonymes, même sur les courses passées (erreur 401, « Live F1 session in progress ») : il faut relancer le chargement après la fin de la session.
 
 Chaque commande a son aide : `python -m paddock <commande> -h`. Les options propres à chaque analyse sont décrites sur sa page.
+
+### Lancer une analyse sur d'autres courses
+
+Sans option, chaque analyse refait sa page publiée dans `docs/<module>/`. Pour étudier d'autres courses sans y toucher, on donne un dossier de sortie, par exemple dans `data/`, qui n'est pas versionné :
+
+```bash
+python -m paddock strategie --saison 2026 --courses Catalunya Hungaroring Monza Silverstone --sortie data/sorties/strategie-2026
+python -m paddock undercut  --saison 2026 --courses Catalunya Hungaroring Silverstone --sortie data/sorties/undercut-2026
+python -m paddock carte     --annee 2026 --circuit Monza --sortie data/sorties/carte-2026
+python -m paddock pneus     --annee 2026 --circuit Hungaroring --pilotes NOR VER --sortie data/sorties/pneus-2026
+```
+
+Les graphiques vont dans le dossier, les CSV dans son sous-dossier `results/`. Le moteur de stratégie et l'undercut lisent la base (`--saison`, `--courses`) ; la carte et l'usure des pneus lisent OpenF1 avec le cache commun (`--annee`, `--circuit`). Les quatre commandes ci-dessus tournent sur les données de 2026.
 
 ### Ajouter une course ou une saison
 
@@ -155,4 +170,4 @@ projets/paddock/
 
 ## Statut
 
-En cours (v1 du hub). Pistes pour la suite : des analyses sur plusieurs saisons (en commençant par valider l'undercut sur 2026 avec des paramètres estimés sur 2025), un dossier de sortie au choix pour ne pas écraser les résultats publiés, et une décision sur le nettoyage des tours, chiffres à l'appui.
+En cours (v1 du hub). Pistes pour la suite : des analyses sur plusieurs saisons (en commençant par valider l'undercut sur 2026 avec des paramètres estimés sur 2025), et une décision sur le nettoyage des tours, chiffres à l'appui.

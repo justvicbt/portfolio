@@ -46,10 +46,11 @@ def test_safety_car_window_runs_until_track_clear_plus_buffer():
     assert row["start"] == at(1000) and row["end"] == at(1430)
 
 
-def test_virtual_safety_car_is_not_mistaken_for_safety_car():
+@pytest.mark.parametrize("prefix", ["VIRTUAL SAFETY CAR", "VSC"])   # libellé jusqu'en 2025, puis en 2026
+def test_virtual_safety_car_is_not_mistaken_for_safety_car(prefix):
     w = neutralisation_windows(rc([
-        (500, "SafetyCar", None, None, None, "VIRTUAL SAFETY CAR DEPLOYED"),
-        (600, "SafetyCar", None, None, None, "VIRTUAL SAFETY CAR ENDING"),
+        (500, "SafetyCar", None, None, None, f"{prefix} DEPLOYED"),
+        (600, "SafetyCar", None, None, None, f"{prefix} ENDING"),
     ]))
     assert w["status"].tolist() == ["VSC"]
 

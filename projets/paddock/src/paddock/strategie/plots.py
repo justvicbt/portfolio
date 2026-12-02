@@ -1,4 +1,4 @@
-"""Graphiques PNG dans docs/ ; palette testée pour les daltoniens, chaque point porte aussi une étiquette."""
+"""Graphiques PNG (docs/strategie/ par défaut) ; palette testée pour les daltoniens, chaque point porte aussi une étiquette."""
 from .config import DOCS_DIR
 
 # .config passe par le socle, qui place le cache de polices matplotlib dans data/ : à importer avant matplotlib.
@@ -30,17 +30,23 @@ def fr(x: float, nd: int) -> str:
     return f"{x:.{nd}f}".replace(".", ",")
 
 
-def _save(fig, name: str) -> str:
-    DOCS_DIR.mkdir(exist_ok=True)
-    path = DOCS_DIR / name
+def _save(fig, name: str, dossier=DOCS_DIR) -> str:
+    dossier.mkdir(parents=True, exist_ok=True)
+    path = dossier / name
     fig.savefig(path, dpi=160, bbox_inches="tight")
     plt.close(fig)
     return str(path)
 
 
-def degradation_chart(table: pd.DataFrame) -> str:
+def _ordre(circuits) -> list[str]:
+    """Les circuits publiés dans leur ordre habituel, puis les autres dans l'ordre reçu."""
+    vus = list(dict.fromkeys(circuits))
+    return [c for c in CIRCUIT_LABEL if c in vus] + [c for c in vus if c not in CIRCUIT_LABEL]
+
+
+def degradation_chart(table: pd.DataFrame, saison: int = 2025, dossier=DOCS_DIR) -> str:
     table = table[table["model"] == "A"]
-    circuits = list(CIRCUIT_LABEL)
+    circuits = _ordre(table["circuit"])
     fig, ax = plt.subplots(figsize=(8, 4.6))
     dodge = {"SOFT": -0.22, "MEDIUM": 0.0, "HARD": 0.22}
     for row in table.itertuples():
@@ -50,24 +56,24 @@ def degradation_chart(table: pd.DataFrame) -> str:
         ax.plot(row.slope_s_per_lap, y, "o", ms=8, color=color, mec=SURFACE, mew=2)
         ax.annotate(f"{COMPOUND_LABEL[row.compound]}  {fr(row.slope_s_per_lap, 3)}", (row.slope_ci_high, y),
                     xytext=(6, 0), textcoords="offset points", va="center", fontsize=8.5, color=INK_2)
-    ax.set_yticks(range(len(circuits)), [CIRCUIT_LABEL[c] for c in circuits])
+    ax.set_yticks(range(len(circuits)), [CIRCUIT_LABEL.get(c, c) for c in circuits])
     ax.invert_yaxis()
     ax.axvline(0, color=AXIS, lw=1)
-    ax.set_xlim(-0.01, 0.19)
+    ax.set_xlim(min(-0.01, table["slope_ci_low"].min() - 0.01), max(0.19, table["slope_ci_high"].max() + 0.05))
     ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}".replace(".", ",")))
     ax.grid(axis="y", visible=False)
     ax.set_xlabel("Secondes perdues par tour d'âge du pneu (corrigé du carburant)")
-    ax.set_title("Dégradation des pneus par course, Grands Prix 2025")
+    ax.set_title(f"Dégradation des pneus par course, Grands Prix {saison}")
     handles = [plt.Line2D([], [], marker="o", ls="", ms=8, color=COMPOUND_COLOR[c], label=COMPOUND_LABEL[c])
                for c in COMPOUND_COLOR]
     ax.legend(handles=handles, loc="lower right", frameon=False, ncol=3)
     fig.text(0.01, -0.07, "Point : estimation OLS (effet fixe pilote). Trait : intervalle de confiance à 95 %, "
              "erreurs clusterisées par relais.\nSource : OpenF1, tours propres uniquement.", fontsize=8, color=MUTED)
-    return _save(fig, "degradation.png")
+    return _save(fig, "degradation.png", dossier)
 
 
-def strategy_chart(comparisons: list, pit_loss: pd.DataFrame) -> str:
-    circuits = list(CIRCUIT_LABEL)
+def strategy_chart(comparisons: list, pit_loss: pd.DataFrame, dossier=DOCS_DIR) -> str:
+    circuits = _ordre(c.circuit for c in comparisons)
     fig, ax = plt.subplots(figsize=(8, 4.2))
     offsets = {"A": -0.13, "B": 0.13}
     colors = {"A": SERIES[0], "B": SERIES[1]}
@@ -83,10 +89,10 @@ def strategy_chart(comparisons: list, pit_loss: pd.DataFrame) -> str:
         ax.plot(loss[c], y, marker="D", ms=8, color=INK, mec=SURFACE, mew=1.5, ls="")
         ax.annotate(f"{fr(loss[c], 1)} s", (loss[c], y), xytext=(-9, 0), textcoords="offset points",
                     ha="right", va="center", fontsize=8.5, color=INK)
-    ax.set_yticks(range(len(circuits)), [CIRCUIT_LABEL[c] for c in circuits])
+    ax.set_yticks(range(len(circuits)), [CIRCUIT_LABEL.get(c, c) for c in circuits])
     ax.invert_yaxis()
     ax.grid(axis="y", visible=False)
-    ax.set_xlim(0, 45)
+    ax.set_xlim(0, max(45, max(np.percentile(c.breakeven_draws, 95) for c in comparisons) + 3, loss.max() + 3))
     ax.set_xlabel("Secondes")
     ax.set_title("Quand un 2e arrêt est-il rentable ?")
     handles = [plt.Line2D([], [], marker="o", ls="-", lw=2, ms=8, color=colors[m], label=labels[m]) for m in "AB"]
@@ -95,10 +101,11 @@ def strategy_chart(comparisons: list, pit_loss: pd.DataFrame) -> str:
     fig.text(0.01, -0.16, "Seuil = temps gagné par des pneus plus frais avec 2 arrêts. Si le seuil dépasse la perte "
              "aux stands, 2 arrêts sont plus rapides.\nTrait : intervalle à 90 % (2 000 tirages Monte Carlo).",
              fontsize=8, color=MUTED)
-    return _save(fig, "strategy.png")
+    return _save(fig, "strategy.png", dossier)
 
 
-def telemetry_chart(tel: pd.DataFrame, circuit: str, drivers: tuple[str, str], lap_info: dict) -> str:
+def telemetry_chart(tel: pd.DataFrame, circuit: str, drivers: tuple[str, str], lap_info: dict, saison: int = 2025,
+                    dossier=DOCS_DIR) -> str:
     fig, axes = plt.subplots(3, 1, figsize=(9, 6.2), sharex=True, gridspec_kw={"height_ratios": [3, 1.6, 0.8]})
     for i, drv in enumerate(drivers):
         d = tel[tel["acronym"] == drv]
@@ -120,9 +127,9 @@ def telemetry_chart(tel: pd.DataFrame, circuit: str, drivers: tuple[str, str], l
     axes[2].grid(False)
     axes[2].set_xlabel("Distance depuis la ligne (m, intégrée depuis la vitesse)")
     axes[0].legend(loc="lower left", bbox_to_anchor=(0, 1.0), frameon=False, fontsize=9, ncol=2)
-    axes[0].set_title(f"Tour le plus rapide, {CIRCUIT_LABEL.get(circuit, circuit)} 2025 : {drivers[0]} contre {drivers[1]}",
+    axes[0].set_title(f"Tour le plus rapide, {CIRCUIT_LABEL.get(circuit, circuit)} {saison} : {drivers[0]} contre {drivers[1]}",
                       pad=26)
     fig.text(0.01, -0.01, "Source : OpenF1, ~3,7 mesures par seconde. Les pics très courts (freinages) peuvent "
              "être lissés ou manqués.", fontsize=8, color=MUTED)
     fig.tight_layout()
-    return _save(fig, "telemetry.png")
+    return _save(fig, "telemetry.png", dossier)
