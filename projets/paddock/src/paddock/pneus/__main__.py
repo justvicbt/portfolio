@@ -9,6 +9,7 @@ import sys
 from pathlib import Path
 
 from paddock.socle import openf1
+from paddock.socle.config import fuel_model
 from .analyse import decompositions, fr, scenarios
 from .config import DOCS_DIR, Carburant, Seuils
 from .decomposition import ecart_final
@@ -26,7 +27,8 @@ def main() -> None:
     p.add_argument("--pilotes", nargs=2, default=["NOR", "PIA"], metavar=("A", "B"),
                    help="les deux pilotes comparés ; l'écart est celui de B sur A")
     p.add_argument("--carburant-s-kg", type=float, default=c.s_par_kg, help="temps perdu par kg de carburant (s)")
-    p.add_argument("--carburant-depart", type=float, default=c.depart_kg, help="carburant au départ (kg)")
+    p.add_argument("--carburant-depart", type=float,
+                   help="carburant au départ (kg) ; défaut : l'hypothèse de la saison (100 kg en 2025, 70 en 2026)")
     p.add_argument("--air-libre", type=float, default=s.air_libre_s, help="écart sur la ligne sous lequel un tour "
                    "compte comme dans le trafic (s)")
     p.add_argument("--ecart", choices=["physique", "openf1"], default=s.source_ecart,
@@ -43,7 +45,8 @@ def main() -> None:
                     aberrant_s=args.aberrant if args.aberrant > 0 else None,
                     retirer_jaunes=not args.garder_jaunes, retirer_annules=not args.garder_annules,
                     min_tours_relais=args.min_tours_relais)
-    carb = Carburant(depart_kg=args.carburant_depart, s_par_kg=args.carburant_s_kg)
+    depart = args.carburant_depart if args.carburant_depart is not None else fuel_model(args.annee).start_kg
+    carb = Carburant(depart_kg=depart, s_par_kg=args.carburant_s_kg)
     try:
         run(args, seuils, carb)
     except openf1.AccesRefuse as e:

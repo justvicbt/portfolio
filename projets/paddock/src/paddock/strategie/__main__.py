@@ -26,7 +26,7 @@ from .strategy import compare
 
 def analyze(engine, sortie: Path = DOCS_DIR, saison: int = 2025, duel_circuit: str = "Monza",
             duel_drivers: tuple[str, str] = ("VER", "NOR")) -> None:
-    fuel = fuel_model()
+    fuel = fuel_model(saison)
     results = sortie / "results"
     results.mkdir(parents=True, exist_ok=True)
     pd.set_option("display.width", 200)

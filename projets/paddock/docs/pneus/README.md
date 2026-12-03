@@ -159,7 +159,7 @@ Trois points rendent la décomposition encore plus fragile que ces chiffres :
 
 | Facteur | Ce que j'ai fait | Ce qui reste non contrôlé |
 |---|---|---|
-| Carburant | correction explicite (100 kg, 0,03 s/kg, débit constant), sensibilité de 0,02 à 0,04 s/kg et de 95 à 110 kg, variante sans hypothèse avec une tendance estimée | la vraie masse et la vraie consommation de chaque voiture ; dans un relais, l'usure et l'allègement restent indiscernables |
+| Carburant | correction explicite (100 kg en 2025, 0,03 s/kg, débit constant ; 70 kg par défaut pour une course de 2026), sensibilité de 0,02 à 0,04 s/kg et de 95 à 110 kg (−5 et +10 %), variante sans hypothèse avec une tendance estimée | la vraie masse et la vraie consommation de chaque voiture ; dans un relais, l'usure et l'allègement restent indiscernables |
 | Trafic | écart avec la voiture devant sur la piste, au début et à la fin du tour, retardataires séparés ; seuils de 1,0 à 3,0 s ; tours retirés, gardés, ou gardés avec une variable de coût | ce qui se passe entre deux passages sur la ligne ; le coût réel du trafic pour chaque pilote ; l'aspiration en ligne droite, qui peut rendre un tour plus rapide |
 | Météo | température de piste et pluie rattachées à chaque tour ; tour retiré s'il pleut | pas de pluie ici, et une piste qui ne varie que de 30,6 à 32,3 °C pendant les tours de course : son effet ne peut pas être estimé |
 | Neutralisations | safety car, VSC, drapeaux rouges et jaunes reconstruits depuis les messages de la direction de course | un incident sans message, un jaune local mal refermé ; il n'y en a aucun pendant cette course |

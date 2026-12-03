@@ -50,8 +50,15 @@ def circuits() -> list[str]:
     return [c.strip() for c in raw.split(",") if c.strip()]
 
 
-def fuel_model() -> FuelModel:
+# Carburant au départ par saison (kg). 2025 : hypothèse des projets d'origine. 2026 : estimation, car le
+# règlement ne fixe plus qu'un débit d'énergie (article C5.2.3 : 3000 MJ/h, environ 70 % de la limite de 2025).
+DEPART_KG = {2025: 100.0, 2026: 70.0}
+
+
+def fuel_model(saison: int | None = None) -> FuelModel:
+    """FUEL_START_KG, s'il est réglé, vaut pour toutes les saisons ; sinon la valeur de la saison (100 kg par défaut)."""
+    start = os.getenv("FUEL_START_KG")
     return FuelModel(
-        start_kg=float(os.getenv("FUEL_START_KG", "100")),
+        start_kg=float(start) if start else DEPART_KG.get(saison, FuelModel.start_kg),
         sec_per_kg=float(os.getenv("FUEL_SEC_PER_KG", "0.03")),
     )

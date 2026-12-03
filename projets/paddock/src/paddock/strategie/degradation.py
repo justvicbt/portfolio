@@ -7,7 +7,7 @@ import statsmodels.formula.api as smf
 from sqlalchemy.engine import Engine
 
 from paddock.socle.cleaning import fuel_corrected
-from paddock.socle.config import DRY_COMPOUNDS, FuelModel
+from paddock.socle.config import DRY_COMPOUNDS, FuelModel, fuel_model
 from paddock.socle.db import read_sql
 
 
@@ -15,7 +15,7 @@ MIN_LAPS = 30
 MIN_STINTS = 3
 
 CLEAN_LAPS_SQL = """
-SELECT s.circuit, s.session_key, s.total_laps, d.acronym AS driver, l.lap_number, l.stint_number,
+SELECT s.circuit, s.session_key, s.year, s.total_laps, d.acronym AS driver, l.lap_number, l.stint_number,
        l.compound, l.tyre_age, l.lap_time_s
 FROM laps l
 JOIN sessions s USING (session_key)
@@ -53,10 +53,14 @@ class RaceFit:
         return mean, full, self.compounds
 
 
-def load_clean_laps(engine: Engine, fuel: FuelModel = FuelModel()) -> pd.DataFrame:
+def load_clean_laps(engine: Engine, fuel: FuelModel | None = None) -> pd.DataFrame:
+    """Tours propres corrigés du carburant : fuel pour toutes les courses, sinon l'hypothèse de leur saison."""
     df = read_sql(engine, CLEAN_LAPS_SQL)
     df = df[df["compound"].isin(DRY_COMPOUNDS)].copy()
-    df["fuel_corr_s"] = fuel_corrected(df["lap_time_s"], df["lap_number"], df["total_laps"], fuel)
+    df["fuel_corr_s"] = np.nan
+    for year, g in df.groupby("year"):
+        df.loc[g.index, "fuel_corr_s"] = fuel_corrected(g["lap_time_s"], g["lap_number"], g["total_laps"],
+                                                        fuel or fuel_model(year))
     df["stint_id"] = df["driver"] + "-" + df["stint_number"].astype(str)
     return df
 
@@ -110,7 +114,7 @@ def stint_fe_slopes(race: pd.DataFrame, compounds: list[str]) -> pd.Series:
     return pd.Series({c: res.params[f"C(compound)[{c}]:tyre_age"] for c in compounds})
 
 
-def fit_all(engine: Engine, fuel: FuelModel = FuelModel(),
+def fit_all(engine: Engine, fuel: FuelModel | None = None,
             estimate_trend: bool = False) -> tuple[dict[str, RaceFit], pd.DataFrame]:
     laps = load_clean_laps(engine, fuel)
     fits, tables = {}, []

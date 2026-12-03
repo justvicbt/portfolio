@@ -33,7 +33,7 @@ def scenarios(brut: dict, base: pd.DataFrame, total: int, seuils: Seuils, carb: 
     for k in SCENARIOS_CARBURANT:
         if k != carb.s_par_kg:
             ajouter("carburant", f"{fr(k)} s/kg", c=replace(carb, s_par_kg=k))
-    for kg in (95.0, 110.0):
+    for kg in (round(carb.depart_kg * 0.95, 1), round(carb.depart_kg * 1.10, 1)):   # 95 et 110 kg pour 100
         ajouter("carburant", f"{fr(kg, 0)} kg au départ", c=replace(carb, depart_kg=kg))
     ajouter("carburant", "Tendance estimée sur les données (sans hypothèse)", c=replace(carb, s_par_kg=0.0),
             tendance=True)

@@ -5,7 +5,7 @@ import numpy as np
 import pandas as pd
 import statsmodels.api as sm
 from paddock.socle.cleaning import neutralisation_windows
-from paddock.socle.config import DRY_COMPOUNDS, FuelModel
+from paddock.socle.config import DRY_COMPOUNDS
 from paddock.socle.db import read_sql
 from paddock.strategie.degradation import RaceFit, fit_race, load_clean_laps
 
@@ -56,7 +56,7 @@ def load_season(engine) -> SeasonData:
     return SeasonData(
         sessions=read_sql(engine, "SELECT circuit, session_key, total_laps FROM sessions"),
         laps=laps,
-        clean=load_clean_laps(engine, FuelModel()),
+        clean=load_clean_laps(engine),   # hypothèse carburant de la saison
         pits=read_sql(engine, PITS_SQL),
         pit_losses=read_sql(engine, (SQL_DIR / "queries" / "pit_losses.sql").read_text()),
         rc=rc,

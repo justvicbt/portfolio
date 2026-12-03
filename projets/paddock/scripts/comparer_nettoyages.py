@@ -21,7 +21,7 @@ from paddock.pneus.config import Seuils
 from paddock.pneus.donnees import ENDPOINTS, preparer, tours_de_base
 from paddock.socle import openf1
 from paddock.socle.cleaning import fuel_corrected
-from paddock.socle.config import DRY_COMPOUNDS, ROOT, FuelModel
+from paddock.socle.config import DRY_COMPOUNDS, ROOT, fuel_model
 from paddock.socle.db import get_engine, read_sql
 from paddock.strategie.degradation import fit_race, summarize
 
@@ -43,7 +43,8 @@ def motifs_pneus(sk: int) -> pd.DataFrame:
 
 def pentes(laps: pd.DataFrame, garde: pd.Series, selection: str) -> pd.DataFrame:
     race = laps[garde & laps["compound"].isin(DRY_COMPOUNDS)].copy()
-    race["fuel_corr_s"] = fuel_corrected(race["lap_time_s"], race["lap_number"], race["total_laps"], FuelModel())
+    race["fuel_corr_s"] = fuel_corrected(race["lap_time_s"], race["lap_number"], race["total_laps"],
+                                         fuel_model(int(race["year"].iloc[0])))
     race["stint_id"] = race["driver"] + "-" + race["stint_number"].astype(str)
     try:
         with warnings.catch_warnings():
