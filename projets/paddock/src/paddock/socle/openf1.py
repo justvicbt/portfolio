@@ -2,6 +2,7 @@
 import hashlib
 import json
 import time
+from contextlib import contextmanager
 from urllib.parse import quote
 
 import requests
@@ -11,6 +12,8 @@ from .config import RAW_DIR
 BASE_URL = "https://api.openf1.org/v1"
 MIN_INTERVAL_S = 2.1  # ~28 requêtes/min, sous la limite d'OpenF1
 _last_call = 0.0
+_rafraichir = False
+modifiees: list[str] = []   # réponses du cache dont le contenu a changé pendant un rafraîchissement
 
 
 class AccesRefuse(RuntimeError):
@@ -23,11 +26,22 @@ def _build_url(endpoint: str, params: dict) -> str:
     return f"{BASE_URL}/{endpoint}?{query}" if query else f"{BASE_URL}/{endpoint}"
 
 
+@contextmanager
+def sans_cache():
+    """Retélécharge chaque réponse au lieu de lire le cache, puis met le cache à jour."""
+    global _rafraichir
+    _rafraichir = True
+    try:
+        yield
+    finally:
+        _rafraichir = False
+
+
 def get(endpoint: str, retries: int = 6, **params) -> list[dict]:
     global _last_call
     url = _build_url(endpoint, params)
     path = RAW_DIR / f"{endpoint}_{hashlib.sha1(url.encode()).hexdigest()[:16]}.json"
-    if path.exists():
+    if path.exists() and not _rafraichir:
         return json.loads(path.read_text())
 
     for attempt in range(retries):
@@ -51,6 +65,12 @@ def get(endpoint: str, retries: int = 6, **params) -> list[dict]:
         # OpenF1 renvoie un objet {"detail": ...} quand aucune donnée ne correspond.
         if isinstance(data, dict):
             data = []
+        if path.exists():
+            ancien = json.loads(path.read_text())
+            if ancien and not data:
+                return ancien   # réponse vide passagère : la version en cache reste la bonne
+            if ancien != data:
+                modifiees.append(path.name)
         RAW_DIR.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(data))
         return data

@@ -80,7 +80,7 @@ Avant : 3 bases, 5 caches (157 Mo au total, avec des doublons), 5 environnements
 - **Les graphiques sont mis en page pour les courses publiées.** Sur d'autres courses, ils restent lisibles, mais une légende peut chevaucher une étiquette (dégradation 2026 avec Silverstone, par exemple).
 - **Deux nettoyages des tours coexistent, par choix.** Celui du socle (moteur de stratégie, undercut, tableau de bord) et celui de l'usure des pneus. L'écart mesuré est plus petit que l'incertitude des pentes, sauf sur les courses mouillées (voir plus haut). Le socle garde donc les tours annulés pour limites de piste et ne lit pas la pluie dans la météo.
 - **La carte et l'usure des pneus ne passent pas par la base.** Elles lisent OpenF1 directement, avec le même cache. La carte travaille sur une séance de qualification, que la base ne charge pas.
-- **Les données d'OpenF1 peuvent changer.** Comme on l'a vu avec les relais corrigés, un nouveau téléchargement peut déplacer légèrement des résultats. À l'inverse, le cache garde la version téléchargée : une course chargée le lendemain de sa date ne reçoit pas les corrections faites ensuite par OpenF1.
+- **Les données d'OpenF1 peuvent changer.** Comme on l'a vu avec les relais corrigés, un nouveau téléchargement peut déplacer légèrement des résultats. À l'inverse, le cache garde la version téléchargée : une course chargée le lendemain de sa date ne reçoit pas les corrections faites ensuite par OpenF1. `charger --rafraichir` retélécharge les courses choisies, met le cache à jour et dit combien de réponses ont changé. Une réponse vide ne remplace jamais une réponse pleine, et une erreur laisse le cache et la base comme avant. Sur Lusail 2026, rafraîchi le 3 décembre, OpenF1 n'avait rien corrigé.
 - **Le carburant au départ est une hypothèse, différente selon la saison.** 100 kg en 2025, comme dans les projets d'origine, et 70 kg en 2026, brûlés à débit constant à 0,03 s par kg. Pour 2026, le règlement technique (Issue 17, article C5.2.3) ne fixe plus de quantité, seulement un débit d'énergie de 3000 MJ/h, environ 70 % de la limite de 2025 (100 kg/h, soit environ 4300 MJ/h). Les 70 kg sont donc une estimation, pas une valeur réglementaire. Nos données vont dans ce sens sans trancher : sur les 17 circuits estimés les deux années, les temps baissent en moyenne de 0,45 s de moins au fil de la course en 2026 (intervalle à 90 % de −0,03 à +0,91 s), là où 30 kg de moins donneraient environ 0,9 s. Cette hypothèse pèse sur les pentes à carburant fixé (moteur de stratégie, tableau de bord), pas sur l'undercut, dont la tendance estimée absorbe la correction. `FUEL_START_KG` dans `.env` impose une même valeur à toutes les saisons.
 
 ## Lancer le projet
@@ -105,7 +105,7 @@ python -m paddock pneus       # usure des pneus (Hongrie, Norris contre Piastri)
 python -m paddock carte       # carte de vitesse (Monza, qualifications)
 python -m paddock tableau     # tableau de bord sur http://localhost:8501
 
-pytest                        # 117 tests ; 8 demandent la base locale et sont sautés sans elle
+pytest                        # 121 tests ; 8 demandent la base locale et sont sautés sans elle
 ```
 
 La première commande charge les 24 courses de 2025 sans la télémétrie. La seconde recharge les cinq courses dont les analyses ont besoin, avec la télémétrie de chaque pilote sur son tour le plus rapide. Le premier chargement télécharge environ 300 réponses d'OpenF1. À cause de la limite de débit de l'API (environ 2 s par requête), il faut compter une dizaine de minutes. Les lancements suivants lisent le cache dans `data/raw/` : recharger toute la saison prend alors une dizaine de secondes. Pendant une session de F1 en direct, OpenF1 refuse les requêtes anonymes, même sur les courses passées (erreur 401, « Live F1 session in progress ») : il faut relancer le chargement après la fin de la session.
@@ -131,6 +131,7 @@ Les graphiques vont dans le dossier, les CSV dans son sous-dossier `results/`. L
 python -m paddock charger --saison 2025 --courses Spa-Francorchamps   # une course de plus
 python -m paddock charger --saison 2024                               # toute une saison
 python -m paddock charger --saison 2024 --sans-telemetrie             # pareil, en beaucoup plus rapide
+python -m paddock charger --saison 2026 --courses Lusail --rafraichir  # retélécharge, pour les corrections d'OpenF1
 ```
 
 Les noms de courses sont les noms courts d'OpenF1 (`circuit_short_name`). Le chargement affiche sa progression course par course, avec une estimation du temps restant. Une course dont les données sont incomplètes est signalée et passée, sans arrêter les autres. Une course pas encore terminée est passée avant tout téléchargement : le cache garderait sinon ses réponses vides pour toujours.
