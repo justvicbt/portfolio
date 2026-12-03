@@ -4,14 +4,14 @@ from pathlib import Path
 import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
+from paddock.socle.couleurs import COULEUR_GOMME
 from paddock.socle.db import copie
 
 from . import data, text
 from .config import CIRCUIT_LABEL, db_path, get_engine
 
-# Palette du moteur de stratégie (testée pour les daltoniens), mêmes couleurs pour les mêmes composés.
-COMPOUND_COLOR = {"SOFT": "#2a78d6", "MEDIUM": "#eb6834", "HARD": "#1baf7a",
-                  "INTERMEDIATE": "#008300", "WET": "#6250d6", "UNKNOWN": "#898781"}
+# Mêmes couleurs de gommes que les figures (socle.couleurs).
+COMPOUND_COLOR = COULEUR_GOMME
 COMPOUND_LABEL = {"SOFT": "Tendre", "MEDIUM": "Medium", "HARD": "Dur", "INTERMEDIATE": "Intermédiaire",
                   "WET": "Pluie", "UNKNOWN": "Inconnu"}
 DUEL_COLOR = ("#2a78d6", "#eb6834")

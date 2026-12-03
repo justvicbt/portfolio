@@ -1,28 +1,14 @@
 from .config import NOMS_GOMMES
 
-# .config passe par le socle, qui place le cache de polices matplotlib dans data/ : à importer avant matplotlib.
-import matplotlib  # noqa: E402
+from paddock.socle.couleurs import AXIS, COULEUR_GOMME, GRID, INK, INK_2, MARQUEUR_GOMME, MUTED, SURFACE  # noqa: F401
+from paddock.socle.style import noter as _note, titrer as _titre, virgules  # noqa: E402  (fixe aussi le style matplotlib)
 
-matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 from matplotlib.ticker import FuncFormatter, MaxNLocator  # noqa: E402
 
-SURFACE, INK, INK_2, MUTED, GRID, AXIS = "#fcfcfb", "#0b0b0b", "#52514e", "#898781", "#e1e0d9", "#c3c2b7"
-# Pirelli : rouge, jaune, blanc. Le jaune et le blanc disparaissent sur fond clair : rouge framboise, ocre et bleu,
-# vérifiés pour les daltoniens, avec en plus une forme de marqueur par gomme.
-COULEUR_GOMME = {"SOFT": "#C0445A", "MEDIUM": "#B98510", "HARD": "#2A64B0"}
-MARQUEUR_GOMME = {"SOFT": "^", "MEDIUM": "o", "HARD": "s"}
 COULEURS_PILOTES = ("#00897B", "#D9661F")
-
-plt.rcParams.update({
-    "figure.facecolor": SURFACE, "axes.facecolor": SURFACE, "savefig.facecolor": SURFACE,
-    "axes.edgecolor": AXIS, "axes.labelcolor": INK_2, "xtick.color": MUTED, "ytick.color": MUTED,
-    "text.color": INK, "axes.grid": True, "grid.color": GRID, "grid.linewidth": 0.6,
-    "axes.spines.top": False, "axes.spines.right": False, "font.size": 10,
-    "axes.titlesize": 11, "axes.titleweight": "bold", "axes.titlelocation": "left",
-})
 
 
 def fr(x: float, nd: int = 2) -> str:
@@ -39,18 +25,10 @@ def _axe_fr(axis, nd: int):
     axis.set_major_formatter(_format_fr(nd))
 
 
-def _titre(fig, titre: str, sous_titre: str, y: float = 1.0):
-    fig.text(0.01, y, titre, ha="left", va="bottom", fontsize=12.5, fontweight="bold")
-    fig.text(0.01, y - 0.005, sous_titre, ha="left", va="top", fontsize=9.5, color=INK_2)
-
-
-def _note(fig, texte: str, y: float = -0.01):
-    fig.text(0.01, y, texte, ha="left", va="top", fontsize=8, color=MUTED)
-
-
 def _save(fig, dossier, nom: str) -> str:
     dossier.mkdir(parents=True, exist_ok=True)
     path = dossier / nom
+    virgules(fig)
     fig.savefig(path, dpi=160, bbox_inches="tight")
     plt.close(fig)
     return str(path)

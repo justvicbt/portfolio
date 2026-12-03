@@ -1,10 +1,9 @@
 """Graphiques PNG (docs/undercut/ par défaut), style du moteur de stratégie ; une colonne par circuit étudié."""
-from . import config  # noqa: F401  (passe par le socle, qui fixe MPLCONFIGDIR avant matplotlib)
-
-import matplotlib.pyplot as plt  # noqa: E402
+from paddock.socle.couleurs import AXIS, INK, INK_2, MUTED, SERIES, SURFACE
+from paddock.socle.style import noter, plt, titrer, virgules  # noqa: E402  (style commun des figures)
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
-from paddock.strategie.plots import AXIS, CIRCUIT_LABEL, INK, INK_2, MUTED, SERIES, SURFACE  # noqa: E402
+from paddock.strategie.plots import CIRCUIT_LABEL  # noqa: E402
 from matplotlib.colors import LinearSegmentedColormap  # noqa: E402
 
 from .config import DOCS_DIR, SEASON  # noqa: E402
@@ -22,6 +21,7 @@ SCENARIO_COLOR = {"undercut_rival_responds": SERIES[0], "undercut_rival_extends"
 def _save(fig, name: str, dossier=DOCS_DIR) -> str:
     dossier.mkdir(parents=True, exist_ok=True)
     path = dossier / name
+    virgules(fig)
     fig.savefig(path, dpi=160, bbox_inches="tight")
     plt.close(fig)
     return str(path)
@@ -58,10 +58,9 @@ def risk_reward_chart(by_lap: pd.DataFrame, circuits: dict, gap: float, saison: 
     handles += [plt.Line2D([], [], color=INK_2, lw=2, label="En bas, trait plein : gain moyen"),
                 plt.Line2D([], [], color=INK_2, lw=2, ls=":", label="En bas, pointillé : moyenne des 5 % pires scénarios")]
     fig.legend(handles=handles, loc="lower center", bbox_to_anchor=(0.5, -0.1), ncol=2, frameon=False, fontsize=8.5)
-    fig.suptitle(f"Risque et gain d'un undercut selon le tour d'arrêt (écart initial {gap:.1f} s, pneus du même âge)".replace(".", ","),
-                 x=0.07, ha="left", fontweight="bold", fontsize=12)
-    fig.text(0.07, -0.14, f"20 000 scénarios par point. Fenêtre = 10e à 90e centile des 1ers arrêts observés en {saison}.",
-             fontsize=8, color=MUTED)
+    titrer(fig, "Risque et gain d'un undercut selon le tour d'arrêt",
+           f"Écart initial {gap:.1f} s, pneus du même âge, saison {saison}".replace(".", ","), y=1.0)
+    noter(fig, f"20 000 scénarios par point. Fenêtre = 10e à 90e centile des 1ers arrêts observés en {saison}.", -0.14)
     return _save(fig, "risk_reward.png", dossier)
 
 
@@ -84,10 +83,10 @@ def decision_map_chart(grid: pd.DataFrame, dossier=DOCS_DIR) -> str:
     cbar = fig.colorbar(im, ax=axes, fraction=0.02, pad=0.02)
     cbar.set_label("Probabilité de passer devant", color=INK_2)
     cbar.outline.set_visible(False)
-    fig.suptitle("Carte de décision : undercut, le rival répond au tour suivant", x=0.07, ha="left",
-                 fontweight="bold", fontsize=12, y=1.02)
-    fig.text(0.07, -0.08, "À gauche, l'attaquant a des pneus plus frais que le rival. Trait noir : 50 % de réussite. "
-             "5 000 scénarios par case.", fontsize=8, color=MUTED)
+    titrer(fig, "Carte de décision de l'undercut", "Probabilité de passer devant, le rival répond au tour suivant",
+           y=1.03)
+    noter(fig, "À gauche, l'attaquant a des pneus plus frais que le rival. Trait noir : 50 % de réussite. "
+          "5 000 scénarios par case.", -0.08)
     return _save(fig, "decision_map.png", dossier)
 
 
@@ -113,7 +112,9 @@ def sensitivity_chart(sens: pd.DataFrame, dossier=DOCS_DIR) -> str:
     handles = [plt.Rectangle((0, 0), 1, 1, color=SERIES[1], label="1re valeur entre parenthèses"),
                plt.Rectangle((0, 0), 1, 1, color=SERIES[0], label="2e valeur entre parenthèses")]
     fig.legend(handles=handles, loc="lower center", bbox_to_anchor=(0.55, -0.08), ncol=2, frameon=False, fontsize=8.5)
-    fig.suptitle("Ce qui fait bouger la probabilité de réussite", x=0.07, ha="left", fontweight="bold", fontsize=12)
+    fig.tight_layout()   # les longs libellés de gauche entrent dans la figure : le titre s'aligne sur eux
+    titrer(fig, "Ce qui fait bouger la probabilité de réussite",
+           "Écart de probabilité quand chaque hypothèse passe à l'une de ses deux valeurs extrêmes")
     return _save(fig, "sensitivity.png", dossier)
 
 
@@ -135,11 +136,12 @@ def validation_chart(pred: pd.DataFrame, calib: pd.DataFrame, saison: int = SEAS
     ax.set_ylim(-0.12, 1.12)
     ax.set_yticks([0, 0.25, 0.5, 0.75, 1], ["Échec", "25 %", "50 %", "75 %", "Réussite"])
     ax.set_xlabel("Probabilité de réussite donnée par le simulateur")
-    ax.set_title(f"Validation sur {len(p)} vraies tentatives d'undercut (saison {saison})")
+
     handles = [plt.Line2D([], [], marker="o", ls="", color=SERIES[0], label="Une tentative (résultat réel)"),
                plt.Line2D([], [], marker="D", color=SERIES[1], lw=2, label="Taux de réussite observé par tranche"),
                plt.Line2D([], [], color=AXIS, ls=":", label="Calibration parfaite")]
-    ax.legend(handles=handles, loc="upper left", frameon=False, fontsize=8.5)
-    fig.text(0.01, -0.06, "Paramètres estimés sans les deux pilotes concernés (circuit) et sans la course (saison).",
-             fontsize=8, color=MUTED)
+    ax.legend(handles=handles, loc="upper left", bbox_to_anchor=(0, 0.8), frameon=False, fontsize=8.5)   # sous les réussites
+    fig.tight_layout()
+    titrer(fig, "Le simulateur face aux vraies tentatives", f"{len(p)} tentatives d'undercut, saison {saison}")
+    noter(fig, "Paramètres estimés sans les deux pilotes concernés (circuit) et sans la course (saison).", -0.03)
     return _save(fig, "validation.png", dossier)

@@ -105,6 +105,8 @@ Le tableau de bord a six pages. La course et le tour courant se choisissent dans
 | Stratégie | 1 ou 2 arrêts et fenêtre du premier arrêt (moteur de stratégie), probabilité de réussite d'un undercut par tour (simulateur d'undercut) |
 | Qualité des données | contrôles de l'ETL, motifs d'exclusion des tours, source de la météo |
 
+Ces captures datent d'avant le style commun de Paddock (3 décembre 2026) : les gommes y ont encore les anciennes couleurs (tendre en bleu, medium en orange, dur en vert). Le tableau de bord utilise maintenant celles des figures : tendre rouge, medium ocre, dur bleu.
+
 ![Vue d'ensemble, Hongrie](vue_ensemble.png)
 
 ![Rythme et pneus, Bahreïn](rythme_pneus.png)

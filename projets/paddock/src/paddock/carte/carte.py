@@ -1,32 +1,21 @@
 """Figures PNG (docs/carte/ par défaut) : carte colorée selon la vitesse, carte des zones, profil de vitesse."""
 from .config import DOCS_DIR, Seuils
 
-# .config passe par le socle, qui place le cache de polices matplotlib dans data/ : à importer avant matplotlib.
-import matplotlib  # noqa: E402
-
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt  # noqa: E402
+from paddock.socle.couleurs import AXIS, GRID, INK, INK_2, MUTED, SERIES, SURFACE  # noqa: F401
+from paddock.socle.style import plt, virgules  # noqa: E402  (style commun des figures)
 import numpy as np  # noqa: E402
 from matplotlib.collections import LineCollection  # noqa: E402
 
 from .tour import Tour  # noqa: E402
 
-RAPIDE, FREIN = "#2a78d6", "#eb6834"
-SURFACE, INK, INK_2, MUTED, GRID, AXIS = "#fcfcfb", "#0b0b0b", "#52514e", "#898781", "#e1e0d9", "#c3c2b7"
+RAPIDE, FREIN = SERIES[0], SERIES[1]
 CMAP = "viridis"
-
-plt.rcParams.update({
-    "figure.facecolor": SURFACE, "axes.facecolor": SURFACE, "savefig.facecolor": SURFACE,
-    "axes.edgecolor": AXIS, "axes.labelcolor": INK_2, "xtick.color": MUTED, "ytick.color": MUTED,
-    "text.color": INK, "axes.grid": True, "grid.color": GRID, "grid.linewidth": 0.6,
-    "axes.spines.top": False, "axes.spines.right": False, "font.size": 10,
-    "axes.titlesize": 12, "axes.titleweight": "bold", "axes.titlelocation": "left",
-})
 
 
 def _save(fig, name: str, dossier=DOCS_DIR) -> str:
     dossier.mkdir(parents=True, exist_ok=True)
     path = dossier / name
+    virgules(fig)
     fig.savefig(path, dpi=160, bbox_inches="tight")
     plt.close(fig)
     return str(path)
@@ -41,8 +30,8 @@ def _carte_vide(tour: Tour, titre: str, extra_largeur: float = 0.0, bas: float =
     ax.set_aspect("equal")
     ax.axis("off")
     titre, _, sous_titre = titre.partition("\n")
-    fig.text(0.02, 0.995, titre, ha="left", va="top", fontsize=12, fontweight="bold")
-    fig.text(0.02, 0.965, sous_titre, ha="left", va="top", fontsize=10, color=INK_2)
+    fig.text(0.02, 0.995, titre, ha="left", va="top", fontsize=12.5, fontweight="bold")   # tailles du style commun
+    fig.text(0.02, 0.965, sous_titre, ha="left", va="top", fontsize=9.5, color=INK_2)
     span = max(np.ptp(tour.x), np.ptp(tour.y))
     pad = 0.08 * span
     ax.set_xlim(tour.x.min() - pad, tour.x.max() + pad)
@@ -173,8 +162,8 @@ def profil_vitesse(tour: Tour, rapides: list, freinages: list[dict], titre: str,
     ax.set_xlabel("Distance depuis la ligne (m, intégrée depuis la vitesse)")
     ax.set_ylabel("Vitesse (km/h)")
     titre, _, sous_titre = titre.partition("\n")
-    ax.set_title(f"{titre}\n", pad=10)
-    ax.text(0, 1.035, sous_titre, transform=ax.transAxes, fontsize=10, color=INK_2)
+    ax.set_title(f"{titre}\n", pad=10, fontsize=12.5)
+    ax.text(0, 1.035, sous_titre, transform=ax.transAxes, fontsize=9.5, color=INK_2)
     handles = [plt.Rectangle((0, 0), 1, 1, color=RAPIDE, alpha=0.16, label="Section rapide"),
                plt.Rectangle((0, 0), 1, 1, fc="none", ec=FREIN, hatch="////", lw=0, label="Zone de freinage"),
                plt.Line2D([], [], color=INK, lw=1.5, label="Vitesse")]

@@ -58,7 +58,8 @@ Chaque module garde sa page, avec sa démarche, ses résultats et ses limites.
 **Le socle commun** (`src/paddock/socle/`). C'est le code que le moteur de stratégie avait écrit pour lui seul, et que les autres modules réutilisaient en le détournant. Il est maintenant partagé :
 - un seul client OpenF1, avec un seul cache disque (`data/raw/`) et la limite de débit de l'API ;
 - l'ingestion d'une course et le nettoyage des tours (safety cars, trafic, tours aberrants, carburant) ;
-- le schéma SQL et l'accès à la base.
+- le schéma SQL et l'accès à la base ;
+- le style commun des figures (`socle/couleurs.py`, `socle/style.py`) : les mêmes couleurs de gommes partout, inspirées de Pirelli et lisibles par les daltoniens, avec une forme par gomme, le même format de titre et la virgule décimale.
 
 **Une base unique, qui grandit course par course** (`data/paddock.db`). `python -m paddock charger` ajoute une course, ou la remplace si elle y est déjà, sans toucher aux autres. Le schéma ne contient plus aucun `DROP TABLE`. Recharger une course supprime ses lignes et insère les nouvelles dans la même transaction : si quelque chose échoue, l'ancienne version reste. Chaque course chargée reçoit aussi la météo, le classement officiel et les contrôles de cohérence du tableau de bord.
 
