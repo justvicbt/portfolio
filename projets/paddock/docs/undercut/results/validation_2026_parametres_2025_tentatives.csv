@@ -1,0 +1,97 @@
+circuit,attacker,rival,stop_lap,rival_stop_lap,response,gap_s,attacker_old,attacker_new,rival_old,rival_new,attacker_age,rival_age,neutralised,final_gap_s,success,p_sim,sim_median_gap_s,skipped,variante
+Austin,BEA,PER,22,23,1,1.458,HARD,MEDIUM,SOFT,HARD,8,21,False,22.64,False,0.5548,-0.3133,,A_dans_la_saison
+Catalunya,ALB,BOR,13,15,2,1.422,MEDIUM,HARD,MEDIUM,HARD,12,12,False,-0.59,True,0.7426,-1.814,,A_dans_la_saison
+Catalunya,BOR,BEA,15,18,3,1.641,MEDIUM,HARD,MEDIUM,HARD,14,14,False,-7.303,True,0.872,-4.606,,A_dans_la_saison
+Catalunya,NOR,ANT,13,14,1,2.047,MEDIUM,HARD,MEDIUM,HARD,12,12,False,1.188,False,0.4124,0.4976,,A_dans_la_saison
+Catalunya,PER,ALB,12,13,1,2.484,SOFT,HARD,MEDIUM,HARD,11,11,False,1.933,False,0.3592,0.8932,,A_dans_la_saison
+Hungaroring,COL,OCO,15,17,2,1.125,MEDIUM,HARD,MEDIUM,HARD,14,14,False,-2.587,True,0.5368,-0.294,,A_dans_la_saison
+Hungaroring,HAM,VER,13,14,1,0.672,SOFT,HARD,MEDIUM,HARD,12,12,False,-0.586,True,0.5552,-0.4307,,A_dans_la_saison
+Hungaroring,HUL,LIN,19,20,1,1.254,MEDIUM,HARD,MEDIUM,HARD,18,18,False,0.974,False,0.4786,0.154,,A_dans_la_saison
+Kuala Lumpur,ALO,HUL,31,32,1,1.938,SOFT,SOFT,SOFT,SOFT,21,22,False,-2.946,True,0.2594,1.997,,A_dans_la_saison
+Kuala Lumpur,BEA,GAS,24,25,1,1.984,HARD,HARD,SOFT,SOFT,13,20,False,-0.5,True,0.2916,1.81,,A_dans_la_saison
+Kuala Lumpur,GAS,SAI,25,26,1,1.64,SOFT,SOFT,HARD,SOFT,21,15,False,-1.125,True,0.3018,1.549,,A_dans_la_saison
+Kuala Lumpur,GAS,BEA,37,38,1,1.926,SOFT,SOFT,HARD,HARD,17,12,False,5.077,False,0.2444,2.208,,A_dans_la_saison
+Kuala Lumpur,LEC,OCO,28,29,1,0.343,SOFT,SOFT,HARD,HARD,21,18,False,-6.922,True,0.4344,0.5131,,A_dans_la_saison
+Lusail,CAM,SAI,10,11,1,0.801,MEDIUM,HARD,MEDIUM,HARD,9,9,True,1.093,False,0.4676,0.2691,,A_dans_la_saison
+Lusail,LEC,HAD,30,31,1,1.15,HARD,HARD,HARD,HARD,14,18,False,-2.033,True,0.4618,0.2683,,A_dans_la_saison
+Lusail,STR,BOT,8,9,1,1.047,MEDIUM,MEDIUM,MEDIUM,HARD,7,7,True,8.954,False,0.444,0.4045,,A_dans_la_saison
+Madring,PIA,LAW,42,44,2,0.761,HARD,MEDIUM,HARD,MEDIUM,41,41,False,3.209,False,0.367,1.198,,A_dans_la_saison
+Miami,ALB,SAI,27,28,1,2.929,MEDIUM,HARD,MEDIUM,HARD,26,26,False,1.188,False,0.1436,1.917,,A_dans_la_saison
+Miami,ANT,NOR,26,27,1,2.156,MEDIUM,HARD,MEDIUM,HARD,25,25,False,-0.313,True,0.2584,1.108,,A_dans_la_saison
+Miami,BEA,ALB,26,27,1,1.659,MEDIUM,HARD,MEDIUM,HARD,25,25,False,1.063,False,0.3598,0.6198,,A_dans_la_saison
+Silverstone,BOR,LIN,26,27,1,2.484,MEDIUM,HARD,MEDIUM,HARD,25,25,False,0.959,False,0.3766,1.312,,A_dans_la_saison
+Singapore,GAS,HUL,29,30,1,2.683,MEDIUM,SOFT,MEDIUM,SOFT,28,28,False,3.927,False,0.3154,1.075,,A_dans_la_saison
+Singapore,PER,ALB,21,22,1,2.566,SOFT,MEDIUM,MEDIUM,SOFT,20,20,False,3.288,False,0.2452,1.698,,A_dans_la_saison
+Spa-Francorchamps,GAS,LAW,14,15,1,0.812,MEDIUM,HARD,MEDIUM,HARD,13,13,False,1.056,False,0.5002,-0.001104,,A_dans_la_saison
+Spa-Francorchamps,LAW,LIN,15,16,1,1.513,MEDIUM,HARD,MEDIUM,HARD,14,14,False,0.943,False,0.3912,0.6383,,A_dans_la_saison
+Spa-Francorchamps,VER,ANT,17,18,1,2.25,MEDIUM,HARD,MEDIUM,HARD,16,16,True,2.632,False,0.3764,1.009,,A_dans_la_saison
+Spielberg,HAD,NOR,18,21,3,2.625,MEDIUM,MEDIUM,MEDIUM,HARD,17,17,False,-6.351,True,0.6434,-1.026,,A_dans_la_saison
+Spielberg,LAW,LIN,45,46,1,1.01,HARD,MEDIUM,HARD,MEDIUM,25,26,False,-1.295,True,0.7076,-1.135,,A_dans_la_saison
+Spielberg,OCO,HUL,18,21,3,1.143,MEDIUM,MEDIUM,MEDIUM,MEDIUM,17,17,False,2.93,False,0.8328,-2.662,,A_dans_la_saison
+Suzuka,COL,HAD,17,19,2,1.873,MEDIUM,HARD,MEDIUM,HARD,16,16,False,3.523,False,0.4738,0.2292,,A_dans_la_saison
+Suzuka,NOR,LEC,16,17,1,1.027,MEDIUM,HARD,MEDIUM,HARD,15,15,False,1.673,False,0.4606,0.3386,,A_dans_la_saison
+Zandvoort,RUS,PIA,17,18,1,2.377,MEDIUM,HARD,HARD,HARD,16,14,False,-1.389,True,0.228,2.101,,A_dans_la_saison
+Austin,BEA,PER,22,23,1,1.458,HARD,MEDIUM,SOFT,HARD,8,21,False,22.64,False,0.567,-0.3907,,B_saison_precedente
+Catalunya,ALB,BOR,13,15,2,1.422,MEDIUM,HARD,MEDIUM,HARD,12,12,False,-0.59,True,0.76,-1.939,,B_saison_precedente
+Catalunya,BOR,BEA,15,18,3,1.641,MEDIUM,HARD,MEDIUM,HARD,14,14,False,-7.303,True,0.9026,-4.676,,B_saison_precedente
+Catalunya,NOR,ANT,13,14,1,2.047,MEDIUM,HARD,MEDIUM,HARD,12,12,False,1.188,False,0.4256,0.4266,,B_saison_precedente
+Catalunya,PER,ALB,12,13,1,2.484,SOFT,HARD,MEDIUM,HARD,11,11,False,1.933,False,0.3622,0.8661,,B_saison_precedente
+Hungaroring,COL,OCO,15,17,2,1.125,MEDIUM,HARD,MEDIUM,HARD,14,14,False,-2.587,True,0.5462,-0.3844,,B_saison_precedente
+Hungaroring,HAM,VER,13,14,1,0.672,SOFT,HARD,MEDIUM,HARD,12,12,False,-0.586,True,0.561,-0.4962,,B_saison_precedente
+Hungaroring,HUL,LIN,19,20,1,1.254,MEDIUM,HARD,MEDIUM,HARD,18,18,False,0.974,False,0.4888,0.07354,,B_saison_precedente
+Kuala Lumpur,ALO,HUL,31,32,1,1.938,SOFT,SOFT,SOFT,SOFT,21,22,False,-2.946,True,0.2568,1.938,,B_saison_precedente
+Kuala Lumpur,BEA,GAS,24,25,1,1.984,HARD,HARD,SOFT,SOFT,13,20,False,-0.5,True,0.2866,1.933,,B_saison_precedente
+Kuala Lumpur,GAS,SAI,25,26,1,1.64,SOFT,SOFT,HARD,SOFT,21,15,False,-1.125,True,0.3162,1.515,,B_saison_precedente
+Kuala Lumpur,GAS,BEA,37,38,1,1.926,SOFT,SOFT,HARD,HARD,17,12,False,5.077,False,0.2458,2.159,,B_saison_precedente
+Kuala Lumpur,LEC,OCO,28,29,1,0.343,SOFT,SOFT,HARD,HARD,21,18,False,-6.922,True,0.438,0.4414,,B_saison_precedente
+Lusail,CAM,SAI,10,11,1,0.801,MEDIUM,HARD,MEDIUM,HARD,9,9,True,1.093,False,0.4706,0.242,,B_saison_precedente
+Lusail,LEC,HAD,30,31,1,1.15,HARD,HARD,HARD,HARD,14,18,False,-2.033,True,0.4632,0.2853,,B_saison_precedente
+Lusail,STR,BOT,8,9,1,1.047,MEDIUM,MEDIUM,MEDIUM,HARD,7,7,True,8.954,False,0.4458,0.3715,,B_saison_precedente
+Madring,PIA,LAW,42,44,2,0.761,HARD,MEDIUM,HARD,MEDIUM,41,41,False,3.209,False,0.3686,1.221,,B_saison_precedente
+Miami,ALB,SAI,27,28,1,2.929,MEDIUM,HARD,MEDIUM,HARD,26,26,False,1.188,False,0.1414,1.891,,B_saison_precedente
+Miami,ANT,NOR,26,27,1,2.156,MEDIUM,HARD,MEDIUM,HARD,25,25,False,-0.313,True,0.2572,1.117,,B_saison_precedente
+Miami,BEA,ALB,26,27,1,1.659,MEDIUM,HARD,MEDIUM,HARD,25,25,False,1.063,False,0.3482,0.6513,,B_saison_precedente
+Silverstone,BOR,LIN,26,27,1,2.484,MEDIUM,HARD,MEDIUM,HARD,25,25,False,0.959,False,0.3738,1.364,,B_saison_precedente
+Singapore,GAS,HUL,29,30,1,2.683,MEDIUM,SOFT,MEDIUM,SOFT,28,28,False,3.927,False,0.3164,1.078,,B_saison_precedente
+Singapore,PER,ALB,21,22,1,2.566,SOFT,MEDIUM,MEDIUM,SOFT,20,20,False,3.288,False,0.2356,1.671,,B_saison_precedente
+Spa-Francorchamps,GAS,LAW,14,15,1,0.812,MEDIUM,HARD,MEDIUM,HARD,13,13,False,1.056,False,0.511,-0.08795,,B_saison_precedente
+Spa-Francorchamps,LAW,LIN,15,16,1,1.513,MEDIUM,HARD,MEDIUM,HARD,14,14,False,0.943,False,0.396,0.6241,,B_saison_precedente
+Spa-Francorchamps,VER,ANT,17,18,1,2.25,MEDIUM,HARD,MEDIUM,HARD,16,16,True,2.632,False,0.3786,1.052,,B_saison_precedente
+Spielberg,HAD,NOR,18,21,3,2.625,MEDIUM,MEDIUM,MEDIUM,HARD,17,17,False,-6.351,True,0.6622,-1.027,,B_saison_precedente
+Spielberg,LAW,LIN,45,46,1,1.01,HARD,MEDIUM,HARD,MEDIUM,25,26,False,-1.295,True,0.7152,-1.159,,B_saison_precedente
+Spielberg,OCO,HUL,18,21,3,1.143,MEDIUM,MEDIUM,MEDIUM,MEDIUM,17,17,False,2.93,False,0.8584,-2.733,,B_saison_precedente
+Suzuka,COL,HAD,17,19,2,1.873,MEDIUM,HARD,MEDIUM,HARD,16,16,False,3.523,False,0.4766,0.2188,,B_saison_precedente
+Suzuka,NOR,LEC,16,17,1,1.027,MEDIUM,HARD,MEDIUM,HARD,15,15,False,1.673,False,0.458,0.3416,,B_saison_precedente
+Zandvoort,RUS,PIA,17,18,1,2.377,MEDIUM,HARD,HARD,HARD,16,14,False,-1.389,True,0.2326,2.073,,B_saison_precedente
+Austin,BEA,PER,22,23,1,1.458,HARD,MEDIUM,SOFT,HARD,8,21,False,22.64,False,,,composé sans estimation de dégradation (HARD),C_avant_la_course
+Catalunya,ALB,BOR,13,15,2,1.422,MEDIUM,HARD,MEDIUM,HARD,12,12,False,-0.59,True,,,composé sans estimation de dégradation (HARD),C_avant_la_course
+Catalunya,BOR,BEA,15,18,3,1.641,MEDIUM,HARD,MEDIUM,HARD,14,14,False,-7.303,True,,,composé sans estimation de dégradation (HARD),C_avant_la_course
+Catalunya,NOR,ANT,13,14,1,2.047,MEDIUM,HARD,MEDIUM,HARD,12,12,False,1.188,False,,,composé sans estimation de dégradation (HARD),C_avant_la_course
+Catalunya,PER,ALB,12,13,1,2.484,SOFT,HARD,MEDIUM,HARD,11,11,False,1.933,False,,,composé sans estimation de dégradation (HARD),C_avant_la_course
+Hungaroring,COL,OCO,15,17,2,1.125,MEDIUM,HARD,MEDIUM,HARD,14,14,False,-2.587,True,0.5582,-0.4161,,C_avant_la_course
+Hungaroring,HAM,VER,13,14,1,0.672,SOFT,HARD,MEDIUM,HARD,12,12,False,-0.586,True,,,composé sans estimation de dégradation (SOFT),C_avant_la_course
+Hungaroring,HUL,LIN,19,20,1,1.254,MEDIUM,HARD,MEDIUM,HARD,18,18,False,0.974,False,0.4396,0.3576,,C_avant_la_course
+Kuala Lumpur,ALO,HUL,31,32,1,1.938,SOFT,SOFT,SOFT,SOFT,21,22,False,-2.946,True,,,circuit absent de 2025,C_avant_la_course
+Kuala Lumpur,BEA,GAS,24,25,1,1.984,HARD,HARD,SOFT,SOFT,13,20,False,-0.5,True,,,circuit absent de 2025,C_avant_la_course
+Kuala Lumpur,GAS,SAI,25,26,1,1.64,SOFT,SOFT,HARD,SOFT,21,15,False,-1.125,True,,,circuit absent de 2025,C_avant_la_course
+Kuala Lumpur,GAS,BEA,37,38,1,1.926,SOFT,SOFT,HARD,HARD,17,12,False,5.077,False,,,circuit absent de 2025,C_avant_la_course
+Kuala Lumpur,LEC,OCO,28,29,1,0.343,SOFT,SOFT,HARD,HARD,21,18,False,-6.922,True,,,circuit absent de 2025,C_avant_la_course
+Lusail,CAM,SAI,10,11,1,0.801,MEDIUM,HARD,MEDIUM,HARD,9,9,True,1.093,False,0.417,0.4118,,C_avant_la_course
+Lusail,LEC,HAD,30,31,1,1.15,HARD,HARD,HARD,HARD,14,18,False,-2.033,True,0.399,0.4871,,C_avant_la_course
+Lusail,STR,BOT,8,9,1,1.047,MEDIUM,MEDIUM,MEDIUM,HARD,7,7,True,8.954,False,0.3088,1.026,,C_avant_la_course
+Madring,PIA,LAW,42,44,2,0.761,HARD,MEDIUM,HARD,MEDIUM,41,41,False,3.209,False,,,circuit absent de 2025,C_avant_la_course
+Miami,ALB,SAI,27,28,1,2.929,MEDIUM,HARD,MEDIUM,HARD,26,26,False,1.188,False,,,trop peu d'arrêts observés sur ce circuit,C_avant_la_course
+Miami,ANT,NOR,26,27,1,2.156,MEDIUM,HARD,MEDIUM,HARD,25,25,False,-0.313,True,,,trop peu d'arrêts observés sur ce circuit,C_avant_la_course
+Miami,BEA,ALB,26,27,1,1.659,MEDIUM,HARD,MEDIUM,HARD,25,25,False,1.063,False,,,trop peu d'arrêts observés sur ce circuit,C_avant_la_course
+Silverstone,BOR,LIN,26,27,1,2.484,MEDIUM,HARD,MEDIUM,HARD,25,25,False,0.959,False,,,régression de dégradation non identifiée (rang déficient),C_avant_la_course
+Singapore,GAS,HUL,29,30,1,2.683,MEDIUM,SOFT,MEDIUM,SOFT,28,28,False,3.927,False,0.3366,1.372,,C_avant_la_course
+Singapore,PER,ALB,21,22,1,2.566,SOFT,MEDIUM,MEDIUM,SOFT,20,20,False,3.288,False,0.2708,2.19,,C_avant_la_course
+Spa-Francorchamps,GAS,LAW,14,15,1,0.812,MEDIUM,HARD,MEDIUM,HARD,13,13,False,1.056,False,,,régression de dégradation non identifiée (rang déficient),C_avant_la_course
+Spa-Francorchamps,LAW,LIN,15,16,1,1.513,MEDIUM,HARD,MEDIUM,HARD,14,14,False,0.943,False,,,régression de dégradation non identifiée (rang déficient),C_avant_la_course
+Spa-Francorchamps,VER,ANT,17,18,1,2.25,MEDIUM,HARD,MEDIUM,HARD,16,16,True,2.632,False,,,régression de dégradation non identifiée (rang déficient),C_avant_la_course
+Spielberg,HAD,NOR,18,21,3,2.625,MEDIUM,MEDIUM,MEDIUM,HARD,17,17,False,-6.351,True,0.5438,-0.2492,,C_avant_la_course
+Spielberg,LAW,LIN,45,46,1,1.01,HARD,MEDIUM,HARD,MEDIUM,25,26,False,-1.295,True,0.5546,-0.2728,,C_avant_la_course
+Spielberg,OCO,HUL,18,21,3,1.143,MEDIUM,MEDIUM,MEDIUM,MEDIUM,17,17,False,2.93,False,0.7446,-1.733,,C_avant_la_course
+Suzuka,COL,HAD,17,19,2,1.873,MEDIUM,HARD,MEDIUM,HARD,16,16,False,3.523,False,0.4004,0.5805,,C_avant_la_course
+Suzuka,NOR,LEC,16,17,1,1.027,MEDIUM,HARD,MEDIUM,HARD,15,15,False,1.673,False,0.4162,0.3989,,C_avant_la_course
+Zandvoort,RUS,PIA,17,18,1,2.377,MEDIUM,HARD,HARD,HARD,16,14,False,-1.389,True,,,composé sans estimation de dégradation (MEDIUM),C_avant_la_course

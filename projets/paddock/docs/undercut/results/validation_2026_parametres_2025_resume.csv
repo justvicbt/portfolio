@@ -1,0 +1,7 @@
+variante,perimetre,n_attempts,n_evaluated,n_skipped,observed_successes,expected_successes,expected_90pct_low,expected_90pct_high,brier_simulator,brier_coin_flip,brier_observed_rate,brier_base_rate_other_season,brier_diff_vs_base_rate,brier_diff_90pct_low,brier_diff_90pct_high,auc
+A_dans_la_saison,évaluées par la variante,32,32,0,13,14.1,10,18,0.237,0.25,0.241,0.248,-0.011,-0.059,0.042,0.59
+A_dans_la_saison,communes aux trois,12,12,0,4,6.1,3,9,0.221,0.25,0.222,0.246,-0.025,-0.091,0.059,0.78
+B_saison_precedente,évaluées par la variante,32,32,0,13,14.3,10,19,0.237,0.25,0.241,0.248,-0.011,-0.06,0.043,0.58
+B_saison_precedente,communes aux trois,12,12,0,4,6.1,3,9,0.223,0.25,0.222,0.246,-0.023,-0.093,0.068,0.78
+C_avant_la_course,évaluées par la variante,32,12,20,4,5.4,3,8,0.208,0.25,0.222,0.246,-0.038,-0.091,0.026,0.75
+C_avant_la_course,communes aux trois,12,12,0,4,5.4,3,8,0.208,0.25,0.222,0.246,-0.038,-0.091,0.026,0.75

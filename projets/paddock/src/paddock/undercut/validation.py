@@ -67,20 +67,27 @@ def find_attempts(data: SeasonData) -> pd.DataFrame:
     return df
 
 
-def predict(data: SeasonData, attempts: pd.DataFrame, n_sims: int, seed: int) -> pd.DataFrame:
-    """Probabilité de réussite donnée par le simulateur, paramètres estimés hors échantillon."""
-    events, ratios = neutralisation_events(data), neutralised_pit_ratios(data)
-    season_cache = {}
+def predict(data: SeasonData, attempts: pd.DataFrame, n_sims: int, seed: int, params=None) -> pd.DataFrame:
+    """Probabilité de réussite donnée par le simulateur, paramètres estimés hors échantillon.
+
+    Par défaut : circuit estimé sur la course sans les deux pilotes, saison sans cette course.
+    params(tentative) -> (CircuitParams, SeasonParams) permet d'autres estimations (autre saison)."""
+    if params is None:
+        events, ratios = neutralisation_events(data), neutralised_pit_ratios(data)
+        season_cache = {}
+
+        def params(att):
+            if att.circuit not in season_cache:
+                season_cache[att.circuit] = season_params(data, exclude_circuit=att.circuit,
+                                                          events=events, ratios=ratios)
+            return (circuit_params(data, att.circuit, exclude_drivers=(att.attacker, att.rival)),
+                    season_cache[att.circuit])
     out = []
     for i, att in enumerate(attempts.itertuples()):
         row = att._asdict()
         row.pop("Index")
         try:
-            cp = circuit_params(data, att.circuit, exclude_drivers=(att.attacker, att.rival))
-            if att.circuit not in season_cache:
-                season_cache[att.circuit] = season_params(data, exclude_circuit=att.circuit,
-                                                          events=events, ratios=ratios)
-            sp = season_cache[att.circuit]
+            cp, sp = params(att)
             needed = {att.attacker_old, att.attacker_new, att.rival_old, att.rival_new}
             if not needed <= set(cp.compounds):
                 raise ValueError(f"composé sans estimation de dégradation ({', '.join(sorted(needed - set(cp.compounds)))})")

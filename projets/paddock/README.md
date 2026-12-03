@@ -162,7 +162,7 @@ projets/paddock/
 │   ├── carte/            # carte de vitesse
 │   └── tableau/          # tableau de bord Streamlit
 ├── tests/                # une suite par module, plus le socle
-├── scripts/              # comparer_nettoyages.py : socle contre usure des pneus
+├── scripts/              # comparer_nettoyages.py, valider_undercut_saison.py (2026 avec les paramètres de 2025)
 ├── docs/<module>/        # la page de chaque module, ses figures et ses résultats CSV
 ├── docs/nettoyages/      # résultats de la comparaison des nettoyages
 └── data/                 # cache OpenF1 et bases (non versionnés, régénérables)
@@ -180,4 +180,4 @@ projets/paddock/
 
 ## Statut
 
-En cours (v1 du hub). Piste pour la suite : des analyses sur plusieurs saisons, en commençant par valider l'undercut sur 2026 avec des paramètres estimés sur 2025.
+En cours (v1 du hub). L'undercut est validé sur 2026 avec des paramètres de 2025 (voir sa page) : le résultat confirme celui de 2025 sans le renforcer. Piste pour la suite : des analyses qui comparent plusieurs saisons sur le même circuit, qui demanderont de revoir l'hypothèse « une saison par analyse ».
