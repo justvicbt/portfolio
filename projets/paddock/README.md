@@ -1,6 +1,15 @@
 # Paddock
 
+![Python 3.14](https://img.shields.io/badge/python-3.14-3572a5)
+![124 tests](https://img.shields.io/badge/tests-124%20r%C3%A9ussis-2da44e)
+![Données OpenF1](https://img.shields.io/badge/donn%C3%A9es-OpenF1-e10600)
+![46 Grands Prix](https://img.shields.io/badge/Grands%20Prix-46%20%282025--2026%29-6e7781)
+
 Mon hub d'analyse de la Formule 1, construit sur les données publiques d'OpenF1. Une seule base, chargée course par course, et cinq études qui s'appuient dessus : la dégradation des pneus et le choix du nombre d'arrêts, le risque d'un undercut, l'usure des pneus dans un duel, la carte de vitesse d'un tour et un tableau de bord qui rejoue les courses.
+
+![Vitesse sur le tour de qualification de Verstappen à Monza 2025](docs/carte/monza_2025_ver_carte_vitesse.png)
+
+*Le tour de qualification de Verstappen à Monza 2025, coloré selon la vitesse ([Carte de vitesse](docs/carte/README.md)).*
 
 ## Pourquoi ce projet
 
@@ -9,6 +18,19 @@ Ces cinq études sont nées l'une après l'autre, comme des projets séparés. L
 Je veux continuer à ajouter des courses, des saisons et des analyses. J'ai donc réuni les cinq projets dans un seul hub, avec une règle : aucun chiffre déjà publié ne devait bouger sans raison. À chaque étape, j'ai relancé les tests, régénéré tous les résultats et vérifié qu'ils étaient identiques, fichier par fichier.
 
 ## Ce qu'il y a dedans
+
+<table>
+  <tr>
+    <td align="center" width="33%"><a href="docs/carte/README.md"><img src="docs/carte/monza_2025_ver_carte_zones.png" alt="Zones de freinage et sections rapides à Monza" height="170"></a><br><b><a href="docs/carte/README.md">Carte de vitesse</a></b><br>À quelle vitesse roule une F1 sur un tour ?</td>
+    <td align="center" width="33%"><a href="docs/pneus/README.md"><img src="docs/pneus/hungaroring_2025_nor_pia_decomposition.png" alt="Décomposition de l'écart entre Norris et Piastri" height="170"></a><br><b><a href="docs/pneus/README.md">Usure des pneus</a></b><br>Les deux arrêts ont-ils coûté du temps à Piastri ?</td>
+    <td align="center" width="33%"><a href="docs/strategie/README.md"><img src="docs/strategie/degradation.png" alt="Dégradation des pneus par course" height="170"></a><br><b><a href="docs/strategie/README.md">Moteur de stratégie</a></b><br>Usure des pneus, 1 ou 2 arrêts ?</td>
+  </tr>
+  <tr>
+    <td align="center"><a href="docs/undercut/README.md"><img src="docs/undercut/decision_map.png" alt="Carte de décision de l'undercut" height="170"></a><br><b><a href="docs/undercut/README.md">Risque d'undercut</a></b><br>Quelle chance de réussir, quel risque ?</td>
+    <td align="center"><a href="docs/tableau/README.md"><img src="docs/tableau/vue_ensemble.png" alt="Vue d'ensemble du tableau de bord" height="170"></a><br><b><a href="docs/tableau/README.md">Tableau de bord</a></b><br>Chaque modèle, tour par tour, sur une vraie course</td>
+    <td></td>
+  </tr>
+</table>
 
 On peut les lire dans cet ordre, du plus simple au plus complet :
 
@@ -22,6 +44,15 @@ On peut les lire dans cet ordre, du plus simple au plus complet :
 
 Chaque module garde sa page, avec sa démarche, ses résultats et ses limites.
 
+**Le tableau de bord en images.** Rejeu de la Hongrie 2025 : la vue d'ensemble et la stratégie. Le curseur « tour courant » arrête toutes les vues au tour choisi. Les autres pages sont sur [sa page](docs/tableau/README.md).
+
+<table>
+  <tr>
+    <td><img src="docs/tableau/vue_ensemble.png" alt="Tableau de bord, vue d'ensemble de la Hongrie 2025"></td>
+    <td><img src="docs/tableau/strategie.png" alt="Tableau de bord, page Stratégie de la Hongrie 2025"></td>
+  </tr>
+</table>
+
 ## Ce que j'ai fait
 
 **Le socle commun** (`src/paddock/socle/`). C'est le code que le moteur de stratégie avait écrit pour lui seul, et que les autres modules réutilisaient en le détournant. Il est maintenant partagé :
@@ -31,14 +62,18 @@ Chaque module garde sa page, avec sa démarche, ses résultats et ses limites.
 
 **Une base unique, qui grandit course par course** (`data/paddock.db`). `python -m paddock charger` ajoute une course, ou la remplace si elle y est déjà, sans toucher aux autres. Le schéma ne contient plus aucun `DROP TABLE`. Recharger une course supprime ses lignes et insère les nouvelles dans la même transaction : si quelque chose échoue, l'ancienne version reste. Chaque course chargée reçoit aussi la météo, le classement officiel et les contrôles de cohérence du tableau de bord.
 
-```
-OpenF1 ──► cache data/raw/ ──► socle : ingestion + nettoyage ──► data/paddock.db
-                                     + météo, classement, contrôles      │
-                                                                         ▼
-                              sélection (une saison, des courses) copiée pour chaque analyse
-                                                                         │
-                   strategie (4 GP) · undercut (24 GP) · tableau (1 GP) ◄┘
-                   carte et pneus lisent OpenF1 directement, avec le même cache
+```mermaid
+flowchart LR
+    A["OpenF1<br/>API publique"] --> B[("Cache<br/>data/raw/")]
+    B --> C["Socle<br/>ingestion, nettoyage,<br/>météo, classement, contrôles"]
+    C --> D[("data/paddock.db<br/>46 Grands Prix")]
+    D -- "copie des courses étudiées" --> E["Moteur de stratégie"]
+    D -- "copie de la saison" --> F["Risque d'undercut"]
+    D -- "copie de la course affichée" --> G["Tableau de bord"]
+    B -- "lecture directe" --> H["Carte de vitesse"]
+    B -- "lecture directe" --> I["Usure des pneus"]
+    classDef stockage fill:#ddf4ff,stroke:#0969da,color:#1f2328
+    class B,D stockage
 ```
 
 **Une sélection par analyse.** Le code des analyses suppose une seule saison et une course par circuit : les requêtes regroupent par circuit. Plutôt que de réécrire des dizaines de requêtes, chaque analyse travaille sur une copie des courses qu'elle étudie, tirée de la base unique. Cette copie a exactement la forme des anciennes bases de chaque projet, avec les mêmes lignes dans le même ordre. Le code des analyses n'a donc pas changé, et j'ai pu vérifier l'équivalence ligne par ligne.
