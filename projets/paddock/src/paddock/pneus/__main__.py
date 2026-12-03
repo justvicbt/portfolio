@@ -15,7 +15,7 @@ from .analyse import decompositions, fr, scenarios
 from .config import DOCS_DIR, Carburant, Seuils
 from .decomposition import ecart_final
 from .donnees import deux_premiers, nombre_de_tours, preparer, telecharger, tours_de_base
-from .modele import pentes_gommes, pentes_relais, preparer_regression
+from .modele import ajuster_niveaux, pentes_gommes, pentes_relais, preparer_regression, verifier_pentes
 from .nettoyage import corriger_carburant, tableau_retraits
 
 
@@ -97,6 +97,7 @@ def run(args, seuils: Seuils, carb: Carburant) -> None:
     print(scen.pivot_table(index="scenario", columns="gomme", values="pente", sort=False).round(4).to_string())
 
     ecart = ecart_final(brut["session_result"], df, a, b)
+    verifier_pentes(ajuster_niveaux(preparer_regression(df, total, carb, garder_trafic=True), seuils), seuils)
     toutes, ref = decompositions(df, total, a, b, ecart, seuils, carb, args.tirages)
     toutes.to_csv(res_dir / f"{prefixe}_{a.lower()}_{b.lower()}_decomposition.csv", index=False)
     ref["pertes_arrets"].to_csv(res_dir / f"{prefixe}_{a.lower()}_{b.lower()}_arrets.csv", index=False)

@@ -94,3 +94,19 @@ def test_la_decomposition_refuse_un_pilote_qui_n_a_pas_fini():
     df = df[~((df["pilote"] == "P01") & (df["tour"] > 50))]
     with pytest.raises(ValueError):
         decomposer(_prep(df), TOTAL, "P00", "P01", 1.0, tirages=5)
+
+
+def test_pente_tres_negative_refusee():
+    """Une gomme qui irait 0,4 s plus vite par tour d'âge : piste qui sèche, décomposition refusée."""
+    from paddock.pneus.modele import ModeleNiveaux, verifier_pentes
+
+    class Resultat:
+        def conf_int(self, alpha):
+            return pd.DataFrame({0: [-0.6, 0.03], 1: [-0.2, 0.07]}, index=["pente:MEDIUM", "pente:HARD"])
+
+    sec = ModeleNiveaux("pilote", ["MEDIUM", "HARD"], ["pente:MEDIUM", "pente:HARD"], np.array([0.04, 0.05]), Resultat())
+    verifier_pentes(sec, Seuils())                       # piste sèche : rien à signaler
+    seche = ModeleNiveaux("pilote", ["MEDIUM", "HARD"], ["pente:MEDIUM", "pente:HARD"], np.array([-0.44, 0.05]),
+                          Resultat())
+    with pytest.raises(ValueError, match="séché"):
+        verifier_pentes(seche, Seuils())

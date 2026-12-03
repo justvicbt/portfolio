@@ -4,7 +4,7 @@ import numpy as np
 import pandas as pd
 import statsmodels.api as sm
 
-from .config import GOMMES_SECHES, Carburant, Seuils
+from .config import GOMMES_SECHES, NOMS_GOMMES, Carburant, Seuils
 from .nettoyage import corriger_carburant
 
 MIN_TOURS_DANS_RELAIS = 3  # en dessous, un relais n'apporte presque rien à une pente estimée dans le relais
@@ -91,6 +91,18 @@ def pentes_relais(d: pd.DataFrame, seuils: Seuils) -> pd.DataFrame:
                       "constante": res.params[0]}
         lignes.append(ligne)
     return pd.DataFrame(lignes)
+
+
+def verifier_pentes(m: "ModeleNiveaux", seuils: Seuils) -> None:
+    """Refuse un modèle où une gomme irait nettement plus vite en vieillissant : la piste sèche, le modèle confond."""
+    ic = m.resultat.conf_int(0.05)
+    for c in m.gommes:
+        k = f"pente:{c}"
+        if m.p[k] < seuils.pente_min_s and ic.loc[k, 1] < 0:
+            pente = f"{m.p[k]:.3f}".replace(".", ",").replace("-", "−")
+            raise ValueError(f"Pente du {NOMS_GOMMES[c]} de {pente} s par tour d'âge : le pneu irait plus vite en "
+                             "vieillissant. La piste a sans doute séché pendant la course, le modèle confond les deux : "
+                             "décomposition refusée.")
 
 
 @dataclass
