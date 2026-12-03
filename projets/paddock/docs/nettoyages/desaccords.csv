@@ -1,0 +1,690 @@
+exclusion,motif_pneus,tours,year,circuit
+gardé,aberrant,7,2025,Melbourne
+gardé,gardé,26,2025,Melbourne
+gardé,pluie,22,2025,Melbourne
+gardé,tour annulé,1,2025,Melbourne
+gardé,trafic,2,2025,Melbourne
+lap1,tour 1,20,2025,Melbourne
+neutralised,drapeau jaune,17,2025,Melbourne
+neutralised,neutralisation,246,2025,Melbourne
+no_time,sans temps,4,2025,Melbourne
+not_dry,gomme pluie ou inconnue,267,2025,Melbourne
+not_dry,pluie,168,2025,Melbourne
+not_dry,tour annulé,4,2025,Melbourne
+outlier,pluie,1,2025,Melbourne
+pit_in,entrée aux stands,82,2025,Melbourne
+pit_out,sortie des stands,48,2025,Melbourne
+traffic,aberrant,1,2025,Melbourne
+traffic,pluie,2,2025,Melbourne
+traffic,trafic,10,2025,Melbourne
+gardé,aberrant,14,2025,Shanghai
+gardé,gardé,631,2025,Shanghai
+gardé,tour annulé,1,2025,Shanghai
+gardé,trafic,57,2025,Shanghai
+lap1,tour 1,20,2025,Shanghai
+neutralised,drapeau jaune,51,2025,Shanghai
+no_time,sans temps,1,2025,Shanghai
+pit_in,entrée aux stands,24,2025,Shanghai
+pit_out,sortie des stands,25,2025,Shanghai
+traffic,aberrant,11,2025,Shanghai
+traffic,gardé,7,2025,Shanghai
+traffic,tour annulé,2,2025,Shanghai
+traffic,trafic,222,2025,Shanghai
+gardé,aberrant,12,2025,Suzuka
+gardé,gardé,562,2025,Suzuka
+gardé,tour annulé,4,2025,Suzuka
+gardé,trafic,54,2025,Suzuka
+lap1,tour 1,20,2025,Suzuka
+pit_in,entrée aux stands,21,2025,Suzuka
+pit_out,sortie des stands,21,2025,Suzuka
+traffic,aberrant,17,2025,Suzuka
+traffic,gardé,12,2025,Suzuka
+traffic,tour annulé,4,2025,Suzuka
+traffic,trafic,332,2025,Suzuka
+gardé,aberrant,14,2025,Sakhir
+gardé,gardé,392,2025,Sakhir
+gardé,tour annulé,8,2025,Sakhir
+gardé,trafic,81,2025,Sakhir
+lap1,tour 1,20,2025,Sakhir
+neutralised,neutralisation,72,2025,Sakhir
+no_time,sans temps,1,2025,Sakhir
+pit_in,entrée aux stands,42,2025,Sakhir
+pit_out,sortie des stands,42,2025,Sakhir
+traffic,aberrant,13,2025,Sakhir
+traffic,gardé,12,2025,Sakhir
+traffic,tour annulé,19,2025,Sakhir
+traffic,trafic,413,2025,Sakhir
+gardé,aberrant,18,2025,Jeddah
+gardé,gardé,480,2025,Jeddah
+gardé,tour annulé,9,2025,Jeddah
+gardé,trafic,58,2025,Jeddah
+lap1,tour 1,20,2025,Jeddah
+neutralised,neutralisation,33,2025,Jeddah
+no_time,sans temps,1,2025,Jeddah
+pit_in,entrée aux stands,16,2025,Jeddah
+pit_out,sortie des stands,19,2025,Jeddah
+traffic,aberrant,22,2025,Jeddah
+traffic,gardé,4,2025,Jeddah
+traffic,tour annulé,5,2025,Jeddah
+traffic,trafic,214,2025,Jeddah
+gardé,aberrant,14,2025,Miami
+gardé,gardé,326,2025,Miami
+gardé,pluie,9,2025,Miami
+gardé,trafic,20,2025,Miami
+neutralised,neutralisation,47,2025,Miami
+no_time,sans temps,3,2025,Miami
+outlier,aberrant,1,2025,Miami
+outlier,tour annulé,1,2025,Miami
+pit_in,entrée aux stands,12,2025,Miami
+pit_out,neutralisation,12,2025,Miami
+pit_out,sortie des stands,14,2025,Miami
+traffic,aberrant,1,2025,Miami
+traffic,gardé,1,2025,Miami
+traffic,pluie,3,2025,Miami
+traffic,trafic,76,2025,Miami
+gardé,aberrant,15,2025,Imola
+gardé,gardé,427,2025,Imola
+gardé,tour annulé,1,2025,Imola
+gardé,trafic,47,2025,Imola
+lap1,tour 1,20,2025,Imola
+neutralised,drapeau jaune,13,2025,Imola
+neutralised,neutralisation,180,2025,Imola
+no_time,sans temps,2,2025,Imola
+pit_in,entrée aux stands,36,2025,Imola
+pit_out,sortie des stands,37,2025,Imola
+traffic,aberrant,28,2025,Imola
+traffic,gardé,5,2025,Imola
+traffic,tour annulé,2,2025,Imola
+traffic,trafic,394,2025,Imola
+gardé,aberrant,90,2025,Monte Carlo
+gardé,gardé,458,2025,Monte Carlo
+gardé,tour annulé,5,2025,Monte Carlo
+gardé,trafic,115,2025,Monte Carlo
+lap1,tour 1,20,2025,Monte Carlo
+neutralised,drapeau jaune,94,2025,Monte Carlo
+neutralised,neutralisation,56,2025,Monte Carlo
+no_time,sans temps,2,2025,Monte Carlo
+pit_in,entrée aux stands,36,2025,Monte Carlo
+pit_out,sortie des stands,40,2025,Monte Carlo
+traffic,aberrant,71,2025,Monte Carlo
+traffic,gardé,3,2025,Monte Carlo
+traffic,tour annulé,7,2025,Monte Carlo
+traffic,trafic,428,2025,Monte Carlo
+gardé,aberrant,42,2025,Catalunya
+gardé,gardé,548,2025,Catalunya
+gardé,tour annulé,6,2025,Catalunya
+gardé,trafic,83,2025,Catalunya
+lap1,tour 1,19,2025,Catalunya
+neutralised,drapeau jaune,1,2025,Catalunya
+neutralised,neutralisation,102,2025,Catalunya
+no_time,sans temps,2,2025,Catalunya
+outlier,tour annulé,1,2025,Catalunya
+pit_in,entrée aux stands,54,2025,Catalunya
+pit_out,sortie des stands,54,2025,Catalunya
+traffic,aberrant,25,2025,Catalunya
+traffic,gardé,6,2025,Catalunya
+traffic,tour annulé,2,2025,Catalunya
+traffic,trafic,259,2025,Catalunya
+gardé,aberrant,8,2025,Montreal
+gardé,gardé,590,2025,Montreal
+gardé,tour annulé,3,2025,Montreal
+gardé,trafic,106,2025,Montreal
+lap1,tour 1,20,2025,Montreal
+neutralised,drapeau jaune,34,2025,Montreal
+neutralised,neutralisation,1,2025,Montreal
+no_time,sans temps,3,2025,Montreal
+pit_in,entrée aux stands,82,2025,Montreal
+pit_out,sortie des stands,46,2025,Montreal
+traffic,aberrant,28,2025,Montreal
+traffic,gardé,4,2025,Montreal
+traffic,tour annulé,7,2025,Montreal
+traffic,trafic,417,2025,Montreal
+gardé,aberrant,30,2025,Spielberg
+gardé,gardé,565,2025,Spielberg
+gardé,tour annulé,6,2025,Spielberg
+gardé,trafic,102,2025,Spielberg
+lap1,tour 1,20,2025,Spielberg
+neutralised,drapeau jaune,15,2025,Spielberg
+neutralised,neutralisation,49,2025,Spielberg
+no_time,sans temps,1,2025,Spielberg
+outlier,trafic,1,2025,Spielberg
+pit_in,entrée aux stands,32,2025,Spielberg
+pit_out,sortie des stands,32,2025,Spielberg
+traffic,aberrant,7,2025,Spielberg
+traffic,gardé,7,2025,Spielberg
+traffic,tour annulé,4,2025,Spielberg
+traffic,trafic,257,2025,Spielberg
+gardé,aberrant,16,2025,Silverstone
+gardé,gardé,70,2025,Silverstone
+gardé,tour annulé,3,2025,Silverstone
+gardé,trafic,12,2025,Silverstone
+lap1,tour 1,20,2025,Silverstone
+neutralised,drapeau jaune,34,2025,Silverstone
+neutralised,neutralisation,257,2025,Silverstone
+no_time,sans temps,3,2025,Silverstone
+not_dry,gomme pluie ou inconnue,285,2025,Silverstone
+not_dry,pluie,13,2025,Silverstone
+not_dry,tour annulé,4,2025,Silverstone
+outlier,aberrant,5,2025,Silverstone
+outlier,gardé,1,2025,Silverstone
+outlier,trafic,2,2025,Silverstone
+pit_in,entrée aux stands,35,2025,Silverstone
+pit_out,sortie des stands,35,2025,Silverstone
+traffic,aberrant,4,2025,Silverstone
+traffic,trafic,28,2025,Silverstone
+gardé,aberrant,22,2025,Spa-Francorchamps
+gardé,gardé,361,2025,Spa-Francorchamps
+gardé,tour annulé,2,2025,Spa-Francorchamps
+gardé,trafic,20,2025,Spa-Francorchamps
+lap1,tour 1,20,2025,Spa-Francorchamps
+outlier,aberrant,32,2025,Spa-Francorchamps
+outlier,gardé,27,2025,Spa-Francorchamps
+outlier,tour annulé,2,2025,Spa-Francorchamps
+outlier,trafic,5,2025,Spa-Francorchamps
+pit_in,entrée aux stands,26,2025,Spa-Francorchamps
+pit_out,aberrant,9,2025,Spa-Francorchamps
+pit_out,gardé,4,2025,Spa-Francorchamps
+pit_out,sortie des stands,26,2025,Spa-Francorchamps
+pit_out,trafic,7,2025,Spa-Francorchamps
+traffic,aberrant,79,2025,Spa-Francorchamps
+traffic,gardé,5,2025,Spa-Francorchamps
+traffic,tour annulé,10,2025,Spa-Francorchamps
+traffic,trafic,222,2025,Spa-Francorchamps
+gardé,aberrant,28,2025,Hungaroring
+gardé,gardé,678,2025,Hungaroring
+gardé,tour annulé,8,2025,Hungaroring
+gardé,trafic,100,2025,Hungaroring
+lap1,tour 1,20,2025,Hungaroring
+no_time,sans temps,1,2025,Hungaroring
+outlier,aberrant,1,2025,Hungaroring
+pit_in,entrée aux stands,29,2025,Hungaroring
+pit_out,sortie des stands,29,2025,Hungaroring
+traffic,aberrant,17,2025,Hungaroring
+traffic,gardé,7,2025,Hungaroring
+traffic,tour annulé,7,2025,Hungaroring
+traffic,trafic,444,2025,Hungaroring
+gardé,aberrant,7,2025,Zandvoort
+gardé,gardé,231,2025,Zandvoort
+gardé,trafic,42,2025,Zandvoort
+lap1,tour 1,20,2025,Zandvoort
+neutralised,aberrant,2,2025,Zandvoort
+neutralised,drapeau jaune,36,2025,Zandvoort
+neutralised,gardé,165,2025,Zandvoort
+neutralised,neutralisation,273,2025,Zandvoort
+neutralised,tour annulé,4,2025,Zandvoort
+neutralised,trafic,230,2025,Zandvoort
+no_time,sans temps,3,2025,Zandvoort
+pit_in,entrée aux stands,40,2025,Zandvoort
+pit_out,sortie des stands,39,2025,Zandvoort
+traffic,aberrant,11,2025,Zandvoort
+traffic,gardé,3,2025,Zandvoort
+traffic,trafic,259,2025,Zandvoort
+gardé,aberrant,10,2025,Monza
+gardé,gardé,476,2025,Monza
+gardé,tour annulé,13,2025,Monza
+gardé,trafic,50,2025,Monza
+lap1,tour 1,20,2025,Monza
+neutralised,drapeau jaune,19,2025,Monza
+no_time,sans temps,1,2025,Monza
+outlier,aberrant,1,2025,Monza
+pit_in,entrée aux stands,19,2025,Monza
+pit_out,sortie des stands,19,2025,Monza
+traffic,aberrant,5,2025,Monza
+traffic,gardé,8,2025,Monza
+traffic,tour annulé,6,2025,Monza
+traffic,trafic,329,2025,Monza
+gardé,aberrant,15,2025,Baku
+gardé,gardé,452,2025,Baku
+gardé,trafic,41,2025,Baku
+lap1,tour 1,20,2025,Baku
+neutralised,drapeau jaune,60,2025,Baku
+neutralised,neutralisation,54,2025,Baku
+pit_in,entrée aux stands,19,2025,Baku
+pit_out,sortie des stands,20,2025,Baku
+traffic,aberrant,39,2025,Baku
+traffic,gardé,6,2025,Baku
+traffic,trafic,242,2025,Baku
+gardé,aberrant,50,2025,Singapore
+gardé,gardé,578,2025,Singapore
+gardé,tour annulé,11,2025,Singapore
+gardé,trafic,107,2025,Singapore
+lap1,tour 1,20,2025,Singapore
+neutralised,drapeau jaune,39,2025,Singapore
+outlier,aberrant,1,2025,Singapore
+outlier,tour annulé,1,2025,Singapore
+pit_in,entrée aux stands,23,2025,Singapore
+pit_out,sortie des stands,23,2025,Singapore
+traffic,aberrant,57,2025,Singapore
+traffic,gardé,10,2025,Singapore
+traffic,tour annulé,6,2025,Singapore
+traffic,trafic,303,2025,Singapore
+gardé,aberrant,16,2025,Austin
+gardé,gardé,570,2025,Austin
+gardé,tour annulé,14,2025,Austin
+gardé,trafic,49,2025,Austin
+lap1,tour 1,20,2025,Austin
+neutralised,drapeau jaune,37,2025,Austin
+neutralised,neutralisation,52,2025,Austin
+no_time,sans temps,1,2025,Austin
+pit_in,entrée aux stands,21,2025,Austin
+pit_out,sortie des stands,21,2025,Austin
+traffic,aberrant,12,2025,Austin
+traffic,gardé,8,2025,Austin
+traffic,tour annulé,15,2025,Austin
+traffic,trafic,231,2025,Austin
+gardé,aberrant,26,2025,Mexico City
+gardé,gardé,682,2025,Mexico City
+gardé,tour annulé,1,2025,Mexico City
+gardé,trafic,78,2025,Mexico City
+lap1,tour 1,20,2025,Mexico City
+neutralised,drapeau jaune,87,2025,Mexico City
+neutralised,neutralisation,35,2025,Mexico City
+no_time,sans temps,4,2025,Mexico City
+outlier,aberrant,1,2025,Mexico City
+pit_in,entrée aux stands,27,2025,Mexico City
+pit_out,sortie des stands,27,2025,Mexico City
+traffic,aberrant,14,2025,Mexico City
+traffic,gardé,9,2025,Mexico City
+traffic,tour annulé,1,2025,Mexico City
+traffic,trafic,254,2025,Mexico City
+gardé,aberrant,11,2025,Interlagos
+gardé,gardé,573,2025,Interlagos
+gardé,trafic,77,2025,Interlagos
+lap1,tour 1,20,2025,Interlagos
+neutralised,neutralisation,140,2025,Interlagos
+no_time,sans temps,2,2025,Interlagos
+outlier,aberrant,1,2025,Interlagos
+pit_in,entrée aux stands,37,2025,Interlagos
+pit_out,sortie des stands,37,2025,Interlagos
+traffic,aberrant,13,2025,Interlagos
+traffic,gardé,12,2025,Interlagos
+traffic,tour annulé,1,2025,Interlagos
+traffic,trafic,328,2025,Interlagos
+gardé,aberrant,5,2025,Las Vegas
+gardé,gardé,489,2025,Las Vegas
+gardé,trafic,46,2025,Las Vegas
+lap1,tour 1,20,2025,Las Vegas
+neutralised,neutralisation,68,2025,Las Vegas
+no_time,sans temps,2,2025,Las Vegas
+pit_in,entrée aux stands,21,2025,Las Vegas
+pit_out,sortie des stands,22,2025,Las Vegas
+pit_out,trafic,1,2025,Las Vegas
+traffic,aberrant,8,2025,Las Vegas
+traffic,gardé,10,2025,Las Vegas
+traffic,trafic,196,2025,Las Vegas
+gardé,aberrant,11,2025,Lusail
+gardé,gardé,410,2025,Lusail
+gardé,tour annulé,6,2025,Lusail
+gardé,trafic,59,2025,Lusail
+lap1,tour 1,20,2025,Lusail
+neutralised,neutralisation,60,2025,Lusail
+no_time,sans temps,4,2025,Lusail
+outlier,aberrant,2,2025,Lusail
+pit_in,entrée aux stands,41,2025,Lusail
+pit_out,sortie des stands,40,2025,Lusail
+traffic,aberrant,4,2025,Lusail
+traffic,gardé,4,2025,Lusail
+traffic,tour annulé,10,2025,Lusail
+traffic,trafic,399,2025,Lusail
+gardé,aberrant,13,2025,Yas Marina Circuit
+gardé,gardé,524,2025,Yas Marina Circuit
+gardé,tour annulé,18,2025,Yas Marina Circuit
+gardé,trafic,79,2025,Yas Marina Circuit
+lap1,tour 1,20,2025,Yas Marina Circuit
+pit_in,entrée aux stands,27,2025,Yas Marina Circuit
+pit_out,sortie des stands,27,2025,Yas Marina Circuit
+traffic,aberrant,11,2025,Yas Marina Circuit
+traffic,gardé,9,2025,Yas Marina Circuit
+traffic,tour annulé,24,2025,Yas Marina Circuit
+traffic,trafic,404,2025,Yas Marina Circuit
+gardé,aberrant,47,2026,Melbourne
+gardé,gardé,452,2026,Melbourne
+gardé,tour annulé,2,2026,Melbourne
+gardé,trafic,87,2026,Melbourne
+lap1,tour 1,20,2026,Melbourne
+neutralised,drapeau jaune,2,2026,Melbourne
+neutralised,neutralisation,97,2026,Melbourne
+no_time,sans temps,3,2026,Melbourne
+outlier,aberrant,1,2026,Melbourne
+pit_in,entrée aux stands,25,2026,Melbourne
+pit_out,aberrant,7,2026,Melbourne
+pit_out,neutralisation,8,2026,Melbourne
+pit_out,sortie des stands,31,2026,Melbourne
+traffic,aberrant,24,2026,Melbourne
+traffic,gardé,2,2026,Melbourne
+traffic,tour annulé,3,2026,Melbourne
+traffic,trafic,195,2026,Melbourne
+gardé,aberrant,16,2026,Shanghai
+gardé,gardé,386,2026,Shanghai
+gardé,trafic,60,2026,Shanghai
+lap1,tour 1,18,2026,Shanghai
+neutralised,drapeau jaune,79,2026,Shanghai
+neutralised,neutralisation,59,2026,Shanghai
+no_time,sans temps,3,2026,Shanghai
+outlier,aberrant,2,2026,Shanghai
+pit_in,entrée aux stands,18,2026,Shanghai
+pit_out,sortie des stands,19,2026,Shanghai
+traffic,aberrant,15,2026,Shanghai
+traffic,gardé,2,2026,Shanghai
+traffic,tour annulé,3,2026,Shanghai
+traffic,trafic,242,2026,Shanghai
+gardé,aberrant,16,2026,Suzuka
+gardé,gardé,400,2026,Suzuka
+gardé,tour annulé,2,2026,Suzuka
+gardé,trafic,67,2026,Suzuka
+lap1,tour 1,22,2026,Suzuka
+neutralised,drapeau jaune,5,2026,Suzuka
+neutralised,neutralisation,118,2026,Suzuka
+no_time,sans temps,2,2026,Suzuka
+outlier,aberrant,1,2026,Suzuka
+pit_in,entrée aux stands,29,2026,Suzuka
+pit_out,sortie des stands,25,2026,Suzuka
+traffic,aberrant,13,2026,Suzuka
+traffic,gardé,5,2026,Suzuka
+traffic,tour annulé,4,2026,Suzuka
+traffic,trafic,399,2026,Suzuka
+gardé,aberrant,26,2026,Miami
+gardé,gardé,439,2026,Miami
+gardé,tour annulé,7,2026,Miami
+gardé,trafic,75,2026,Miami
+lap1,tour 1,22,2026,Miami
+neutralised,drapeau jaune,68,2026,Miami
+neutralised,neutralisation,117,2026,Miami
+no_time,sans temps,4,2026,Miami
+pit_in,entrée aux stands,21,2026,Miami
+pit_out,sortie des stands,22,2026,Miami
+traffic,aberrant,14,2026,Miami
+traffic,gardé,3,2026,Miami
+traffic,tour annulé,2,2026,Miami
+traffic,trafic,222,2026,Miami
+gardé,aberrant,74,2026,Montreal
+gardé,gardé,489,2026,Montreal
+gardé,tour annulé,17,2026,Montreal
+gardé,trafic,145,2026,Montreal
+lap1,tour 1,22,2026,Montreal
+neutralised,drapeau jaune,111,2026,Montreal
+neutralised,neutralisation,86,2026,Montreal
+no_time,sans temps,5,2026,Montreal
+not_dry,gomme pluie ou inconnue,1,2026,Montreal
+outlier,aberrant,1,2026,Montreal
+outlier,tour annulé,1,2026,Montreal
+pit_in,entrée aux stands,33,2026,Montreal
+pit_out,sortie des stands,34,2026,Montreal
+traffic,aberrant,30,2026,Montreal
+traffic,gardé,3,2026,Montreal
+traffic,tour annulé,10,2026,Montreal
+traffic,trafic,150,2026,Montreal
+gardé,aberrant,68,2026,Monte Carlo
+gardé,gardé,657,2026,Monte Carlo
+gardé,tour annulé,22,2026,Monte Carlo
+gardé,trafic,105,2026,Monte Carlo
+lap1,tour 1,22,2026,Monte Carlo
+neutralised,drapeau jaune,16,2026,Monte Carlo
+neutralised,neutralisation,77,2026,Monte Carlo
+no_time,sans temps,6,2026,Monte Carlo
+outlier,aberrant,8,2026,Monte Carlo
+outlier,tour annulé,1,2026,Monte Carlo
+outlier,trafic,1,2026,Monte Carlo
+pit_in,entrée aux stands,83,2026,Monte Carlo
+pit_out,sortie des stands,71,2026,Monte Carlo
+traffic,aberrant,62,2026,Monte Carlo
+traffic,gardé,3,2026,Monte Carlo
+traffic,tour annulé,6,2026,Monte Carlo
+traffic,trafic,244,2026,Monte Carlo
+gardé,aberrant,45,2026,Catalunya
+gardé,gardé,572,2026,Catalunya
+gardé,tour annulé,11,2026,Catalunya
+gardé,trafic,145,2026,Catalunya
+lap1,tour 1,22,2026,Catalunya
+neutralised,drapeau jaune,6,2026,Catalunya
+neutralised,neutralisation,88,2026,Catalunya
+no_time,sans temps,7,2026,Catalunya
+pit_in,entrée aux stands,48,2026,Catalunya
+pit_out,sortie des stands,48,2026,Catalunya
+pit_out,trafic,1,2026,Catalunya
+traffic,aberrant,13,2026,Catalunya
+traffic,gardé,14,2026,Catalunya
+traffic,tour annulé,3,2026,Catalunya
+traffic,trafic,218,2026,Catalunya
+gardé,aberrant,50,2026,Spielberg
+gardé,gardé,643,2026,Spielberg
+gardé,tour annulé,6,2026,Spielberg
+gardé,trafic,166,2026,Spielberg
+lap1,tour 1,22,2026,Spielberg
+neutralised,drapeau jaune,8,2026,Spielberg
+neutralised,neutralisation,74,2026,Spielberg
+no_time,sans temps,4,2026,Spielberg
+outlier,aberrant,1,2026,Spielberg
+pit_in,entrée aux stands,41,2026,Spielberg
+pit_out,sortie des stands,41,2026,Spielberg
+traffic,aberrant,2,2026,Spielberg
+traffic,gardé,6,2026,Spielberg
+traffic,tour annulé,10,2026,Spielberg
+traffic,trafic,268,2026,Spielberg
+gardé,aberrant,28,2026,Silverstone
+gardé,gardé,464,2026,Silverstone
+gardé,tour annulé,12,2026,Silverstone
+gardé,trafic,103,2026,Silverstone
+lap1,tour 1,22,2026,Silverstone
+neutralised,drapeau jaune,32,2026,Silverstone
+neutralised,neutralisation,137,2026,Silverstone
+no_time,sans temps,3,2026,Silverstone
+outlier,aberrant,1,2026,Silverstone
+pit_in,entrée aux stands,50,2026,Silverstone
+pit_out,sortie des stands,51,2026,Silverstone
+traffic,aberrant,3,2026,Silverstone
+traffic,gardé,7,2026,Silverstone
+traffic,tour annulé,6,2026,Silverstone
+traffic,trafic,195,2026,Silverstone
+gardé,aberrant,16,2026,Spa-Francorchamps
+gardé,gardé,351,2026,Spa-Francorchamps
+gardé,tour annulé,7,2026,Spa-Francorchamps
+gardé,trafic,45,2026,Spa-Francorchamps
+lap1,tour 1,22,2026,Spa-Francorchamps
+neutralised,drapeau jaune,21,2026,Spa-Francorchamps
+neutralised,neutralisation,117,2026,Spa-Francorchamps
+no_time,sans temps,3,2026,Spa-Francorchamps
+outlier,aberrant,1,2026,Spa-Francorchamps
+pit_in,entrée aux stands,23,2026,Spa-Francorchamps
+pit_out,sortie des stands,27,2026,Spa-Francorchamps
+traffic,aberrant,14,2026,Spa-Francorchamps
+traffic,gardé,5,2026,Spa-Francorchamps
+traffic,trafic,223,2026,Spa-Francorchamps
+gardé,aberrant,62,2026,Hungaroring
+gardé,gardé,697,2026,Hungaroring
+gardé,tour annulé,9,2026,Hungaroring
+gardé,trafic,156,2026,Hungaroring
+lap1,tour 1,22,2026,Hungaroring
+neutralised,drapeau jaune,44,2026,Hungaroring
+neutralised,neutralisation,23,2026,Hungaroring
+no_time,sans temps,3,2026,Hungaroring
+pit_in,entrée aux stands,45,2026,Hungaroring
+pit_out,aberrant,1,2026,Hungaroring
+pit_out,sortie des stands,45,2026,Hungaroring
+traffic,aberrant,28,2026,Hungaroring
+traffic,gardé,10,2026,Hungaroring
+traffic,tour annulé,5,2026,Hungaroring
+traffic,trafic,282,2026,Hungaroring
+gardé,aberrant,42,2026,Zandvoort
+gardé,gardé,509,2026,Zandvoort
+gardé,pluie,93,2026,Zandvoort
+gardé,tour annulé,6,2026,Zandvoort
+gardé,trafic,105,2026,Zandvoort
+lap1,tour 1,22,2026,Zandvoort
+neutralised,drapeau jaune,35,2026,Zandvoort
+neutralised,neutralisation,80,2026,Zandvoort
+no_time,sans temps,6,2026,Zandvoort
+outlier,aberrant,6,2026,Zandvoort
+outlier,pluie,4,2026,Zandvoort
+outlier,tour annulé,1,2026,Zandvoort
+pit_in,entrée aux stands,65,2026,Zandvoort
+pit_out,sortie des stands,64,2026,Zandvoort
+traffic,aberrant,15,2026,Zandvoort
+traffic,gardé,2,2026,Zandvoort
+traffic,pluie,63,2026,Zandvoort
+traffic,tour annulé,1,2026,Zandvoort
+traffic,trafic,253,2026,Zandvoort
+gardé,aberrant,21,2026,Monza
+gardé,gardé,435,2026,Monza
+gardé,tour annulé,10,2026,Monza
+gardé,trafic,90,2026,Monza
+lap1,tour 1,22,2026,Monza
+neutralised,drapeau jaune,36,2026,Monza
+neutralised,neutralisation,28,2026,Monza
+no_time,sans temps,3,2026,Monza
+outlier,aberrant,21,2026,Monza
+outlier,tour annulé,1,2026,Monza
+pit_in,entrée aux stands,30,2026,Monza
+pit_out,sortie des stands,30,2026,Monza
+traffic,aberrant,15,2026,Monza
+traffic,gardé,1,2026,Monza
+traffic,tour annulé,9,2026,Monza
+traffic,trafic,303,2026,Monza
+gardé,aberrant,50,2026,Madring
+gardé,gardé,595,2026,Madring
+gardé,tour annulé,16,2026,Madring
+gardé,trafic,85,2026,Madring
+lap1,tour 1,22,2026,Madring
+neutralised,drapeau jaune,30,2026,Madring
+neutralised,neutralisation,19,2026,Madring
+no_time,sans temps,4,2026,Madring
+outlier,aberrant,1,2026,Madring
+outlier,tour annulé,1,2026,Madring
+pit_in,entrée aux stands,25,2026,Madring
+pit_out,sortie des stands,25,2026,Madring
+traffic,aberrant,15,2026,Madring
+traffic,gardé,2,2026,Madring
+traffic,tour annulé,13,2026,Madring
+traffic,trafic,206,2026,Madring
+gardé,aberrant,6,2026,Baku
+gardé,gardé,330,2026,Baku
+gardé,trafic,26,2026,Baku
+lap1,tour 1,22,2026,Baku
+neutralised,drapeau jaune,84,2026,Baku
+neutralised,neutralisation,107,2026,Baku
+neutralised,trafic,4,2026,Baku
+no_time,sans temps,7,2026,Baku
+pit_in,entrée aux stands,36,2026,Baku
+pit_out,sortie des stands,36,2026,Baku
+traffic,aberrant,21,2026,Baku
+traffic,gardé,2,2026,Baku
+traffic,tour annulé,2,2026,Baku
+traffic,trafic,300,2026,Baku
+gardé,aberrant,27,2026,Kuala Lumpur
+gardé,gardé,286,2026,Kuala Lumpur
+gardé,tour annulé,5,2026,Kuala Lumpur
+gardé,trafic,39,2026,Kuala Lumpur
+lap1,tour 1,22,2026,Kuala Lumpur
+neutralised,drapeau jaune,99,2026,Kuala Lumpur
+neutralised,neutralisation,228,2026,Kuala Lumpur
+no_time,sans temps,3,2026,Kuala Lumpur
+not_dry,gomme pluie ou inconnue,4,2026,Kuala Lumpur
+outlier,aberrant,7,2026,Kuala Lumpur
+outlier,gardé,18,2026,Kuala Lumpur
+outlier,tour annulé,2,2026,Kuala Lumpur
+outlier,trafic,2,2026,Kuala Lumpur
+pit_in,entrée aux stands,72,2026,Kuala Lumpur
+pit_out,aberrant,3,2026,Kuala Lumpur
+pit_out,drapeau jaune,14,2026,Kuala Lumpur
+pit_out,sortie des stands,72,2026,Kuala Lumpur
+pit_out,tour annulé,1,2026,Kuala Lumpur
+pit_out,trafic,4,2026,Kuala Lumpur
+traffic,aberrant,48,2026,Kuala Lumpur
+traffic,gardé,7,2026,Kuala Lumpur
+traffic,tour annulé,1,2026,Kuala Lumpur
+traffic,trafic,181,2026,Kuala Lumpur
+gardé,aberrant,63,2026,Singapore
+gardé,gardé,615,2026,Singapore
+gardé,tour annulé,18,2026,Singapore
+gardé,trafic,78,2026,Singapore
+lap1,tour 1,22,2026,Singapore
+neutralised,drapeau jaune,32,2026,Singapore
+neutralised,neutralisation,74,2026,Singapore
+no_time,sans temps,4,2026,Singapore
+pit_in,entrée aux stands,25,2026,Singapore
+pit_out,sortie des stands,25,2026,Singapore
+pit_out,trafic,3,2026,Singapore
+traffic,aberrant,27,2026,Singapore
+traffic,gardé,6,2026,Singapore
+traffic,tour annulé,7,2026,Singapore
+traffic,trafic,241,2026,Singapore
+gardé,aberrant,29,2026,Austin
+gardé,gardé,590,2026,Austin
+gardé,tour annulé,18,2026,Austin
+gardé,trafic,93,2026,Austin
+lap1,tour 1,22,2026,Austin
+neutralised,drapeau jaune,73,2026,Austin
+neutralised,neutralisation,75,2026,Austin
+no_time,sans temps,3,2026,Austin
+pit_in,entrée aux stands,32,2026,Austin
+pit_out,neutralisation,1,2026,Austin
+pit_out,sortie des stands,32,2026,Austin
+traffic,aberrant,10,2026,Austin
+traffic,gardé,13,2026,Austin
+traffic,tour annulé,4,2026,Austin
+traffic,trafic,171,2026,Austin
+gardé,aberrant,12,2026,Mexico City
+gardé,gardé,466,2026,Mexico City
+gardé,tour annulé,6,2026,Mexico City
+gardé,trafic,58,2026,Mexico City
+lap1,tour 1,22,2026,Mexico City
+neutralised,drapeau jaune,32,2026,Mexico City
+neutralised,neutralisation,350,2026,Mexico City
+no_time,sans temps,5,2026,Mexico City
+not_dry,tour annulé,1,2026,Mexico City
+pit_in,entrée aux stands,58,2026,Mexico City
+pit_out,sortie des stands,47,2026,Mexico City
+pit_out,trafic,2,2026,Mexico City
+traffic,aberrant,10,2026,Mexico City
+traffic,gardé,2,2026,Mexico City
+traffic,tour annulé,3,2026,Mexico City
+traffic,trafic,295,2026,Mexico City
+gardé,aberrant,66,2026,Interlagos
+gardé,gardé,418,2026,Interlagos
+gardé,tour annulé,3,2026,Interlagos
+gardé,trafic,120,2026,Interlagos
+lap1,tour 1,22,2026,Interlagos
+neutralised,drapeau jaune,61,2026,Interlagos
+no_time,sans temps,1,2026,Interlagos
+not_dry,gomme pluie ou inconnue,428,2026,Interlagos
+not_dry,pluie,9,2026,Interlagos
+not_dry,tour annulé,2,2026,Interlagos
+outlier,aberrant,13,2026,Interlagos
+outlier,gardé,4,2026,Interlagos
+outlier,tour annulé,3,2026,Interlagos
+pit_in,entrée aux stands,58,2026,Interlagos
+pit_out,sortie des stands,58,2026,Interlagos
+pit_out,trafic,1,2026,Interlagos
+traffic,aberrant,23,2026,Interlagos
+traffic,gardé,5,2026,Interlagos
+traffic,tour annulé,3,2026,Interlagos
+traffic,trafic,139,2026,Interlagos
+gardé,aberrant,11,2026,Las Vegas
+gardé,gardé,199,2026,Las Vegas
+gardé,tour annulé,3,2026,Las Vegas
+gardé,trafic,48,2026,Las Vegas
+lap1,tour 1,21,2026,Las Vegas
+neutralised,drapeau jaune,44,2026,Las Vegas
+neutralised,neutralisation,112,2026,Las Vegas
+no_time,sans temps,3,2026,Las Vegas
+pit_in,entrée aux stands,23,2026,Las Vegas
+pit_out,gardé,1,2026,Las Vegas
+pit_out,sortie des stands,21,2026,Las Vegas
+traffic,aberrant,39,2026,Las Vegas
+traffic,gardé,3,2026,Las Vegas
+traffic,tour annulé,6,2026,Las Vegas
+traffic,trafic,454,2026,Las Vegas
+gardé,aberrant,43,2026,Lusail
+gardé,gardé,589,2026,Lusail
+gardé,tour annulé,10,2026,Lusail
+gardé,trafic,109,2026,Lusail
+lap1,tour 1,22,2026,Lusail
+neutralised,neutralisation,20,2026,Lusail
+no_time,sans temps,4,2026,Lusail
+outlier,aberrant,2,2026,Lusail
+outlier,tour annulé,1,2026,Lusail
+pit_in,entrée aux stands,41,2026,Lusail
+pit_out,sortie des stands,41,2026,Lusail
+traffic,aberrant,18,2026,Lusail
+traffic,gardé,10,2026,Lusail
+traffic,trafic,225,2026,Lusail

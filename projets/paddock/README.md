@@ -45,6 +45,14 @@ OpenF1 ──► cache data/raw/ ──► socle : ingestion + nettoyage ──�
 
 **Une seule commande** (`python -m paddock`), un seul paquet Python, un seul environnement et une seule suite de tests.
 
+**Deux nettoyages des tours, gardés après mesure.** L'usure des pneus a son propre nettoyage, plus fin que celui du socle. Il mesure le trafic par l'écart réel sur la ligne, retardataires compris, au lieu de l'écart au classement. Il retire aussi les tours annulés pour limites de piste et les tours sous la pluie d'après la météo, et il cherche les tours aberrants dans le relais plutôt que sur toute la course. Avant de choisir, j'ai comparé les deux sur les 46 courses chargées (`scripts/comparer_nettoyages.py`, résultats dans `docs/nettoyages/`) :
+- ils gardent les mêmes tours à 79 % ; celui de l'usure des pneus en garde moins (43 % des tours contre 52 %), surtout à cause du trafic mesuré sur la ligne ;
+- avec le même modèle, les pentes de dégradation diffèrent de 0,006 s/tour en valeur médiane, moins que leur erreur standard médiane (0,009) ; sur les quatre courses publiées du moteur de stratégie, l'écart va jusqu'à 0,014 s/tour, et les intervalles se recouvrent toujours ;
+- les six écarts de plus de deux erreurs standard viennent presque tous de courses mouillées ou mêlées (Spa et Silverstone 2025, Kuala Lumpur 2026), où c'est la sélection de l'usure des pneus qui donne des pentes absurdes (−0,51 s/tour sur le dur à Spa) ;
+- dans l'étude des pneus, changer le nettoyage déplace la pente de 0,001 à 0,01 s/tour, changer l'hypothèse de carburant de 0,03 à 0,04 s/tour.
+
+Le choix du nettoyage pèse donc peu à côté du carburant. Unifier aurait modifié des chiffres publiés sans rien changer aux conclusions. Chaque nettoyage garde son rôle : celui du socle pour les analyses sur une saison, celui de l'usure des pneus pour l'étude fine d'un duel. Le script se relance après chaque nouvelle saison.
+
 ## Ce que ça donne
 
 La fusion s'est faite en quatre étapes, avec le même contrôle à chaque fois : tous les tests, puis tous les résultats régénérés et comparés aux versions publiées.
@@ -70,7 +78,7 @@ Avant : 3 bases, 5 caches (157 Mo au total, avec des doublons), 5 environnements
 - **Une saison à la fois.** Chaque analyse travaille sur une seule saison, et identifie une course par son circuit.
 - **Sans `--sortie`, les analyses écrivent dans `docs/<module>/`.** C'est ce qui régénère les pages publiées. Lancer une autre saison sans `--sortie` les remplace : git garde l'ancienne version, mais il faut le savoir.
 - **Les graphiques sont mis en page pour les courses publiées.** Sur d'autres courses, ils restent lisibles, mais une légende peut chevaucher une étiquette (dégradation 2026 avec Silverstone, par exemple).
-- **Deux nettoyages des tours coexistent.** Celui du socle (moteur de stratégie, undercut, tableau de bord) et celui de l'usure des pneus, plus fin sur le trafic et les tours aberrants. Les unifier changerait les résultats publiés de l'un des deux : c'est une décision à prendre plus tard, chiffres à l'appui.
+- **Deux nettoyages des tours coexistent, par choix.** Celui du socle (moteur de stratégie, undercut, tableau de bord) et celui de l'usure des pneus. L'écart mesuré est plus petit que l'incertitude des pentes, sauf sur les courses mouillées (voir plus haut). Le socle garde donc les tours annulés pour limites de piste et ne lit pas la pluie dans la météo.
 - **La carte et l'usure des pneus ne passent pas par la base.** Elles lisent OpenF1 directement, avec le même cache. La carte travaille sur une séance de qualification, que la base ne charge pas.
 - **Les données d'OpenF1 peuvent changer.** Comme on l'a vu avec les relais corrigés, un nouveau téléchargement peut déplacer légèrement des résultats. À l'inverse, le cache garde la version téléchargée : une course chargée le lendemain de sa date ne reçoit pas les corrections faites ensuite par OpenF1.
 - **Le modèle de carburant date de 2025.** Il suppose 100 kg au départ, brûlés à débit constant. Le tableau de bord l'applique aussi aux courses de 2026, sans vérifier que l'hypothèse tient avec le nouveau règlement (réglable avec `FUEL_START_KG` dans `.env`).
@@ -154,7 +162,9 @@ projets/paddock/
 │   ├── carte/            # carte de vitesse
 │   └── tableau/          # tableau de bord Streamlit
 ├── tests/                # une suite par module, plus le socle
+├── scripts/              # comparer_nettoyages.py : socle contre usure des pneus
 ├── docs/<module>/        # la page de chaque module, ses figures et ses résultats CSV
+├── docs/nettoyages/      # résultats de la comparaison des nettoyages
 └── data/                 # cache OpenF1 et bases (non versionnés, régénérables)
 ```
 
@@ -170,4 +180,4 @@ projets/paddock/
 
 ## Statut
 
-En cours (v1 du hub). Pistes pour la suite : des analyses sur plusieurs saisons (en commençant par valider l'undercut sur 2026 avec des paramètres estimés sur 2025), et une décision sur le nettoyage des tours, chiffres à l'appui.
+En cours (v1 du hub). Piste pour la suite : des analyses sur plusieurs saisons, en commençant par valider l'undercut sur 2026 avec des paramètres estimés sur 2025.
