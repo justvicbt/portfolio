@@ -258,9 +258,11 @@ def decomposition(table_ref: pd.DataFrame, toutes: pd.DataFrame, pilotes, ecart:
         v, lo, hi = t.loc[k, ["valeur_s", "ic_bas", "ic_haut"]]
         strat = k == "effet de la stratégie"
         ax.barh(yi, v, height=0.6, color=INK if strat else ("#8a8a84" if v >= 0 else "#bdbcb4"), zorder=2)
-        if hi - lo > 1e-6:
+        if hi - lo > 1e-6 and lo <= v <= hi:
             ax.errorbar(v, yi, xerr=[[v - lo], [hi - v]], fmt="none", ecolor="#8a8a84" if strat else INK_2,
                         capsize=3, lw=1.2, zorder=3)
+        elif hi - lo > 1e-6:   # estimation hors de son intervalle bootstrap (peu de tirages valides) : tracé tel quel
+            ax.plot([lo, hi], [yi, yi], color="#8a8a84" if strat else INK_2, lw=1.2, marker="|", ms=7, zorder=3)
         ax.text(max(v, hi) + 0.6 if v >= 0 else min(v, lo) - 0.6, yi, f"{'+' if v > 0 else ''}{fr(v, 1)} s",
                 va="center", ha="left" if v >= 0 else "right", fontsize=9, color=INK)
     ax.set_yticks(y, [libelles[k] for k in ordre])

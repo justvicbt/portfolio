@@ -1,4 +1,6 @@
-"""Point d'entrée : python -m paddock carte [--annee 2025] [--circuit Monza] [--pilote VER] [--sortie DOSSIER]
+"""Point d'entrée : python -m paddock carte [--saison 2025] [--circuit Monza] [--pilote VER] [--sortie DOSSIER]
+
+--annee reste accepté à la place de --saison.
 
 Télécharge le tour de qualification le plus rapide (OpenF1), aligne vitesse et positions,
 calcule les indicateurs du tour et trace trois figures dans DOSSIER, CSV dans DOSSIER/results
@@ -51,7 +53,7 @@ def main() -> None:
     p = argparse.ArgumentParser(prog="python -m paddock carte", description=__doc__,
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
     d = Seuils()
-    p.add_argument("--annee", type=int, default=2025)
+    p.add_argument("--saison", "--annee", dest="annee", type=int, default=2025, metavar="SAISON")
     p.add_argument("--circuit", default="Monza", help="nom court OpenF1 (circuit_short_name), ex. Suzuka, Spa-Francorchamps")
     p.add_argument("--pilote", help="code à trois lettres (ex. LEC) ; par défaut, le tour le plus rapide de la séance")
     p.add_argument("--seuil-fond", type=float, default=d.fond_pct, help="accélérateur (%%) à partir duquel on est à fond")

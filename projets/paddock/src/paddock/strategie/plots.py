@@ -66,7 +66,8 @@ def degradation_chart(table: pd.DataFrame, saison: int = 2025, dossier=DOCS_DIR)
     ax.set_title(f"Dégradation des pneus par course, Grands Prix {saison}")
     handles = [plt.Line2D([], [], marker="o", ls="", ms=8, color=COMPOUND_COLOR[c], label=COMPOUND_LABEL[c])
                for c in COMPOUND_COLOR]
-    ax.legend(handles=handles, loc="lower right", frameon=False, ncol=3)
+    # Figure publiée : légende en bas à droite ; sur d'autres courses, matplotlib cherche une place libre.
+    ax.legend(handles=handles, loc="lower right" if circuits == list(CIRCUIT_LABEL) else "best", frameon=False, ncol=3)
     fig.text(0.01, -0.07, "Point : estimation OLS (effet fixe pilote). Trait : intervalle de confiance à 95 %, "
              "erreurs clusterisées par relais.\nSource : OpenF1, tours propres uniquement.", fontsize=8, color=MUTED)
     return _save(fig, "degradation.png", dossier)

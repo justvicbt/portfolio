@@ -77,7 +77,7 @@ Avant : 3 bases, 5 caches (157 Mo au total, avec des doublons), 5 environnements
 
 - **Une saison à la fois.** Chaque analyse travaille sur une seule saison, et identifie une course par son circuit.
 - **Sans `--sortie`, les analyses écrivent dans `docs/<module>/`.** C'est ce qui régénère les pages publiées. Lancer une autre saison sans `--sortie` les remplace : git garde l'ancienne version, mais il faut le savoir.
-- **Les graphiques sont mis en page pour les courses publiées.** Sur d'autres courses, ils restent lisibles, mais une légende peut chevaucher une étiquette (dégradation 2026 avec Silverstone, par exemple).
+- **Les graphiques sont mis en page pour les courses publiées.** Sur d'autres courses, ils s'adaptent au nombre de circuits, mais je ne les ai vérifiés à l'œil que sur 2026.
 - **Deux nettoyages des tours coexistent, par choix.** Celui du socle (moteur de stratégie, undercut, tableau de bord) et celui de l'usure des pneus. L'écart mesuré est plus petit que l'incertitude des pentes, sauf sur les courses mouillées (voir plus haut). Le socle garde donc les tours annulés pour limites de piste et ne lit pas la pluie dans la météo.
 - **La carte et l'usure des pneus ne passent pas par la base.** Elles lisent OpenF1 directement, avec le même cache. La carte travaille sur une séance de qualification, que la base ne charge pas.
 - **Les données d'OpenF1 peuvent changer.** Comme on l'a vu avec les relais corrigés, un nouveau téléchargement peut déplacer légèrement des résultats. À l'inverse, le cache garde la version téléchargée : une course chargée le lendemain de sa date ne reçoit pas les corrections faites ensuite par OpenF1. `charger --rafraichir` retélécharge les courses choisies, met le cache à jour et dit combien de réponses ont changé. Une réponse vide ne remplace jamais une réponse pleine, et une erreur laisse le cache et la base comme avant. Sur Lusail 2026, rafraîchi le 3 décembre, OpenF1 n'avait rien corrigé.
@@ -105,7 +105,7 @@ python -m paddock pneus       # usure des pneus (Hongrie, Norris contre Piastri)
 python -m paddock carte       # carte de vitesse (Monza, qualifications)
 python -m paddock tableau     # tableau de bord sur http://localhost:8501
 
-pytest                        # 121 tests ; 8 demandent la base locale et sont sautés sans elle
+pytest                        # 123 tests ; 8 demandent la base locale et sont sautés sans elle
 ```
 
 La première commande charge les 24 courses de 2025 sans la télémétrie. La seconde recharge les cinq courses dont les analyses ont besoin, avec la télémétrie de chaque pilote sur son tour le plus rapide. Le premier chargement télécharge environ 300 réponses d'OpenF1. À cause de la limite de débit de l'API (environ 2 s par requête), il faut compter une dizaine de minutes. Les lancements suivants lisent le cache dans `data/raw/` : recharger toute la saison prend alors une dizaine de secondes. Pendant une session de F1 en direct, OpenF1 refuse les requêtes anonymes, même sur les courses passées (erreur 401, « Live F1 session in progress ») : il faut relancer le chargement après la fin de la session.
@@ -119,11 +119,11 @@ Sans option, chaque analyse refait sa page publiée dans `docs/<module>/`. Pour 
 ```bash
 python -m paddock strategie --saison 2026 --courses Catalunya Hungaroring Monza Silverstone --sortie data/sorties/strategie-2026
 python -m paddock undercut  --saison 2026 --courses Catalunya Hungaroring Silverstone --sortie data/sorties/undercut-2026
-python -m paddock carte     --annee 2026 --circuit Monza --sortie data/sorties/carte-2026
-python -m paddock pneus     --annee 2026 --circuit Hungaroring --pilotes NOR VER --sortie data/sorties/pneus-2026
+python -m paddock carte     --saison 2026 --circuit Monza --sortie data/sorties/carte-2026
+python -m paddock pneus     --saison 2026 --circuit Hungaroring --sortie data/sorties/pneus-2026
 ```
 
-Les graphiques vont dans le dossier, les CSV dans son sous-dossier `results/`. Le moteur de stratégie et l'undercut lisent la base (`--saison`, `--courses`) ; la carte et l'usure des pneus lisent OpenF1 avec le cache commun (`--annee`, `--circuit`). Les quatre commandes ci-dessus tournent sur les données de 2026.
+Les graphiques vont dans le dossier, les CSV dans son sous-dossier `results/`. Le moteur de stratégie et l'undercut lisent la base (`--saison`, `--courses`) ; la carte et l'usure des pneus lisent OpenF1 avec le cache commun (`--saison`, `--circuit` : une seule course ; `--annee` reste accepté). Sans `--pilotes`, l'usure des pneus compare le vainqueur et le deuxième. Les quatre commandes ci-dessus tournent sur les données de 2026.
 
 ### Ajouter une course ou une saison
 

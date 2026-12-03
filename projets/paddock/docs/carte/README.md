@@ -136,7 +136,7 @@ python -m paddock carte   # Monza 2025, tour le plus rapide des qualifications
 Le premier lancement fait six requêtes à OpenF1 (281 Ko) et prend une vingtaine de secondes : une douzaine pour la limite de débit de l'API, le reste pour le cache de polices de matplotlib, construit une seule fois. Les lancements suivants n'appellent plus l'API.
 
 Options utiles :
-- `--circuit Suzuka --annee 2025` : autre circuit (nom court OpenF1, par exemple `Spa-Francorchamps`) ;
+- `--circuit Suzuka --saison 2025` (ou `--annee`) : autre circuit (nom court OpenF1, par exemple `Spa-Francorchamps`) ;
 - `--pilote LEC` : meilleur tour d'un pilote donné ;
 - `--sortie DOSSIER` : figures dans ce dossier et CSV dans `DOSSIER/results`, au lieu de les ajouter à cette page ;
 - `--seuil-fond`, `--seuil-rapide`, `--duree-rapide`, `--freinage-baisse`, `--freinage-mesures` : les seuils du tableau des définitions.

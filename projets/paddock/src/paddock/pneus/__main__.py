@@ -1,7 +1,8 @@
-"""Point d'entrée : python -m paddock pneus [--annee 2025] [--circuit Hungaroring] [--pilotes NOR PIA]
+"""Point d'entrée : python -m paddock pneus [--saison 2025] [--circuit Hungaroring] [--pilotes A B] [--sortie DOSSIER]
 
 Télécharge une course (OpenF1), nettoie les tours, estime la dégradation des pneus sous plusieurs hypothèses
-et décompose l'écart final entre deux pilotes. Figures dans docs/, tableaux dans docs/results/.
+et décompose l'écart final entre deux pilotes (par défaut le vainqueur et le deuxième). Figures dans
+docs/pneus/, tableaux dans docs/pneus/results/ ; --annee reste accepté à la place de --saison.
 """
 import argparse
 import re
@@ -13,7 +14,7 @@ from paddock.socle.config import fuel_model
 from .analyse import decompositions, fr, scenarios
 from .config import DOCS_DIR, Carburant, Seuils
 from .decomposition import ecart_final
-from .donnees import nombre_de_tours, preparer, telecharger, tours_de_base
+from .donnees import deux_premiers, nombre_de_tours, preparer, telecharger, tours_de_base
 from .modele import pentes_gommes, pentes_relais, preparer_regression
 from .nettoyage import corriger_carburant, tableau_retraits
 
@@ -22,10 +23,10 @@ def main() -> None:
     p = argparse.ArgumentParser(prog="python -m paddock pneus", description=__doc__,
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
     s, c = Seuils(), Carburant()
-    p.add_argument("--annee", type=int, default=2025)
+    p.add_argument("--saison", "--annee", dest="annee", type=int, default=2025, metavar="SAISON")
     p.add_argument("--circuit", default="Hungaroring", help="nom court OpenF1 (circuit_short_name)")
-    p.add_argument("--pilotes", nargs=2, default=["NOR", "PIA"], metavar=("A", "B"),
-                   help="les deux pilotes comparés ; l'écart est celui de B sur A")
+    p.add_argument("--pilotes", nargs=2, metavar=("A", "B"),
+                   help="les deux pilotes comparés, l'écart est celui de B sur A ; défaut : le vainqueur et le deuxième")
     p.add_argument("--carburant-s-kg", type=float, default=c.s_par_kg, help="temps perdu par kg de carburant (s)")
     p.add_argument("--carburant-depart", type=float,
                    help="carburant au départ (kg) ; défaut : l'hypothèse de la saison (100 kg en 2025, 70 en 2026)")
@@ -62,7 +63,7 @@ def run(args, seuils: Seuils, carb: Carburant) -> None:
     total = nombre_de_tours(brut)
     base = tours_de_base(brut)
     df = preparer(brut, base, seuils)
-    a, b = (x.upper() for x in args.pilotes)
+    a, b = (x.upper() for x in (args.pilotes or deux_premiers(brut)))
     for x in (a, b):
         if x not in set(df["pilote"]):
             sys.exit(f"Pilote {x} absent de cette course. Codes : {', '.join(sorted(set(df['pilote'])))}")

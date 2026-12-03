@@ -38,6 +38,15 @@ def preparer(brut: dict, base: pd.DataFrame, seuils: Seuils) -> pd.DataFrame:
     return marquer(df, tours_annules(brut["race_control"], df), seuils)
 
 
+def deux_premiers(brut: dict) -> list[str]:
+    """Codes du vainqueur et du deuxième : le duel par défaut (NOR et PIA en Hongrie 2025, l'étude publiée)."""
+    codes = {d["driver_number"]: d["name_acronym"] for d in brut["drivers"]}
+    place = {r["position"]: r["driver_number"] for r in brut["session_result"] if r.get("position") in (1, 2)}
+    if set(place) != {1, 2}:
+        raise ValueError("Classement sans vainqueur ou sans deuxième : précisez les pilotes avec --pilotes A B.")
+    return [codes.get(place[1], str(place[1])), codes.get(place[2], str(place[2]))]
+
+
 def nombre_de_tours(brut: dict) -> int:
     res = [r for r in brut["session_result"] if r.get("position") == 1]
     if res and res[0].get("number_of_laps"):

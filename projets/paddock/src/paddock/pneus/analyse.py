@@ -60,7 +60,13 @@ def decompositions(df: pd.DataFrame, total: int, a: str, b: str, ecart: float, s
     hypotheses.append(("tendance", None))
     for variante, k in hypotheses:
         c = carb if k is None else replace(carb, s_par_kg=k)
-        r = decomposer(df, total, a, b, ecart, c, seuils, variante, tirages)
+        try:
+            r = decomposer(df, total, a, b, ecart, c, seuils, variante, tirages)
+        except ValueError as exc:
+            if variante != "relais":
+                raise   # mêmes conditions que la référence : l'analyse s'arrête avec le message
+            print(f"Décomposition « {variante} », {k} s/kg : impossible ({exc}).")
+            continue
         t = r["table"].assign(variante=variante, carburant_s_par_kg=float("nan") if k is None else k,
                               tirages_valides=r["tirages_valides"])
         tables.append(t)

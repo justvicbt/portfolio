@@ -189,6 +189,7 @@ Trois points rendent la décomposition encore plus fragile que ces chiffres :
 - **L'intervalle du bootstrap ne couvre que l'incertitude statistique** des paramètres, pente comprise. Il ne couvre ni l'hypothèse de carburant, ni le modèle, ni les seuils des filtres. Les relais de Norris et de Piastri y restent fixes, ce qui ignore une partie de l'incertitude sur leur propre rythme. 3 tirages sur 2 000 n'ont pas pu être estimés dans la version de référence.
 - **L'écart avec la voiture devant est approximatif.** Je ne le connais qu'aux passages sur la ligne. Une voiture rattrapée puis dépassée dans le même tour ne se voit pas. L'heure de passage d'OpenF1 n'est pas toujours exacte au centième.
 - **Les seuils sont des choix.** 1,5 s pour l'air libre, 1,0 s pour les aberrants, 8 tours pour afficher un relais, 3 relais pour une gomme : je les ai fait varier pour les deux premiers, pas pour les autres.
+- **Sur d'autres courses, l'analyse refuse ou se trompe.** Je l'ai lancée sur les 46 courses chargées (2025 et 2026, duel par défaut entre le vainqueur et le deuxième). Elle va au bout sur 38. Elle refuse les 8 autres avec la raison : pluie (Melbourne et Silverstone 2025 ; Silverstone, Kuala Lumpur et Interlagos 2026), ou temps au tour manquants pour un des deux pilotes (Miami 2025 ; Spa et Lusail 2026). Sur une course mêlée, elle peut aussi aller au bout avec des chiffres absurdes : à Spa 2025, partie sous la pluie, la décomposition attribue −1 475 s au niveau de la gomme. Hors de la Hongrie 2025, ses résultats sont à relire avant d'en tirer quoi que ce soit.
 
 ## Lancer le projet
 
@@ -201,7 +202,7 @@ python -m paddock pneus   # Hongrie 2025, Norris contre Piastri
 Le premier lancement fait neuf requêtes à OpenF1 (4,7 Mo), en une vingtaine de secondes. Les lancements suivants n'appellent plus l'API. L'analyse prend ensuite environ 45 secondes, surtout pour les 7 × 2 000 tirages du bootstrap (`--tirages 200` la ramène à moins de 10 secondes).
 
 Options utiles :
-- `--circuit "Yas Marina Circuit" --annee 2025 --pilotes PIA NOR` : autre course et autres pilotes (nom court OpenF1 ; l'écart est celui du second sur le premier) ;
+- `--circuit "Yas Marina Circuit" --saison 2025 --pilotes PIA NOR` : autre course et autres pilotes (nom court OpenF1 ; l'écart est celui du second sur le premier). Sans `--pilotes`, le duel est celui du vainqueur et du deuxième ;
 - `--carburant-s-kg 0.035 --carburant-depart 105` : hypothèse de carburant de référence ;
 - `--air-libre 2.0`, `--ecart openf1` : seuil et source de l'écart pour le trafic ;
 - `--aberrant 1.5` (0 pour ne pas filtrer), `--garder-jaunes`, `--garder-annules`, `--min-tours-relais 10` : les filtres ;

@@ -133,3 +133,26 @@ def test_meteo_pluie_pendant_le_tour():
     out = ajouter_meteo(df, w)
     assert list(out["pluie"]) == [False, True, False]
     assert out.loc[0, "temp_piste"] == 35.0
+
+
+def test_duel_par_defaut_vainqueur_et_deuxieme():
+    from paddock.pneus.donnees import deux_premiers
+    brut = {"drivers": [{"driver_number": 4, "name_acronym": "NOR"}, {"driver_number": 81, "name_acronym": "PIA"},
+                        {"driver_number": 63, "name_acronym": "RUS"}],
+            "session_result": [{"driver_number": 81, "position": 2}, {"driver_number": 63, "position": 3},
+                               {"driver_number": 4, "position": 1}]}
+    assert deux_premiers(brut) == ["NOR", "PIA"]
+    with pytest.raises(ValueError, match="--pilotes"):
+        deux_premiers({"drivers": brut["drivers"], "session_result": brut["session_result"][1:2]})
+
+
+def test_relais_sans_niveau_estime_refuse_clairement():
+    from paddock.pneus.decomposition import composantes_pilote
+    from paddock.pneus.modele import ModeleNiveaux
+    x = pd.DataFrame({"tour": [2, 3], "gomme": ["MEDIUM"] * 2, "pilote": ["ANT"] * 2,
+                      "id_relais": ["ANT-1", "ANT-2"], "age_pneus": [1, 2], "duel": [False] * 2,
+                      "retard": [False] * 2, "duree": [90.0] * 2, "carburant_s": [1.0] * 2,
+                      "nature": ["normal"] * 2})
+    m = ModeleNiveaux("relais", ["MEDIUM"], ["relais:ANT-2", "pente:MEDIUM"], np.array([88.0, 0.05]))
+    with pytest.raises(ValueError, match="ANT-1"):
+        composantes_pilote(x, m)

@@ -39,12 +39,17 @@ def composantes_pilote(x: pd.DataFrame, m: ModeleNiveaux) -> dict:
     p = m.p
     x = x[x["tour"] >= 2]
     if not x["gomme"].isin(m.gommes).all():
-        raise ValueError("une gomme du pilote n'a pas de pente estimable")
+        sans = ", ".join(sorted(set(x["gomme"].dropna()) - set(m.gommes)))
+        raise ValueError(f"{x['pilote'].iloc[0]} a roulé en {sans}, sans pente estimable (pluie ou trop peu de tours "
+                         "propres) : la décomposition est impossible, essayez d'autres --pilotes.")
     if m.variante in ("pilote", "tendance"):
         gomme = x["gomme"].map(lambda c: p.get(f"gomme:{c}", 0.0)).to_numpy()
         autre = np.full(len(x), p[f"pilote:{x['pilote'].iloc[0]}"])
     else:
         # Le niveau d'un relais mélange pilote, gomme et état de la piste : il ne se sépare pas.
+        manquants = sorted(r for r in set(x["id_relais"]) if f"relais:{r}" not in p)
+        if manquants:   # relais sans aucun tour retenu (Monza 2026 : ANT, 3 tours avant un arrêt)
+            raise ValueError(f"relais sans tour retenu, niveau non estimable : {', '.join(manquants)}")
         gomme = np.zeros(len(x))
         autre = x["id_relais"].map(lambda r: p[f"relais:{r}"]).to_numpy()
     usure = x["gomme"].map(lambda c: p[f"pente:{c}"]).to_numpy() * x["age_pneus"].to_numpy(float)

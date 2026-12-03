@@ -48,6 +48,8 @@ def pentes_gommes(d: pd.DataFrame, seuils: Seuils, tendance: bool = False,
                   indicateur_trafic: bool = False) -> pd.DataFrame:
     """Pente par gomme dans les relais ; `tendance` est identifiable car l'âge repart de zéro à chaque arrêt."""
     gommes = gommes_estimables(d, seuils)
+    if not gommes:   # Melbourne 2025 : course sous la pluie
+        raise ValueError("Aucune gomme sèche n'a assez de tours propres pour estimer une pente (course sous la pluie ?).")
     d = d[d["gomme"].isin(gommes)]
     if tendance:
         X = pd.concat([_indicatrices(d["pilote"], "pilote"),
