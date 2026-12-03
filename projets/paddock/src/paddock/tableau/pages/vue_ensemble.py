@@ -4,7 +4,7 @@ import plotly.graph_objects as go
 import streamlit as st
 
 from paddock.tableau import ui
-from paddock.tableau.text import join_and
+from paddock.tableau.text import join_and, plural
 
 race, lap = ui.sidebar()
 sk = int(race["session_key"])
@@ -15,6 +15,52 @@ results = ui.load("results", sk)
 st.title(f"{ui.CIRCUIT_LABEL.get(race['circuit'], race['circuit'])} {race['year']}")
 st.caption("Rejeu à partir des données OpenF1 de la course. Positions et écarts recalculés à partir des heures "
            "de passage sur la ligne.")
+
+
+def resume() -> list[tuple[str, str, str, str | None]]:
+    """La course entière, indépendamment du tour courant : vainqueur, écart, neutralisations, stratégie."""
+    out = []
+    if len(results):
+        w = results.iloc[0]
+        couleur = ui.couleurs(sk, [w["driver"]])[w["driver"]][0]
+        out.append(("Vainqueur", w["driver"], w["team"] or "", couleur))
+        if len(results) > 1:
+            second = results.iloc[1]["driver"]
+            fin = laps[(laps["driver"] == second) & (laps["lap_number"] == laps["lap_number"].max())]
+            gap = fin["gap_to_leader_s"].dropna()
+            out.append(("Écart du 2e", ui.fmt(gap.iloc[0], 3, "s") if len(gap) else "au moins un tour", second, None))
+        st_w = ui.load("stints", sk)
+        st_w = st_w[st_w["driver"] == w["driver"]].sort_values("stint_number")
+        if len(st_w):
+            gommes = " → ".join(ui.COMPOUND_LABEL.get(c, c) for c in st_w["compound"])
+            out.append(("Stratégie du vainqueur", gommes, plural(len(st_w) - 1, "arrêt"), None))
+    n = windows["status"].value_counts()
+    neutres = ", ".join(f"{n[k]} {nom}" for k, nom in (("SC", "SC"), ("VSC", "VSC"), ("RED", "drapeau rouge")) if k in n)
+    out.append(("Neutralisations", neutres or "aucune", "sur toute la course", None))
+    return out
+
+
+st.subheader("La course en bref")
+gauche, droite = st.columns([3, 2], gap="large")
+with gauche:
+    ui.cartes(resume())
+with droite:
+    trace = ui.load("circuit_trace", sk)
+    if trace.empty:
+        st.caption("Pas de tracé du circuit pour cette course : OpenF1 n'a pas les positions de son tour le plus "
+                   "rapide, ou la course a été chargée avant l'ajout du tracé (relancer `python -m paddock charger`).")
+    else:
+        fig = go.Figure(go.Scatter(
+            x=trace["x"], y=trace["y"], mode="markers", showlegend=False,
+            marker=dict(size=5, color=trace["speed_kmh"], colorscale="Viridis", colorbar=dict(title="km/h", thickness=10)),
+            hovertemplate="%{marker.color:.0f} km/h<extra></extra>"))
+        fig.add_trace(go.Scatter(x=trace["x"].iloc[:1], y=trace["y"].iloc[:1], mode="markers+text", text=["Ligne"],
+                                 textposition="top center", showlegend=False, hoverinfo="skip",
+                                 marker=dict(size=11, color="white", line=dict(color=ui.INK_2, width=2))))
+        fig.update_xaxes(visible=False)
+        fig.update_yaxes(visible=False, scaleanchor="x")
+        ui.show(ui.style(fig, height=300, title="Le circuit, coloré par la vitesse"))
+        st.caption("Tour le plus rapide de la course, positions OpenF1 non géoréférencées.")
 
 now = laps[laps["lap_number"] == lap].sort_values("position")
 c1, c2, c3, c4 = st.columns(4)
@@ -54,7 +100,7 @@ st.caption("Un pilote doublé apparaît avec un écart supérieur à un tour. Le
 finish_order = results["driver"].tolist() or now["driver"].tolist()
 chosen = st.multiselect("Pilotes à mettre en avant (3 au plus)", finish_order, default=finish_order[:2],
                         max_selections=3)
-palette = dict(zip(chosen, [ui.DUEL_COLOR[0], ui.DUEL_COLOR[1], "#1baf7a"]))
+palette = ui.couleurs(sk, chosen)   # couleur de l'écurie, variante pointillée pour un coéquipier
 shown = laps[laps["lap_number"] <= lap]
 
 
@@ -67,7 +113,8 @@ def lines(y: str, title: str, y_title: str, reverse: bool = False) -> go.Figure:
                                  name=drv, showlegend=False, hovertemplate=f"{drv}<br>tour %{{x}}<br>%{{y}}<extra></extra>"))
     for drv in chosen:
         g = shown[shown["driver"] == drv]
-        fig.add_trace(go.Scatter(x=g["lap_number"], y=g[y], mode="lines", line=dict(color=palette[drv], width=2.5),
+        fig.add_trace(go.Scatter(x=g["lap_number"], y=g[y], mode="lines",
+                                 line=dict(color=palette[drv][0], width=2.5, dash=palette[drv][1]),
                                  name=drv, hovertemplate=f"{drv}<br>tour %{{x}}<br>%{{y:.1f}}<extra></extra>"))
     ui.shade_neutralisations(fig, windows, max_lap=lap)
     fig.update_xaxes(title="Tour")

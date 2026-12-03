@@ -1,7 +1,7 @@
 # Paddock
 
 ![Python 3.14](https://img.shields.io/badge/python-3.14-3572a5)
-![124 tests](https://img.shields.io/badge/tests-124%20r%C3%A9ussis-2da44e)
+![126 tests](https://img.shields.io/badge/tests-126%20r%C3%A9ussis-2da44e)
 ![Données OpenF1](https://img.shields.io/badge/donn%C3%A9es-OpenF1-e10600)
 ![46 Grands Prix](https://img.shields.io/badge/Grands%20Prix-46%20%282025--2026%29-6e7781)
 
@@ -59,9 +59,9 @@ Chaque module garde sa page, avec sa démarche, ses résultats et ses limites.
 - un seul client OpenF1, avec un seul cache disque (`data/raw/`) et la limite de débit de l'API ;
 - l'ingestion d'une course et le nettoyage des tours (safety cars, trafic, tours aberrants, carburant) ;
 - le schéma SQL et l'accès à la base ;
-- le style commun des figures (`socle/couleurs.py`, `socle/style.py`) : les mêmes couleurs de gommes partout, inspirées de Pirelli et lisibles par les daltoniens, avec une forme par gomme, le même format de titre et la virgule décimale.
+- le style commun des figures (`socle/couleurs.py`, `socle/style.py`) : les mêmes couleurs de gommes partout, inspirées de Pirelli et lisibles par les daltoniens, avec une forme par gomme, le même format de titre et la virgule décimale. Les pilotes prennent la couleur de leur écurie ; un coéquipier, ou une écurie de teinte voisine, passe en plus foncé et en pointillé.
 
-**Une base unique, qui grandit course par course** (`data/paddock.db`). `python -m paddock charger` ajoute une course, ou la remplace si elle y est déjà, sans toucher aux autres. Le schéma ne contient plus aucun `DROP TABLE`. Recharger une course supprime ses lignes et insère les nouvelles dans la même transaction : si quelque chose échoue, l'ancienne version reste. Chaque course chargée reçoit aussi la météo, le classement officiel et les contrôles de cohérence du tableau de bord.
+**Une base unique, qui grandit course par course** (`data/paddock.db`). `python -m paddock charger` ajoute une course, ou la remplace si elle y est déjà, sans toucher aux autres. Le schéma ne contient plus aucun `DROP TABLE`. Recharger une course supprime ses lignes et insère les nouvelles dans la même transaction : si quelque chose échoue, l'ancienne version reste. Chaque course chargée reçoit aussi la météo, le classement officiel, les contrôles de cohérence du tableau de bord, la couleur de chaque écurie et le tracé du circuit (positions et vitesse le long du tour le plus rapide, 2 requêtes de plus à OpenF1). Une colonne ajoutée plus tard, comme la couleur des écuries, arrive dans une base existante par `ALTER TABLE`, sans rien supprimer.
 
 ```mermaid
 flowchart LR
@@ -141,7 +141,7 @@ python -m paddock pneus       # usure des pneus (Hongrie, Norris contre Piastri)
 python -m paddock carte       # carte de vitesse (Monza, qualifications)
 python -m paddock tableau     # tableau de bord sur http://localhost:8501
 
-pytest                        # 124 tests ; 8 demandent la base locale et sont sautés sans elle
+pytest                        # 126 tests ; 8 demandent la base locale et sont sautés sans elle
 ```
 
 La première commande charge les 24 courses de 2025 sans la télémétrie. La seconde recharge les cinq courses dont les analyses ont besoin, avec la télémétrie de chaque pilote sur son tour le plus rapide. Le premier chargement télécharge environ 300 réponses d'OpenF1. À cause de la limite de débit de l'API (environ 2 s par requête), il faut compter une dizaine de minutes. Les lancements suivants lisent le cache dans `data/raw/` : recharger toute la saison prend alors une dizaine de secondes. Pendant une session de F1 en direct, OpenF1 refuse les requêtes anonymes, même sur les courses passées (erreur 401, « Live F1 session in progress ») : il faut relancer le chargement après la fin de la session.

@@ -9,7 +9,10 @@ from .config import SQL_DIR, database_url
 
 # Tables qui portent une course (session_key), parents d'abord : ordre de copie ; l'ordre inverse sert à supprimer.
 TABLES = ("sessions", "drivers", "stints", "pit_stops", "race_control", "laps", "telemetry",
-          "weather", "results", "lap_conditions", "etl_checks")
+          "weather", "results", "lap_conditions", "etl_checks", "circuit_trace")
+
+# Colonnes ajoutées après coup : le schéma ne fait jamais de DROP, une base existante les reçoit par ALTER TABLE.
+COLONNES_AJOUTEES = {"drivers": {"team_colour": "TEXT"}}
 
 
 def _engine(url: str, **kwargs) -> Engine:
@@ -44,6 +47,11 @@ def create_schema(engine: Engine) -> None:
     with engine.begin() as conn:
         for stmt in split_statements(sql):
             conn.execute(text(stmt))
+        for table, colonnes in COLONNES_AJOUTEES.items():
+            presentes = {r[1] for r in conn.exec_driver_sql(f"PRAGMA table_info({table})")}
+            for nom, type_ in colonnes.items():
+                if nom not in presentes:
+                    conn.exec_driver_sql(f"ALTER TABLE {table} ADD COLUMN {nom} {type_}")
 
 
 def read_sql(engine: Engine, sql: str, **params) -> pd.DataFrame:
@@ -93,9 +101,14 @@ def copie(keys: list[int], chemin: Path | None = None, source: Path | None = Non
     with target.connect() as conn:
         conn.exec_driver_sql("ATTACH DATABASE ? AS src", (str(source),))
         for table in TABLES:
+            # Colonnes communes, nommées : la source peut dater d'avant une colonne ou une table ajoutée.
+            cols = [r[1] for r in conn.exec_driver_sql(f"PRAGMA src.table_info({table})")]
+            if not cols:
+                continue
+            liste = ", ".join(cols)
             for sk in keys:
-                conn.exec_driver_sql(f"INSERT INTO {table} SELECT * FROM src.{table} WHERE session_key = ? "
-                                     "ORDER BY rowid", (int(sk),))
+                conn.exec_driver_sql(f"INSERT INTO {table} ({liste}) SELECT {liste} FROM src.{table} "
+                                     "WHERE session_key = ? ORDER BY rowid", (int(sk),))
         conn.commit()
         conn.exec_driver_sql("DETACH DATABASE src")
     return target

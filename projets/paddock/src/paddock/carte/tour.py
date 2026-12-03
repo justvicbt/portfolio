@@ -1,7 +1,7 @@
 """Choix du tour, alignement des flux, distance, sections rapides, zones de freinage et indicateurs."""
 import re
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import UTC, datetime
 
 import numpy as np
 
@@ -15,6 +15,19 @@ _TIME = re.compile(r"\bTIME (\d+):(\d+\.\d+)")
 
 def parse_date(s: str) -> float:
     return datetime.fromisoformat(s).timestamp()
+
+
+def iso(ts: float) -> str:
+    return datetime.fromtimestamp(ts, UTC).isoformat()
+
+
+def colonnes(rows: list[dict], t0: float, *champs: str) -> dict:
+    """Mesures OpenF1 triées par date : temps depuis t0 (s) et un tableau par champ."""
+    rows = sorted(rows, key=lambda r: r["date"])
+    out = {"t": np.array([parse_date(r["date"]) - t0 for r in rows])}
+    for c in champs:
+        out[c] = np.array([r[c] if r[c] is not None else np.nan for r in rows], float)
+    return out
 
 
 def _tour_vise(msg: dict, car: int, temps: float | None, laps: list[dict]) -> int | None:

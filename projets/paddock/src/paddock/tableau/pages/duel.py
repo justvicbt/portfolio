@@ -18,7 +18,8 @@ drivers = results["driver"].tolist() or sorted(laps["driver"].unique())
 c1, c2 = st.columns(2)
 a = c1.selectbox("Pilote A", drivers, index=0, key="duel_a")
 b = c2.selectbox("Pilote B", [d for d in drivers if d != a], index=0, key="duel_b")
-ca, cb = ui.DUEL_COLOR
+# Couleurs des écuries ; deux coéquipiers (ou deux écuries voisines) : B en plus foncé et en pointillé.
+(ca, da), (cb, db) = (ui.couleurs(sk, [a, b])[p] for p in (a, b))
 
 duel = lap_time_delta(laps, a, b)
 duel = duel[duel["lap_number"] <= lap]
@@ -107,9 +108,10 @@ else:
     ui.show(ui.style(fig, height=300, title="Écart de temps cumulé le long du tour"))
 
     fig = go.Figure()
-    for t, drv, color in ((ta, a, ca), (tb, b, cb)):
+    for t, drv, color, dash in ((ta, a, ca, da), (tb, b, cb, db)):
         frac = t["distance_m"] / t["distance_m"].max() * 100
-        fig.add_trace(go.Scatter(x=frac, y=t["speed_kmh"], mode="lines", name=drv, line=dict(color=color, width=1.8),
+        fig.add_trace(go.Scatter(x=frac, y=t["speed_kmh"], mode="lines", name=drv,
+                                 line=dict(color=color, width=1.8, dash=dash),
                                  hovertemplate=f"{drv}<br>%{{x:.0f}} %<br>%{{y:.0f}} km/h<extra></extra>"))
     fig.update_xaxes(title="Position dans le tour (% de la distance)")
     fig.update_yaxes(title="km/h")

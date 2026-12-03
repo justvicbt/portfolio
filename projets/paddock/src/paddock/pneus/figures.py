@@ -8,7 +8,8 @@ import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 from matplotlib.ticker import FuncFormatter, MaxNLocator  # noqa: E402
 
-COULEURS_PILOTES = ("#00897B", "#D9661F")
+COULEURS_PILOTES = ("#00897B", "#D9661F")   # repli, sans couleur d'écurie
+TRAIT = {"solid": "-", "dot": ":"}   # traits de socle.couleurs.couleurs_pilotes, en matplotlib
 
 
 def fr(x: float, nd: int = 2) -> str:
@@ -127,17 +128,19 @@ def forest_relais(relais: pd.DataFrame, gommes: pd.DataFrame, pilotes, sujet: st
     return _save(fig, dossier, nom)
 
 
-def rythme_course(df: pd.DataFrame, pilotes, sujet: str, note: str, dossier, nom: str) -> str:
-    """Temps au tour bruts des deux pilotes et écart sur la ligne, tour par tour."""
+def rythme_course(df: pd.DataFrame, pilotes, sujet: str, note: str, dossier, nom: str, couleurs=None) -> str:
+    """Temps au tour bruts des deux pilotes et écart sur la ligne, tour par tour ; couleurs : (couleur, trait)."""
+    couleurs = couleurs or {p: (c, "solid") for p, c in zip(pilotes, COULEURS_PILOTES)}
     fig, (ax, ax2) = plt.subplots(2, 1, figsize=(12, 7.2), sharex=True, gridspec_kw={"height_ratios": [3, 2]})
     a, b = pilotes
     garde = df[df["pilote"].isin(pilotes) & (df["tour"] > 1) & ~df["entree_stands"] & ~df["sortie_stands"]]
     # Marge en bas pour les bandes de gomme de chaque pilote, sous les points.
     bas, haut = garde["duree"].quantile(0.01) - 1.1, garde["duree"].quantile(0.99) + 1.2
     fins = []
-    for p, c in zip(pilotes, COULEURS_PILOTES):
+    for p in pilotes:
+        c, trait = couleurs[p]
         x = df[df["pilote"] == p].sort_values("tour")
-        ax.plot(x["tour"], x["duree"].clip(upper=haut), color=c, lw=1.4, zorder=2)
+        ax.plot(x["tour"], x["duree"].clip(upper=haut), color=c, lw=1.4, ls=TRAIT[trait], zorder=2)
         libre = x[~x["trafic"] & x["duree"].lt(haut)]
         traf = x[x["trafic"] & x["duree"].lt(haut)]
         ax.plot(libre["tour"], libre["duree"], "o", color=c, ms=4, ls="", zorder=3)
@@ -178,7 +181,7 @@ def rythme_course(df: pd.DataFrame, pilotes, sujet: str, note: str, dossier, nom
     leg = [plt.Line2D([], [], marker="o", color=INK_2, ls="", ms=4, label="Air libre"),
            plt.Line2D([], [], marker="o", mfc=SURFACE, mec=INK_2, ls="", ms=5, label="Dans le trafic"),
            plt.Line2D([], [], color=INK_2, ls="--", lw=1, label="Arrêt aux stands (tour d'entrée)")]
-    leg = [plt.Line2D([], [], color=c, lw=2, label=p) for p, c in zip(pilotes, COULEURS_PILOTES)] + leg
+    leg = [plt.Line2D([], [], color=couleurs[p][0], ls=TRAIT[couleurs[p][1]], lw=2, label=p) for p in pilotes] + leg
     fig.legend(handles=leg, loc="upper center", bbox_to_anchor=(0.5, 0.0), frameon=False, fontsize=9, ncol=5)
     fig.tight_layout()
     _titre(fig, "Le rythme sur toute la course", sujet, 1.06)

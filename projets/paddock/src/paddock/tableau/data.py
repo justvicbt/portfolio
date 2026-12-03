@@ -34,6 +34,17 @@ def race_laps(engine, sk: int) -> pd.DataFrame:
     return df
 
 
+def team_colours(engine, sk: int) -> dict:
+    d = read_sql(engine, "SELECT acronym, team_colour FROM drivers WHERE session_key = :sk", sk=sk)
+    return dict(zip(d["acronym"], d["team_colour"]))
+
+
+def circuit_trace(engine, sk: int) -> pd.DataFrame:
+    """Tracé du tour le plus rapide (positions OpenF1 et vitesse), vide si la course n'en a pas."""
+    return read_sql(engine, "SELECT x, y, speed_kmh FROM circuit_trace WHERE session_key = :sk ORDER BY sample_idx",
+                    sk=sk)
+
+
 def weather(engine, sk: int) -> pd.DataFrame:
     df = read_sql(engine, "SELECT * FROM weather WHERE session_key = :sk ORDER BY date", sk=sk)
     df["date"] = _dt(df["date"])

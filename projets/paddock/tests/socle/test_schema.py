@@ -11,7 +11,7 @@ def engine():
     create_schema(eng)
     with eng.begin() as conn:
         conn.execute(text("INSERT INTO sessions VALUES (1, 1, 2025, 'Test', 'X', '2025-01-01', 50)"))
-        conn.execute(text("INSERT INTO drivers VALUES (1, 4, 'NOR', 'Lando Norris', 'McLaren')"))
+        conn.execute(text("INSERT INTO drivers (session_key, driver_number, acronym, full_name, team) VALUES (1, 4, 'NOR', 'Lando Norris', 'McLaren')"))
     return eng
 
 

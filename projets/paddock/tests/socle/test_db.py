@@ -17,7 +17,7 @@ def base(tmp_path, monkeypatch):
         for sk, year, circuit, date in COURSES:
             conn.execute(text("INSERT INTO sessions VALUES (:sk, :sk, :y, :c, 'X', :d, 50)"),
                          {"sk": sk, "y": year, "c": circuit, "d": date})
-            conn.execute(text("INSERT INTO drivers VALUES (:sk, 4, 'NOR', 'Lando Norris', 'McLaren')"), {"sk": sk})
+            conn.execute(text("INSERT INTO drivers (session_key, driver_number, acronym, full_name, team) VALUES (:sk, 4, 'NOR', 'Lando Norris', 'McLaren')"), {"sk": sk})
     return engine
 
 
@@ -50,3 +50,20 @@ def test_supprimer_course_only_removes_that_race(base):
         supprimer_course(conn, 1)
     assert list(read_sql(base, "SELECT session_key FROM sessions ORDER BY session_key")["session_key"]) == [2, 3]
     assert list(read_sql(base, "SELECT session_key FROM drivers ORDER BY session_key")["session_key"]) == [2, 3]
+
+
+def test_old_base_is_migrated_and_still_copies(tmp_path):
+    """Une base d'avant la couleur d'écurie et le tracé : la copie marche, la migration ajoute la colonne."""
+    from paddock.socle.db import copie, create_schema, get_engine, read_sql
+    ancienne = tmp_path / "ancienne.db"
+    with get_engine(ancienne).begin() as conn:
+        conn.exec_driver_sql("CREATE TABLE sessions (session_key INTEGER PRIMARY KEY, meeting_key INTEGER, year INTEGER,"
+                             " circuit TEXT, country TEXT, date_start TEXT, total_laps INTEGER)")
+        conn.exec_driver_sql("CREATE TABLE drivers (session_key INTEGER, driver_number INTEGER, acronym TEXT,"
+                             " full_name TEXT, team TEXT, PRIMARY KEY (session_key, driver_number))")
+        conn.exec_driver_sql("INSERT INTO sessions VALUES (1, 1, 2025, 'Monza', 'Italy', '2025-09-07', 53)")
+        conn.exec_driver_sql("INSERT INTO drivers VALUES (1, 4, 'NOR', 'Lando Norris', 'McLaren')")
+    c = read_sql(copie([1], source=ancienne), "SELECT acronym, team_colour FROM drivers")
+    assert c.to_dict("records") == [{"acronym": "NOR", "team_colour": None}]
+    create_schema(get_engine(ancienne))
+    assert "team_colour" in read_sql(get_engine(ancienne), "SELECT * FROM drivers").columns

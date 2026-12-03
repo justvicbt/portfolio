@@ -19,6 +19,7 @@ CREATE TABLE IF NOT EXISTS drivers (
     acronym       TEXT    NOT NULL,
     full_name     TEXT,
     team          TEXT,
+    team_colour   TEXT,                           -- couleur de l'écurie (hexadécimal OpenF1, sans #)
     PRIMARY KEY (session_key, driver_number)
 );
 
@@ -171,6 +172,16 @@ CREATE TABLE IF NOT EXISTS etl_checks (
     value       REAL,
     detail      TEXT    NOT NULL,
     PRIMARY KEY (session_key, check_name)
+);
+
+-- Tracé du circuit : positions OpenF1 (x, y, non géoréférencées) et vitesse le long du tour le plus rapide.
+CREATE TABLE IF NOT EXISTS circuit_trace (
+    session_key INTEGER NOT NULL REFERENCES sessions (session_key),
+    sample_idx  INTEGER NOT NULL,
+    x           REAL    NOT NULL,
+    y           REAL    NOT NULL,
+    speed_kmh   REAL,
+    PRIMARY KEY (session_key, sample_idx)
 );
 
 CREATE INDEX IF NOT EXISTS idx_weather_date       ON weather (session_key, date);

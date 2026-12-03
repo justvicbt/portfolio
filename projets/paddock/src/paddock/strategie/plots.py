@@ -98,13 +98,15 @@ def strategy_chart(comparisons: list, pit_loss: pd.DataFrame, dossier=DOCS_DIR) 
 
 
 def telemetry_chart(tel: pd.DataFrame, circuit: str, drivers: tuple[str, str], lap_info: dict, saison: int = 2025,
-                    dossier=DOCS_DIR) -> str:
+                    dossier=DOCS_DIR, couleurs: dict | None = None) -> str:
+    """couleurs : (couleur, trait) par pilote, celles des écuries (socle.couleurs) ; sinon la palette par défaut."""
+    couleurs = couleurs or {d: (SERIES[i], "solid") for i, d in enumerate(drivers)}
     fig, axes = plt.subplots(3, 1, figsize=(9, 6.2), sharex=True, gridspec_kw={"height_ratios": [3, 1.6, 0.8]})
     for i, drv in enumerate(drivers):
         d = tel[tel["acronym"] == drv]
-        color = SERIES[i]
-        axes[0].plot(d["distance_m"], d["speed_kmh"], color=color, lw=1.6, label=f"{drv}, {lap_info[drv]}")
-        axes[1].plot(d["distance_m"], d["throttle_pct"], color=color, lw=1.4)
+        color, ls = couleurs[drv][0], {"solid": "-", "dot": ":"}[couleurs[drv][1]]
+        axes[0].plot(d["distance_m"], d["speed_kmh"], color=color, lw=1.6, ls=ls, label=f"{drv}, {lap_info[drv]}")
+        axes[1].plot(d["distance_m"], d["throttle_pct"], color=color, lw=1.4, ls=ls)
         axes[2].fill_between(d["distance_m"], i, i + 0.8 * d["brake_on"], step="post", color=color, lw=0)
     first = tel[tel["acronym"] == drivers[0]]
     for s in (2, 3):

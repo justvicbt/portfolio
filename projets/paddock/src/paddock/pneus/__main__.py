@@ -11,6 +11,7 @@ from pathlib import Path
 
 from paddock.socle import openf1
 from paddock.socle.config import fuel_model
+from paddock.socle.couleurs import couleurs_pilotes
 from .analyse import decompositions, fr, scenarios
 from .config import DOCS_DIR, Carburant, Seuils
 from .decomposition import ecart_final
@@ -131,7 +132,8 @@ def run(args, seuils: Seuils, carb: Carburant) -> None:
         figures.rythme_course(df, (a, b), f"{nom_course}, {a} contre {b}",
                               f"Trafic : écart de moins de {fr(seuils.air_libre_s, 1)} s avec la voiture devant sur la "
                               f"ligne, au début ou à la fin du tour. Tours d'arrêt coupés en haut de l'échelle.\n{source}",
-                              dossier, f"{prefixe}_rythme_course.png"),
+                              dossier, f"{prefixe}_rythme_course.png",
+                              couleurs_pilotes([a, b], {d["name_acronym"]: d.get("team_colour") for d in brut["drivers"]})),
         figures.effet_corrections(scen, f"{nom_course}, tous les pilotes : une hypothèse change à la fois",
                                   "Bande et trait pointillé : estimation de référence. Pente estimée dans les relais, "
                                   f"erreurs regroupées par relais.\n{source}", dossier,

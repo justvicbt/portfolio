@@ -6,5 +6,15 @@ address = "localhost"      # accessible depuis ce Mac seulement, sans recherche 
 [browser]
 gatherUsageStats = false
 
-[theme]
-base = "light"             # la palette des graphiques est validée sur fond clair
+# Deux thèmes au choix (menu Settings), le réglage du système par défaut. Les graphiques s'adaptent (tableau/ui.py).
+[theme.light]
+backgroundColor = "#fcfcfb"          # le fond des figures de Paddock
+secondaryBackgroundColor = "#f0efea"
+primaryColor = "#C0445A"             # le rouge du pneu tendre
+textColor = "#0b0b0b"
+
+[theme.dark]
+backgroundColor = "#15161c"
+secondaryBackgroundColor = "#22242d"
+primaryColor = "#e06a82"
+textColor = "#ecebe6"

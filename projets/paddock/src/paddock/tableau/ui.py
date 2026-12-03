@@ -1,10 +1,12 @@
 """Éléments communs aux pages ; chaque page appelle sidebar() et fonctionne donc seule (tests AppTest)."""
+import html
+import json
 from pathlib import Path
 
 import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
-from paddock.socle.couleurs import COULEUR_GOMME
+from paddock.socle.couleurs import COULEUR_GOMME, couleurs_pilotes
 from paddock.socle.db import copie
 
 from . import data, text
@@ -19,6 +21,8 @@ CONTEXT_GREY = "#c3c2b7"
 INK_2 = "#52514e"
 NEUTRAL_FILL = {"SC": "rgba(137,135,129,0.22)", "VSC": "rgba(137,135,129,0.12)", "RED": "rgba(227,73,72,0.15)"}
 NEUTRAL_LABEL = {"SC": "Safety car", "VSC": "VSC", "RED": "Drapeau rouge"}
+# Thème sombre : les couleurs pensées pour le fond clair deviennent leur équivalent sur fond sombre (.streamlit).
+SOMBRE = {INK_2: "#b9b7b0", CONTEXT_GREY: "#4d4f58", "white": "#15161c"}
 
 
 @st.cache_resource
@@ -118,8 +122,34 @@ def style(fig: go.Figure, height: int = 380, title: str | None = None, **layout)
     return fig
 
 
+def sombre() -> bool:
+    theme = getattr(st.context, "theme", None)
+    return getattr(theme, "type", None) == "dark"
+
+
 def show(fig: go.Figure) -> None:
+    if sombre():
+        texte = fig.to_json()
+        for clair, fonce in SOMBRE.items():
+            texte = texte.replace(f'"{clair}"', f'"{fonce}"')
+        fig = go.Figure(json.loads(texte))
     st.plotly_chart(fig, width="stretch", config={"displaylogo": False})
+
+
+def cartes(items: list[tuple[str, str, str, str | None]]) -> None:
+    """Cartes de résumé, deux par ligne : (titre, valeur, détail, couleur du liseré ou None)."""
+    blocs = "".join(
+        f'<div style="border-left:4px solid {c or "#898781"};padding:6px 12px;border-radius:4px;'
+        f'background:rgba(127,127,127,0.08)"><div style="font-size:0.8rem;opacity:0.7">{html.escape(t)}</div>'
+        f'<div style="font-size:1.45rem;font-weight:600;line-height:1.3">{html.escape(v)}</div>'
+        f'<div style="font-size:0.85rem;opacity:0.75">{html.escape(d)}</div></div>' for t, v, d, c in items)
+    st.markdown(f'<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px">{blocs}</div>',
+                unsafe_allow_html=True)
+
+
+def couleurs(sk: int, pilotes) -> dict[str, tuple[str, str]]:
+    """(couleur, trait) de chaque pilote : son écurie, ou une variante pointillée si elle se confond avec une autre."""
+    return couleurs_pilotes(list(pilotes), load("team_colours", sk))
 
 
 # cache_resource plutôt que cache_data : les résultats statsmodels ne se copient pas bien.

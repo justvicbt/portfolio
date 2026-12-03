@@ -10,14 +10,14 @@ import argparse
 import csv
 import re
 import sys
-from datetime import UTC, datetime
 from pathlib import Path
 
 import numpy as np
 
 from paddock.socle import openf1
 from .config import DOCS_DIR, Seuils
-from .tour import aligner, indicateurs, parse_date, sections_rapides, tour_le_plus_rapide, tours_annules, zones_freinage
+from .tour import (aligner, colonnes, indicateurs, iso, parse_date, sections_rapides, tour_le_plus_rapide,
+                   tours_annules, zones_freinage)
 
 MARGE_S = 1.0  # demandée de chaque côté du tour, pour interpoler sans extrapoler
 
@@ -28,18 +28,6 @@ def fr(x: float, nd: int = 1) -> str:
 
 def chrono(s: float) -> str:
     return f"{int(s // 60)}:{fr(s % 60, 3).zfill(6)}"
-
-
-def _iso(ts: float) -> str:
-    return datetime.fromtimestamp(ts, UTC).isoformat()
-
-
-def _colonnes(rows: list[dict], t0: float, *champs: str) -> dict:
-    rows = sorted(rows, key=lambda r: r["date"])
-    out = {"t": np.array([parse_date(r["date"]) - t0 for r in rows])}
-    for c in champs:
-        out[c] = np.array([r[c] if r[c] is not None else np.nan for r in rows], float)
-    return out
 
 
 def _ecrire_csv(path, rows: list[dict]) -> None:
@@ -94,9 +82,9 @@ def run(args, seuils: Seuils) -> None:
     num, duree = lap["driver_number"], lap["lap_duration"]
     code = drivers.get(num, {}).get("name_acronym", str(num))
     t0 = parse_date(lap["date_start"])
-    fenetre = {"session_key": sk, "driver_number": num, "date>": _iso(t0 - MARGE_S), "date<": _iso(t0 + duree + MARGE_S)}
-    car = _colonnes(openf1.get("car_data", **fenetre), t0, "speed", "throttle", "brake")
-    loc = _colonnes(openf1.get("location", **fenetre), t0, "x", "y")
+    fenetre = {"session_key": sk, "driver_number": num, "date>": iso(t0 - MARGE_S), "date<": iso(t0 + duree + MARGE_S)}
+    car = colonnes(openf1.get("car_data", **fenetre), t0, "speed", "throttle", "brake")
+    loc = colonnes(openf1.get("location", **fenetre), t0, "x", "y")
     print(f"Tours annulés (pilote, tour) : {sorted(annules)}")
     print(f"Tour : {code}, tour {lap['lap_number']}, {chrono(duree)} | car_data {len(car['t'])} mesures, "
           f"location {len(loc['t'])} mesures")

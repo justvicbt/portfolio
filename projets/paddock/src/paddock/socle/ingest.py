@@ -141,9 +141,9 @@ def ingest_race(engine: Engine, year: int, circuit: str, rules: CleaningRules = 
             "circuit": race["circuit_short_name"], "country": race["country_name"],
             "date_start": race["date_start"], "total_laps": total_laps,
         }]).to_sql("sessions", conn, if_exists="append", index=False)
-        drivers.assign(session_key=sk).rename(columns={"name_acronym": "acronym", "team_name": "team"})[
-            ["session_key", "driver_number", "acronym", "full_name", "team"]
-        ].to_sql("drivers", conn, if_exists="append", index=False)
+        drivers.assign(session_key=sk).rename(columns={"name_acronym": "acronym", "team_name": "team"}).reindex(
+            columns=["session_key", "driver_number", "acronym", "full_name", "team", "team_colour"]
+        ).to_sql("drivers", conn, if_exists="append", index=False)
         stints.assign(session_key=sk)[
             ["session_key", "driver_number", "stint_number", "compound", "lap_start", "lap_end", "tyre_age_at_start"]
         ].to_sql("stints", conn, if_exists="append", index=False)

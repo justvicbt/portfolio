@@ -15,6 +15,7 @@ import numpy as np
 import pandas as pd
 
 from paddock.socle.config import circuits, fuel_model, season
+from paddock.socle.couleurs import couleurs_pilotes
 from paddock.socle.db import read_sql, selection
 
 from . import queries
@@ -67,7 +68,7 @@ def analyze(engine, sortie: Path = DOCS_DIR, saison: int = 2025, duel_circuit: s
     print(strat.to_string(index=False))
 
     tel = read_sql(engine, """
-        SELECT d.acronym, t.distance_m, t.speed_kmh, t.throttle_pct, t.brake_on, t.sector,
+        SELECT d.acronym, d.team_colour, t.distance_m, t.speed_kmh, t.throttle_pct, t.brake_on, t.sector,
                l.lap_time_s, l.compound, l.tyre_age
         FROM telemetry t
         JOIN sessions s USING (session_key)
@@ -83,7 +84,8 @@ def analyze(engine, sortie: Path = DOCS_DIR, saison: int = 2025, duel_circuit: s
                      f"{COMPOUND_LABEL[g['compound'].iloc[0]].lower()} {int(g['tyre_age'].iloc[0])} tours")
     paths = [degradation_chart(table, saison, sortie), strategy_chart(comparisons, pit_loss, sortie)]
     if set(duel_drivers) <= set(info):
-        paths.append(telemetry_chart(tel, duel_circuit, duel_drivers, info, saison, sortie))
+        couleurs = couleurs_pilotes(list(duel_drivers), dict(zip(tel["acronym"], tel["team_colour"])))
+        paths.append(telemetry_chart(tel, duel_circuit, duel_drivers, info, saison, sortie, couleurs))
     else:
         print(f"\nPas de graphique de télémétrie : pas de télémétrie de {' et '.join(duel_drivers)} à {duel_circuit} "
               f"dans ces courses (python -m paddock charger --saison {saison} --courses {duel_circuit}).")

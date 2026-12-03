@@ -4,14 +4,44 @@ Chaque course est ajoutée, ou remplacée si elle y est déjà ; les autres cour
 Sans --courses : toute la saison. Les réponses d'OpenF1 restent dans le cache data/raw/ : un rechargement est
 donc rapide, et seul ce qui manque est téléchargé (environ 2 s par requête, limite d'OpenF1).
 Avec --rafraichir, tout est retéléchargé pour récupérer les corrections d'OpenF1, et le cache est mis à jour.
+Chaque course reçoit aussi le tracé du circuit (tour le plus rapide), même avec --sans-telemetrie : 2 requêtes.
 """
 import argparse
 import time
 from contextlib import nullcontext
 
+import pandas as pd
+from sqlalchemy import text
+
+from paddock.carte.tour import aligner, colonnes, iso, parse_date
 from paddock.socle import ingest, openf1
-from paddock.socle.db import create_schema, get_engine
+from paddock.socle.db import create_schema, get_engine, read_sql
 from paddock.tableau.etl import transform_and_load
+
+MARGE_S = 1.0  # demandée de chaque côté du tour, pour interpoler sans extrapoler (comme la carte de vitesse)
+
+
+def charger_trace(engine, sk: int) -> dict:
+    """Tracé du circuit (positions x, y et vitesse) le long du tour le plus rapide de la course : 2 requêtes."""
+    tour = read_sql(engine, """
+        SELECT driver_number, date_start, lap_time_s FROM laps
+        WHERE session_key = :sk AND lap_time_s IS NOT NULL AND date_start IS NOT NULL
+          AND (exclusion IS NULL OR exclusion = 'traffic')
+        ORDER BY lap_time_s LIMIT 1""", sk=sk)
+    if tour.empty:
+        raise ValueError("aucun tour exploitable")
+    num, t0, duree = int(tour["driver_number"].iloc[0]), parse_date(tour["date_start"].iloc[0]), float(tour["lap_time_s"].iloc[0])
+    fenetre = {"session_key": sk, "driver_number": num, "date>": iso(t0 - MARGE_S), "date<": iso(t0 + duree + MARGE_S)}
+    car = colonnes(openf1.get("car_data", **fenetre), t0, "speed", "throttle", "brake")
+    loc = colonnes(openf1.get("location", **fenetre), t0, "x", "y")
+    if len(car["t"]) < 10 or len(loc["t"]) < 10:
+        raise ValueError("vitesse ou positions absentes dans OpenF1")
+    t = aligner(car, loc, duree)
+    trace = pd.DataFrame({"session_key": sk, "sample_idx": range(len(t.x)), "x": t.x, "y": t.y, "speed_kmh": t.vitesse})
+    with engine.begin() as conn:
+        conn.execute(text("DELETE FROM circuit_trace WHERE session_key = :sk"), {"sk": sk})
+        trace.to_sql("circuit_trace", conn, if_exists="append", index=False)
+    return {"trace_points": len(trace)}
 
 
 def charger_course(engine, annee: int, circuit: str, telemetrie: bool = True) -> dict:
@@ -24,6 +54,10 @@ def charger_course(engine, annee: int, circuit: str, telemetrie: bool = True) ->
                                     openf1.get("session_result", session_key=sk))
     except Exception as exc:   # météo ou classement inexploitables : la course reste utilisable sans eux
         stats["enrichissement"] = f"impossible ({type(exc).__name__}: {str(exc).splitlines()[0]})"
+    try:
+        stats |= charger_trace(engine, sk)
+    except Exception as exc:   # pas de carte du circuit : la course reste utilisable
+        stats["trace"] = f"impossible ({type(exc).__name__}: {str(exc).splitlines()[0]})"
     stats["relais_retires"] = len(rejets)
     return stats
 

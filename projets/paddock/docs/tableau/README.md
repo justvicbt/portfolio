@@ -98,14 +98,14 @@ Le tableau de bord a six pages. La course et le tour courant se choisissent dans
 
 | Page | Ce qu'elle montre |
 |---|---|
-| Vue d'ensemble | classement au tour courant, positions et écart au leader tour par tour, safety cars et VSC |
+| Vue d'ensemble | la course en bref (vainqueur, écart du 2e, stratégie du vainqueur, neutralisations), carte du circuit colorée par la vitesse, classement au tour courant, positions et écart au leader tour par tour, safety cars et VSC |
 | Rythme et pneus | relais de chaque pilote, rythme sur tours propres, pentes de dégradation par gomme et par relais avec IC 95 % |
 | Météo et piste | air, piste, humidité, vent et pluie, puis l'effet de la température de piste sur le rythme et son verdict |
 | Duel | écart sur la ligne et cumul des écarts au tour, écart de rythme moyen sur tours propres, delta le long du tour le plus rapide |
 | Stratégie | 1 ou 2 arrêts et fenêtre du premier arrêt (moteur de stratégie), probabilité de réussite d'un undercut par tour (simulateur d'undercut) |
 | Qualité des données | contrôles de l'ETL, motifs d'exclusion des tours, source de la météo |
 
-Ces captures datent d'avant le style commun de Paddock (3 décembre 2026) : les gommes y ont encore les anciennes couleurs (tendre en bleu, medium en orange, dur en vert). Le tableau de bord utilise maintenant celles des figures : tendre rouge, medium ocre, dur bleu.
+Ces captures datent d'avant le style commun de Paddock (3 décembre 2026). Les gommes y ont encore les anciennes couleurs (tendre en bleu, medium en orange, dur en vert), et il y manque le résumé de la course, la carte du circuit et les couleurs des écuries. Le tableau de bord utilise maintenant les couleurs des figures (tendre rouge, medium ocre, dur bleu) et celle de l'écurie de chaque pilote, avec un coéquipier en plus foncé et en pointillé.
 
 ![Vue d'ensemble, Hongrie](vue_ensemble.png)
 
@@ -200,6 +200,8 @@ python -m paddock tableau
 Il faut ensuite ouvrir http://localhost:8501 dans un navigateur, puis arrêter avec Ctrl+C. Streamlit lit `.streamlit/config.toml` dans le dossier d'où on le lance : il n'écoute que sur `localhost`, n'ouvre pas le navigateur tout seul et n'envoie pas de statistiques d'usage.
 
 La barre latérale propose toutes les courses de la base : on choisit la saison, puis la course (la dernière de la saison par défaut). Une course chargée pendant que le tableau tourne apparaît dans la liste au clic suivant. En revanche, une course déjà affichée puis rechargée reste en cache : il faut relancer le tableau pour voir la nouvelle version. La page Duel a besoin de la télémétrie, que `python -m paddock charger` télécharge sauf avec `--sans-telemetrie`. Sans elle, la page le dit et donne la commande à lancer.
+
+Le tableau de bord a un thème clair et un thème sombre, au choix dans le menu ⋮ → Settings (par défaut, celui du système). Les couleurs des graphiques pensées pour le fond clair passent à leur équivalent sombre (`SOMBRE` dans `ui.py`). Les tests ne passent que par le thème clair.
 
 Sur les 46 courses chargées (24 en 2025, 22 en 2026), chaque page s'ouvre sans erreur (test `test_app.py`). Quand un modèle ne tient pas, la page affiche « données insuffisantes » avec la raison. Par exemple : la pluie à Melbourne, à Silverstone et à Spa en 2025 ; trop peu d'arrêts sous drapeau vert à Zandvoort 2025, ou à Monza et Las Vegas 2026, où presque tous les arrêts ont eu lieu sous safety car ou sous VSC ; Miami 2025, où les données OpenF1 commencent au 25e tour.
 
