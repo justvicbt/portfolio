@@ -170,7 +170,7 @@ Sur macOS avec Python 3.14, `hmmlearn` n'a pas de wheel et doit être compilé :
 En cours (18/12/2026).
 - **Fait** : veille, audit, E00, puis le Plan B (« tuer vite ») sans E05 : E03, E04 et la réplication E09. Conclusion : sur 5 marchés, le détecteur ne montre aucun avantage mesurable sur un ciblage de volatilité, alors que le biais d'anticipation se réplique partout.
 - **Décision D1, prise le 18/12/2026** : Plan F, avec le ciblage de volatilité comme référence de toute expérience future, et Plan D, avec l'outil anti-anticipation, validé par E08 et appliqué à la chaîne du projet.
-- **Prochaines étapes** : documenter l'outil pour un usage extérieur, puis préenregistrer E05 (coûts de crise) ou R32 (le JM ajoute-t-il quelque chose au ciblage de volatilité ?).
+- **Prochaines étapes** : l'outil est documenté ([`outils/README.md`](outils/README.md)). E05 (coûts de crise sur le ciblage de volatilité) est préenregistré, codé et testé sur données simulées : il attend la validation du protocole avant d'être lancé. Ensuite, R32 (le JM ajoute-t-il quelque chose au ciblage de volatilité ?).
 - **Garde-fous** : le CAC 40 est réservé au test final. Le journal compte 70 essais.
 
 Voir [`docs/plans.md`](docs/plans.md) et [`docs/JOURNAL_SESSION.md`](docs/JOURNAL_SESSION.md).

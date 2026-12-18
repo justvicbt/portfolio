@@ -167,6 +167,35 @@ Mettre à jour le statut du README (H9 réfutée, D1 = F + D, outil validé). Su
 
 ---
 
+## Session 5 — 18/12/2026 (Mac, CLI) : audit de la chaîne, documentation de l'outil, préparation d'E05
+
+### Objectif
+Appliquer l'outil anti-anticipation à la chaîne du projet, le documenter pour un usage extérieur, puis préparer E05 (coûts de crise) recentré sur le ciblage de volatilité.
+
+### Fait
+- **Audit de la chaîne complète** (`experiences/audit_signaux.py`) sur un marché simulé, 604 dates, 18 colonnes, environ 104 min : seules les 4 colonnes des variantes B (fautives par construction) sont signalées, 0 erreur. Prédiction écrite d'avance confirmée.
+- **Outil durci** : les calculs qui plantent sont comptés à part (`erreurs`), les colonnes qui fuient sont nommées (`colonnes_fautives`). Tests de troncature de la chaîne E00 (filtre en ligne propre, décodage d'un bloc signalé) et de la chaîne E04 jusqu'au rendement net.
+- **Documentation** : `outils/README.md` (exemple exécuté tel qu'écrit), README du projet à jour (E03 à E09, 5 marchés, statut), ligne « Régimes de marché » dans le README racine du portfolio (branche `regimes`).
+- **E08 complété** : étape des dépôts relancée, sensibilité au seuil de M2 à 15 %, résultat et écarts remplis.
+- **E05 préparé, pas lancé** : protocole complet selon les choix de Victor (ratio de réduction de drawdown ≥ 0,5 sur au moins 4 marchés sur 5, barème 1/2/4 aux centiles 75/95 d'entraînement, ×3 permanent, 20 essais). Code avec garde-fou (10 pb doit redonner E04/E09 à 1e-9) et verrou (refus de lancer tant que le protocole n'est pas validé). 7 tests sur données simulées, essai à blanc sur 2 marchés simulés.
+- **Dépôt** : branche distante `claude/regimes-veille` supprimée (sauvegarde locale `sauvegarde-regimes-veille`), `progress.json` tenu à jour sur `main`.
+
+### Surprises / erreurs
+- Le test du test sur le *rendement* d'une stratégie ne voyait le décodage d'un bloc qu'à 1 date sur 40 : déplacé sur le *signal* (5 sur 30). Conseil reporté dans la doc de l'outil.
+- Un de mes tests d'E05 plaçait le choc de volatilité dans la période d'entraînement, ce qui gonflait les centiles. Défaut du test, pas du code ; corrigé, et vérifié qu'une version sans décalage d'un jour échoue.
+- J'avais annoncé la branche poussée alors qu'elle ne l'était pas : vérifié avec `ls-remote` et corrigé.
+
+### Essais ajoutés au journal (compteur : 70 → 70)
+Aucun : l'audit tourne sur données simulées, E05 n'est pas lancé.
+
+### Hypothèses mises à jour
+- H10 : rattachée à E05, ⬜ (protocole écrit, en attente de validation).
+
+### Prochaine session
+Victor relit et valide le protocole E05. Puis : lancer E05, revue du backtest, résultat, journal des essais (70 → 90), H10. Pousser les commits locaux de `regimes`. Ne pas toucher au CAC 40 avant le test final.
+
+---
+
 ## Modèle pour les sessions suivantes
 
 ```

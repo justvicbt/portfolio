@@ -30,6 +30,7 @@
 
 | # | Question |
 |---|---|
-| P1 | Supprimer la branche distante `claude/regimes-veille` (voir [`reprendre_sur_mac.md`](reprendre_sur_mac.md)) ? |
+| P1 | Supprimer la branche distante `claude/regimes-veille` (voir [`reprendre_sur_mac.md`](reprendre_sur_mac.md)) ? **Fait le 18/12/2026** (sauvegarde locale `sauvegarde-regimes-veille`). |
+| P4 | Valider le protocole E05 (`protocoles/E05_couts_crise.md`) avant son lancement. |
 | P2 | Garder les 4 hôtes ajoutés à l'environnement cloud par défaut (arXiv, OpenAlex, Semantic Scholar, Crossref), ou les retirer dans les réglages de l'environnement ? |
 | P3 | Ranger le PDF du plan v2 dans `docs/` (versionné) ? |
