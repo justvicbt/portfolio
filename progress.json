@@ -1,9 +1,9 @@
 {
   "project": "Régimes de marché",
-  "updated": "2026-12-18T17:28:28+01:00",
+  "updated": "2026-12-18T18:57:14+01:00",
   "status": "en cours",
-  "percent": 64,
-  "current": "Choix de la suite",
+  "percent": 69,
+  "current": "Mettre à jour le statut du README",
   "done": [
     "E00 corrigé (référence D+1)",
     "E03 placebo du timing",
@@ -16,7 +16,6 @@
     "Audit des signaux (604 dates)"
   ],
   "next": [
-    "Mettre à jour le statut du README",
     "Documenter l'outil anti-anticipation",
     "Préenregistrer E05 (coûts de crise)",
     "Préenregistrer R32 (JM × vol)"
