@@ -1,0 +1,16 @@
+variante,reference,ecart_sharpe,ic95_bas,ic95_haut
+"HMM A · tout l'historique, Viterbi global",HMM C · en ligne (filtré),0.31658732421675195,0.07801258148866645,0.5550851563516436
+"HMM B · entraînement seul, Viterbi sur le test",HMM C · en ligne (filtré),0.14244022223487773,0.06117069193154455,0.23989849594277862
+"HMM B' · entraînement seul, lissé (avant-arrière)",HMM C · en ligne (filtré),0.1420905949017568,0.060828782039695745,0.23956404747365265
+HMM D · en ligne + 1 j de délai,HMM C · en ligne (filtré),0.04624117473859568,-0.026961342914579668,0.12910381148772515
+HMM D · en ligne + 2 j de délai,HMM C · en ligne (filtré),0.0018637897966180539,-0.11342796116135585,0.10755225500740215
+HMM D · en ligne + 3 j de délai,HMM C · en ligne (filtré),0.045105267637275515,-0.0731270931732437,0.1433131840053214
+HMM D · en ligne + 5 j de délai,HMM C · en ligne (filtré),0.09248798158463956,-0.06270499227440172,0.23725127435401358
+HMM C · en ligne (filtré),Buy & hold,0.05966957680578644,-0.33072387233468553,0.45052101193712046
+"JM A · tout l'historique, predict() global",JM C · en ligne (predict_online),0.5615117771525867,0.3016453946422877,0.79969955092847
+"JM B · entraînement seul, predict() sur le test",JM C · en ligne (predict_online),0.39106442133743424,0.18352541314117543,0.5805736332970967
+JM D · en ligne + 1 j de délai,JM C · en ligne (predict_online),0.009964883127192792,-0.06273588195331636,0.08929944466089766
+JM D · en ligne + 2 j de délai,JM C · en ligne (predict_online),-0.03619595461204106,-0.1265838259193616,0.028323755017917947
+JM D · en ligne + 3 j de délai,JM C · en ligne (predict_online),-0.028240202683572968,-0.12691135113610777,0.04255864581963651
+JM D · en ligne + 5 j de délai,JM C · en ligne (predict_online),-0.044098394017091924,-0.1680890399762629,0.057129027274839414
+JM C · en ligne (predict_online),Buy & hold,0.07539872000227432,-0.22395012735241848,0.3961079713551487

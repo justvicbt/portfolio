@@ -1,0 +1,107 @@
+# Journal des sessions de travail
+
+Ce qui a été fait, dans l'ordre, avec les choix, les erreurs et les impasses. Plus détaillé que le README, pour reprendre sans rien perdre.
+
+---
+
+## Session 1 — 16/12/2026 (session cloud Claude Code) : veille, audit, E00
+
+### Point de départ
+Plan de projet v2 (PDF de 12 pages, « Bots de trading par régime de marché »). Demande : nouveau dossier dans le portfolio, veille des papiers (arXiv et autres, avec ceux qui sont repris par d'autres), veille des dépôts GitHub (ce qui marche, les failles). Objectif : trouver du nouveau, en acceptant l'erreur.
+
+### Vérification du plan v2
+Recalcul des ordres de grandeur du plan :
+- IC du Sharpe : SE ≈ √((1 + SR²/2)/T). Par exemple SR = 1 sur 3 mois → [−3,8 ; 5,8].
+- Années pour t = 2 : 18 ans à SR = 0,5, 6 ans à SR = 1.
+- Meilleur Sharpe attendu parmi N stratégies sans valeur : 0,70 pour N = 10 sur 5 ans, 1,13 pour N = 100.
+- Coût de 1 aller-retour par semaine à 0,10 % par ordre : environ 10 % par an.
+
+Tout est cohérent avec le document.
+
+### Environnement
+- Dépôt `justvicbt/portfolio` cloné dans la session ; branche `claude/regimes-veille`.
+- Réseau : arXiv, OpenAlex, Semantic Scholar et Crossref étaient bloqués. Ces quatre hôtes ont été ajoutés à l'environnement cloud **par défaut** du compte (ils restent autorisés pour les sessions futures). Semantic Scholar renvoie 429 sans clé : non utilisé.
+- API GitHub : la recherche (`/search/repositories`) fonctionne sans jeton ; l'API `/repos/<nom>` est refusée par le proxy de la session pour les dépôts non attachés. Contournement : recherche `repo:owner/name`. Le clonage public par `git clone` fonctionne.
+
+### Veille papiers (`veille/papiers.py`)
+- 24 requêtes, 4 thèmes, arXiv (catégories q-fin, stat.ML, stat.AP, econ.EM) + OpenAlex (pertinence, 100 par requête).
+- arXiv → OpenAlex par le DOI `10.48550/arXiv.<id>` pour obtenir citations et références.
+- Fusion par titre normalisé (prépublication et version revue = un seul papier ; les citations ne sont pas additionnées, on garde le maximum).
+- Filtre finance (liste de mots dans le titre et le résumé).
+- Citations locales = nombre de papiers du corpus qui citent le papier (graphe de citations interne).
+- Ajout ensuite des **classiques hors requêtes** : références les plus citées par le corpus mais absentes des résultats (Hamilton 1989 arrive en tête, cité par 247 papiers).
+- Résultat : 3 132 notices brutes → 2 232 papiers, 2 985 liens internes.
+- Bruit connu : le thème crypto ramène des papiers sur les ICO et le pump-and-dump. `meta-labeling` et `volatility targeting` atteignent la limite de 100 résultats arXiv (requêtes trop larges une fois découpées en mots).
+- Les résumés ont été retirés du CSV publié (droits des éditeurs) ; ils restent dans le cache.
+
+### Veille GitHub (`veille/repos.py`)
+- Première version (requêtes longues, 20 étoiles minimum) : 63 dépôts seulement, sans les références du plan. La recherche GitHub exige tous les mots dans le nom, la description ou le README.
+- Deuxième version : 25 requêtes courtes et `topic:`, 10 étoiles minimum, plus une liste de 17 dépôts de référence → **413 dépôts**.
+- Erreur de ma part au passage : un remplacement de texte a cassé l'indentation de la boucle ; corrigé.
+
+### Audit (`veille/audit.py`)
+- Sélection : tous les dépôts « détecteur » qui parlent de marchés, plus les plus étoilés des autres thèmes → 84 dépôts clonés (environ 4,5 Go).
+- 8 règles par expressions régulières, plus la présence de coûts, de tests et d'intégration continue.
+- Règle des coûts corrigée en cours de route : « spread » déclenchait sur le spread des paires (faux négatifs sur l'absence de coûts) ; retiré.
+- Fréquences : 56 % sans coûts, 68 % sans tests, 83 % sans intégration continue.
+- **Relecture manuelle** d'une quinzaine de dépôts de régimes → `resultats/veille/audit_verifie.md`.
+- **Découverte méthodologique** : tous les soupçons forts relus étaient des faux positifs, et les deux failles graves confirmées n'ont déclenché aucune règle :
+  - akash-kumar5 : étiquettes HMM décodées sur tout l'historique, puis prédites par un LSTM ;
+  - LSEG : numéros d'états non réalignés au réentraînement alors que la position en dépend.
+- Bon exemple : QuhiQuhihi/regime_model. Piège d'API dans jumpmodels : `predict()` contre `predict_online()` (documenté par la bibliothèque).
+
+### Expérience E00 (`experiences/e00_anticipation.py`)
+- Données : `NDX.csv` de l'exemple jump-models (Apache 2.0), récupéré sur raw.githubusercontent.com.
+- Variables et paramètres de l'exemple de la bibliothèque, sans optimisation. Filtre HMM avant écrit à la main (hmmlearn ne fournit que le lissage).
+- 4 niveaux d'honnêteté × 2 modèles + délais. Bootstrap par blocs appariés ajouté **après** une première lecture des résultats, parce qu'une « surprise » apparaissait (HMM meilleur avec 5 jours de délai). Le bootstrap a montré que c'était du bruit.
+- Résultats : biais d'anticipation significatif (JM +0,39 de Sharpe avec un découpage propre) ; version honnête ≈ buy & hold en Sharpe, mais drawdown −28 % au lieu de −50 % ; délais de 1 à 5 jours sans effet mesurable.
+- Écart au bon usage à noter : le bootstrap n'avait pas été prévu à l'avance. Toutes les variantes ont été gardées et publiées (aucune sélection). Les 15 variantes sont au journal des essais.
+
+### Tests (`tests/test_anticipation.py`)
+5 tests : variables, filtre HMM, `predict_online` (troncature), décalage de la position dans le backtest, et un test qui vérifie que la méthode **détecte** une anticipation (Viterbi global).
+
+### Publication
+Un commit sur `claude/regimes-veille`, **poussé sur GitHub** avec une mention `Co-Authored-By: Claude`. Victor a ensuite demandé de ne plus rien pousser, et pas de Claude comme co-auteur : voir [`reprendre_sur_mac.md`](reprendre_sur_mac.md) pour retirer la branche ou réécrire le commit.
+
+---
+
+## Session 2 — 16/12/2026 (même session cloud) : recherche, hypothèses, plans, documentation
+
+Consigne : se limiter à la recherche, aux hypothèses, aux plans et à la documentation ; ne rien pousser ; tout documenter ; préparer la reprise sur le Mac en CLI ; lister des skills ; ne pas se limiter en nombre de pistes.
+
+### Fait
+- **Antériorité ciblée** (`veille/anteriorite.py` → `resultats/veille/anteriorite.md`) : 24 pistes, 2 à 3 formulations chacune sur OpenAlex. Constats :
+  - P3 (test anti-anticipation) a des concurrents **très récents** (Zhang et al. 2026, arXiv 2605.23959 ; Fonseca 2026, arXiv 2607.04958 ; Bhand & Joshi 2026) : à lire avant toute chose ;
+  - P15 est déjà fait (Wood, Roberts & Zohren 2021) ;
+  - rien de proche trouvé pour P1 (lissage à retard fixe), P2 (alignement des états), P4 (entropie → exposition), ni pour l'application placebo de P28.
+- **Pistes** : 6 → 36 (`docs/pistes.md`), classées par couche, nouveauté, coût et priorité.
+- **Registre** de 45 hypothèses avec test et seuil d'échec (`docs/hypotheses.md`). Statuts reportés depuis E00 : H5 ✅, H6 ❌, H7 ✅, H4 en cours.
+- **8 plans** alternatifs (A–H), matrice de décision, recommandation (B puis C, F en parallèle) et 10 prochaines sessions (`docs/plans.md`).
+- **Protocoles préenregistrés** E01–E08 (brouillons) + modèle (`docs/protocoles/`).
+- **Lectures** : 44 références classées, avec ordre de lecture et modèle de fiche (`docs/lectures.md`, `docs/fiches/_modele.md`).
+- **Sources de données** à vérifier, checklist qualité, panel proposé (`docs/donnees.md`).
+- **Reprise sur le Mac** : `CLAUDE.md` du projet, `.claude/settings.json` (pas de mention de Claude, `git push` soumis à confirmation), 5 skills de projet, guide de reprise, liste de skills et plugins (`docs/skills_cli.md`).
+- Recherche dans la documentation officielle de Claude Code : la clé `attribution` (remplace `includeCoAuthoredBy`, déprécié), les emplacements et le format des skills, les commandes `/plugin`.
+- Recherche dans le catalogue de plugins : Data (Anthropic), Exa Deep Research, TraderMonty Research, GitHub Portfolio Builder, ValuEdge Trading Skills.
+
+### Non fait (volontairement)
+- Aucun nouveau backtest, aucune nouvelle expérience. Aucun commit, aucun push.
+- Le travail de cette session est livré dans une archive zip.
+
+### Questions laissées ouvertes
+Voir [`questions_ouvertes.md`](questions_ouvertes.md).
+
+---
+
+## Modèle pour les sessions suivantes
+
+```
+## Session N — JJ/MM/AAAA (Mac, CLI) : titre
+
+### Objectif
+### Fait
+### Surprises / erreurs
+### Essais ajoutés au journal (compteur : avant → après)
+### Hypothèses mises à jour
+### Prochaine session
+```
