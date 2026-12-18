@@ -1,9 +1,9 @@
 {
   "project": "Régimes de marché",
-  "updated": "2026-12-18T18:57:14+01:00",
+  "updated": "2026-12-18T18:58:20+01:00",
   "status": "en cours",
-  "percent": 69,
-  "current": "Mettre à jour le statut du README",
+  "percent": 77,
+  "current": "Documenter l'outil anti-anticipation",
   "done": [
     "E00 corrigé (référence D+1)",
     "E03 placebo du timing",
@@ -13,10 +13,10 @@
     "Décision D1 : plans F + D",
     "E08 outil anti-anticipation",
     "Tests durcis E00 et E04",
-    "Audit des signaux (604 dates)"
+    "Audit des signaux (604 dates)",
+    "Statut du README à jour"
   ],
   "next": [
-    "Documenter l'outil anti-anticipation",
     "Préenregistrer E05 (coûts de crise)",
     "Préenregistrer R32 (JM × vol)"
   ]
