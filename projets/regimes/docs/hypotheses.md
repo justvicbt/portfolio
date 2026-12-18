@@ -83,7 +83,7 @@ Une ligne par hypothèse. Chacune a un **test décisif** et un **seuil fixés av
 | H43 | Pour un signal journalier lent, exécuter à l'ouverture suivante plutôt qu'à la clôture coûte moins de 1 % par an | Backtest open/close | Écart > 1 % par an | P29 | ⬜ |
 | H44 | Le slippage réel en forward test reste dans l'enveloppe modélisée | Comparaison quotidienne en forward | Slippage réel > 2 × modélisé | — | ⏸ |
 | H45 | Les signaux live sont identiques aux signaux recalculés par le backtest | Comparaison quotidienne | Un seul écart non expliqué | — | ⏸ |
-| H46 | Un harnais dynamique durci (toutes les dates, perturbations multiples du futur) détecte toutes les fuites d'un corpus contrôlé sans fausse alerte, alors que la version minimale (troncature, 30 dates au hasard) en rate | E08 : corpus de 15 cas × 20 graines | Au moins une fuite manquée par la version durcie | P3 | ⬜ (ajoutée le 18/12/2026, protocole [E08](protocoles/E08_harnais_troncature.md)) |
+| H46 | Un harnais dynamique durci (toutes les dates, perturbations multiples du futur) détecte toutes les fuites d'un corpus contrôlé sans fausse alerte, alors que la version minimale (troncature, 30 dates au hasard) en rate | E08 : corpus de 15 cas × 20 graines | Au moins une fuite manquée par la version durcie | P3 | ✅ non réfutée par [E08](../resultats/experiences/e08_harnais.md) (0/200 manquée, 0/100 fausse alerte ; la version minimale rate M1 13/20 et M2 20/20). Corpus construit par l'auteur : preuve d'existence, pas de fréquence |
 
 ## Règle d'arrêt du projet (rappel du plan)
 

@@ -81,7 +81,26 @@ Prédiction : akash signalé ; QuhiQuhihi et jackson non signalés ; LSEG non si
 - Concurrence 2026 (Zhang et al., Fonseca) : la contribution n'est pas l'idée, mais un outil simple, testé et appliqué au cas des **détecteurs de régime**, que ces travaux ne couvrent pas.
 
 ## Résultat
-*(rempli après l'expérience)*
+*(rempli le 18/12/2026, détail dans [`e08_harnais.md`](../../resultats/experiences/e08_harnais.md))*
+
+- **Version durcie** : **0 fuite manquée sur 200, 0 fausse alerte sur 100.**
+- **Version minimale** : 64 fuites manquées sur 200, dont M1 13 fois sur 20 et M2 20 fois sur 20 (19 fois sur 20 au seuil du protocole, +15 %). Elle rate aussi E00 B (Viterbi) 16 fois sur 20, E00 A 8 fois et JM `predict()` 7 fois : le décodage d'un bloc ne change l'état qu'autour des changements de régime, donc il se cache comme M1 sans avoir été construit pour.
+- **Dépôts** : 4 prédictions justes sur 4 (akash signalé ; LSEG, QuhiQuhihi et jackson silencieux).
+- **H46 : NON RÉFUTÉE.**
 
 ## Écarts au protocole
 *(tout changement après le lancement, avec la raison)*
+
+Après le commit du protocole, et **avant le lancement** :
+- **Arrêt à la première fuite** (`arret_premiere_fuite=True`) pour le corpus : il ne change pas le verdict (« fuite vue » ou non), seulement le nombre de dates fautives rapporté. Les cas avec fuite deviennent rapides.
+- **50 dates au lieu de 500 pour le cas 11** (filtre HMM propre, 0,4 s par recalcul) : sans cela, plus de 5 heures de calcul. Le protocole ne l'autorisait que pour le cas 1 ; c'est donc un écart. Les dates restent régulièrement espacées sur tout le test.
+- **Dépôts réels** : une seule graine (0) ; 30 dates régulières pour LSEG et QuhiQuhihi, qui réajustent un modèle à chaque appel. Le protocole ne fixait ni l'un ni l'autre.
+- **Licences** : akash-kumar5, LSEG et QuhiQuhihi n'ont pas de licence générale. Leur logique est **réécrite** avec notre code, en citant fichier:ligne et commit, au lieu d'être recopiée. jackson (MIT) est reproduit avec sa mention de copyright.
+- **Signal sur toutes les dates** : les boucles d'origine de jackson et de QuhiQuhihi s'arrêtent la veille de la fin, parce qu'elles associent chaque signal au rendement de t+1. Passées telles quelles à la troncature, elles produiraient une fausse alerte (date T absente du résultat tronqué). On extrait donc le seul calcul du signal. **C'est une limite de l'outil à documenter** : il s'applique à une fonction de signal, pas à une boucle de backtest.
+- Les dépôts réels sont passés sur le marché simulé (graine 0), avec une seconde série (`ret2`) pour QuhiQuhihi, qui utilise deux actifs.
+- **Essai à blanc** sur la graine 0 des cas simulés et des dépôts, pour vérifier que le code tourne : 9 cas simulés corrects, aucun cas modifié ensuite.
+
+Après le lancement :
+- **Seuil de M2 à +25 % au lieu de +15 %.** Le code a utilisé +25 % dès sa première version, et ce changement n'avait pas été noté avant le lancement. C'est une erreur de ma part, découverte en relisant les sorties. Le cas 10 a donc été relancé au seuil du protocole (`e08_m2_seuil_15.csv`, 20 graines) : version durcie 20/20, version minimale 1/20. Le verdict ne change pas, et M1 suffisait de toute façon à la condition « la minimale rate M1 ou M2 ».
+- **Plantage après le corpus**, dans l'étape des dépôts : la reproduction de QuhiQuhihi divise par un écart-type nul quand la perturbation `prix_constant` met tous les rendements futurs à zéro. Correction dans **l'outil** et non dans la reproduction : un calcul qui plante sur des données perturbées est noté dans `Rapport.erreurs` (essai non testé, ni fuite ni preuve), avec un test. Aucune exception ne s'était produite dans le corpus (il aurait planté), donc ses résultats ne dépendent pas de ce changement. Le fichier `e08_corpus.csv` n'a pas été recalculé et il est identique à l'octet près.
+- **Dépôts relancés seuls** (`python -m experiences.e08_harnais depots`) après cette correction. Essais en erreur : 13 `prix_constant` pour QuhiQuhihi, et 21 troncatures pour jackson pendant la chauffe, quand la série tronquée est plus courte que les 252 jours d'apprentissage. Le calcul complet n'a pas de signal à ces dates.

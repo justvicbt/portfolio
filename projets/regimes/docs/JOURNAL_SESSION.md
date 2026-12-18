@@ -141,6 +141,32 @@ E03 : 4 variantes (2 modèles × 2 placebos). E04 : 7 variantes. E09 : 44 varian
 
 ---
 
+## Session 4 — 18/12/2026 (Mac, CLI) : décision D1, outil anti-anticipation (E08)
+
+### Objectif
+Prendre la décision D1, puis valider le premier livrable du Plan D : un outil qui détecte les anticipations en exécutant le calcul.
+
+### Fait
+- **D1 décidée par Victor : F + D.** Le ciblage de volatilité devient la référence simple, et le projet construit un outil anti-anticipation.
+- **E08** : protocole complété (code des dépôts réécrit ou recopié, jamais exécuté ; critère strict 0 manquée / 0 fausse alerte ; 0 essai), validé et commité (`2f593fd`). Outil `outils/anticipation.py` (version durcie et version minimale), 9 tests, corpus de 15 cas × 20 graines, 4 dépôts réels.
+- **H46 non réfutée** : la version durcie trouve 200 fuites sur 200 et ne donne aucune fausse alerte sur 100. La version minimale rate 64 fuites. Les 4 dépôts sont jugés comme prévu.
+
+### Surprises / erreurs
+- **La version minimale rate le Viterbi d'E00 B 16 fois sur 20**, sans que ce cas ait été construit pour cela. Le décodage d'un bloc ne change l'état qu'autour des changements de régime, ce qui en fait un cas M1 naturel. C'est l'argument le plus utile pour les détecteurs de régime : il faut tester toutes les dates.
+- **Erreur de ma part** : le seuil de M2 est à +25 % dans le code, contre +15 % dans le protocole, et ce n'était pas noté avant le lancement. J'ai relancé au seuil du protocole : le verdict ne change pas. C'est noté dans les écarts.
+- **Plantage après le corpus**, dans l'étape des dépôts : une variance nulle sous `prix_constant`. L'outil note désormais les calculs qui plantent comme « en erreur » (non testés). Le corpus n'est pas touché.
+
+### Essais ajoutés au journal (compteur : 70 → 70)
+E08 : 0 variante (aucune performance calculée).
+
+### Hypothèses mises à jour
+- H46 : ⬜ → ✅ (non réfutée, corpus construit par l'auteur).
+
+### Prochaine session
+Mettre à jour le statut du README (H9 réfutée, D1 = F + D, outil validé). Suite du Plan D : appliquer l'outil au code du projet lui-même (E03, E04, E09) et le documenter pour un usage extérieur. Suite du Plan F : le ciblage de volatilité devient la référence de toute expérience future. Ne pas toucher au CAC 40 avant le test final.
+
+---
+
 ## Modèle pour les sessions suivantes
 
 ```

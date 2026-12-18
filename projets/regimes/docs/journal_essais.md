@@ -13,4 +13,6 @@ Règle : une ligne par configuration distincte évaluée sur des données de tes
 
 | 18/12/2026 | E09 — réplication d'E00, E03, E04 sur 4 marchés | 44 (11 par marché : 7 d'E04, 2 variantes B d'E00, 2 placebos A ; S&P 500, DAX, Nikkei 225, FTSE 100) | 4 marchés, test 2008–2026 | H9 réfutée sur 4 marchés sur 4 (faible puissance). H12 (biais) non réfutée 4/4. H8 non concluant. H17 non réfutée. H7 non réfutée | [e09_replication.md](../resultats/experiences/e09_replication.md) |
 
-**Compteur cumulé d'essais sur données de test : 70** (26 avant E09, 19 avant E04, 15 avant E03). E00 est une mesure de biais, pas une recherche de stratégie. On le compte quand même, par prudence.
+| 18/12/2026 | E08 — harnais anti-anticipation (H46) | **0** (aucune performance calculée : seuls des signaux sont comparés) | Corpus de 15 cas × 20 graines (marché simulé + Nasdaq-100 d'E00), 4 dépôts sur marché simulé | H46 non réfutée : version durcie 0 fuite manquée / 200 et 0 fausse alerte / 100 ; version minimale 64 manquées (dont M1 13/20, M2 20/20) | [e08_harnais.md](../resultats/experiences/e08_harnais.md) |
+
+**Compteur cumulé d'essais sur données de test : 70** (inchangé par E08 ; 26 avant E09, 19 avant E04, 15 avant E03). E00 est une mesure de biais, pas une recherche de stratégie. On le compte quand même, par prudence.
