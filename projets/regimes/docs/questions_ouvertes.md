@@ -18,7 +18,7 @@
 
 | # | Question | Pourquoi elle compte |
 |---|---|---|
-| Q1 | Quelle période de test « finale », à ne toucher qu'une fois ? | E00 a déjà regardé 2008–2024 sur le Nasdaq-100 : cette période n'est plus vierge pour ce marché. Il faut réserver un autre marché ou une autre période pour le test final (plan v2, section 9). |
+| Q1 | Quelle période de test « finale », à ne toucher qu'une fois ? **Décidé le 18/12/2026 : le CAC 40 est réservé au test final** (données téléchargées, structure contrôlée, aucune performance calculée). | E00 a déjà regardé 2008–2024 sur le Nasdaq-100 : cette période n'est plus vierge pour ce marché. Il faut réserver un autre marché ou une autre période pour le test final (plan v2, section 9). |
 | Q2 | Faut-il compter E00 dans le DSR ? | C'était une mesure de biais, pas une recherche de stratégie. Par prudence, on le compte (15 essais). |
 | Q3 | Quelle taille de bloc pour le bootstrap ? | Les régimes durent plus de 20 jours ; des blocs plus longs donnent des IC plus larges (H11). |
 | Q4 | Indice ou ETF pour les backtests ? | L'indice n'est pas investissable ; l'ETF a des frais et un historique plus court. Proposition : recherche sur indices, validation sur ETF. |

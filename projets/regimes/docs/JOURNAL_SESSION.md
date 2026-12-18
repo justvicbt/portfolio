@@ -113,15 +113,25 @@ Sessions 1 à 3 de la table de `plans.md` : reprise de l'environnement, trois le
 - **Le test du test d'E03 a échoué deux fois** sur données simulées. Ce sont des défauts de ma série simulée (durées identiques, puis sorties plus longues que le krach), pas de la méthode. Corrigé avant le lancement, noté dans les écarts.
 - **E03 contredit ma prédiction pour le HMM**, qui passe mieux que le JM (98,5 % contre 95,8 %). Cela tient à un seul épisode : le HMM est sorti plus tôt à l'automne 2008.
 
-### Essais ajoutés au journal (compteur : 15 → 19)
-E03 : 4 variantes (2 modèles × 2 placebos).
+- **E04** (même jour, session 4 du plan) : protocole complété avec Victor (métrique principale = écart de drawdown avec IC sur blocs de 250 j, décision sur le JM seul), commité (`2df18a3`). Code, 10 tests, lancement, revue, résultat, journal.
+- **E04 a confirmé ma prédiction** : le JM ne fait pas mieux qu'un ciblage de volatilité (H9 réfutée). La règle 200 jours seule a le meilleur drawdown (surprise : bruit jusqu'à preuve du contraire). H17 (« simple suffit ») ne tient qu'aux coûts de base.
+- **Erreur de ma part** : un test du test d'E04 contenait une assertion toujours vraie. Repéré et corrigé avant le lancement.
+
+- **Données multi-marchés** (session 5 du plan) : S&P 500, DAX, Nikkei 225, FTSE 100, plus le CAC 40 **réservé au test final** (décisions de Victor). Module `experiences/marches.py`, 3 tests, contrôle qualité dans `resultats/donnees/qualite_marches.md`. La source est validée par le Nasdaq-100 (identique au fichier d'E00). Aucun backtest.
+- Stooq bloque désormais les téléchargements automatiques (page de vérification JavaScript) : Yahoo est la seule source gratuite qui a répondu.
+- Erreur dans un de mes tests (une date « en semaine » qui tombait un samedi), corrigée.
+
+### Essais ajoutés au journal (compteur : 15 → 26)
+E03 : 4 variantes (2 modèles × 2 placebos). E04 : 7 variantes.
 
 ### Hypothèses mises à jour
 - H8 : ⬜ → ✅ sur le Nasdaq-100 seul, fragile (un épisode ; JM à 94,2 % à coûts ×3).
-- Meilleur Sharpe du projet inchangé : pas de nouveau DSR.
+- H9 : ⬜ → ❌ sur le Nasdaq-100 (JM ≈ ciblage de volatilité).
+- H17 : ⬜ → ✅ à 10 pb, mais réfutée à 30 pb (fragile aux coûts).
+- Meilleur Sharpe du projet parmi les versions honnêtes : ciblage de volatilité et JM × volatilité, 0,84 ; aucun écart significatif avec le buy & hold. Pas de nouveau DSR : aucun Sharpe n'est revendiqué comme découverte.
 
 ### Prochaine session
-Session 4 du plan : **E04**, référence et volatilité seule (H9, H17), à préenregistrer avec Victor. E03 la rend plus importante : un prévisionniste de volatilité sortirait peut-être aussi en 2008.
+**Décision à prendre par Victor** : H9 est réfutée sur le Nasdaq-100. Selon la règle d'arrêt du registre, on n'ajoute ni régimes ni paramètres, et la référence simple (Plan F) devient le candidat par défaut. Avant de trancher, la session 5 du plan (données multi-marchés) permettrait de retester H8 et H9 ailleurs (H12). C'est la recommandation.
 
 ---
 

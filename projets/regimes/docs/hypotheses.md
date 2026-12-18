@@ -26,7 +26,7 @@ Une ligne par hypothèse. Chacune a un **test décisif** et un **seuil fixés av
 | H6 | La version honnête bat le buy & hold en Sharpe | E00 : C − buy & hold | IC contient zéro | — | ❌ E00 (non significatif) |
 | H7 | La version honnête réduit le drawdown maximal | E00 | Drawdown ≥ 80 % de celui du buy & hold | — | ✅ E00 (−28 % contre −50 %) |
 | H8 | Le timing du détecteur a de la valeur au-delà de la part de temps investi | Placebo : 1 000 séquences aléatoires de même durée et de même part investie | Rang du détecteur < 95e centile | P28 | ✅ [E03](../resultats/experiences/e03_placebo.md) sur Nasdaq-100 seul : 98,5 % (HMM), 95,8 % (JM). Fragile (un épisode : 2008 ; JM 94,2 % à coûts ×3). Robustesse à établir (H12) |
-| H9 | Le détecteur apporte plus qu'un ciblage de volatilité seul | Écart apparié détecteur − ciblage de volatilité | IC du Sharpe et du drawdown contient zéro | P31 | ⬜ |
+| H9 | Le détecteur apporte plus qu'un ciblage de volatilité seul | Écart apparié détecteur − ciblage de volatilité | IC du Sharpe et du drawdown contient zéro | P31 | ❌ [E04](../resultats/experiences/e04_reference.md) sur Nasdaq-100 : JM ≈ ciblage de volatilité (drawdown +0,2 pt, IC [−8,2 ; +12,7] ; Sharpe −0,05, IC [−0,27 ; +0,15]). À retester sur H12 |
 | H10 | Avec des coûts de crise réalistes (×2 à ×4), l'avantage survit | E00 refait avec coûts conditionnels | Avantage sur le drawdown divisé par plus de 2 | P13 | ⬜ |
 | H11 | Les intervalles de confiance changent peu avec des blocs plus longs (60, 120 jours) | Bootstrap avec plusieurs tailles de bloc | Conclusion d'E00 inversée avec des blocs de 120 jours | — | ⬜ |
 | H12 | Les résultats d'E00 tiennent sur d'autres marchés (S&P 500, Euro Stoxx, Nikkei, or, BTC) | Répliquer E00 | Biais d'anticipation non significatif sur la majorité des marchés | — | ⬜ |
@@ -39,7 +39,7 @@ Une ligne par hypothèse. Chacune a un **test décisif** et un **seuil fixés av
 | H14 | Le lissage à retard fixe réduit les fausses bascules à délai égal | E01 | Moins de 25 % de réduction **et** écart de Sharpe non significatif pour tout k | P1 | ⬜ |
 | H15 | Le réentraînement sans alignement inverse les étiquettes dans plus de 2 % des cas | E02 | ≤ 2 % sur 3 marchés × 2 modèles | P2 | ⬜ |
 | H16 | Sur données simulées, le jump model a un délai de détection plus court que le HMM à fausses bascules égales | E06 | Délai médian du JM ≥ celui du HMM | P25 | ⬜ |
-| H17 | Une règle simple (prix contre moyenne 200 jours + volatilité contre médiane) fait aussi bien qu'un HMM ou un jump model | E04 : ablation | Le JM bat la règle de façon significative → l'hypothèse « simple suffit » est réfutée | — | ⬜ |
+| H17 | Une règle simple (prix contre moyenne 200 jours + volatilité contre médiane) fait aussi bien qu'un HMM ou un jump model | E04 : ablation | Le JM bat la règle de façon significative → l'hypothèse « simple suffit » est réfutée | — | ✅ [E04](../resultats/experiences/e04_reference.md) à 10 pb (règle 200 j + vol ≈ JM) ; mais réfutée à 30 pb (rotation de la règle). Fragile aux coûts |
 | H18 | La corrélation moyenne ou l'absorption ratio réduit le délai de détection des crises | Délai sur les 5 grandes crises | Gain < 2 jours ou fausses bascules +20 % | P7 | ⬜ |
 | H19 | Le ratio VIX/VIX3M est en avance sur les changements de régime | Corrélogramme croisé, ablation | Pas de pouvoir prédictif pour h > 0 | P8 | ⏸ |
 | H20 | Réentraîner sur rupture bat le réentraînement à date fixe | Comparaison à nombre de réentraînements égal | IC contient zéro | P9 | ⬜ |

@@ -30,7 +30,8 @@ Lire dans cet ordre : `docs/JOURNAL_SESSION.md` (ce qui a été fait et pourquoi
 ```bash
 source .venv/bin/activate
 python -m pytest                          # tests anti-anticipation
-python -m experiences.e00_anticipation    # expérience de référence (~2 min)
+python -m experiences.e00_anticipation    # expérience de référence (~10 s)
+python -m experiences.marches             # données multi-marchés + contrôle qualité (CAC 40 réservé)
 python -m veille.papiers                  # veille arXiv/OpenAlex (cache dans data/cache)
 python -m veille.repos                    # veille GitHub
 python -m veille.audit 90                 # audit statique des dépôts (plusieurs Go)

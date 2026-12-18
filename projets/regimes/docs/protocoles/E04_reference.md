@@ -66,10 +66,22 @@ Les décisions portent sur le **JM D+1**, le détecteur désigné par le brouill
 C'est l'adversaire et le plan B du projet (plan v2, recommandation 2). Si la règle simple ou le ciblage de volatilité suffisent, ce sont eux qui vont en production (Plan F).
 
 ## Résultat
-*(rempli après l'expérience)*
+*(rempli après l'expérience, le 18/12/2026 — détail : [`e04_reference.md`](../../resultats/experiences/e04_reference.md))*
+
+- **H9 réfutée.** JM D+1 − ciblage de volatilité : écart de drawdown +0,2 pt, IC [−8,2 ; +12,7] ; écart de Sharpe −0,05, IC [−0,27 ; +0,15]. Même conclusion à 20 et 30 pb. La prédiction est confirmée.
+- **H17 non réfutée à 10 pb.** JM D+1 − règle 200 j + volatilité : drawdown −8,8 pt, IC [−22,6 ; +14,6] ; Sharpe +0,25, IC [−0,13 ; +0,67]. **À 30 pb, le JM bat la règle sur le Sharpe** (+0,42, IC [+0,01 ; +0,85]), à cause de la rotation de la règle (9,2 par an). Le stress n'entre pas dans la décision.
+- Hors décision : la règle 200 jours seule a le meilleur drawdown (−22,5 %) ; le HMM D+1 fait mieux que le JM (−25,7 %) mais pas significativement mieux que le ciblage de volatilité.
 
 ## Écarts au protocole
 *(tout changement après le lancement, avec la raison)*
+
+Après le commit du protocole, et avant le lancement sur le test :
+- **Test du test de troncature** : ma première version contenait une assertion vide (`>= 0`, toujours vraie). Je l'ai corrigée avant le lancement. On teste désormais environ 160 dates, et les deux versions fautives (moyenne mobile centrée, médiane sur toute la série) doivent produire au moins une bascule 0/1 différente. Les deux le font.
+- **Contrôle du bootstrap du drawdown** : le protocole prévoyait « une série et sa copie avec **un** krach en moins ». Avec un seul krach, environ 30 % des rééchantillons ne le contiennent pas et l'écart y vaut 0, ce qui pose la borne basse à 0. Le test utilise donc 8 krachs, raison notée dans le test.
+- `signaux_honnetes` a été extraite d'`e03_placebo.py` pour être réutilisée. E03 relancé redonne un CSV identique octet par octet.
+- **Garde-fou** : les Sharpe du JM D+1 et du HMM D+1 sont égaux à ceux publiés par E00 (il a passé).
+
+Après le lancement : aucun changement de variante, de paramètre ou de critère. La vérification des 0 % exacts de la règle 200 j + volatilité en 2008 et 2022 (part investie par année) est descriptive. Elle montre que la règle était entièrement hors marché ces deux années : ce n'est pas une erreur.
 
 Changements par rapport au brouillon de la session 2, faits **avant** tout lancement :
 - tous les concurrents passent en D+1, comme la référence honnête ;

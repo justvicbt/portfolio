@@ -103,20 +103,25 @@ def part_battue(valeur: float, placebos: np.ndarray) -> float:
 
 # ---------- Signaux honnêtes d'E00 (même code, mêmes graines) ----------
 
-def positions_detecteurs() -> tuple[dict[str, pd.Series], pd.Series]:
-    ret = charger()
+def signaux_honnetes(ret: pd.Series) -> tuple[pd.Series, pd.Series]:
+    """Probabilité haussière filtrée du HMM et signal haussier du JM, connus à la clôture de t (test)."""
     X_brut = variables(ret)
     X_train_brut = X_brut.loc[DEBUT_TRAIN:FIN_TRAIN]
     X_train = standardiser(X_train_brut, X_train_brut)
     X_test = standardiser(X_brut.loc[DEBUT_TEST:FIN_TEST], X_train_brut)
     X_chaine = pd.concat([X_train, X_test])
-    r_test = ret.loc[DEBUT_TEST:FIN_TEST]
-
     m, h = hmm_ajuste(X_train, ret)
-    hmm = pd.Series(hmm_filtre(m, X_chaine)[:, h], index=X_chaine.index).loc[DEBUT_TEST:] > 0.5
+    p_hmm = pd.Series(hmm_filtre(m, X_chaine)[:, h], index=X_chaine.index).loc[DEBUT_TEST:]
     jm = jm_ajuste(X_train, ret)
     jm_sig = pd.Series(np.asarray(jm.predict_online(X_chaine)) == 0, index=X_chaine.index).loc[DEBUT_TEST:]
+    return p_hmm, jm_sig
 
+
+def positions_detecteurs() -> tuple[dict[str, pd.Series], pd.Series]:
+    ret = charger()
+    r_test = ret.loc[DEBUT_TEST:FIN_TEST]
+    p_hmm, jm_sig = signaux_honnetes(ret)
+    hmm = p_hmm > 0.5
     # Identique à e00 : position décidée à la clôture t, appliquée en t+1+DELAI.
     pos = {nom: s.astype(float).shift(1 + DELAI).reindex(r_test.index).fillna(0.0)
            for nom, s in (("HMM", hmm), ("JM", jm_sig))}
