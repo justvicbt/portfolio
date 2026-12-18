@@ -1,11 +1,10 @@
 {
   "project": "Régimes de marché",
-  "updated": "2026-12-18T18:59:08+01:00",
+  "updated": "2026-12-18T19:01:14+01:00",
   "status": "en cours",
-  "percent": 77,
-  "current": "Choix de la suite",
+  "percent": 71,
+  "current": "Préenregistrer E05 (coûts de crise)",
   "done": [
-    "E03 placebo du timing",
     "E04 référence et volatilité seule",
     "Données multi-marchés",
     "E09 réplication sur 4 marchés",
@@ -14,10 +13,12 @@
     "Tests durcis E00 et E04",
     "Audit des signaux (604 dates)",
     "Statut du README à jour",
-    "Documentation de l'outil"
+    "Documentation de l'outil",
+    "README racine : projet ajouté"
   ],
   "next": [
-    "Préenregistrer E05 (coûts de crise)",
-    "Préenregistrer R32 (JM × vol)"
+    "Code et tests d'E05 (simulé)",
+    "Validation d'E05 par Victor",
+    "Lancer E05 sur 5 marchés"
   ]
 }
