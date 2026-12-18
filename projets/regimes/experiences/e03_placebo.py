@@ -103,18 +103,26 @@ def part_battue(valeur: float, placebos: np.ndarray) -> float:
 
 # ---------- Signaux honnêtes d'E00 (même code, mêmes graines) ----------
 
-def signaux_honnetes(ret: pd.Series) -> tuple[pd.Series, pd.Series]:
-    """Probabilité haussière filtrée du HMM et signal haussier du JM, connus à la clôture de t (test)."""
+def signaux_honnetes(ret: pd.Series, fin_test: str = FIN_TEST, avec_bloc: bool = False) -> tuple:
+    """Probabilité haussière filtrée du HMM et signal haussier du JM, connus à la clôture de t (test).
+
+    `avec_bloc=True` ajoute les variantes B d'E00 (mêmes modèles, test décodé d'un bloc : Viterbi pour
+    le HMM, `predict()` pour le JM). Elles ANTICIPENT : elles ne servent qu'à mesurer le biais (E09).
+    """
     X_brut = variables(ret)
     X_train_brut = X_brut.loc[DEBUT_TRAIN:FIN_TRAIN]
     X_train = standardiser(X_train_brut, X_train_brut)
-    X_test = standardiser(X_brut.loc[DEBUT_TEST:FIN_TEST], X_train_brut)
+    X_test = standardiser(X_brut.loc[DEBUT_TEST:fin_test], X_train_brut)
     X_chaine = pd.concat([X_train, X_test])
     m, h = hmm_ajuste(X_train, ret)
     p_hmm = pd.Series(hmm_filtre(m, X_chaine)[:, h], index=X_chaine.index).loc[DEBUT_TEST:]
     jm = jm_ajuste(X_train, ret)
     jm_sig = pd.Series(np.asarray(jm.predict_online(X_chaine)) == 0, index=X_chaine.index).loc[DEBUT_TEST:]
-    return p_hmm, jm_sig
+    if not avec_bloc:
+        return p_hmm, jm_sig
+    hmm_b = pd.Series(m.predict(X_test.values) == h, index=X_test.index)
+    jm_b = pd.Series(np.asarray(jm.predict(X_test)) == 0, index=X_test.index)
+    return p_hmm, jm_sig, hmm_b, jm_b
 
 
 def positions_detecteurs() -> tuple[dict[str, pd.Series], pd.Series]:

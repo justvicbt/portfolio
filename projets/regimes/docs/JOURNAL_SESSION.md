@@ -121,17 +121,23 @@ Sessions 1 à 3 de la table de `plans.md` : reprise de l'environnement, trois le
 - Stooq bloque désormais les téléchargements automatiques (page de vérification JavaScript) : Yahoo est la seule source gratuite qui a répondu.
 - Erreur dans un de mes tests (une date « en semaine » qui tombait un samedi), corrigée.
 
-### Essais ajoutés au journal (compteur : 15 → 26)
-E03 : 4 variantes (2 modèles × 2 placebos). E04 : 7 variantes.
+- **E09** (session 6 du plan, adaptée) : réplication d'E00, E03 et E04 sur 4 marchés. Protocole validé (H9 principale, 3 marchés sur 4, test 2008–2026), commité (`44fbe31`). Garde-fou Nasdaq-100 passé. **H9 réfutée 4/4** ; biais d'anticipation répliqué 4/4 (le résultat le plus robuste du projet) ; placebo d'E03 **non répliqué** ; supériorité du HMM sur le Nasdaq-100 = bruit (Sharpe négatif sur le DAX et le FTSE) ; règle 200 jours non robuste (FTSE).
+- E04 n'est reproductible qu'à environ 1e-11 près d'une exécution à l'autre (bruit de virgule flottante), alors qu'E00 et E03 le sont à l'octet.
+
+### Essais ajoutés au journal (compteur : 15 → 70)
+E03 : 4 variantes (2 modèles × 2 placebos). E04 : 7 variantes. E09 : 44 variantes (11 × 4 marchés).
 
 ### Hypothèses mises à jour
-- H8 : ⬜ → ✅ sur le Nasdaq-100 seul, fragile (un épisode ; JM à 94,2 % à coûts ×3).
-- H9 : ⬜ → ❌ sur le Nasdaq-100 (JM ≈ ciblage de volatilité).
-- H17 : ⬜ → ✅ à 10 pb, mais réfutée à 30 pb (fragile aux coûts).
-- Meilleur Sharpe du projet parmi les versions honnêtes : ciblage de volatilité et JM × volatilité, 0,84 ; aucun écart significatif avec le buy & hold. Pas de nouveau DSR : aucun Sharpe n'est revendiqué comme découverte.
+- H5 : ✅ répliqué sur 4 marchés (E09).
+- H7 : ✅ sur 4 marchés (estimations ponctuelles).
+- H8 : ⬜ → ✅ sur le Nasdaq-100 (E03), puis **non concluant** sur 4 marchés (E09) : non robuste.
+- H9 : ⬜ → ❌ sur le Nasdaq-100 (E04), puis ❌ sur 4 marchés sur 4 (E09). Faible puissance : absence de preuve.
+- H12 : ⬜ → ✅ (4/4).
+- H17 : ⬜ → ✅ (E04 et E09 à 10 pb), fragile aux coûts.
+- Aucun Sharpe revendiqué comme découverte : pas de DSR. Compteur à 70 : tout futur résultat devra en tenir compte.
 
 ### Prochaine session
-**Décision à prendre par Victor** : H9 est réfutée sur le Nasdaq-100. Selon la règle d'arrêt du registre, on n'ajoute ni régimes ni paramètres, et la référence simple (Plan F) devient le candidat par défaut. Avant de trancher, la session 5 du plan (données multi-marchés) permettrait de retester H8 et H9 ailleurs (H12). C'est la recommandation.
+**Décision D1 à prendre par Victor** (`questions_ouvertes.md`). Recommandation écrite à l'avance dans le protocole E09 : Plan F, avec le ciblage de volatilité comme référence simple, sans ajouter de régimes. En parallèle, valoriser le biais d'anticipation (H5/H12), le résultat robuste : Plan D (outil anti-anticipation) ou C (banc d'essai), à choisir. Ne pas toucher au CAC 40 avant le test final.
 
 ---
 

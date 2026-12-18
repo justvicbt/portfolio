@@ -22,14 +22,14 @@ Une ligne par hypothèse. Chacune a un **test décisif** et un **seuil fixés av
 
 | # | Hypothèse | Test décisif | Seuil d'échec | Piste | Statut |
 |---|---|---|---|---|---|
-| H5 | Décoder les régimes d'un bloc (Viterbi, lissage, `predict()`) gonfle le Sharpe, même après un découpage entraînement/test propre | E00 : B − C apparié | IC contient zéro | — | ✅ E00 (+0,39 JM, +0,14 HMM) |
+| H5 | Décoder les régimes d'un bloc (Viterbi, lissage, `predict()`) gonfle le Sharpe, même après un découpage entraînement/test propre | E00 : B − C apparié | IC contient zéro | — | ✅ E00 (+0,39 JM, +0,14 HMM) ; **répliqué** [E09](../resultats/experiences/e09_replication.md) sur 4 marchés sur 4 (JM +0,55 à +0,86 de Sharpe, HMM +0,12 à +0,46, tous significatifs) |
 | H6 | La version honnête bat le buy & hold en Sharpe | E00 : C − buy & hold | IC contient zéro | — | ❌ E00 (non significatif) |
-| H7 | La version honnête réduit le drawdown maximal | E00 | Drawdown ≥ 80 % de celui du buy & hold | — | ✅ E00 (−28 % contre −50 %) |
-| H8 | Le timing du détecteur a de la valeur au-delà de la part de temps investi | Placebo : 1 000 séquences aléatoires de même durée et de même part investie | Rang du détecteur < 95e centile | P28 | ✅ [E03](../resultats/experiences/e03_placebo.md) sur Nasdaq-100 seul : 98,5 % (HMM), 95,8 % (JM). Fragile (un épisode : 2008 ; JM 94,2 % à coûts ×3). Robustesse à établir (H12) |
-| H9 | Le détecteur apporte plus qu'un ciblage de volatilité seul | Écart apparié détecteur − ciblage de volatilité | IC du Sharpe et du drawdown contient zéro | P31 | ❌ [E04](../resultats/experiences/e04_reference.md) sur Nasdaq-100 : JM ≈ ciblage de volatilité (drawdown +0,2 pt, IC [−8,2 ; +12,7] ; Sharpe −0,05, IC [−0,27 ; +0,15]). À retester sur H12 |
+| H7 | La version honnête réduit le drawdown maximal | E00 | Drawdown ≥ 80 % de celui du buy & hold | — | ✅ E00 (−28 % contre −50 %) ; [E09](../resultats/experiences/e09_replication.md) : 4 marchés sur 4 (rapport 0,41 à 0,77, estimations ponctuelles ; IC contre le buy & hold non significatifs) |
+| H8 | Le timing du détecteur a de la valeur au-delà de la part de temps investi | Placebo : 1 000 séquences aléatoires de même durée et de même part investie | Rang du détecteur < 95e centile | P28 | ✅ E03 sur Nasdaq-100 seul, mais **non concluant** sur 4 marchés [E09](../resultats/experiences/e09_replication.md) : ne passe que sur le S&P 500 ; réfutée sur le Nikkei. Non robuste |
+| H9 | Le détecteur apporte plus qu'un ciblage de volatilité seul | Écart apparié détecteur − ciblage de volatilité | IC du Sharpe et du drawdown contient zéro | P31 | ❌ E04 (Nasdaq-100) et **❌ [E09](../resultats/experiences/e09_replication.md) sur 4 marchés sur 4**. Absence de preuve, pas preuve d'absence : IC de drawdown de −20 à +28 pt, estimations ponctuelles légèrement favorables au JM |
 | H10 | Avec des coûts de crise réalistes (×2 à ×4), l'avantage survit | E00 refait avec coûts conditionnels | Avantage sur le drawdown divisé par plus de 2 | P13 | ⬜ |
 | H11 | Les intervalles de confiance changent peu avec des blocs plus longs (60, 120 jours) | Bootstrap avec plusieurs tailles de bloc | Conclusion d'E00 inversée avec des blocs de 120 jours | — | ⬜ |
-| H12 | Les résultats d'E00 tiennent sur d'autres marchés (S&P 500, Euro Stoxx, Nikkei, or, BTC) | Répliquer E00 | Biais d'anticipation non significatif sur la majorité des marchés | — | ⬜ |
+| H12 | Les résultats d'E00 tiennent sur d'autres marchés (S&P 500, Euro Stoxx, Nikkei, or, BTC) | Répliquer E00 | Biais d'anticipation non significatif sur la majorité des marchés | — | ✅ [E09](../resultats/experiences/e09_replication.md) : le biais d'E00 est significatif sur S&P 500, DAX, Nikkei, FTSE (4/4) |
 | H13 | Une part importante des papiers de régimes qui backtestent utilisent des probabilités lissées ou un ajustement global | Lecture de 30 à 50 papiers | Moins de 10 % des papiers | P24 | ⬜ |
 
 ## Détecteur
@@ -39,7 +39,7 @@ Une ligne par hypothèse. Chacune a un **test décisif** et un **seuil fixés av
 | H14 | Le lissage à retard fixe réduit les fausses bascules à délai égal | E01 | Moins de 25 % de réduction **et** écart de Sharpe non significatif pour tout k | P1 | ⬜ |
 | H15 | Le réentraînement sans alignement inverse les étiquettes dans plus de 2 % des cas | E02 | ≤ 2 % sur 3 marchés × 2 modèles | P2 | ⬜ |
 | H16 | Sur données simulées, le jump model a un délai de détection plus court que le HMM à fausses bascules égales | E06 | Délai médian du JM ≥ celui du HMM | P25 | ⬜ |
-| H17 | Une règle simple (prix contre moyenne 200 jours + volatilité contre médiane) fait aussi bien qu'un HMM ou un jump model | E04 : ablation | Le JM bat la règle de façon significative → l'hypothèse « simple suffit » est réfutée | — | ✅ [E04](../resultats/experiences/e04_reference.md) à 10 pb (règle 200 j + vol ≈ JM) ; mais réfutée à 30 pb (rotation de la règle). Fragile aux coûts |
+| H17 | Une règle simple (prix contre moyenne 200 jours + volatilité contre médiane) fait aussi bien qu'un HMM ou un jump model | E04 : ablation | Le JM bat la règle de façon significative → l'hypothèse « simple suffit » est réfutée | — | ✅ E04 et [E09](../resultats/experiences/e09_replication.md) (4/4 à 10 pb). Fragile aux coûts (FTSE : réfutée à 20 et 30 pb). La règle 200 j seule n'est pas robuste (FTSE) |
 | H18 | La corrélation moyenne ou l'absorption ratio réduit le délai de détection des crises | Délai sur les 5 grandes crises | Gain < 2 jours ou fausses bascules +20 % | P7 | ⬜ |
 | H19 | Le ratio VIX/VIX3M est en avance sur les changements de régime | Corrélogramme croisé, ablation | Pas de pouvoir prédictif pour h > 0 | P8 | ⏸ |
 | H20 | Réentraîner sur rupture bat le réentraînement à date fixe | Comparaison à nombre de réentraînements égal | IC contient zéro | P9 | ⬜ |
@@ -83,6 +83,7 @@ Une ligne par hypothèse. Chacune a un **test décisif** et un **seuil fixés av
 | H43 | Pour un signal journalier lent, exécuter à l'ouverture suivante plutôt qu'à la clôture coûte moins de 1 % par an | Backtest open/close | Écart > 1 % par an | P29 | ⬜ |
 | H44 | Le slippage réel en forward test reste dans l'enveloppe modélisée | Comparaison quotidienne en forward | Slippage réel > 2 × modélisé | — | ⏸ |
 | H45 | Les signaux live sont identiques aux signaux recalculés par le backtest | Comparaison quotidienne | Un seul écart non expliqué | — | ⏸ |
+| H46 | Un harnais dynamique durci (toutes les dates, perturbations multiples du futur) détecte toutes les fuites d'un corpus contrôlé sans fausse alerte, alors que la version minimale (troncature, 30 dates au hasard) en rate | E08 : corpus de 15 cas × 20 graines | Au moins une fuite manquée par la version durcie | P3 | ⬜ (ajoutée le 18/12/2026, protocole [E08](protocoles/E08_harnais_troncature.md)) |
 
 ## Règle d'arrêt du projet (rappel du plan)
 

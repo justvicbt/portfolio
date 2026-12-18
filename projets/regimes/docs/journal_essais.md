@@ -11,4 +11,6 @@ Règle : une ligne par configuration distincte évaluée sur des données de tes
 
 | 18/12/2026 | E04 — référence et volatilité seule (H9, H17) | 7 (règle 200 j, règle 200 j + vol, ciblage de vol, JM D+1, HMM D+1, HMM progressif, JM × vol) | Nasdaq-100, test 2008–2024 | H9 réfutée : JM ≈ ciblage de volatilité (écart de drawdown +0,2 pt, IC [−8,2 ; +12,7] ; Sharpe −0,05, IC [−0,27 ; +0,15]). H17 non réfutée à 10 pb, réfutée à 30 pb (coûts de la règle) | [e04_reference.md](../resultats/experiences/e04_reference.md) |
 
-**Compteur cumulé d'essais sur données de test : 26** (19 avant E04, 15 avant E03). E00 est une mesure de biais, pas une recherche de stratégie. On le compte quand même, par prudence.
+| 18/12/2026 | E09 — réplication d'E00, E03, E04 sur 4 marchés | 44 (11 par marché : 7 d'E04, 2 variantes B d'E00, 2 placebos A ; S&P 500, DAX, Nikkei 225, FTSE 100) | 4 marchés, test 2008–2026 | H9 réfutée sur 4 marchés sur 4 (faible puissance). H12 (biais) non réfutée 4/4. H8 non concluant. H17 non réfutée. H7 non réfutée | [e09_replication.md](../resultats/experiences/e09_replication.md) |
+
+**Compteur cumulé d'essais sur données de test : 70** (26 avant E09, 19 avant E04, 15 avant E03). E00 est une mesure de biais, pas une recherche de stratégie. On le compte quand même, par prudence.

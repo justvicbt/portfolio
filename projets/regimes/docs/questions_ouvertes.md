@@ -6,7 +6,7 @@
 
 | # | Question | Options | Recommandation | Décision |
 |---|---|---|---|---|
-| D1 | Quel plan suivre d'abord ? | A, B, C, D, E, F, G, H ([`plans.md`](plans.md)) | B (tuer vite), puis C, avec F en parallèle | |
+| D1 | Quel plan suivre d'abord ? | A, B, C, D, E, F, G, H ([`plans.md`](plans.md)) | B (tuer vite), puis C, avec F en parallèle. **Mise à jour du 18/12/2026, après E09 (conséquence écrite dans le protocole)** : H9 réfutée sur 5 marchés (Nasdaq-100 et 4 autres). Recommandation : **Plan F**, avec le **ciblage de volatilité** comme référence simple (le plus régulier : drawdown réduit sur les 4 marchés, Sharpe proche du buy & hold) ; ne plus ajouter de régimes au détecteur. En parallèle, valoriser le résultat robuste (biais d'anticipation, H5/H12) : Plan C ou D. | **Décidé le 18/12/2026 : F + D.** Plan F (ciblage de volatilité comme référence simple, vers le paper trading) et Plan D en parallèle (outil anti-anticipation, protocole E08). Raison : H9 réfutée sur 5 marchés, biais d'anticipation répliqué partout. |
 | D2 | Marché de départ | Indices actions ou ETF / crypto | Actions pour la recherche (historique long), ETF pour la production | |
 | D3 | Broker | IBKR / autre / plateforme crypto agréée CASP | À décider après le Plan B | |
 | D4 | Budget mensuel (données, serveur) | 0 € (sources gratuites) / ~20–50 € | 0 € tant que le Plan B n'a pas conclu | |

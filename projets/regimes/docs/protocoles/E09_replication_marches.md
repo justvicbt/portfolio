@@ -78,7 +78,17 @@ Soit **44 variantes** sur 4 marchés. Compteur attendu : 26 → **70**. Le stres
 - Le cash à 0 % pénalise les stratégies qui sortent du marché, surtout quand les taux sont hauts (2023–2026).
 
 ## Résultat
-*(rempli après l'expérience)*
+*(rempli après l'expérience, le 18/12/2026 — détail : [`e09_replication.md`](../../resultats/experiences/e09_replication.md))*
+
+- **H9 (principale) : RÉFUTÉE sur 4 marchés sur 4** (même verdict à 20 et 30 pb). Écarts de drawdown JM − ciblage de volatilité entre +1,1 et +8,8 points, avec des IC qui contiennent tous zéro (de −19,5 à +27,9) ; écarts de Sharpe entre −0,25 et +0,00, non significatifs. C'est une absence de preuve, faute de puissance, et non la preuve d'une absence d'effet.
+- Secondaires : H12 non réfutée 4/4 (biais d'E00 : Sharpe +0,55 à +0,86 pour le JM) ; H8 non concluant (1 non réfutée, 1 réfutée, 2 non concluantes) ; H17 non réfutée 4/4 à 10 pb ; H7 non réfutée 4/4.
+- Les trois prédictions sont confirmées.
+- Conséquence prévue appliquée : recommandation de Plan F inscrite dans `questions_ouvertes.md` (D1), décision laissée à Victor.
 
 ## Écarts au protocole
 *(tout changement après le lancement, avec la raison)*
+
+- Aucun changement de variante, de paramètre ou de critère.
+- Pour réutiliser le code, `signaux_honnetes` (E03) reçoit deux paramètres optionnels (fin du test, variantes B). Avec les valeurs par défaut, E03 relancé redonne un CSV identique octet par octet.
+- Relancer E04 a produit des différences de l'ordre de 1e-11 à 1e-12 sur quelques colonnes calculées (Calmar, rotation, bornes d'IC). C'est du bruit de calcul en virgule flottante d'une exécution à l'autre, sans lien avec le changement de code. Les CSV d'E04 commités ont été remis en place. **E04 n'est donc reproductible qu'à 1e-11 près, pas à l'octet.**
+- H7 : le protocole ne donnait que la condition « non réfutée » sur 3 marchés sur 4. Le code applique la règle générale des secondaires (réfutée si 3 marchés sur 4 sont réfutés, non concluant sinon). Sans effet ici : 4 sur 4 non réfutée.
