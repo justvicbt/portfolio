@@ -1,0 +1,32 @@
+debut,fin,dates,dates_fautives,colonnes_fautives,modes,erreurs,secondes
+2008-01-01,2008-01-28,20,20,poids · B · JM predict() sur le test | rendement · B · JM predict() sur le test,"amplitude_x5,reechantillonnage,signe_inverse,troncature",0,192.8
+2008-01-29,2008-02-25,20,16,poids · B · HMM Viterbi sur le test | poids · B · JM predict() sur le test | rendement · B · JM predict() sur le test,"amplitude_x5,prix_constant,reechantillonnage,signe_inverse,troncature",0,185.0
+2008-02-26,2008-03-24,20,0,,,0,194.8
+2008-03-25,2008-04-21,20,0,,,0,182.0
+2008-04-22,2008-05-19,20,0,,,0,213.7
+2008-05-20,2008-06-16,20,0,,,0,209.0
+2008-06-17,2008-07-14,20,0,,,0,194.1
+2008-07-15,2008-08-11,20,0,,,0,237.1
+2008-08-12,2008-09-08,20,1,poids · B · JM predict() sur le test,prix_constant,0,243.9
+2008-09-09,2008-10-06,20,12,poids · B · HMM Viterbi sur le test | poids · B · JM predict() sur le test | rendement · B · HMM Viterbi sur le test | rendement · B · JM predict() sur le test,"amplitude_x5,prix_constant,reechantillonnage,signe_inverse,troncature",0,221.9
+2008-10-07,2008-11-03,20,19,poids · B · JM predict() sur le test | rendement · B · JM predict() sur le test,"amplitude_x5,reechantillonnage,signe_inverse,troncature",0,197.4
+2008-11-04,2008-12-01,20,13,poids · B · HMM Viterbi sur le test | poids · B · JM predict() sur le test | rendement · B · JM predict() sur le test,"amplitude_x5,prix_constant,reechantillonnage,signe_inverse,troncature",0,188.3
+2008-12-02,2008-12-29,20,2,poids · B · JM predict() sur le test | rendement · B · JM predict() sur le test,"signe_inverse,troncature",0,187.6
+2008-12-30,2009-01-26,20,0,,,0,192.7
+2009-01-27,2009-02-23,20,0,,,0,198.4
+2009-02-24,2009-03-23,20,12,poids · B · HMM Viterbi sur le test | poids · B · JM predict() sur le test | rendement · B · HMM Viterbi sur le test | rendement · B · JM predict() sur le test,"amplitude_x5,prix_constant,reechantillonnage,signe_inverse,troncature",0,193.2
+2009-03-24,2009-04-20,20,20,poids · B · HMM Viterbi sur le test | poids · B · JM predict() sur le test | rendement · B · HMM Viterbi sur le test | rendement · B · JM predict() sur le test,"amplitude_x5,reechantillonnage,signe_inverse,troncature",0,193.9
+2009-04-21,2009-05-18,20,3,poids · B · JM predict() sur le test | rendement · B · JM predict() sur le test,"amplitude_x5,reechantillonnage",0,194.6
+2009-05-19,2009-06-15,20,0,,,0,197.1
+2009-06-16,2009-07-13,20,0,,,0,211.3
+2009-07-14,2009-08-10,20,0,,,0,221.8
+2009-08-11,2009-09-07,20,0,,,0,225.6
+2009-09-08,2009-10-05,20,5,poids · B · HMM Viterbi sur le test | poids · B · JM predict() sur le test | rendement · B · JM predict() sur le test,"amplitude_x5,prix_constant,reechantillonnage,signe_inverse,troncature",0,225.7
+2009-10-06,2009-11-02,20,0,,,0,231.5
+2009-11-03,2009-11-30,20,2,poids · B · JM predict() sur le test | rendement · B · JM predict() sur le test,"amplitude_x5,reechantillonnage",0,230.9
+2009-12-01,2009-12-28,20,0,,,0,221.8
+2009-12-29,2010-01-25,20,0,,,0,202.0
+2010-01-26,2010-02-22,20,0,,,0,202.0
+2010-02-23,2010-03-22,20,6,poids · B · JM predict() sur le test | rendement · B · JM predict() sur le test,"amplitude_x5,prix_constant,reechantillonnage,signe_inverse,troncature",0,201.8
+2010-03-23,2010-04-19,20,17,poids · B · JM predict() sur le test | rendement · B · JM predict() sur le test,"amplitude_x5,prix_constant,reechantillonnage,signe_inverse,troncature",0,202.2
+2010-04-20,2010-04-23,4,0,,,0,42.0

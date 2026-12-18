@@ -53,3 +53,9 @@ def test_calcul_qui_plante_sur_le_futur_perturbe_est_note_pas_une_fuite(donnees)
     r = verifier_anticipation(fragile, donnees)
     assert not r.fuite and r.erreurs and {m for _, m, _ in r.erreurs} == {"prix_constant"}
     assert "en erreur" in str(r)
+
+
+def test_colonne_fautive_nommee(donnees):
+    r = verifier_anticipation(lambda d: pd.DataFrame({"propre": d["ret"].shift(1),
+                                                      "fautive": d["ret"].shift(-1)}), donnees)
+    assert r.fuite and r.colonnes_fautives == {"fautive"} and "fautive" in str(r)

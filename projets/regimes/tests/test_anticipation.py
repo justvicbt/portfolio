@@ -13,6 +13,7 @@ from hmmlearn.hmm import GaussianHMM
 from jumpmodels.jump import JumpModel
 
 from experiences.e00_anticipation import backtest, hmm_filtre, standardiser, variables
+from outils.anticipation import verifier_anticipation
 
 
 @pytest.fixture(scope="module")
@@ -79,3 +80,38 @@ def test_la_methode_detecte_une_anticipation(X, hmm):
     complet = hmm.predict(X.values)
     differences = sum(hmm.predict(X.iloc[: t + 1].values)[-1] != complet[t] for t in range(650, 1500, 7))
     assert differences > 0, "Le test de troncature n'a rien vu : il ne prouverait rien sur le reste."
+
+
+# ---------- Outil durci d'E08 sur la chaîne d'E00 (prix → variables → standardisation → régime) ----------
+# 30 dates régulières (le filtre HMM est une boucle Python : ~13 s). Toutes les dates de la chaîne
+# complète sont couvertes par experiences/audit_signaux.py.
+
+def chaine_e00(d, ref, hmm, jm, bloc=False) -> pd.DataFrame:
+    x = standardiser(variables(d["ret"]), ref)
+    h = hmm.predict(x.values) == 0 if bloc else hmm_filtre(hmm, x)[:, 0]
+    j = np.asarray(jm.predict(x) if bloc else jm.predict_online(x))
+    return pd.DataFrame({"hmm": np.asarray(h, dtype=float), "jm": j.astype(float)}, index=x.index)
+
+
+@pytest.fixture(scope="module")
+def outil_e00(rendements, hmm):
+    d = pd.DataFrame({"ret": rendements, "close": 100 * (1 + rendements).cumprod()})
+    Xb = variables(rendements)
+    ref = Xb.iloc[:600]
+    X = standardiser(Xb, ref)
+    jm = JumpModel(n_components=2, jump_penalty=50.0, cont=False, random_state=0)
+    jm.fit(X.iloc[:600], rendements.loc[X.index[:600]], sort_by="cumret")
+    return d, ref, jm
+
+
+def test_outil_chaine_e00_en_ligne_propre(outil_e00, hmm):
+    d, ref, jm = outil_e00
+    r = verifier_anticipation(lambda x: chaine_e00(x, ref, hmm, jm), d, dates=d.index[650:], max_dates=30)
+    assert not r.fuite and not r.erreurs, str(r)
+
+
+def test_du_test_outil_chaine_e00_decodage_d_un_bloc(outil_e00, hmm):
+    d, ref, jm = outil_e00
+    r = verifier_anticipation(lambda x: chaine_e00(x, ref, hmm, jm, bloc=True), d, dates=d.index[650:],
+                              max_dates=30)
+    assert r.colonnes_fautives == {"hmm", "jm"}, str(r)

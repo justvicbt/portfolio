@@ -33,6 +33,7 @@ class Rapport:
     dates_fautives: list = field(default_factory=list)
     modes: list = field(default_factory=list)
     ecart_max: float = 0.0
+    colonnes_fautives: set = field(default_factory=set)   # si le calcul renvoie un DataFrame
     erreurs: list = field(default_factory=list)   # (date, mode, exception) : calcul impossible, ni fuite ni preuve
 
     @property
@@ -46,7 +47,8 @@ class Rapport:
                     f"(ce n'est PAS une preuve d'absence d'anticipation).{err}")
         return (f"FUITE : {len(self.dates_fautives)} date(s) fautive(s) sur {self.dates_testees}, "
                 f"première le {self.premiere_date_fautive}, modes {sorted(set(self.modes))}, "
-                f"écart max {self.ecart_max:.3g}.{err}")
+                f"écart max {self.ecart_max:.3g}"
+                + (f", colonnes {sorted(self.colonnes_fautives)}" if self.colonnes_fautives else "") + f".{err}")
 
 
 def perturber(donnees: pd.DataFrame, T, mode: str, rng: np.random.Generator) -> pd.DataFrame:
@@ -81,13 +83,11 @@ def _valeur(resultat, T) -> np.ndarray:
     return np.atleast_1d(np.asarray(resultat.loc[T], dtype=float))
 
 
-def _ecart(a: np.ndarray, b: np.ndarray) -> float:
-    """Plus grand écart ; deux NaN au même endroit sont égaux, un seul NaN est un écart infini."""
+def _ecarts(a: np.ndarray, b: np.ndarray) -> np.ndarray:
+    """Écart élément par élément ; deux NaN au même endroit sont égaux, un seul NaN est un écart infini."""
     nan_a, nan_b = np.isnan(a), np.isnan(b)
-    if (nan_a != nan_b).any():
-        return np.inf
-    ok = ~nan_a
-    return float(np.max(np.abs(a[ok] - b[ok]))) if ok.any() else 0.0
+    with np.errstate(invalid="ignore"):
+        return np.where(nan_a | nan_b, np.where(nan_a == nan_b, 0.0, np.inf), np.abs(a - b))
 
 
 def choisir_dates(index: pd.Index, max_dates: int) -> pd.Index:
@@ -110,6 +110,7 @@ def verifier_anticipation(calcul, donnees: pd.DataFrame, *, dates=None, chauffe:
     dates = choisir_dates(pd.Index(dates), max_dates)
     rng = np.random.default_rng(graine)
     complet = calcul(donnees)
+    colonnes = complet.columns if isinstance(complet, pd.DataFrame) else None
     rapport = Rapport(fuite=False, dates_testees=len(dates))
     for T in dates:
         ref = _valeur(complet, T)
@@ -121,8 +122,11 @@ def verifier_anticipation(calcul, donnees: pd.DataFrame, *, dates=None, chauffe:
             except Exception as exc:   # données perturbées dégénérées (ex. variance nulle) : noté, pas une fuite
                 rapport.erreurs.append((T, mode, type(exc).__name__))
                 continue
-            e = _ecart(_valeur(resultat, T), ref)
+            ecarts = _ecarts(_valeur(resultat, T), ref)
+            e = float(ecarts.max())
             if e > tolerance:
+                if colonnes is not None:
+                    rapport.colonnes_fautives |= set(colonnes[ecarts > tolerance])
                 if not rapport.dates_fautives or rapport.dates_fautives[-1] != T:
                     rapport.dates_fautives.append(T)
                 rapport.modes.append(mode)

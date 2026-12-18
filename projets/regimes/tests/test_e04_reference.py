@@ -8,8 +8,10 @@ import numpy as np
 import pandas as pd
 import pytest
 
+from experiences.e03_placebo import rendements
 from experiences.e04_reference import (DELAI, appliquer, drawdown_max, ic_ecart_drawdown, poids_vol,
                                        regle_200, regle_200_vol, volatilite_ewm)
+from outils.anticipation import verifier_anticipation
 
 
 @pytest.fixture(scope="module")
@@ -94,3 +96,20 @@ def test_bootstrap_drawdown_detecte_des_krachs_evites():
 
 def test_drawdown_max_simple():
     assert drawdown_max(np.array([0.1, -0.5, 0.2]))[0] == pytest.approx(-0.5)
+
+
+# ---------- Outil durci d'E08 : des prix au rendement net, 500 dates régulières, 4 perturbations ----------
+
+def chaine_rendements(calculs: dict):
+    return lambda p: pd.DataFrame({k: rendements(appliquer(f(p), p["ret"]), p["ret"].values)[0]
+                                   for k, f in calculs.items()}, index=p.index)
+
+
+def test_outil_chaine_e04_jusqu_au_rendement_net(prix):
+    r = verifier_anticipation(chaine_rendements(CALCULS), prix, chauffe=250)
+    assert not r.fuite and not r.erreurs, str(r)
+
+
+def test_du_test_outil_chaine_e04_fautifs(prix):
+    r = verifier_anticipation(chaine_rendements(FAUTIFS), prix, chauffe=250)
+    assert r.colonnes_fautives == set(FAUTIFS), str(r)
