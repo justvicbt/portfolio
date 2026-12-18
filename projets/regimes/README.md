@@ -75,6 +75,7 @@ Le biais vaut +0,39 de Sharpe pour le jump model (IC 95 % : +0,18 à +0,58), **m
 - **GitHub** : la recherche publique exige tous les mots de la requête. Des dépôts pertinents mais mal décrits manquent forcément.
 - **Audit** : les règles sont des expressions régulières. La relecture manuelle couvre une quinzaine de dépôts, pas les 84.
 - **E00** : un seul marché, un seul découpage, des paramètres repris de l'exemple de la bibliothèque. Le test contient deux grands marchés baissiers dont dépend le résultat. Les intervalles de confiance supposent une dépendance de 20 jours au plus.
+- **E03 (placebo)** : le timing du détecteur bat 98,5 % (HMM) et 95,8 % (JM) de placebos de mêmes durées sur le drawdown ([détail](resultats/experiences/e03_placebo.md)). Ce résultat repose presque entièrement sur l'automne 2008, il est à la limite pour le JM (94,2 % à coûts ×3) et il porte sur une période déjà vue par E00. Il reste à répliquer sur d'autres marchés.
 - Rien ici n'est un conseil en investissement.
 
 ## Documentation

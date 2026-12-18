@@ -25,7 +25,7 @@ Une ligne par hypothèse. Chacune a un **test décisif** et un **seuil fixés av
 | H5 | Décoder les régimes d'un bloc (Viterbi, lissage, `predict()`) gonfle le Sharpe, même après un découpage entraînement/test propre | E00 : B − C apparié | IC contient zéro | — | ✅ E00 (+0,39 JM, +0,14 HMM) |
 | H6 | La version honnête bat le buy & hold en Sharpe | E00 : C − buy & hold | IC contient zéro | — | ❌ E00 (non significatif) |
 | H7 | La version honnête réduit le drawdown maximal | E00 | Drawdown ≥ 80 % de celui du buy & hold | — | ✅ E00 (−28 % contre −50 %) |
-| H8 | Le timing du détecteur a de la valeur au-delà de la part de temps investi | Placebo : 1 000 séquences aléatoires de même durée et de même part investie | Rang du détecteur < 95e centile | P28 | ⬜ |
+| H8 | Le timing du détecteur a de la valeur au-delà de la part de temps investi | Placebo : 1 000 séquences aléatoires de même durée et de même part investie | Rang du détecteur < 95e centile | P28 | ✅ [E03](../resultats/experiences/e03_placebo.md) sur Nasdaq-100 seul : 98,5 % (HMM), 95,8 % (JM). Fragile (un épisode : 2008 ; JM 94,2 % à coûts ×3). Robustesse à établir (H12) |
 | H9 | Le détecteur apporte plus qu'un ciblage de volatilité seul | Écart apparié détecteur − ciblage de volatilité | IC du Sharpe et du drawdown contient zéro | P31 | ⬜ |
 | H10 | Avec des coûts de crise réalistes (×2 à ×4), l'avantage survit | E00 refait avec coûts conditionnels | Avantage sur le drawdown divisé par plus de 2 | P13 | ⬜ |
 | H11 | Les intervalles de confiance changent peu avec des blocs plus longs (60, 120 jours) | Bootstrap avec plusieurs tailles de bloc | Conclusion d'E00 inversée avec des blocs de 120 jours | — | ⬜ |

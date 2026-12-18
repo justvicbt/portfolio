@@ -93,6 +93,38 @@ Voir [`questions_ouvertes.md`](questions_ouvertes.md).
 
 ---
 
+## Session 3 — 18/12/2026 (Mac, CLI) : reprise, lectures, E03
+
+### Objectif
+Sessions 1 à 3 de la table de `plans.md` : reprise de l'environnement, trois lectures, puis E03 (placebo).
+
+### Fait
+- **Reprise** : projet extrait de l'archive dans `projets/regimes/` (branche `regimes`, commit `1b4b1e8` fait par Victor). Python 3.14 (3.13 absent) avec les versions exactes de `requirements.txt`. Tests verts, **E00 reproduit à l'identique, octet par octet** (les deux CSV).
+- **Fiches de lecture** : Shu, Yu & Mulvey 2024 ; Zhang et al. 2026 ; Fonseca 2026 (`docs/fiches/`).
+- **E00 mis à jour** (documentation seulement) : la référence honnête devient D+1 (décision de Victor), avec la citation de Zhang et al. 2026 pour la méthode et les limites des tests de troncature.
+- **Réservoir** : R29 à R31.
+- **E03** : protocole complété, validé par Victor (placebo A, drawdown, seuils 95 / 80) puis commité. Code, 8 tests (dont 2 tests du test), lancement, revue, résultat, journal.
+
+### Surprises / erreurs
+- `hmmlearn` n'a pas de wheel pour Python 3.14 sur macOS, et la compilation échoue avec le SDK macOS 27 (`ld: tapi error … unknown architecture`). Contournement : `SDKROOT=/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk ARCHFLAGS="-arch arm64" pip install -r requirements.txt`.
+- E00 tourne en 8 secondes, et non en 2 minutes comme l'annonçait la doc.
+- **E00 C était optimiste d'un jour** par rapport au protocole de Shu et al. (signal appliqué en t+2). Sans effet mesurable, mais la référence passe à D+1.
+- **E00 n'est pas nouveau sur la méthode** (Zhang et al. 2026). L'apport restant est le canal « décodage des régimes d'un bloc ».
+- **Le test du test d'E03 a échoué deux fois** sur données simulées. Ce sont des défauts de ma série simulée (durées identiques, puis sorties plus longues que le krach), pas de la méthode. Corrigé avant le lancement, noté dans les écarts.
+- **E03 contredit ma prédiction pour le HMM**, qui passe mieux que le JM (98,5 % contre 95,8 %). Cela tient à un seul épisode : le HMM est sorti plus tôt à l'automne 2008.
+
+### Essais ajoutés au journal (compteur : 15 → 19)
+E03 : 4 variantes (2 modèles × 2 placebos).
+
+### Hypothèses mises à jour
+- H8 : ⬜ → ✅ sur le Nasdaq-100 seul, fragile (un épisode ; JM à 94,2 % à coûts ×3).
+- Meilleur Sharpe du projet inchangé : pas de nouveau DSR.
+
+### Prochaine session
+Session 4 du plan : **E04**, référence et volatilité seule (H9, H17), à préenregistrer avec Victor. E03 la rend plus importante : un prévisionniste de volatilité sortirait peut-être aussi en 2008.
+
+---
+
 ## Modèle pour les sessions suivantes
 
 ```

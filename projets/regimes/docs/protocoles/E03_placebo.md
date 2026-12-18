@@ -64,10 +64,24 @@ Prédiction honnête, écrite avant de lancer : **non concluant ou réfuté pour
 Si H8 est réfutée, le détecteur n'est qu'un moyen compliqué de réduire l'exposition moyenne, et le Plan F (référence simple) devient le meilleur choix.
 
 ## Résultat
-*(rempli après l'expérience)*
+*(rempli après l'expérience, le 18/12/2026 — détail : [`e03_placebo.md`](../../resultats/experiences/e03_placebo.md))*
+
+- Métrique principale (placebos A battus sur le drawdown, 10 pb) : **HMM 98,5 %, JM 95,8 %**. → **H8 non réfutée** selon le critère. La prédiction était fausse pour le HMM.
+- Stress (sans effet sur la décision) : JM 95,3 % à 20 pb, **94,2 % à 30 pb** ; HMM 98,4 % aux deux.
+- Secondaires : placebos B 97,9 % / 98,0 % ; Sharpe 86,7 % / 81,1 % ; Calmar 87,4 % / 85,2 %.
+- Le résultat tient presque entièrement à l'automne 2008 (voir le fichier de résultat) : à considérer comme fragile jusqu'à la réplication (H12).
 
 ## Écarts au protocole
 *(tout changement après le lancement, avec la raison)*
+
+Après le commit du protocole, et avant le lancement sur le test :
+- **Test du test « oracle »** : le seuil de 99 % est gardé, mais la série simulée a changé deux fois. Avec 5 sorties de 20 jours, environ 5 % des permutations retombaient exactement sur le krach simulé (égalités). Avec des sorties plus longues que le krach, environ 1,5 % des placebos le recouvraient en entier, ce qui est la vraie loi nulle de cette série. Version retenue : les autres sorties sont plus courtes que le krach. Les deux constats sont notés dans le test.
+- **Garde-fou ajouté** : le Sharpe recalculé du détecteur doit être égal à celui publié par E00 pour D+1 (à 1e-9 près). Il a passé.
+- **Calmar** précisé : rendement annuel composé / |drawdown maximal|.
+
+Après le lancement :
+- **Histogramme** remplacé par les déciles de la distribution, affichés à l'exécution : matplotlib n'est pas une dépendance du projet.
+- **Analyse descriptive a posteriori**, non prévue : part investie pendant la fenêtre du drawdown du buy & hold (5/6–20/11/2008), part des placebos investis à plus de 90 % sur cette fenêtre, drawdown hors 2008. Ce n'est pas une variante et cela ne change pas le verdict, mais c'est ce qui révèle la concentration du résultat.
 
 Changements par rapport au brouillon de la session 2, faits **avant** tout lancement :
 - signal D+1 au lieu de C (décision de Victor, 18/12/2026) ;
