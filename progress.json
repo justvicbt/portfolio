@@ -1,9 +1,9 @@
 {
   "project": "Régimes de marché",
-  "updated": "2026-12-18T16:29:29+01:00",
+  "updated": "2026-12-18T17:28:28+01:00",
   "status": "en cours",
-  "percent": 62,
-  "current": "Audit des signaux du projet",
+  "percent": 64,
+  "current": "Choix de la suite",
   "done": [
     "E00 corrigé (référence D+1)",
     "E03 placebo du timing",
@@ -12,7 +12,8 @@
     "E09 réplication sur 4 marchés",
     "Décision D1 : plans F + D",
     "E08 outil anti-anticipation",
-    "Tests durcis E00 et E04"
+    "Tests durcis E00 et E04",
+    "Audit des signaux (604 dates)"
   ],
   "next": [
     "Mettre à jour le statut du README",
