@@ -36,6 +36,7 @@ python -m experiences.e08_harnais         # validation de l'outil anti-anticipat
 python -m experiences.audit_signaux       # audit de la chaîne E04/E09 sur toutes les dates (~1 h 45, reprend)
 python -m experiences.e05_couts_crise     # E05 coûts de crise (refuse de tourner tant que le protocole n'est pas validé)
 python -m experiences.e10_jm_vol          # E10 JM × vol contre vol seul (refuse de tourner tant que le protocole n'est pas validé)
+python -m experiences.e11_forward jour    # E11 forward test quotidien (« enveloppe », « demarrer » ; refuse avant validation)
 python -m veille.papiers                  # veille arXiv/OpenAlex (cache dans data/cache)
 python -m veille.repos                    # veille GitHub
 python -m veille.audit 90                 # audit statique des dépôts (plusieurs Go)

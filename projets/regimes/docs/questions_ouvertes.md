@@ -32,6 +32,8 @@
 |---|---|
 | P1 | Supprimer la branche distante `claude/regimes-veille` (voir [`reprendre_sur_mac.md`](reprendre_sur_mac.md)) ? **Fait le 18/12/2026** (sauvegarde locale `sauvegarde-regimes-veille`). |
 | P4 | Valider le protocole E05 (`protocoles/E05_couts_crise.md`) avant son lancement. **Validé et lancé le 19/12/2026.** |
-| P5 | Valider le protocole E10 (`protocoles/E10_jm_vol_nouveaux_marches.md`) avant son lancement. |
+| P5 | Valider le protocole E10 (`protocoles/E10_jm_vol_nouveaux_marches.md`) avant son lancement. **Validé et lancé le 19/12/2026.** |
+| P6 | Valider le protocole E11 (forward test, `protocoles/E11_forward_vol_spx.md`), puis autoriser l'exécution quotidienne (tâche planifiée macOS, hors du dossier du projet). |
+| P7 | Reformuler le critère F4 du Plan F (« battre la référence en forward ») : presque inatteignable sur des durées raisonnables (R35). |
 | P2 | Garder les 4 hôtes ajoutés à l'environnement cloud par défaut (arXiv, OpenAlex, Semantic Scholar, Crossref), ou les retirer dans les réglages de l'environnement ? |
 | P3 | Ranger le PDF du plan v2 dans `docs/` (versionné) ? |
