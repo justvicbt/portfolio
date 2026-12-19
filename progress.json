@@ -1,12 +1,10 @@
 {
   "project": "Régimes de marché",
-  "updated": "2026-12-19T10:38:53+01:00",
+  "updated": "2026-12-19T10:42:06+01:00",
   "status": "en cours",
-  "percent": 71,
-  "current": "Lancer E05 sur 5 marchés",
+  "percent": 77,
+  "current": "Choix de la suite après E05",
   "done": [
-    "E08 outil anti-anticipation",
-    "Tests durcis E00 et E04",
     "Audit des signaux (604 dates)",
     "Statut du README à jour",
     "Documentation de l'outil",
@@ -14,11 +12,12 @@
     "Protocole E05 rédigé",
     "Code et tests d'E05 (simulé)",
     "Journal de session à jour",
-    "Protocole E05 validé"
+    "Protocole E05 validé",
+    "E05 coûts de crise : H10 tient",
+    "Journal des essais (70 à 90)"
   ],
   "next": [
-    "Revue et résultat d'E05",
-    "Journal des essais (70 à 90)",
-    "Préenregistrer R32"
+    "Préenregistrer R32",
+    "Préparer le forward test"
   ]
 }
