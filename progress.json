@@ -1,11 +1,10 @@
 {
   "project": "Régimes de marché",
-  "updated": "2026-12-19T15:07:32+01:00",
-  "status": "en pause",
+  "updated": "2026-12-19T15:17:29+01:00",
+  "status": "en cours",
   "percent": 67,
-  "current": "Validation d'E12 par Victor",
+  "current": "Choix de la suite après E12",
   "done": [
-    "E05 coûts de crise : H10 tient",
     "Journal des essais (70 à 90)",
     "Protocole et code d'E10 (R32)",
     "E10 : le JM n'ajoute rien (H47)",
@@ -14,12 +13,13 @@
     "Registres après la revue critique",
     "Outils de mesure et puissance",
     "Réserve US 1926-1984 figée",
-    "Protocole et code d'E12"
+    "Protocole et code d'E12",
+    "E12 placebo vol : non concluant"
   ],
   "next": [
-    "Lancer E12 sur 8 marchés",
     "Rendement total (E13)",
     "Test conjoint (E14)",
+    "Fiches de lecture",
     "Forward test : 40 séances"
   ]
 }
