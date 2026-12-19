@@ -1,25 +1,25 @@
 {
   "project": "Régimes de marché",
-  "updated": "2026-12-19T14:57:18+01:00",
-  "status": "en cours",
+  "updated": "2026-12-19T15:07:32+01:00",
+  "status": "en pause",
   "percent": 67,
-  "current": "Registres après la revue critique",
+  "current": "Validation d'E12 par Victor",
   "done": [
-    "Protocole E05 rédigé",
-    "Code et tests d'E05 (simulé)",
-    "Journal de session à jour",
-    "Protocole E05 validé",
     "E05 coûts de crise : H10 tient",
     "Journal des essais (70 à 90)",
     "Protocole et code d'E10 (R32)",
     "E10 : le JM n'ajoute rien (H47)",
     "Protocole et code du forward test",
-    "Forward test démarré (launchd)"
+    "Forward test démarré (launchd)",
+    "Registres après la revue critique",
+    "Outils de mesure et puissance",
+    "Réserve US 1926-1984 figée",
+    "Protocole et code d'E12"
   ],
   "next": [
-    "Outils de mesure et puissance",
-    "Figer l'ère US 1926-1984",
-    "Protocole E12 placebo vol",
+    "Lancer E12 sur 8 marchés",
+    "Rendement total (E13)",
+    "Test conjoint (E14)",
     "Forward test : 40 séances"
   ]
 }
