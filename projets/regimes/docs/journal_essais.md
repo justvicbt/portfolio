@@ -15,4 +15,6 @@ Règle : une ligne par configuration distincte évaluée sur des données de tes
 
 | 18/12/2026 | E08 — harnais anti-anticipation (H46) | **0** (aucune performance calculée : seuls des signaux sont comparés) | Corpus de 15 cas × 20 graines (marché simulé + Nasdaq-100 d'E00), 4 dépôts sur marché simulé | H46 non réfutée : version durcie 0 fuite manquée / 200 et 0 fausse alerte / 100 ; version minimale 64 manquées (dont M1 13/20, M2 20/20) | [e08_harnais.md](../resultats/experiences/e08_harnais.md) |
 
-**Compteur cumulé d'essais sur données de test : 70** (inchangé par E08 ; 26 avant E09, 19 avant E04, 15 avant E03). E00 est une mesure de biais, pas une recherche de stratégie. On le compte quand même, par prudence.
+| 19/12/2026 | E05 — coûts de crise (H10) | 20 (ciblage de vol et JM D+1 × coût conditionnel 1/2/4 et ×3 permanent × 5 marchés ; 10 pb et buy & hold déjà comptés) | Nasdaq-100 (test 2008–2024), S&P 500, DAX, Nikkei 225, FTSE 100 (test 2008–2026) | H10 non réfutée 5/5 : ratios de réduction de drawdown du ciblage de vol 0,91 à 0,98 sous coût conditionnel. Secondaires non réfutés ; ×3 permanent plus pénalisant (FTSE 0,54) | [e05_couts_crise.md](../resultats/experiences/e05_couts_crise.md) |
+
+**Compteur cumulé d'essais sur données de test : 90** (70 avant E05, inchangé par E08 ; 26 avant E09, 19 avant E04, 15 avant E03). E00 est une mesure de biais, pas une recherche de stratégie. On le compte quand même, par prudence.

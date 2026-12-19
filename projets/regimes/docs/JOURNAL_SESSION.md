@@ -196,6 +196,31 @@ Victor relit et valide le protocole E05. Puis : lancer E05, revue du backtest, r
 
 ---
 
+## Session 6 — 19/12/2026 (Mac, CLI) : E05, coûts de crise
+
+### Objectif
+Lancer E05 après validation du protocole par Victor, puis revue, résultat et journal.
+
+### Fait
+- **Protocole E05 validé par Victor** le 19/12/2026 (seule la ligne de statut a changé depuis `c7b6503`).
+- **E05 lancé** (25 s). Garde-fou passé sur les 5 marchés. **H10 non réfutée 5/5** : le ciblage de volatilité garde 91 à 98 % de sa réduction de drawdown sous coût de crise (×1/2/4). Prédiction confirmée.
+- Revue du backtest : tient, sous réserve du barème hypothétique, d'un seul grand épisode (2008) et d'IC de drawdown qui n'excluent zéro que sur 2 marchés.
+
+### Surprises / erreurs
+- **La prémisse du protocole était fausse en partie** : le ciblage de volatilité ne trade pas plus que la moyenne au pic des crises (m = 4), seulement quand la vol est élevée (m = 2). D'où un ×3 permanent plus pénalisant que le barème de crise (FTSE : ratio 0,54, écart de Sharpe contre le buy & hold significativement négatif).
+- Pas de nouveau meilleur Sharpe : pas de DSR à recalculer.
+
+### Essais ajoutés au journal (compteur : 70 → 90)
+E05 : 20 variantes (2 stratégies × 2 régimes de coûts × 5 marchés).
+
+### Hypothèses mises à jour
+- H10 : ⬜ → ✅ (non réfutée 5/5).
+
+### Prochaine session
+Préenregistrer R32 (le JM ajoute-t-il quelque chose au ciblage de volatilité ?) ou passer au forward test du ciblage de volatilité (Plan F). Ne pas toucher au CAC 40 avant le test final.
+
+---
+
 ## Modèle pour les sessions suivantes
 
 ```

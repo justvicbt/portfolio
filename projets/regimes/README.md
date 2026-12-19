@@ -83,6 +83,8 @@ Le biais vaut +0,39 de Sharpe pour le jump model (IC 95 % : +0,18 à +0,58), **m
 - **Le placebo d'E03 ne se réplique pas** : le timing ne bat nettement le hasard que sur le Nasdaq-100 et le S&P 500 ([E03](resultats/experiences/e03_placebo.md)).
 - Hors des États-Unis, aucune stratégie ne bat le buy & hold en Sharpe. Le HMM a même un Sharpe négatif sur le DAX et le FTSE.
 
+**Coûts de crise** ([E05](resultats/experiences/e05_couts_crise.md)) : avec des coûts doublés ou quadruplés quand la volatilité est élevée, le ciblage de volatilité garde **91 à 98 %** de sa réduction de drawdown sur les 5 marchés (H10 non réfutée). Un coût triplé en permanence pèse plus : sur le FTSE, il garde 54 % de sa réduction de drawdown, et son écart de Sharpe contre le buy & hold devient significativement négatif.
+
 **Outil anti-anticipation** ([E08](resultats/experiences/e08_harnais.md), [audit](resultats/audit/audit_signaux.md)) :
 - **Sur un corpus de 15 cas × 20 graines**, il trouve les 200 fuites, sans fausse alerte sur les 100 cas propres. Une troncature sur 30 dates tirées au hasard en rate 64, dont le Viterbi d'E00 16 fois sur 20.
 - **Sur 4 dépôts GitHub**, il juge les 4 comme prévu.
@@ -109,6 +111,7 @@ Le biais vaut +0,39 de Sharpe pour le jump model (IC 95 % : +0,18 à +0,58), **m
 - **E04 (références)** : le jump model ne fait pas mieux qu'un ciblage de volatilité de 3 lignes (écart de drawdown +0,2 point, IC [−8,2 ; +12,7]), et une règle 200 jours seule a le meilleur drawdown ([détail](resultats/experiences/e04_reference.md)). Un seul marché, une période déjà vue, et des IC de drawdown indicatifs et larges.
 - **E09 (4 autres marchés)** : le détecteur ne fait mieux que le ciblage de volatilité sur aucun des 4 marchés (S&P 500, DAX, Nikkei, FTSE), et le placebo d'E03 ne se réplique pas. Le biais d'anticipation, lui, se réplique partout ([détail](resultats/experiences/e09_replication.md)). Les IC de drawdown sont larges : c'est une absence de preuve d'avantage, pas une preuve d'absence.
 - **E08 (outil anti-anticipation)** : `outils/anticipation.py` retrouve les 200 fuites d'un corpus de test sans fausse alerte, là où une troncature sur 30 dates au hasard en rate 64 ([détail](resultats/experiences/e08_harnais.md)). Le corpus a été construit par moi, l'outil ne perturbe que les rendements et les prix, il s'applique à une fonction de signal (pas à une boucle de backtest), et un rapport « aucune fuite vue » ne prouve rien. L'audit de la chaîne du projet porte sur une seule série simulée.
+- **E05 (coûts de crise)** : le barème ×1/2/4 est une hypothèse, pas une calibration sur des spreads réels, et il n'y a pas d'impact de marché. Le drawdown maximal repose sur la crise de 2008 presque partout, et la réduction de drawdown n'est significative que sur le Nasdaq-100 et le S&P 500 ([détail](resultats/experiences/e05_couts_crise.md)).
 - Rien ici n'est un conseil en investissement.
 
 ## Documentation
@@ -120,7 +123,7 @@ Le biais vaut +0,39 de Sharpe pour le jump model (IC 95 % : +0,18 à +0,58), **m
 | [`docs/hypotheses.md`](docs/hypotheses.md) | Registre de 46 hypothèses, chacune avec son test et son seuil d'échec |
 | [`docs/plans.md`](docs/plans.md) | 8 plans possibles, matrice de décision, recommandation, 10 prochaines sessions |
 | [`outils/README.md`](outils/README.md) | L'outil anti-anticipation : principe, utilisation, limites, validation |
-| [`docs/protocoles/`](docs/protocoles/) | Protocoles préenregistrés E01–E09 et modèle (E03, E04, E08 et E09 lancés) |
+| [`docs/protocoles/`](docs/protocoles/) | Protocoles préenregistrés E01–E09 et modèle (E03, E04, E05, E08 et E09 lancés) |
 | [`docs/lectures.md`](docs/lectures.md) | Liste de lecture classée et modèle de fiche |
 | [`docs/donnees.md`](docs/donnees.md) | Sources de données à évaluer, checklist qualité |
 | [`docs/journal_essais.md`](docs/journal_essais.md) | Journal des essais (compteur pour le Deflated Sharpe Ratio) |
@@ -168,9 +171,10 @@ Sur macOS avec Python 3.14, `hmmlearn` n'a pas de wheel et doit être compilé :
 ## Statut
 
 En cours (18/12/2026).
-- **Fait** : veille, audit, E00, puis le Plan B (« tuer vite ») sans E05 : E03, E04 et la réplication E09. Conclusion : sur 5 marchés, le détecteur ne montre aucun avantage mesurable sur un ciblage de volatilité, alors que le biais d'anticipation se réplique partout.
+- **Fait** : veille, audit, E00, puis le Plan B (« tuer vite ») : E03, E04, la réplication E09 et E05 (coûts de crise). Conclusion : sur 5 marchés, le détecteur ne montre aucun avantage mesurable sur un ciblage de volatilité, alors que le biais d'anticipation se réplique partout.
 - **Décision D1, prise le 18/12/2026** : Plan F, avec le ciblage de volatilité comme référence de toute expérience future, et Plan D, avec l'outil anti-anticipation, validé par E08 et appliqué à la chaîne du projet.
-- **Prochaines étapes** : l'outil est documenté ([`outils/README.md`](outils/README.md)). E05 (coûts de crise sur le ciblage de volatilité) est préenregistré, codé et testé sur données simulées : il attend la validation du protocole avant d'être lancé. Ensuite, R32 (le JM ajoute-t-il quelque chose au ciblage de volatilité ?).
-- **Garde-fous** : le CAC 40 est réservé au test final. Le journal compte 70 essais.
+- **E05 fait le 19/12/2026** : le ciblage de volatilité résiste aux coûts de crise sur les 5 marchés (H10 non réfutée).
+- **Prochaines étapes** : préenregistrer R32 (le JM ajoute-t-il quelque chose au ciblage de volatilité ?) ou préparer le forward test du ciblage de volatilité (Plan F).
+- **Garde-fous** : le CAC 40 est réservé au test final. Le journal compte 90 essais.
 
 Voir [`docs/plans.md`](docs/plans.md) et [`docs/JOURNAL_SESSION.md`](docs/JOURNAL_SESSION.md).

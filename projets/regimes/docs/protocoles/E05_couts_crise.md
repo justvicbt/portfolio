@@ -2,7 +2,7 @@
 
 *Protocole préenregistré : ce fichier est rempli et commité **avant** de lancer l'expérience sur les données de test. Après le lancement, on n'y change plus que la section « Résultat » et « Écarts au protocole ».*
 
-- **Date du préenregistrement** : 18/12/2026 (brouillon de la session 2, recentré sur le Plan F). Choix de Victor du 18/12/2026 : critère « moitié du gain gardée » ; 5 marchés, conclusion à 4 sur 5 ; barème de coûts fixé d'avance ; ciblage de volatilité et JM D+1 sous 2 régimes de coûts (20 essais). Rédigé pendant son absence à partir de ces choix. **Statut : en attente de la validation finale de Victor. Rien ne sera lancé sur les données de test avant.**
+- **Date du préenregistrement** : 18/12/2026 (brouillon de la session 2, recentré sur le Plan F). Choix de Victor du 18/12/2026 : critère « moitié du gain gardée » ; 5 marchés, conclusion à 4 sur 5 ; barème de coûts fixé d'avance ; ciblage de volatilité et JM D+1 sous 2 régimes de coûts (20 essais). Rédigé pendant son absence à partir de ces choix. **Statut : validé par Victor le 19/12/2026, avant tout lancement sur les données de test** (protocole commité tel quel en `c7b6503`, seule cette ligne a changé).
 - **Hypothèse testée** : **H10** ([registre](../hypotheses.md)) : *avec des coûts de crise réalistes (×2 à ×4), l'avantage sur le drawdown survit.*
 - **Piste** : P13 ([pistes](../pistes.md)) ; décision D1 = Plan F + D
 
@@ -70,7 +70,15 @@ Le JM et le ×3 permanent sont rapportés avec la même règle, à titre seconda
 - **Faible puissance sur le drawdown** (E09) : les IC seront larges. Le critère porte donc sur un ratio en estimation ponctuelle, ce qui est une limite assumée.
 
 ## Résultat
-*(rempli après l'expérience)*
+*Lancé le 19/12/2026 après validation. Détail : [`e05_couts_crise.md`](../../resultats/experiences/e05_couts_crise.md).*
+
+- Garde-fou passé sur les 5 marchés (10 pb redonne E04 et E09 à 1e-9).
+- **Métrique principale** (ciblage de volatilité, coût conditionnel) : ratios 0,98 (Nasdaq-100), 0,97 (S&P 500), 0,97 (DAX), 0,92 (Nikkei 225), 0,91 (FTSE 100). **H10 non réfutée sur 5 marchés sur 5.** La prédiction (5/5, ratios au-dessus de 0,8) est confirmée.
+- Secondaires : ciblage de vol sous ×3 permanent 0,93 / 0,96 / 0,94 / 0,75 / 0,54 ; JM D+1 sous coût conditionnel 0,97 à 1,00 ; JM D+1 sous ×3 0,67 à 0,97. Tous non réfutés.
+- Sur le FTSE sous ×3, l'écart de Sharpe du ciblage de vol contre le buy & hold est significativement négatif (−0,21, IC [−0,36 ; −0,04]).
+- La prémisse « il trade surtout en crise » n'est vraie qu'en partie : le turnover est surreprésenté à m = 2, pas à m = 4 (contrôle descriptif après coup).
+- 20 essais au journal, compteur 70 → 90.
 
 ## Écarts au protocole
-*(tout changement après le lancement, avec la raison)*
+- Aucun dans la méthode, le barème, les marchés ou le critère.
+- Ajout après le lancement d'un **contrôle descriptif** (part des jours et du turnover par niveau de m, dates des drawdowns), pour comprendre des ratios si proches de 1. Aucune variante nouvelle, aucun essai compté, aucun effet sur le verdict.
