@@ -1,9 +1,9 @@
 {
   "project": "Régimes de marché",
-  "updated": "2026-12-19T10:58:26+01:00",
+  "updated": "2026-12-19T11:03:11+01:00",
   "status": "en cours",
-  "percent": 83,
-  "current": "Choix de la suite après E10",
+  "percent": 77,
+  "current": "Préparer le forward test",
   "done": [
     "Documentation de l'outil",
     "README racine : projet ajouté",
@@ -17,6 +17,7 @@
     "E10 : le JM n'ajoute rien (H47)"
   ],
   "next": [
-    "Préparer le forward test"
+    "Protocole du forward test",
+    "Code du paper trading"
   ]
 }
