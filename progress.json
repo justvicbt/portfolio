@@ -1,11 +1,10 @@
 {
   "project": "Régimes de marché",
-  "updated": "2026-12-19T11:07:57+01:00",
-  "status": "en pause",
+  "updated": "2026-12-19T11:16:24+01:00",
+  "status": "en cours",
   "percent": 77,
-  "current": "Validation d'E11 par Victor",
+  "current": "Forward test : séance 1 sur 40",
   "done": [
-    "README racine : projet ajouté",
     "Protocole E05 rédigé",
     "Code et tests d'E05 (simulé)",
     "Journal de session à jour",
@@ -14,10 +13,11 @@
     "Journal des essais (70 à 90)",
     "Protocole et code d'E10 (R32)",
     "E10 : le JM n'ajoute rien (H47)",
-    "Protocole et code du forward test"
+    "Protocole et code du forward test",
+    "Forward test démarré (launchd)"
   ],
   "next": [
-    "Installer l'exécution quotidienne",
-    "Forward test : 40 séances"
+    "Forward test : 40 séances",
+    "Décider du micro-capital"
   ]
 }
