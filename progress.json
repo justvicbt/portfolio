@@ -1,11 +1,10 @@
 {
   "project": "Régimes de marché",
-  "updated": "2026-12-19T10:42:06+01:00",
-  "status": "en cours",
+  "updated": "2026-12-19T10:51:57+01:00",
+  "status": "en pause",
   "percent": 77,
-  "current": "Choix de la suite après E05",
+  "current": "Validation d'E10 par Victor",
   "done": [
-    "Audit des signaux (604 dates)",
     "Statut du README à jour",
     "Documentation de l'outil",
     "README racine : projet ajouté",
@@ -14,10 +13,11 @@
     "Journal de session à jour",
     "Protocole E05 validé",
     "E05 coûts de crise : H10 tient",
-    "Journal des essais (70 à 90)"
+    "Journal des essais (70 à 90)",
+    "Protocole et code d'E10 (R32)"
   ],
   "next": [
-    "Préenregistrer R32",
+    "Lancer E10 sur 3 nouveaux marchés",
     "Préparer le forward test"
   ]
 }
