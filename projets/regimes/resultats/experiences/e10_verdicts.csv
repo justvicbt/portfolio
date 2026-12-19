@@ -1,0 +1,5 @@
+groupe,variante,reference,verdicts,verdict,principal
+déjà vu,7 · JM × ciblage de volatilité,3 · Ciblage de volatilité,"{'NDX': 'réfutée', 'SPX': 'réfutée', 'DAX': 'réfutée', 'N225': 'réfutée', 'FTSE': 'réfutée'}",confirmatoire,False
+déjà vu,4 · JM D+1,3 · Ciblage de volatilité,"{'NDX': 'réfutée', 'SPX': 'réfutée', 'DAX': 'réfutée', 'N225': 'réfutée', 'FTSE': 'réfutée'}",confirmatoire,False
+nouveau,7 · JM × ciblage de volatilité,3 · Ciblage de volatilité,"{'HSI': 'réfutée', 'TSX': 'réfutée', 'SMI': 'réfutée'}",réfutée,True
+nouveau,4 · JM D+1,3 · Ciblage de volatilité,"{'HSI': 'réfutée', 'TSX': 'réfutée', 'SMI': 'réfutée'}",réfutée,False

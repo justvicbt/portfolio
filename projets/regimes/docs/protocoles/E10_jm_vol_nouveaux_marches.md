@@ -2,7 +2,7 @@
 
 *Protocole préenregistré : ce fichier est rempli et commité **avant** de lancer l'expérience sur les données de test. Après le lancement, on n'y change plus que la section « Résultat » et « Écarts au protocole ».*
 
-- **Date du préenregistrement** : 19/12/2026. Choix de Victor du 19/12/2026 : test principal sur 3 marchés jamais vus, avec les 5 marchés déjà vus en secondaire ; règle de H9 ; variantes ciblage de vol, JM × vol et JM D+1 ; conclusion à 2 marchés sur 3. **Statut : en attente de la validation finale de Victor. Rien ne sera lancé sur les données de test avant.**
+- **Date du préenregistrement** : 19/12/2026. Choix de Victor du 19/12/2026 : test principal sur 3 marchés jamais vus, avec les 5 marchés déjà vus en secondaire ; règle de H9 ; variantes ciblage de vol, JM × vol et JM D+1 ; conclusion à 2 marchés sur 3. **Statut : validé par Victor le 19/12/2026, avant tout lancement sur les données de test** (protocole commité tel quel en `d2058f4`, seule cette ligne a changé).
 - **Hypothèse testée** : **H47** ([registre](../hypotheses.md)) : *le JM ajoute une réduction de drawdown par-dessus le ciblage de volatilité (JM × vol contre vol seul).*
 - **Piste** : R32 ([pistes](../pistes.md)), dans le cadre de la décision D1 (Plan F : le ciblage de volatilité est la référence).
 
@@ -76,7 +76,14 @@ L'écart JM D+1 − vol (H9) et les 5 marchés déjà vus sont rapportés avec l
 - **Le compteur passe à 99 essais.** Aucun Sharpe n'est revendiqué ; si un résultat devait l'être, il faudrait un DSR avec ce compteur.
 
 ## Résultat
-*(rempli après l'expérience)*
+*Lancé le 19/12/2026 après validation. Détail : [`e10_jm_vol.md`](../../resultats/experiences/e10_jm_vol.md).*
+
+- Garde-fou passé sur les 5 marchés déjà vus.
+- **Métrique principale** (JM × vol − vol, 10 pb) : Hang Seng +20,6 pt [−13,9 ; +49,8], TSX +10,0 pt [−7,9 ; +25,4], SMI +2,1 pt [−25,1 ; +29,5] ; IC de Sharpe contenant tous zéro. **H47 réfutée sur 3 marchés sur 3** (absence de preuve, faible puissance). La prédiction est confirmée.
+- Secondaires : H9 (JM D+1 − vol) réfutée 3/3 sur les nouveaux marchés ; sur les 5 marchés déjà vus, aucun IC de JM × vol − vol n'exclut zéro. Verdicts identiques à 20 et 30 pb.
+- Le ciblage de volatilité ne réduit presque pas le drawdown du Hang Seng (−59 % contre −60 %) : baisse lente de 2018 à 2024.
+- 9 essais au journal, compteur 90 → 99. Conséquence écrite d'avance : le ciblage de volatilité seul reste la stratégie du Plan F.
 
 ## Écarts au protocole
-*(tout changement après le lancement, avec la raison)*
+- **Verrou corrigé après la validation, avant le lancement** : le script cherchait la phrase « en attente de la validation » dans tout le protocole, et la section « Tests » la cite. Il refusait donc de tourner même validé. Le code cherche désormais « Statut : en attente de la validation », c'est-à-dire la ligne de statut seule. Aucun effet sur la méthode ni sur les chiffres.
+- Ajout après le lancement de **contrôles descriptifs** (dates des drawdowns, position du JM en 2008, signe des écarts sur 8 marchés). Aucune variante nouvelle, aucun essai compté, aucun effet sur le verdict.

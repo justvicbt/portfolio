@@ -17,4 +17,6 @@ Règle : une ligne par configuration distincte évaluée sur des données de tes
 
 | 19/12/2026 | E05 — coûts de crise (H10) | 20 (ciblage de vol et JM D+1 × coût conditionnel 1/2/4 et ×3 permanent × 5 marchés ; 10 pb et buy & hold déjà comptés) | Nasdaq-100 (test 2008–2024), S&P 500, DAX, Nikkei 225, FTSE 100 (test 2008–2026) | H10 non réfutée 5/5 : ratios de réduction de drawdown du ciblage de vol 0,91 à 0,98 sous coût conditionnel. Secondaires non réfutés ; ×3 permanent plus pénalisant (FTSE 0,54) | [e05_couts_crise.md](../resultats/experiences/e05_couts_crise.md) |
 
-**Compteur cumulé d'essais sur données de test : 90** (70 avant E05, inchangé par E08 ; 26 avant E09, 19 avant E04, 15 avant E03). E00 est une mesure de biais, pas une recherche de stratégie. On le compte quand même, par prudence.
+| 19/12/2026 | E10 — JM × vol contre vol seul (H47, R32) | 9 (ciblage de vol, JM D+1, JM × vol × 3 marchés jamais vus ; les 5 marchés déjà vus sont confirmatoires, sans essai nouveau) | Hang Seng, S&P/TSX, SMI, test 2008–2026 | H47 réfutée 3/3 (règle de H9, faible puissance) : écart de drawdown +20,6 / +10,0 / +2,1 pt, IC contenant zéro. H9 réfutée 3/3 de plus (8 marchés au total) | [e10_jm_vol.md](../resultats/experiences/e10_jm_vol.md) |
+
+**Compteur cumulé d'essais sur données de test : 99** (90 avant E10, 70 avant E05, inchangé par E08 ; 26 avant E09, 19 avant E04, 15 avant E03). E00 est une mesure de biais, pas une recherche de stratégie. On le compte quand même, par prudence.

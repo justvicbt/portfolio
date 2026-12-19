@@ -33,7 +33,7 @@ MARCHES_REQUIS = 2
 
 
 def protocole_valide(texte: str) -> bool:
-    return "en attente de la validation" not in texte
+    return "Statut : en attente de la validation" not in texte   # la ligne de statut seule (la section Tests cite la phrase)
 
 
 def positions(prix: pd.DataFrame, fin: str, r: pd.Series) -> dict[str, np.ndarray]:
