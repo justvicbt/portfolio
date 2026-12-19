@@ -1,9 +1,9 @@
 {
   "project": "Régimes de marché",
-  "updated": "2026-12-19T11:18:20+01:00",
+  "updated": "2026-12-19T14:57:18+01:00",
   "status": "en cours",
-  "percent": 77,
-  "current": "Forward test automatique (1/40)",
+  "percent": 67,
+  "current": "Registres après la revue critique",
   "done": [
     "Protocole E05 rédigé",
     "Code et tests d'E05 (simulé)",
@@ -17,7 +17,9 @@
     "Forward test démarré (launchd)"
   ],
   "next": [
-    "Forward test : 40 séances",
-    "Décider du micro-capital"
+    "Outils de mesure et puissance",
+    "Figer l'ère US 1926-1984",
+    "Protocole E12 placebo vol",
+    "Forward test : 40 séances"
   ]
 }
