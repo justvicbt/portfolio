@@ -179,7 +179,8 @@ En cours (18/12/2026).
 - **Décision D1, prise le 18/12/2026** : Plan F, avec le ciblage de volatilité comme référence de toute expérience future, et Plan D, avec l'outil anti-anticipation, validé par E08 et appliqué à la chaîne du projet.
 - **E05 fait le 19/12/2026** : le ciblage de volatilité résiste aux coûts de crise sur les 5 marchés (H10 non réfutée).
 - **E10 fait le 19/12/2026** : le JM n'ajoute rien de mesurable au ciblage de volatilité sur 3 marchés jamais vus (H47 réfutée).
-- **Prochaines étapes** : préparer le forward test du ciblage de volatilité seul (Plan F), en surveillant son angle mort (les baisses lentes et peu volatiles).
+- **Forward test en cours depuis le 19/12/2026** ([E11](docs/protocoles/E11_forward_vol_spx.md)) : ciblage de volatilité sur le S&P 500, 40 séances, simulation maison. Il mesure la fidélité du signal en direct (H45), pas la performance. État : [`resultats/forward/etat.md`](resultats/forward/etat.md).
+- **Prochaines étapes** : suivre le forward ; à la fin, décider du micro-capital (broker, limites en code) et reformuler le critère F4 du plan.
 - **Garde-fous** : le CAC 40 est réservé au test final. Le journal compte 99 essais.
 
 Voir [`docs/plans.md`](docs/plans.md) et [`docs/JOURNAL_SESSION.md`](docs/JOURNAL_SESSION.md).

@@ -221,9 +221,15 @@ E05 : 20 variantes (2 stratégies × 2 régimes de coûts × 5 marchés). E10 : 
 - H10 : ⬜ → ✅ (non réfutée 5/5).
 - H47 (nouvelle) : ⬜ → ❌ (réfutée 3/3).
 - H9 : ❌ sur 3 marchés de plus.
+- H45 : ⏸ → ⬜ en cours (E11 démarré).
+
+### Suite de la session : images, forward test (E11)
+- **7 images du bureau** (guide « How to Use AI to Win at Trading », @kocer_eth) : calculs refaits et justes ; la plupart des règles sont déjà appliquées. Ajouts au réservoir : n_eff pour R34 (8 marchés corrélés ≈ 1,8 indépendant à ρ = 0,5), R35 (enveloppe et arrêt du forward écrits d'avance ; un forward court ne mesure que la fidélité), R36 (limites en code avant le micro-capital).
+- **E11 préenregistré** (choix de Victor : S&P 500, simulation maison, 40 séances, arrêt sur enveloppe). Enveloppe sur 1990–2007 : pire 1 sur 20 = −9,0 % sur 40 séances. Protocole commité par Victor (`b44bfe1`), validé, **démarré le 19/12/2026** (clôture du 18/12, poids 0,47, en direct). Tâche launchd installée avec l'accord de Victor (mardi→samedi 7 h 30) ; premier lancement test : code 0, aucun doublon.
+- Critère F4 du Plan F jugé presque inatteignable (P7, à trancher par Victor).
 
 ### Prochaine session
-Préparer le forward test du ciblage de volatilité seul (Plan F), en surveillant les baisses lentes. R34 en réserve. Ne pas toucher au CAC 40 avant le test final.
+Suivre E11 (`resultats/forward/etat.md`) ; commiter le journal du forward de temps en temps. Trancher P7 (F4). R34 en réserve. Ne pas toucher au CAC 40 avant le test final.
 
 ---
 

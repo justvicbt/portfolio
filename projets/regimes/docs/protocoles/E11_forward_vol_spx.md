@@ -2,7 +2,7 @@
 
 *Protocole préenregistré : ce fichier est rempli et commité **avant** la première séance du forward test. Après le démarrage, on n'y change plus que la section « Résultat » et « Écarts au protocole ».*
 
-- **Date du préenregistrement** : 19/12/2026. Choix de Victor du 19/12/2026 : S&P 500 ; simulation maison (pas de broker) ; 8 semaines ; arrêt sur l'enveloppe simulée. **Statut : en attente de la validation finale de Victor. Le forward test ne démarre pas avant.**
+- **Date du préenregistrement** : 19/12/2026. Choix de Victor du 19/12/2026 : S&P 500 ; simulation maison (pas de broker) ; 8 semaines ; arrêt sur l'enveloppe simulée. **Statut : validé par Victor le 19/12/2026, avant le démarrage** (protocole commité tel quel en `b44bfe1`, seule cette ligne a changé). Exécution quotidienne : tâche planifiée macOS autorisée par Victor le 19/12/2026.
 - **Hypothèse testée** : **H45** ([registre](../hypotheses.md)) : *les signaux calculés en direct sont identiques aux signaux recalculés par le backtest.* H44 (glissement d'exécution) ne peut pas être testée sans broker : elle reste pour la phase suivante.
 - **Plan** : F, étape F2 ([plans](../plans.md)) ; pistes R35 et R36 ([pistes](../pistes.md)).
 

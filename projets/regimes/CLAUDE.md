@@ -37,6 +37,8 @@ python -m experiences.audit_signaux       # audit de la chaîne E04/E09 sur tout
 python -m experiences.e05_couts_crise     # E05 coûts de crise (refuse de tourner tant que le protocole n'est pas validé)
 python -m experiences.e10_jm_vol          # E10 JM × vol contre vol seul (refuse de tourner tant que le protocole n'est pas validé)
 python -m experiences.e11_forward jour    # E11 forward test quotidien (« enveloppe », « demarrer » ; refuse avant validation)
+# E11 tourne seul via launchd (~/Library/LaunchAgents/regimes.forward-e11.plist, mardi→samedi 7 h 30, journal data/forward/launchd.log).
+# Arrêter : launchctl bootout gui/$(id -u)/regimes.forward-e11 ; lancer à la main : launchctl kickstart gui/$(id -u)/regimes.forward-e11
 python -m veille.papiers                  # veille arXiv/OpenAlex (cache dans data/cache)
 python -m veille.repos                    # veille GitHub
 python -m veille.audit 90                 # audit statique des dépôts (plusieurs Go)
