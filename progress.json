@@ -1,9 +1,9 @@
 {
   "project": "Régimes de marché",
-  "updated": "2026-12-19T11:16:24+01:00",
+  "updated": "2026-12-19T11:18:20+01:00",
   "status": "en cours",
   "percent": 77,
-  "current": "Forward test : séance 1 sur 40",
+  "current": "Forward test automatique (1/40)",
   "done": [
     "Protocole E05 rédigé",
     "Code et tests d'E05 (simulé)",
