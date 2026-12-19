@@ -127,7 +127,7 @@ Le biais vaut +0,39 de Sharpe pour le jump model (IC 95 % : +0,18 à +0,58), **m
 | [`docs/hypotheses.md`](docs/hypotheses.md) | Registre de 46 hypothèses, chacune avec son test et son seuil d'échec |
 | [`docs/plans.md`](docs/plans.md) | 8 plans possibles, matrice de décision, recommandation, 10 prochaines sessions |
 | [`outils/README.md`](outils/README.md) | L'outil anti-anticipation : principe, utilisation, limites, validation |
-| [`docs/protocoles/`](docs/protocoles/) | Protocoles préenregistrés E01–E10 et modèle (E03, E04, E05, E08, E09 et E10 lancés) |
+| [`docs/protocoles/`](docs/protocoles/) | Protocoles préenregistrés E01–E11 et modèle (E03, E04, E05, E08, E09 et E10 lancés ; E11 en cours) |
 | [`docs/lectures.md`](docs/lectures.md) | Liste de lecture classée et modèle de fiche |
 | [`docs/donnees.md`](docs/donnees.md) | Sources de données à évaluer, checklist qualité |
 | [`docs/journal_essais.md`](docs/journal_essais.md) | Journal des essais (compteur pour le Deflated Sharpe Ratio) |
@@ -174,7 +174,7 @@ Sur macOS avec Python 3.14, `hmmlearn` n'a pas de wheel et doit être compilé :
 
 ## Statut
 
-En cours (18/12/2026).
+En cours (19/12/2026 ; forward test E11 en marche).
 - **Fait** : veille, audit, E00, puis le Plan B (« tuer vite ») : E03, E04, la réplication E09 et E05 (coûts de crise), puis E10 (JM × vol). Conclusion : sur 8 marchés, le détecteur ne montre aucun avantage mesurable sur un ciblage de volatilité, alors que le biais d'anticipation se réplique partout.
 - **Décision D1, prise le 18/12/2026** : Plan F, avec le ciblage de volatilité comme référence de toute expérience future, et Plan D, avec l'outil anti-anticipation, validé par E08 et appliqué à la chaîne du projet.
 - **E05 fait le 19/12/2026** : le ciblage de volatilité résiste aux coûts de crise sur les 5 marchés (H10 non réfutée).

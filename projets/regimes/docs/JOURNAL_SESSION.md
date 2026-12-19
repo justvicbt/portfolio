@@ -196,7 +196,7 @@ Victor relit et valide le protocole E05. Puis : lancer E05, revue du backtest, r
 
 ---
 
-## Session 6 — 19/12/2026 (Mac, CLI) : E05 (coûts de crise) et E10 (JM × vol)
+## Session 6 — 19/12/2026 (Mac, CLI) : E05 (coûts de crise), E10 (JM × vol) et démarrage du forward test E11
 
 ### Objectif
 Lancer E05 après validation du protocole par Victor, puis préenregistrer et lancer R32 (E10).
