@@ -249,7 +249,10 @@ Lire la revue critique fournie par Victor (« Régimes : revue critique, veille 
 
 - **E13** (choix de Victor : États-Unis, contrôles E04/E09/E10/E12, réfutée au moindre changement). S&P 500 en rendement total (`^SP500TR`), Nasdaq-100 cash seul, RF de Kenneth French lu à partir de 1985 seulement, dernier taux prolongé sur 32 séances. Commité par Victor (`6896970`), validé, lancé (10 s). **H56 non réfutée : 0 changement sur 18.** Le point fragile (Sharpe vol − buy & hold, NDX) passe de −0,017 à −0,010 sans franchir zéro.
 
+- **Papier** (demande de Victor) : `papier/` en français et en anglais, format arXiv, 8 pages, 6 figures générées depuis les CSV (`papier/figures.py`), compilées avec Tectonic (installé via Homebrew avec son accord) ; `python -m papier.construire`. Auteur anonyme (choix de Victor) ; D9 ouverte (déclaration IA). Mise à jour après chaque expérience (étape 7 de `journal-essai`, règle dans CLAUDE.md).
+
 ### Surprises / erreurs
+- En écrivant le papier, trois inexactitudes de ma première rédaction, corrigées avant compilation en relisant les fichiers de résultats : le placebo d'E03 s'était aussi répliqué sur le S&P 500 ; la corrélation de 0,46 porte sur les rendements du ciblage, pas sur ceux des marchés ; les IC font 19 (et non 20) à 64 points.
 - **`^NDXT` n'est pas le Nasdaq-100 en rendement total** (c'est le Nasdaq-100 Technology Sector) : vu à la corrélation de 0,95 et au dividende implicite négatif sur 2006–2007. Pas de Nasdaq-100 TR gratuit ; FRED ne répond pas aux téléchargements automatiques.
 - **Sur l'entraînement 1990–2007, le timing du ciblage de volatilité ne bat ses placebos (95 %) que sur 2 marchés sur 8** (Nasdaq-100, TSX). Vérifié sur simulé que le placebo n'est pas en cause. Les baisses lentes de 2000–2003 et du Japon n'ont pas assez de pic de volatilité. Prédiction d'E12 ajustée en conséquence : non concluant.
 - Erreur de ma part dans un test (fenêtre de la CED calculée de tête), corrigée.
@@ -261,7 +264,7 @@ E12 : 16 variantes (placebo et exposition constante × 8 marchés). E13 : 8 vari
 - H48 à H56 ajoutées (à tester). H48 : ⬜ → non concluant (E12). H56 : ⬜ → ✅ (E13).
 
 ### Prochaine session
-Selon le plan de la revue : test conjoint multi-marchés (E14, ferme R34), lectures (6 fiches). Tenir compte d'E12 dans la décision de micro-capital. Le forward E11 continue sans intervention.
+Selon le plan de la revue : test conjoint multi-marchés (E14, ferme R34), lectures (6 fiches). Mettre le papier à jour après chaque expérience. Trancher D9. Tenir compte d'E12 dans la décision de micro-capital. Le forward E11 continue sans intervention.
 
 ---
 

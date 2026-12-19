@@ -1,0 +1,192 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\graphicspath{{../figures/en/}}
+\newcommand{\pt}{\,pt}
+
+\title{Look-ahead bias in market regime detection\\and the limits of volatility targeting:\\a pre-registered study across eight equity markets}
+\author{Anonymous author\thanks{Working version, updated after each experiment. Code, result data, pre-registered protocols and trial log: repository of the ``Market regimes'' project. Version of \today.}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Market regime detectors (hidden Markov models, jump models) are often presented as tools that sharply reduce losses. We test this claim with a falsifiable approach: every experiment is pre-registered with its decision rule, every variant evaluated on test data is counted (123 trials to date), and every comparison is a paired difference with a block-bootstrap confidence interval. Three findings stand out. (1) Decoding regimes in one block over the test period, even after clean training, inflates the Sharpe ratio of a jump model by +0.39 to +0.86 depending on the market, with intervals far from zero in all five markets studied. A tool that runs the computation while truncating and perturbing the future finds 200 out of 200 leaks in a controlled corpus, where a naive truncation misses 64. (2) Once inference is online, the detector does not measurably beat a simple volatility-targeting rule in any of eight markets, including three markets never looked at before; but the minimum detectable effect of these comparisons is 14 to 46 drawdown points, so these refutations are absences of evidence. (3) Volatility targeting survives crisis-level costs and total-return data, but a placebo that keeps its positions and destroys their timing shows that it mainly protects against fast crashes: it beats 95\% of its placebos on maximum drawdown in six markets out of eight, but on a measure that averages several episodes (CDaR) in only three. A live test is under way.
+\end{abstract}
+
+\section{Introduction}
+
+Adapting a strategy to the market ``regime'' (calm bull market, crisis, transition) is an old idea \cite{hamilton1989,ang2002}, renewed by statistical jump models \cite{nystrup2017,shu2024}. Published backtests often show drawdowns cut in half and Sharpe ratios well above buy \& hold. Two questions are rarely asked together: do these results survive strictly online inference, and does a regime detector add anything to a three-line rule that cuts exposure when volatility rises \cite{moreira2017}?
+
+This work answers both questions with rules fixed before looking at the test data: a protocol written and validated before any run, a numerical decision rule, a log of every trial (needed for the Deflated Sharpe Ratio \cite{bailey2014}), paired differences with confidence intervals, and costs always included. The contributions are:
+\begin{enumerate}
+  \item a measurement of the \textbf{look-ahead bias} of block decoding, replicated across five markets (Section~\ref{sec:biais});
+  \item an \textbf{anti-look-ahead tool} that runs the computation, validated on a corpus of known leaks and applied to the project's whole pipeline (Section~\ref{sec:outil});
+  \item a \textbf{pre-registered comparison} of the detector with volatility targeting across eight markets, with a power analysis (Section~\ref{sec:detecteur});
+  \item a \textbf{stress test of the benchmark} itself: crisis costs, total return, and a placebo of its timing (Section~\ref{sec:reference}).
+\end{enumerate}
+Negative results are reported on the same footing as positive ones.
+
+\section{Data and method}\label{sec:methode}
+
+\paragraph{Markets.} Nasdaq-100 (the original file of the \texttt{jumpmodels} library), S\&P~500, DAX (a total-return index), Nikkei~225, FTSE~100, then Hang Seng, S\&P/TSX and SMI, never looked at before experiment E10. Daily closes from Yahoo Finance. Training 1990--2007; test from 1~January 2008 to 27~September 2024 (Nasdaq-100) or 16~December 2026 (the others). Two reserves remain untouched and will be used once, for the final test: the CAC~40, and the US market 1926--1984 (Kenneth French daily factors), frozen by a SHA-256 fingerprint without reading a single return.
+
+\paragraph{Detectors.} A two-state Gaussian HMM (\texttt{hmmlearn}) and a statistical jump model (jump penalty 50, \texttt{jumpmodels}) \cite{shu2024}, fitted on the training set. Three ways of reading regimes on the test set: (A) fit and decode on the full series; (B) fit on training but decode the test set in one block (Viterbi, \texttt{predict()}); (C) online inference (forward filter, \texttt{predict\_online}). The honest reference decides at the close of $t$ and applies the position to the return of $t+2$ (``D+1'').
+
+\paragraph{Simple benchmarks.} Buy \& hold; the 200-day rule; volatility targeting $w_t=\min(1,\sigma^\ast/\hat\sigma_t)$, where $\hat\sigma_t$ is an exponential volatility (span 20) and $\sigma^\ast$ its training median; and the JM $\times$ targeting combination.
+
+\paragraph{Costs and statistics.} 10~bp per unit of position change, stressed at 20 and 30~bp. Every comparison is a paired difference with a 95\% block-bootstrap confidence interval: blocks of 20, 60 and 120 days for the Sharpe ratio, 250 days for drawdown (indicative). Since the critical review of December 2026, every protocol must state the minimum detectable effect (MDE) of its primary metric, computed on training or simulated data (fixed-block or stationary bootstrap \cite{politis1994}), and report secondary measures that average several episodes: 95\% CDaR \cite{chekhlov2005}, CED \cite{goldberg2016}, time under water.
+
+\paragraph{Pre-registration and trial log.} Each experiment E\textit{xx} has a protocol (hypothesis, data, exact variants, a single primary metric, a ``refuted / not refuted / inconclusive'' rule, a prediction) committed before any run on test data, and a safeguard checking that the pipeline reproduces already published figures to within $10^{-9}$. The log counts every variant evaluated on test data, failures included: 123 to date. No Sharpe ratio is presented as a discovery.
+
+\section{Look-ahead bias}\label{sec:biais}
+
+On the Nasdaq-100 (E00), the jump model fitted and decoded on the full series has a Sharpe ratio of 1.34; fitted on training but decoded in one block on the test set, 1.17; read online, 0.78, against 0.70 for buy \& hold. Block decoding after clean training adds +0.39 to the Sharpe ratio (95\% CI: [+0.18, +0.58]). This is the most discreet trap: the train/test split is respected, but the Viterbi algorithm or \texttt{predict()} reads the whole test period to decide each date. Adding one to five days of delay to the online version changes nothing measurable.
+
+Replication on four other markets (E09, Figure~\ref{fig:biais}) gives biases of +0.55 to +0.86, all significant. On the DAX, the bias lifts the JM's Sharpe ratio from 0.07 to 0.93. This is the project's most robust result.
+
+\begin{figure}[h]
+\centering\includegraphics[width=0.62\linewidth]{biais.pdf}
+\caption{Sharpe gain of the jump model decoded in one block on the test set (after clean training) relative to online reading. Nasdaq-100: against the online version without delay (E00); other markets: against the D+1 version (E09). 20-day blocks.}
+\label{fig:biais}
+\end{figure}
+
+\section{A tool that runs the computation}\label{sec:outil}
+
+Reading the code is not enough: a static regular-expression audit of 84 public repositories caught neither of the two serious flaws confirmed on manual review. The proposed tool (E08) takes the function that computes a signal and checks, at each date $T$, that the value at $T$ does not move when the data after $T$ are truncated or when the future is replaced in four ways (resampled returns, flipped sign, $\times 5$ amplitude, constant price). By default it tests every date (up to 500). It is an executable form of temporal non-interference \cite{fonseca2026}, in the spirit of decision-time leakage benchmarks \cite{zhang2026}.
+
+On a pre-registered corpus of 15 cases (10 leaks, 5 clean cases) $\times$ 20 seeds, the tool finds all 200 leaks with no false alarm on the 100 clean cases (Figure~\ref{fig:outil}). A naive truncation on 30 randomly drawn dates misses 64, including the Viterbi decoding 16 times out of 20: the state only changes around regime switches, so a few random dates almost never see it. Applied to the project's whole pipeline on a simulated market (604 dates, 18 columns, from prices to net returns), the tool flags only the two variants that leak by construction. The corpus was built by the tool's author: these figures show that these leaks exist and that the tool sees them, not that it would see every possible leak.
+
+\begin{figure}[h]
+\centering\includegraphics[width=0.72\linewidth]{outil.pdf}
+\caption{Known leaks found out of 20 seeds by the hardened tool (every date, four perturbations) and by a truncation on 30 random dates (E08).}
+\label{fig:outil}
+\end{figure}
+
+\section{Detector versus volatility targeting}\label{sec:detecteur}
+
+Once inference is online, the detector still looks attractive: on the Nasdaq-100, the maximum drawdown of JM D+1 is $-31.9\%$ against $-49.6\%$ for buy \& hold. But volatility targeting does as well ($-32.1\%$, Sharpe 0.84 against 0.79). Hypothesis H9 (``the detector adds more than volatility'') is refuted under the pre-registered rule on the Nasdaq-100 (E04: drawdown difference +0.2\pt, CI [$-8.2$, +12.7]), then on four other markets (E09) and on three never-seen markets (E10). Multiplying the targeting position by the JM signal adds nothing measurable either (H47, E10).
+
+Figure~\ref{fig:ecarts} shows the limit of these conclusions. Point estimates slightly favour the detector in all eight markets, but the intervals are 19 to 64 points wide. The minimum detectable effect at 80\% power ranges from 15 to 30 points for JM $-$ targeting and from 14 to 46 points for JM $\times$ targeting $-$ targeting. These ``refutations'' mean: no evidence of an advantage, not evidence that none exists. The same sign in eight markets is not eight pieces of evidence: the returns of volatility targeting have an average cross-market correlation of 0.46 (E12), and 2008 dominates everywhere. The placebo of the detector's timing (E03: random regimes with the same durations) is beaten on the Nasdaq-100 and the S\&P~500, but not on the DAX, the Nikkei or the FTSE.
+
+\begin{figure}[h]
+\centering\includegraphics[width=0.72\linewidth]{ecarts.pdf}
+\caption{Maximum drawdown differences against volatility targeting alone (10~bp, 95\% CI with 250-day blocks). A positive difference means the detector loses less. Vertical ticks mark the minimum detectable effect of the JM $\times$ targeting $-$ targeting difference.}
+\label{fig:ecarts}
+\end{figure}
+
+\section{Stress-testing the benchmark}\label{sec:reference}
+
+Volatility targeting became the project's benchmark and the strategy of a live test. It must therefore pass the same tests as the detector, all the more so because its out-of-sample performance is debated \cite{cederburg2020}.
+
+\paragraph{Crisis costs (E05).} Targeting cuts its position when volatility rises, that is, when bid-ask spreads widen. With a cost multiplied by 1, 2 or 4 depending on the previous day's volatility (75th and 95th training percentiles), it keeps 91 to 98\% of its drawdown reduction in five markets (Figure~\ref{fig:couts}). Contrary to intuition, it does not concentrate its trading at the peak of crises: a permanently tripled cost hurts more (54\% kept on the FTSE).
+
+\begin{figure}[h]
+\centering\includegraphics[width=0.6\linewidth]{couts.pdf}
+\caption{Share of the drawdown reduction of volatility targeting (against buy \& hold) kept under crisis costs and under a permanently tripled cost (E05). Pre-registered threshold: 0.5.}
+\label{fig:couts}
+\end{figure}
+
+\paragraph{Total return and cash earning interest (E13).} The backtests use price indices and cash at 0\%. On the US, with the S\&P~500 in total return and cash earning the Treasury-bill rate, none of the 18 pre-registered statuses (intervals, verdicts, ranks) changes. Targeting reaches a Sharpe ratio of 0.76 against 0.61 for buy \& hold, and a maximum drawdown of $-23.5\%$ against $-51.8\%$; the Sharpe difference remains non-significant, and buy \& hold ends with higher wealth (Figure~\ref{fig:courbes}).
+
+\begin{figure}[h]
+\centering\includegraphics[width=0.66\linewidth]{courbes.pdf}
+\caption{S\&P~500 total return, cash earning interest, 10~bp, 2008--2026. Variants already evaluated in E09 and E13, redrawn without any selection on the test set.}
+\label{fig:courbes}
+\end{figure}
+
+\paragraph{Placebo of the timing (E12).} Does targeting reduce risk because it cuts exposure at the right time, or because it is less invested on average (82 to 91\%)? Its positions are cut into 60-day blocks put back in random order (1,000 placebos per market): same exposure, timing destroyed. On the pre-registered metric (95\% CDaR), true targeting beats 95\% of its placebos in only three markets out of eight; the verdict is ``inconclusive'', as predicted after seeing the training data. On maximum drawdown, it beats them in six markets (Figure~\ref{fig:placebo}). Its timing thus protects against the worst fast crash with a volatility spike (2008, 2020), but not against drawdown risk in general. On the Hang Seng, during the slow decline of 2018--2024, it does worse than 95\% of its placebos.
+
+\begin{figure}[h]
+\centering\includegraphics[width=0.66\linewidth]{placebo.pdf}
+\caption{Share of the 1,000 placebos beaten by true volatility targeting (E12, 10~bp). The pre-registered threshold applies to the 95\% CDaR.}
+\label{fig:placebo}
+\end{figure}
+
+\section{Live test (ongoing)}
+
+Since 19~December 2026, volatility targeting has been running live on the S\&P~500 (E11): every morning, a script downloads the closes, logs the position with the computation time and a fingerprint of the data, then recomputes the whole series to check that the live signal is identical to the backtest signal (H45). This 40-session test measures execution fidelity, not performance: with a Sharpe ratio of 0.6, it would take about eleven years to reach a $t$-statistic of 2. A safety stop is fixed in advance at the one-in-twenty worst case of an envelope simulated on the training data ($-9.0\%$ drawdown over 40 sessions).
+
+\section{Discussion and limitations}
+
+\paragraph{Power.} Maximum drawdown rests on one or two episodes, and the intervals are wide. The negative conclusions about the detector are absences of evidence. Multi-episode metrics and the prior MDE calculation were added late, after a critical review: earlier experiments did not use them.
+
+\paragraph{Data already seen and correlated markets.} The test periods of five markets have been used several times; experiments E05, E12 and E13 are confirmatory. The eight markets share their crises. The two reserves (CAC~40, US 1926--1984) have not been touched.
+
+\paragraph{Realism.} Indices rather than ETFs; dividends and interest on cash checked for the US only; proportional costs without market impact; a hypothetical crisis-cost schedule.
+
+\paragraph{Researcher degrees of freedom.} The log counts trials on test data, not explorations on training data nor abandoned code variants. Descriptive checks made after the fact are flagged as such in each result.
+
+\section{Conclusion}
+
+Across eight equity markets and with honest inference, a regime detector does not measurably beat volatility targeting, and much of the spectacular gain often reported comes from decoding that reads the test period. Volatility targeting survives costs and total-return data, but its timing is demonstrated only against fast crashes. The methodological lesson is twofold: a simple benchmark should be written before the model and pass the same tests, and look-ahead is found by running the computation at every date rather than by reading the code.
+
+\appendix
+\section{Register of settled hypotheses}
+
+\begin{center}\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Hyp. & Statement (short) & Experiments & Status \\
+\midrule
+H5, H12 & Block decoding inflates the Sharpe ratio & E00, E09 & not refuted (5/5) \\
+H8 & The detector's timing beats random regimes & E03, E09 & inconclusive \\
+H9 & The detector adds more than volatility & E04, E09, E10 & refuted (8/8) \\
+H10 & The advantage survives crisis costs & E05 & not refuted (5/5) \\
+H46 & The hardened tool finds every leak in the corpus & E08 & not refuted \\
+H47 & JM $\times$ targeting beats targeting alone & E10 & refuted (3/3) \\
+H48 & The timing of targeting beats its placebos & E12 & inconclusive (3/8) \\
+H56 & Total return changes no conclusion & E13 & not refuted (0/18) \\
+H45 & Live signal identical to backtest & E11 & ongoing \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Trial log}
+\begin{center}\small
+\begin{tabular}{@{}lrl@{}}
+\toprule
+Experiment & Variants & Purpose \\
+\midrule
+E00 & 15 & look-ahead bias, Nasdaq-100 \\
+E03 & 4 & placebo of the detector's timing \\
+E04 & 7 & simple benchmarks \\
+E09 & 44 & replication on four markets \\
+E08 & 0 & anti-look-ahead tool (no performance) \\
+E05 & 20 & crisis costs \\
+E10 & 9 & JM $\times$ targeting, three new markets \\
+E12 & 16 & placebo of targeting \\
+E13 & 8 & total return and cash \\
+\midrule
+Total & 123 & \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{thebibliography}{99}\small
+\bibitem{ang2002} A.~Ang and G.~Bekaert (2002). International asset allocation with regime shifts. \emph{Review of Financial Studies}, 15(4).
+\bibitem{bailey2014} D.~H.~Bailey and M.~López de Prado (2014). The Deflated Sharpe Ratio: correcting for selection bias, backtest overfitting, and non-normality. \emph{Journal of Portfolio Management}, 40(5).
+\bibitem{cederburg2020} S.~Cederburg, M.~S.~O'Doherty, F.~Wang and X.~S.~Yan (2020). On the performance of volatility-managed portfolios. \emph{Journal of Financial Economics}, 138(1).
+\bibitem{chekhlov2005} A.~Chekhlov, S.~Uryasev and M.~Zabarankin (2005). Drawdown measure in portfolio optimization. \emph{International Journal of Theoretical and Applied Finance}, 8(1).
+\bibitem{fonseca2026} X.~Fonseca (2026). Look-ahead-freedom as temporal non-interference: a verifiable correctness property for backtesting and agentic trading pipelines. arXiv:2607.04958.
+\bibitem{goldberg2016} L.~R.~Goldberg and O.~Mahmoud (2016). Drawdown: from practice to theory and back again. arXiv:1404.7493.
+\bibitem{hamilton1989} J.~D.~Hamilton (1989). A new approach to the economic analysis of nonstationary time series and the business cycle. \emph{Econometrica}, 57(2).
+\bibitem{moreira2017} A.~Moreira and T.~Muir (2017). Volatility-managed portfolios. \emph{Journal of Finance}, 72(4).
+\bibitem{nystrup2017} P.~Nystrup, H.~Madsen and E.~Lindström (2017). Dynamic portfolio optimization across hidden market regimes. \emph{Quantitative Finance}.
+\bibitem{politis1994} D.~N.~Politis and J.~P.~Romano (1994). The stationary bootstrap. \emph{Journal of the American Statistical Association}, 89(428).
+\bibitem{shu2024} Y.~Shu, C.~Yu and J.~M.~Mulvey (2024). Downside risk reduction using regime-switching signals: a statistical jump model approach. \emph{Journal of Asset Management}. arXiv:2402.05272.
+\bibitem{zhang2026} F.~Zhang, Z.~Li, S.~Peng and Y.~Chen (2026). When alpha disappears: a one-switch benchmark for decision-time leakage in financial backtests. arXiv:2605.23959.
+\end{thebibliography}
+
+\end{document}

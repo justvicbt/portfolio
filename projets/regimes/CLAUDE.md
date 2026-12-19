@@ -21,6 +21,9 @@ Lire dans cet ordre : `docs/JOURNAL_SESSION.md` (ce qui a été fait et pourquoi
 - **Pas de mention de Claude comme co-auteur** dans les commits ni les PR (réglé par `attribution` dans `.claude/settings.json` ; ne pas ajouter de ligne `Co-Authored-By` à la main).
 - Ne jamais commiter `data/` (caches, clones, données), `.env`, des clés d'API ou des données sous licence restrictive.
 
+## Papier
+- Le papier `papier/` (français et anglais, format arXiv) est **mis à jour après chaque expérience** consignée au journal (étape 7 de la skill `journal-essai`) : mêmes changements dans les deux langues, chiffres repris des fichiers de résultats, puis `python -m papier.construire`. Auteur anonyme pour l'instant.
+
 ## Style
 - Tout en **français** : code, commentaires, docstrings, README, résultats (comme le reste du portfolio).
 - Les README suivent `../../modele-projet/README.md` : pourquoi, ce que j'ai fait, ce que ça donne, ce que j'en retiens, limites, lancer le projet, stack, statut.
@@ -39,6 +42,7 @@ python -m experiences.e10_jm_vol          # E10 JM × vol contre vol seul (refus
 python -m experiences.e11_forward jour    # E11 forward test quotidien (« enveloppe », « demarrer » ; refuse avant validation)
 python -m experiences.e12_placebo_vol      # E12 placebo du ciblage de vol (« puissance » : MDE sur l'entraînement ; refuse avant validation)
 python -m experiences.e13_rendement_total  # E13 rendement total + cash (« controle » : structure ; refuse avant validation)
+python -m papier.construire               # papier FR + EN (figures depuis les CSV, PDF via Tectonic) : à relancer après chaque expérience
 python -m experiences.mde_a_posteriori     # MDE a posteriori d'E04, E09, E10 (lit les IC publiés)
 python -m experiences.reserve_us          # gèle la réserve US 1926–1984 (structure seulement, aucun rendement)
 # E11 tourne seul via launchd (~/Library/LaunchAgents/regimes.forward-e11.plist, tous les jours à 7 h 30, journal data/forward/launchd.log).

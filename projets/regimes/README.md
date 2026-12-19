@@ -133,6 +133,7 @@ Le biais vaut +0,39 de Sharpe pour le jump model (IC 95 % : +0,18 à +0,58), **m
 | [`docs/pistes.md`](docs/pistes.md) | 36 pistes de découverte (nouveauté, coût, priorité) + 33 idées en réserve |
 | [`docs/hypotheses.md`](docs/hypotheses.md) | Registre de 46 hypothèses, chacune avec son test et son seuil d'échec |
 | [`docs/plans.md`](docs/plans.md) | 8 plans possibles, matrice de décision, recommandation, 10 prochaines sessions |
+| [`papier/`](papier/README.md) | Le papier du projet, en français et en anglais (format arXiv, PDF compilés), mis à jour après chaque expérience |
 | [`outils/README.md`](outils/README.md) | L'outil anti-anticipation : principe, utilisation, limites, validation |
 | [`docs/protocoles/`](docs/protocoles/) | Protocoles préenregistrés E01–E13 et modèle (E03, E04, E05, E08, E09, E10, E12 et E13 lancés ; E11 en cours) |
 | [`docs/lectures.md`](docs/lectures.md) | Liste de lecture classée et modèle de fiche |

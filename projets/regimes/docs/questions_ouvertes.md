@@ -13,6 +13,7 @@
 | D5 | Capital maximal engagé en forward | — | Un montant dont la perte totale ne change rien | |
 | D6 | Créneau hebdomadaire fixe | — | 2 créneaux de 3 h valent mieux que des sprints irréguliers | |
 | D7 | Le projet devient-il le mémoire de MSc ? | Oui (Plan H) / non | À discuter avec l'école : B + C ou B + E s'y prêtent bien | |
+| D9 | Papier (`papier/`) : nom de l'auteur, et déclaration d'usage d'un assistant IA ? | Anonyme (choix du 19/12/2026) / nom de Victor ; avec ou sans déclaration | Une déclaration courte (code et rédaction assistés, décisions et protocoles validés par l'auteur) est la pratique honnête et courante | Anonyme pour l'instant (19/12/2026) |
 | D8 | L'idée d'origine (une stratégie par régime : H2, H3) est-elle abandonnée ou reportée ? | Abandonnée (le dire dans le README, geler H2/H3) / reportée (tester H2 sur simulé E06, puis multi-actifs NP-09) | Revue critique FAI-07 : elle n'a jamais été testée, donc elle n'est pas réfutée ; le README doit le dire | |
 
 ## Questions de méthode
