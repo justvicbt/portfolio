@@ -83,4 +83,4 @@ Une seule variante : le ciblage de volatilité sur le S&P 500, sur des données 
 *(rempli à la fin du forward test)*
 
 ## Écarts au protocole
-*(tout changement après le démarrage, avec la raison)*
+- **19/12/2026, après la séance 1 (accord de Victor)** : exécution quotidienne **tous les jours à 7 h 30** au lieu du mardi au samedi. Raison : macOS ne rattrape pas une exécution manquée si le Mac est éteint. Sans exécution le dimanche et le lundi, un week-end Mac éteint ferait journaliser la clôture du vendredi le mardi, après sa limite (lundi 16 h à New York), donc comme « rattrapée ». Les exécutions en plus n'ajoutent jamais de séance déjà journalisée. Aucun effet sur la méthode, les seuils ni les critères.
