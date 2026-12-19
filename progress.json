@@ -1,11 +1,10 @@
 {
   "project": "Régimes de marché",
-  "updated": "2026-12-19T15:31:47+01:00",
-  "status": "en pause",
-  "percent": 67,
-  "current": "Validation d'E13 par Victor",
+  "updated": "2026-12-19T15:36:01+01:00",
+  "status": "en cours",
+  "percent": 71,
+  "current": "Choix de la suite après E13",
   "done": [
-    "Protocole et code d'E10 (R32)",
     "E10 : le JM n'ajoute rien (H47)",
     "Protocole et code du forward test",
     "Forward test démarré (launchd)",
@@ -14,10 +13,10 @@
     "Réserve US 1926-1984 figée",
     "Protocole et code d'E12",
     "E12 placebo vol : non concluant",
-    "Protocole et code d'E13"
+    "Protocole et code d'E13",
+    "E13 rendement total : rien ne change"
   ],
   "next": [
-    "Lancer E13 (rendement total)",
     "Test conjoint (E14)",
     "Fiches de lecture",
     "Forward test : 40 séances"
