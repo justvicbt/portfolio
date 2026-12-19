@@ -1,24 +1,27 @@
 {
   "project": "Régimes de marché",
-  "updated": "2026-12-19T15:36:01+01:00",
-  "status": "en cours",
-  "percent": 71,
-  "current": "Choix de la suite après E13",
+  "updated": "2026-12-19T15:51:01+01:00",
+  "status": "en pause",
+  "percent": 59,
+  "current": "Forward test automatique (1/40)",
   "done": [
-    "E10 : le JM n'ajoute rien (H47)",
-    "Protocole et code du forward test",
-    "Forward test démarré (launchd)",
-    "Registres après la revue critique",
-    "Outils de mesure et puissance",
-    "Réserve US 1926-1984 figée",
-    "Protocole et code d'E12",
-    "E12 placebo vol : non concluant",
-    "Protocole et code d'E13",
-    "E13 rendement total : rien ne change"
+    "Veille et audit de 84 dépôts",
+    "E00 : biais d'anticipation mesuré",
+    "E03 E04 E09 : H9 réfutée",
+    "E08 : outil anti-anticipation validé",
+    "E05 : coûts de crise, H10 tient",
+    "E10 : 3 nouveaux marchés, H47 réfutée",
+    "E12 : placebo du ciblage, non concluant",
+    "E13 : rendement total, H56 tient",
+    "E11 : forward test lancé",
+    "Papier FR et EN au format arXiv"
   ],
   "next": [
-    "Test conjoint (E14)",
-    "Fiches de lecture",
-    "Forward test : 40 séances"
+    "Test conjoint multi-marchés (E14)",
+    "Six fiches de lecture",
+    "Forward test : 40 séances",
+    "Décider du micro-capital",
+    "Reformuler le critère F4",
+    "Tests finaux : CAC 40 et US 1926-1984"
   ]
 }
