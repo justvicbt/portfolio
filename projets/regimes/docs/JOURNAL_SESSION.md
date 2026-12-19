@@ -234,6 +234,34 @@ Suivre E11 (`resultats/forward/etat.md`) ; commiter le journal du forward de tem
 
 ---
 
+## Session 7 — 19/12/2026 (Mac, CLI) : revue critique, outils de puissance, réserve US, protocole E12
+
+### Objectif
+Lire la revue critique fournie par Victor (« Régimes : revue critique, veille arXiv étendue et nouvelles pistes », 19 pages, 12 faiblesses FAI-01 à FAI-12, 14 pistes NP-01 à NP-14) et commencer par ce qu'il a retenu : registres, outils de mesure et de puissance, gel de l'ère US 1926–1984, protocole E12.
+
+### Fait
+- **Revue vérifiée** : les 10 papiers « dans le corpus » y sont, P18 était bien ★★, 47 hypothèses. Accord sur les 12 faiblesses ; réserves : FAI-02 plutôt de gravité moyenne, `@signal` obligatoire trop lourd pour le code existant, critère de NP-07 lié à NP-05 (rendu autonome).
+- **Registres** : H48 à H56 ajoutées ; 5 pistes actives en tête de `pistes.md` ; 9 pistes gelées (supposent un détecteur utile) ; P18 rétrogradée (contredite par 2607.01550, déjà dans notre corpus) ; prérequis NP-12 dans P36 ; R37, R38 ; tableau NP-01 à NP-14 ; D8 (idée d'origine), Q1 (réserve US), P7 (texte de F4 proposé), P8 (valider E12).
+- **Outils (NP-04)** : `outils/risque.py` (CDaR, CED, Ulcer, durée sous l'eau, CVaR), `outils/puissance.py` (MDE, bootstrap à blocs fixes identique à E04, bootstrap stationnaire). Section « Puissance » obligatoire dans `_modele.md`.
+- **MDE a posteriori** (exploratoire, à partir des IC publiés) : JM − vol 15 à 30 pt de drawdown, JM × vol − vol 14 à 46 pt, vol − buy & hold 14 à 23 pt. Les « réfutées » d'E04, E09 et E10 sont des absences de preuve.
+- **Réserve US 1926–1984 figée** (`experiences/reserve_us.py`) : SHA-256 `22ddbe90…199fa`, 15 821 séances, structure seulement, aucun rendement lu.
+- **E12 préparé, pas lancé** : protocole (choix de Victor : 8 marchés, CDaR 95 %, 6 sur 8, exposition constante en secondaire, 16 essais), code verrouillé, 7 tests dont un test du test.
+
+### Surprises / erreurs
+- **Sur l'entraînement 1990–2007, le timing du ciblage de volatilité ne bat ses placebos (95 %) que sur 2 marchés sur 8** (Nasdaq-100, TSX). Vérifié sur simulé que le placebo n'est pas en cause. Les baisses lentes de 2000–2003 et du Japon n'ont pas assez de pic de volatilité. Prédiction d'E12 ajustée en conséquence : non concluant.
+- Erreur de ma part dans un test (fenêtre de la CED calculée de tête), corrigée.
+
+### Essais ajoutés au journal (compteur : 99 → 99)
+Aucun : tout s'est fait sur l'entraînement, sur simulé ou à partir d'IC déjà publiés.
+
+### Hypothèses mises à jour
+- H48 à H56 ajoutées (à tester). H48 : protocole E12 rédigé.
+
+### Prochaine session
+Victor valide E12, puis lancement, revue, résultat, journal (99 → 115). Ensuite, selon le plan de la revue : rendement total (E13), test conjoint (E14), lectures. Le forward E11 continue sans intervention.
+
+---
+
 ## Modèle pour les sessions suivantes
 
 ```

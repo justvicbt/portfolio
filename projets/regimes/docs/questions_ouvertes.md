@@ -13,12 +13,13 @@
 | D5 | Capital maximal engagé en forward | — | Un montant dont la perte totale ne change rien | |
 | D6 | Créneau hebdomadaire fixe | — | 2 créneaux de 3 h valent mieux que des sprints irréguliers | |
 | D7 | Le projet devient-il le mémoire de MSc ? | Oui (Plan H) / non | À discuter avec l'école : B + C ou B + E s'y prêtent bien | |
+| D8 | L'idée d'origine (une stratégie par régime : H2, H3) est-elle abandonnée ou reportée ? | Abandonnée (le dire dans le README, geler H2/H3) / reportée (tester H2 sur simulé E06, puis multi-actifs NP-09) | Revue critique FAI-07 : elle n'a jamais été testée, donc elle n'est pas réfutée ; le README doit le dire | |
 
 ## Questions de méthode
 
 | # | Question | Pourquoi elle compte |
 |---|---|---|
-| Q1 | Quelle période de test « finale », à ne toucher qu'une fois ? **Décidé le 18/12/2026 : le CAC 40 est réservé au test final** (données téléchargées, structure contrôlée, aucune performance calculée). | E00 a déjà regardé 2008–2024 sur le Nasdaq-100 : cette période n'est plus vierge pour ce marché. Il faut réserver un autre marché ou une autre période pour le test final (plan v2, section 9). |
+| Q1 | Quelle période de test « finale », à ne toucher qu'une fois ? **Décidé le 18/12/2026 : le CAC 40 est réservé au test final** (données téléchargées, structure contrôlée, aucune performance calculée). **Ajout du 19/12/2026 (revue critique FAI-08, choix de Victor)** : réserver aussi l'ère US 1926–1984 (Kenneth French, quotidien), jamais touchée, parce que le CAC 40 est très corrélé au DAX et au FTSE déjà vus. | E00 a déjà regardé 2008–2024 sur le Nasdaq-100 : cette période n'est plus vierge pour ce marché. Il faut réserver un autre marché ou une autre période pour le test final (plan v2, section 9). |
 | Q2 | Faut-il compter E00 dans le DSR ? | C'était une mesure de biais, pas une recherche de stratégie. Par prudence, on le compte (15 essais). |
 | Q3 | Quelle taille de bloc pour le bootstrap ? | Les régimes durent plus de 20 jours ; des blocs plus longs donnent des IC plus larges (H11). |
 | Q4 | Indice ou ETF pour les backtests ? | L'indice n'est pas investissable ; l'ETF a des frais et un historique plus court. Proposition : recherche sur indices, validation sur ETF. |
@@ -34,6 +35,7 @@
 | P4 | Valider le protocole E05 (`protocoles/E05_couts_crise.md`) avant son lancement. **Validé et lancé le 19/12/2026.** |
 | P5 | Valider le protocole E10 (`protocoles/E10_jm_vol_nouveaux_marches.md`) avant son lancement. **Validé et lancé le 19/12/2026.** |
 | P6 | Valider le protocole E11 (forward test, `protocoles/E11_forward_vol_spx.md`), puis autoriser l'exécution quotidienne (tâche planifiée macOS, hors du dossier du projet). **Validé et autorisé le 19/12/2026 ; forward démarré.** |
-| P7 | Reformuler le critère F4 du Plan F (« battre la référence en forward ») : presque inatteignable sur des durées raisonnables (R35). |
+| P8 | Valider le protocole E12 (`protocoles/E12_placebo_vol.md`, placebo du ciblage de volatilité) avant son lancement. |
+| P7 | Reformuler le critère F4 du Plan F (« battre la référence en forward ») : presque inatteignable sur des durées raisonnables (R35). **Texte proposé par la revue critique (FAI-10)** : un détecteur entre en production s'il (1) bat la référence dans un backtest préenregistré, avec un DSR ≥ 0,95 calculé sur le compteur complet ; (2) passe un forward de fidélité (H45) ; (3) reste dans l'enveloppe simulée du forward. Le forward devient une porte de sécurité, pas de performance. À valider par Victor. |
 | P2 | Garder les 4 hôtes ajoutés à l'environnement cloud par défaut (arXiv, OpenAlex, Semantic Scholar, Crossref), ou les retirer dans les réglages de l'environnement ? |
 | P3 | Ranger le PDF du plan v2 dans `docs/` (versionné) ? |
