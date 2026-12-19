@@ -15,6 +15,9 @@ structure est contrôlée, aucun de ses rendements n'est affiché.
 | FTSE | 1985-01-02 | 2026-12-16 | 10600 | 0 | 175 | 0 | 0 | 18 | 0 | 5 j (fin 1985-04-09) | 0 |
 | CAC | 1990-03-01 | 2026-12-16 | 9347 | 0 | 147 | 0 | 0 | 16 | 1 | 6 j (fin 2012-12-27) | 0 |
 | NDX | 1985-10-01 | 2026-12-16 | 10383 | 0 | 0 | 0 | 0 | 8 | 1 | 7 j (fin 2001-09-17) | 0 |
+| HSI | 1986-12-31 | 2026-12-16 | 9863 | 0 | 252 | 0 | 0 | 12 | 23 | 7 j (fin 1987-10-26) | 2 |
+| TSX | 1985-01-02 | 2026-12-16 | 10548 | 0 | 183 | 0 | 0 | 11 | 0 | 5 j (fin 1986-12-29) | 0 |
+| SMI | 1990-11-09 | 2026-12-16 | 9067 | 0 | 162 | 0 | 0 | 10 | 16 | 6 j (fin 1991-01-03) | 0 |
 
 ## Rendements journaliers de plus de 20 % en valeur absolue (à vérifier un par un)
 
@@ -23,6 +26,9 @@ structure est contrôlée, aucun de ses rendements n'est affiché.
 - **N225** : aucun
 - **FTSE** : aucun
 - **NDX** : aucun
+- **HSI** : 1987-10-26 -33.3%, 1989-06-05 -21.7%
+- **TSX** : aucun
+- **SMI** : aucun
 
 ## Contrôle de la source : Nasdaq-100 Yahoo contre le NDX.csv d'E00
 

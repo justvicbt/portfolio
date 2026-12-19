@@ -84,6 +84,7 @@ Une ligne par hypothèse. Chacune a un **test décisif** et un **seuil fixés av
 | H44 | Le slippage réel en forward test reste dans l'enveloppe modélisée | Comparaison quotidienne en forward | Slippage réel > 2 × modélisé | — | ⏸ |
 | H45 | Les signaux live sont identiques aux signaux recalculés par le backtest | Comparaison quotidienne | Un seul écart non expliqué | — | ⏸ |
 | H46 | Un harnais dynamique durci (toutes les dates, perturbations multiples du futur) détecte toutes les fuites d'un corpus contrôlé sans fausse alerte, alors que la version minimale (troncature, 30 dates au hasard) en rate | E08 : corpus de 15 cas × 20 graines | Au moins une fuite manquée par la version durcie | P3 | ✅ non réfutée par [E08](../resultats/experiences/e08_harnais.md) (0/200 manquée, 0/100 fausse alerte ; la version minimale rate M1 13/20 et M2 20/20). Corpus construit par l'auteur : preuve d'existence, pas de fréquence |
+| H47 | Le JM ajoute une réduction de drawdown par-dessus le ciblage de volatilité (JM × vol contre vol seul) | E10 : écart apparié JM × vol − vol sur 3 marchés jamais vus (Hang Seng, TSX, SMI), règle de H9 | IC de l'écart de drawdown et de Sharpe contient zéro (ou < 0) sur au moins 2 marchés sur 3 | R32 | ⬜ (protocole [E10](protocoles/E10_jm_vol_nouveaux_marches.md) rédigé le 19/12/2026, en attente de validation) |
 
 ## Règle d'arrêt du projet (rappel du plan)
 

@@ -25,6 +25,9 @@ MARCHES = {                       # code → (symbole Yahoo, libellé, remarque)
     "FTSE": ("^FTSE", "FTSE 100", "indice de prix"),
     "CAC": ("^FCHI", "CAC 40", "indice de prix — RÉSERVÉ au test final"),
     "NDX": ("^NDX", "Nasdaq-100", "contrôle : comparé au NDX.csv d'E00"),
+    "HSI": ("^HSI", "Hang Seng", "indice de prix (ajouté pour E10, jamais regardé avant)"),
+    "TSX": ("^GSPTSE", "S&P/TSX composite", "indice de prix (ajouté pour E10, jamais regardé avant)"),
+    "SMI": ("^SSMI", "SMI", "indice de prix (ajouté pour E10, jamais regardé avant)"),
 }
 RESERVES = {"CAC"}
 DEBUT, FIN = 473385600, 1797465600          # 1985-01-01 et 2026-12-17 (UTC), fixes
