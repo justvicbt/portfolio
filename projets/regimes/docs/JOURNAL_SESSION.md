@@ -234,7 +234,7 @@ Suivre E11 (`resultats/forward/etat.md`) ; commiter le journal du forward de tem
 
 ---
 
-## Session 7 — 19/12/2026 (Mac, CLI) : revue critique, outils de puissance, réserve US, E12
+## Session 7 — 19/12/2026 (Mac, CLI) : revue critique, outils de puissance, réserve US, E12, E13
 
 ### Objectif
 Lire la revue critique fournie par Victor (« Régimes : revue critique, veille arXiv étendue et nouvelles pistes », 19 pages, 12 faiblesses FAI-01 à FAI-12, 14 pistes NP-01 à NP-14) et commencer par ce qu'il a retenu : registres, outils de mesure et de puissance, gel de l'ère US 1926–1984, protocole E12.
@@ -247,21 +247,21 @@ Lire la revue critique fournie par Victor (« Régimes : revue critique, veille 
 - **Réserve US 1926–1984 figée** (`experiences/reserve_us.py`) : SHA-256 `22ddbe90…199fa`, 15 821 séances, structure seulement, aucun rendement lu.
 - **E12** : protocole (choix de Victor : 8 marchés, CDaR 95 %, 6 sur 8, exposition constante en secondaire, 16 essais), code verrouillé, 7 tests dont un test du test. Commité par Victor (`c8d598b`), validé, lancé (8 s). **H48 non concluant : 3 marchés sur 8** (S&P 500, Nasdaq-100, TSX) sur la CDaR, 6 sur 8 sur le drawdown maximal ; Hang Seng 5 % ; FTSE à 0,1 point du seuil. Prédiction confirmée.
 
-- **E13 préparé, pas lancé** (choix de Victor : États-Unis, contrôles E04/E09/E10/E12, réfutée au moindre changement). S&P 500 en rendement total (`^SP500TR`), Nasdaq-100 cash seul, RF de Kenneth French lu à partir de 1985 seulement, dernier taux prolongé sur 32 séances. Code verrouillé, 5 tests.
+- **E13** (choix de Victor : États-Unis, contrôles E04/E09/E10/E12, réfutée au moindre changement). S&P 500 en rendement total (`^SP500TR`), Nasdaq-100 cash seul, RF de Kenneth French lu à partir de 1985 seulement, dernier taux prolongé sur 32 séances. Commité par Victor (`6896970`), validé, lancé (10 s). **H56 non réfutée : 0 changement sur 18.** Le point fragile (Sharpe vol − buy & hold, NDX) passe de −0,017 à −0,010 sans franchir zéro.
 
 ### Surprises / erreurs
 - **`^NDXT` n'est pas le Nasdaq-100 en rendement total** (c'est le Nasdaq-100 Technology Sector) : vu à la corrélation de 0,95 et au dividende implicite négatif sur 2006–2007. Pas de Nasdaq-100 TR gratuit ; FRED ne répond pas aux téléchargements automatiques.
 - **Sur l'entraînement 1990–2007, le timing du ciblage de volatilité ne bat ses placebos (95 %) que sur 2 marchés sur 8** (Nasdaq-100, TSX). Vérifié sur simulé que le placebo n'est pas en cause. Les baisses lentes de 2000–2003 et du Japon n'ont pas assez de pic de volatilité. Prédiction d'E12 ajustée en conséquence : non concluant.
 - Erreur de ma part dans un test (fenêtre de la CED calculée de tête), corrigée.
 
-### Essais ajoutés au journal (compteur : 99 → 115)
-E12 : 16 variantes (placebo et exposition constante × 8 marchés). Le reste (outils, MDE, réserve) s'est fait sur l'entraînement, sur simulé ou à partir d'IC déjà publiés.
+### Essais ajoutés au journal (compteur : 99 → 123)
+E12 : 16 variantes (placebo et exposition constante × 8 marchés). E13 : 8 variantes (4 × 2 marchés). Le reste (outils, MDE, réserve) s'est fait sur l'entraînement, sur simulé ou à partir d'IC déjà publiés.
 
 ### Hypothèses mises à jour
-- H48 à H56 ajoutées (à tester). H48 : ⬜ → non concluant (E12).
+- H48 à H56 ajoutées (à tester). H48 : ⬜ → non concluant (E12). H56 : ⬜ → ✅ (E13).
 
 ### Prochaine session
-Selon le plan de la revue : rendement total et cash rémunéré (E13), test conjoint multi-marchés (E14), lectures (6 fiches). Tenir compte d'E12 dans la décision de micro-capital. Le forward E11 continue sans intervention.
+Selon le plan de la revue : test conjoint multi-marchés (E14, ferme R34), lectures (6 fiches). Tenir compte d'E12 dans la décision de micro-capital. Le forward E11 continue sans intervention.
 
 ---
 

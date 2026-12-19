@@ -2,7 +2,7 @@
 
 *Protocole préenregistré : ce fichier est rempli et commité **avant** de lancer l'expérience sur les données de test. Après le lancement, on n'y change plus que la section « Résultat » et « Écarts au protocole ».*
 
-- **Date du préenregistrement** : 19/12/2026. Origine : revue critique du 19/12/2026 (FAI-02, NP-14). Choix de Victor du 19/12/2026 : États-Unis seulement ; conclusions d'E04, E09, E10 et E12 ; H56 réfutée au moindre changement ; Nasdaq-100 avec cash seul ; dernier taux prolongé en fin de série. **Statut : en attente de la validation finale de Victor. Rien ne sera lancé sur les données de test avant.**
+- **Date du préenregistrement** : 19/12/2026. Origine : revue critique du 19/12/2026 (FAI-02, NP-14). Choix de Victor du 19/12/2026 : États-Unis seulement ; conclusions d'E04, E09, E10 et E12 ; H56 réfutée au moindre changement ; Nasdaq-100 avec cash seul ; dernier taux prolongé en fin de série. **Statut : validé par Victor le 19/12/2026, avant tout lancement sur les données de test** (protocole commité tel quel en `6896970`, seule cette ligne a changé).
 - **Hypothèse testée** : **H56** ([registre](../hypotheses.md)) : *passer en rendement total avec un cash rémunéré n'inverse aucune conclusion.*
 - **Piste** : NP-14 ([pistes](../pistes.md)).
 
@@ -64,7 +64,13 @@ Sans objet au sens habituel : E13 ne cherche pas à détecter un effet, il véri
 - **Le compteur passe à 123 essais.**
 
 ## Résultat
-*(rempli après l'expérience)*
+*Lancé le 19/12/2026 après validation (10 s). Détail : [`e13_rendement_total.md`](../../resultats/experiences/e13_rendement_total.md).*
+
+- Garde-fou passé sur les 2 marchés.
+- **H56 non réfutée : 0 changement sur 18 contrôles.** La prédiction est confirmée.
+- Point fragile : la borne basse de l'IC de Sharpe ciblage − buy & hold sur le Nasdaq-100 passe de −0,017 à −0,010, sans franchir zéro.
+- S&P 500 en rendement total : Sharpe du ciblage 0,76 contre 0,61 pour le buy & hold ; drawdown maximal −23,5 % contre −51,8 %.
+- 8 essais au journal, compteur 115 → 123.
 
 ## Écarts au protocole
-*(tout changement après le lancement, avec la raison)*
+- Aucun.

@@ -21,4 +21,6 @@ Règle : une ligne par configuration distincte évaluée sur des données de tes
 
 | 19/12/2026 | E12 — placebo du ciblage de volatilité (H48) | 16 (placebo par blocs de 60 j et exposition constante × 8 marchés ; le ciblage lui-même déjà compté) | 8 marchés déjà vus (confirmatoire), tests 2008–2024/2026 | H48 non concluant : le ciblage bat 95 % de ses placebos (CDaR 95 %) sur 3 marchés sur 8 seulement (NDX, SPX, TSX) ; 6 sur 8 sur le drawdown maximal ; Hang Seng 5 %. Aucun IC contre l'exposition constante n'exclut zéro | [e12_placebo_vol.md](../resultats/experiences/e12_placebo_vol.md) |
 
-**Compteur cumulé d'essais sur données de test : 115** (99 avant E12, 90 avant E10, 70 avant E05, inchangé par E08 ; 26 avant E09, 19 avant E04, 15 avant E03). E00 est une mesure de biais, pas une recherche de stratégie. On le compte quand même, par prudence.
+| 19/12/2026 | E13 — rendement total et cash rémunéré (H56) | 8 (ciblage de vol, JM D+1, JM × vol et placebos d'E12 × 2 marchés, réévalués avec dividendes et cash) | Nasdaq-100 (cash seul) et S&P 500 (^SP500TR), tests 2008–2024/2026 | H56 non réfutée : 0 changement sur 18 contrôles (IC, verdicts H9/H47, rang H48) | [e13_rendement_total.md](../resultats/experiences/e13_rendement_total.md) |
+
+**Compteur cumulé d'essais sur données de test : 123** (115 avant E13, 99 avant E12, 90 avant E10, 70 avant E05, inchangé par E08 ; 26 avant E09, 19 avant E04, 15 avant E03). E00 est une mesure de biais, pas une recherche de stratégie. On le compte quand même, par prudence.
