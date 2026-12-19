@@ -1,0 +1,91 @@
+# Registre des hypothèses
+
+Une ligne par hypothèse. Chacune a un **test décisif** et un **seuil fixés avant** de regarder les données de test. Le statut ne change qu'après un essai noté dans le [journal](journal_essais.md).
+
+**Statuts** : ⬜ à tester · 🔄 en cours · ✅ non réfutée (survit au test) · ❌ réfutée · ⏸ en attente de données.
+
+**Seuils par défaut** (sauf mention contraire) :
+- « significatif » = IC à 95 % d'un écart apparié (bootstrap par blocs de 20 jours, 2 000 tirages) qui exclut zéro ;
+- « robuste » = même signe sur au moins 2 marchés sur 3 **et** sur la majorité des paramètres voisins ;
+- coûts : 10 pb par changement de position, puis test de stress à coûts doublés.
+
+## Hypothèses fondatrices (plan v2)
+
+| # | Hypothèse | Test décisif | Seuil d'échec | Statut |
+|---|---|---|---|---|
+| H1 | Le détecteur identifie des régimes qui diffèrent vraiment (rendement, volatilité, autocorrélation) hors échantillon | Statistiques conditionnelles par régime sur le test, persistance moyenne des régimes | Différences de volatilité entre régimes non significatives, ou durée médiane < 10 jours | ⬜ |
+| H2 | Chaque stratégie gagne dans « son » régime et perd ailleurs | Matrice stratégie × régime hors échantillon | La diagonale ne domine pas (Sharpe sur la diagonale ≤ hors diagonale pour la moitié des stratégies) | ⬜ |
+| H3 | Le système avec détecteur bat, après coûts, la même allocation sans détecteur | Ablation : poids conditionnels contre poids fixes | Écart de Sharpe non significatif **et** drawdown non réduit de 20 % relatifs | ⬜ |
+| H4 | L'avantage survit au délai de détection réel | Décaler le signal de 1, 3, 5 jours | Perte de plus de la moitié de l'avantage à 1 jour | 🔄 (E00 : délai sans effet mesurable sur le Nasdaq-100) |
+
+## Mesure et biais
+
+| # | Hypothèse | Test décisif | Seuil d'échec | Piste | Statut |
+|---|---|---|---|---|---|
+| H5 | Décoder les régimes d'un bloc (Viterbi, lissage, `predict()`) gonfle le Sharpe, même après un découpage entraînement/test propre | E00 : B − C apparié | IC contient zéro | — | ✅ E00 (+0,39 JM, +0,14 HMM) ; **répliqué** [E09](../resultats/experiences/e09_replication.md) sur 4 marchés sur 4 (JM +0,55 à +0,86 de Sharpe, HMM +0,12 à +0,46, tous significatifs) |
+| H6 | La version honnête bat le buy & hold en Sharpe | E00 : C − buy & hold | IC contient zéro | — | ❌ E00 (non significatif) |
+| H7 | La version honnête réduit le drawdown maximal | E00 | Drawdown ≥ 80 % de celui du buy & hold | — | ✅ E00 (−28 % contre −50 %) ; [E09](../resultats/experiences/e09_replication.md) : 4 marchés sur 4 (rapport 0,41 à 0,77, estimations ponctuelles ; IC contre le buy & hold non significatifs) |
+| H8 | Le timing du détecteur a de la valeur au-delà de la part de temps investi | Placebo : 1 000 séquences aléatoires de même durée et de même part investie | Rang du détecteur < 95e centile | P28 | ✅ E03 sur Nasdaq-100 seul, mais **non concluant** sur 4 marchés [E09](../resultats/experiences/e09_replication.md) : ne passe que sur le S&P 500 ; réfutée sur le Nikkei. Non robuste |
+| H9 | Le détecteur apporte plus qu'un ciblage de volatilité seul | Écart apparié détecteur − ciblage de volatilité | IC du Sharpe et du drawdown contient zéro | P31 | ❌ E04 (Nasdaq-100) et **❌ [E09](../resultats/experiences/e09_replication.md) sur 4 marchés sur 4**, puis ❌ sur 3 marchés jamais vus ([E10](../resultats/experiences/e10_jm_vol.md) : Hang Seng, TSX, SMI). Absence de preuve, pas preuve d'absence : IC de drawdown de −20 à +28 pt, estimations ponctuelles légèrement favorables au JM |
+| H10 | Avec des coûts de crise réalistes (×2 à ×4), l'avantage survit | E05 : ciblage de volatilité (et JM D+1) sous coûts conditionnels, 5 marchés | Avantage sur le drawdown divisé par plus de 2 sur au moins 4 marchés sur 5 | P13 | ✅ non réfutée 5/5 ([E05](../resultats/experiences/e05_couts_crise.md), 19/12/2026) : le ciblage de vol garde 91 à 98 % de sa réduction de drawdown. Barème hypothétique ; ×3 permanent plus pénalisant (FTSE 0,54) |
+| H11 | Les intervalles de confiance changent peu avec des blocs plus longs (60, 120 jours) | Bootstrap avec plusieurs tailles de bloc | Conclusion d'E00 inversée avec des blocs de 120 jours | — | ⬜ |
+| H12 | Les résultats d'E00 tiennent sur d'autres marchés (S&P 500, Euro Stoxx, Nikkei, or, BTC) | Répliquer E00 | Biais d'anticipation non significatif sur la majorité des marchés | — | ✅ [E09](../resultats/experiences/e09_replication.md) : le biais d'E00 est significatif sur S&P 500, DAX, Nikkei, FTSE (4/4) |
+| H13 | Une part importante des papiers de régimes qui backtestent utilisent des probabilités lissées ou un ajustement global | Lecture de 30 à 50 papiers | Moins de 10 % des papiers | P24 | ⬜ |
+
+## Détecteur
+
+| # | Hypothèse | Test décisif | Seuil d'échec | Piste | Statut |
+|---|---|---|---|---|---|
+| H14 | Le lissage à retard fixe réduit les fausses bascules à délai égal | E01 | Moins de 25 % de réduction **et** écart de Sharpe non significatif pour tout k | P1 | ⬜ |
+| H15 | Le réentraînement sans alignement inverse les étiquettes dans plus de 2 % des cas | E02 | ≤ 2 % sur 3 marchés × 2 modèles | P2 | ⬜ |
+| H16 | Sur données simulées, le jump model a un délai de détection plus court que le HMM à fausses bascules égales | E06 | Délai médian du JM ≥ celui du HMM | P25 | ⬜ |
+| H17 | Une règle simple (prix contre moyenne 200 jours + volatilité contre médiane) fait aussi bien qu'un HMM ou un jump model | E04 : ablation | Le JM bat la règle de façon significative → l'hypothèse « simple suffit » est réfutée | — | ✅ E04 et [E09](../resultats/experiences/e09_replication.md) (4/4 à 10 pb). Fragile aux coûts (FTSE : réfutée à 20 et 30 pb). La règle 200 j seule n'est pas robuste (FTSE) |
+| H18 | La corrélation moyenne ou l'absorption ratio réduit le délai de détection des crises | Délai sur les 5 grandes crises | Gain < 2 jours ou fausses bascules +20 % | P7 | ⬜ |
+| H19 | Le ratio VIX/VIX3M est en avance sur les changements de régime | Corrélogramme croisé, ablation | Pas de pouvoir prédictif pour h > 0 | P8 | ⏸ |
+| H20 | Réentraîner sur rupture bat le réentraînement à date fixe | Comparaison à nombre de réentraînements égal | IC contient zéro | P9 | ⬜ |
+| H21 | Le désaccord entre détecteurs mesure mieux l'incertitude que l'entropie d'un seul | Corrélation avec les erreurs ex post | Corrélation désaccord-erreur ≤ corrélation entropie-erreur | P10 | ⬜ |
+| H22 | Un HSMM réduit les fausses bascules mieux qu'une pénalité de saut | Simulateur + données réelles | Pas de réduction à délai égal | P11 | ⬜ |
+| H23 | La combinaison d'échelles (semaine + jour) bat chaque échelle seule | Ablation | Pas de gain sur le meilleur des deux | P12 | ⬜ |
+| H24 | La performance nette n'est pas monotone en fréquence de réentraînement | Grille jour / semaine / mois / trimestre / jamais | Courbe plate (tous les IC contiennent zéro) | P27 | ⬜ |
+| H25 | Un détecteur entraîné sur panel généralise mieux à un marché jamais vu | Validation « un marché de côté » | Gain sur moins de 4 marchés sur 6 | P6 | ⏸ |
+| H26 | Un détecteur actions transféré tel quel à BTC bat un détecteur BTC seul | Test 2018–2024 | Moins bon que le détecteur spécifique | P33 | ⬜ |
+| H27 | Des étiquettes économiques (meta-labeling) prévisibles battent la persistance naïve | Classifieur causal avec CV purgée | Précision ≤ persistance | P14 | ⬜ |
+| H28 | Un score de stress tiré de textes par un LLM apporte de l'information après la date de coupure du LLM | Évaluation strictement postérieure à la coupure | Pas de gain | P36 | ⏸ |
+
+## Stratégies
+
+| # | Hypothèse | Test décisif | Seuil d'échec | Piste | Statut |
+|---|---|---|---|---|---|
+| H29 | Le momentum de série temporelle (1-3-12 mois) survit aux coûts sur les indices actions depuis 1990 | Backtest walk-forward | Sharpe net ≤ 0 | — | ⬜ |
+| H30 | Le retour à la moyenne court terme sur indices ne survit pas aux coûts de 10 pb | Backtest | Sharpe net > 0,3 de façon robuste → l'hypothèse est réfutée (bonne surprise) | — | ⬜ |
+| H31 | Le ciblage de volatilité n'améliore le Sharpe qu'en régime de crise | Ciblage permanent contre conditionnel | Pas de différence | P16 | ⬜ |
+| H32 | Une tendance courte réservée aux crises réduit le drawdown du portefeuille | Ablation | Drawdown non réduit, ou coût en Sharpe supérieur au gain | P18 | ⬜ |
+| H33 | Le portage crypto coupé en crise améliore le ratio rendement/drawdown | Backtest sur données de funding | Pas d'amélioration | P17 | ⏸ |
+| H34 | Le « slow momentum fast reversion » (Wood et al. 2021) survit au protocole honnête | Réplication | Sharpe net non significatif | P15 | ⬜ |
+| H35 | Allouer selon des régimes de stratégies bat l'allocation selon des régimes de marché | Ablation à 3 bras | Moins bon sur 2 marchés sur 3 | P5 | ⬜ |
+
+## Allocation et risque
+
+| # | Hypothèse | Test décisif | Seuil d'échec | Piste | Statut |
+|---|---|---|---|---|---|
+| H36 | La pondération progressive par probabilité réduit le turnover sans coût en Sharpe par rapport à la bascule binaire | Ablation | Turnover non réduit de 30 % ou Sharpe en baisse significative | — | ⬜ |
+| H37 | Réduire l'exposition totale selon l'entropie améliore le drawdown | λ choisi en validation | Moins de 10 % de réduction relative | P4 | ⬜ |
+| H38 | Une zone de non-transaction calibrée sur les coûts bat des seuils arbitraires | Ablation | IC contient zéro | P19 | ⬜ |
+| H39 | Le rebalancement partiel (Gârleanu-Pedersen) réduit le turnover de plus de 30 % sans perte de Sharpe | Ablation | Réduction < 30 % ou perte significative | P20 | ⬜ |
+| H40 | Il existe un poids plancher optimal intérieur (ni 0 % ni 20 %) | Grille 0 / 5 / 10 / 15 / 20 % | Optimum au bord | P21 | ⬜ |
+| H41 | Des seuils asymétriques (sortie rapide, retour lent) battent des seuils symétriques | Grille | Pas de gain sur le drawdown sans perte sur les rebonds | P32 | ⬜ |
+| H42 | Un indicateur de dérive des variables anticipe les périodes de sous-performance | Rendement des 60 jours suivant une alerte | Pas de différence avec les autres périodes | P22 | ⬜ |
+
+## Exécution
+
+| # | Hypothèse | Test décisif | Seuil d'échec | Piste | Statut |
+|---|---|---|---|---|---|
+| H43 | Pour un signal journalier lent, exécuter à l'ouverture suivante plutôt qu'à la clôture coûte moins de 1 % par an | Backtest open/close | Écart > 1 % par an | P29 | ⬜ |
+| H44 | Le slippage réel en forward test reste dans l'enveloppe modélisée | Comparaison quotidienne en forward | Slippage réel > 2 × modélisé | — | ⏸ |
+| H45 | Les signaux live sont identiques aux signaux recalculés par le backtest | Comparaison quotidienne | Un seul écart non expliqué | — | ⬜ (protocole [E11](protocoles/E11_forward_vol_spx.md) rédigé le 19/12/2026 : forward de 40 séances du ciblage de vol sur le S&P 500 : validé, **démarré le 19/12/2026** (1re séance : clôture du 18/12)) |
+| H46 | Un harnais dynamique durci (toutes les dates, perturbations multiples du futur) détecte toutes les fuites d'un corpus contrôlé sans fausse alerte, alors que la version minimale (troncature, 30 dates au hasard) en rate | E08 : corpus de 15 cas × 20 graines | Au moins une fuite manquée par la version durcie | P3 | ✅ non réfutée par [E08](../resultats/experiences/e08_harnais.md) (0/200 manquée, 0/100 fausse alerte ; la version minimale rate M1 13/20 et M2 20/20). Corpus construit par l'auteur : preuve d'existence, pas de fréquence |
+| H47 | Le JM ajoute une réduction de drawdown par-dessus le ciblage de volatilité (JM × vol contre vol seul) | E10 : écart apparié JM × vol − vol sur 3 marchés jamais vus (Hang Seng, TSX, SMI), règle de H9 | IC de l'écart de drawdown et de Sharpe contient zéro (ou < 0) sur au moins 2 marchés sur 3 | R32 | ❌ réfutée 3/3 par [E10](../resultats/experiences/e10_jm_vol.md) (19/12/2026). Absence de preuve : écarts de drawdown ponctuels positifs sur 8 marchés sur 8, mais aucun IC n'exclut zéro (voir R34) |
+
+## Règle d'arrêt du projet (rappel du plan)
+
+Si **H3 échoue** après le backtest complet (et a fortiori si **H8** ou **H9** échouent avant), on n'ajoute ni régimes ni paramètres. On met en production la référence simple (panier toujours actif + ciblage de volatilité). Les résultats négatifs sont alors documentés : ils ont autant de valeur pour le portfolio.

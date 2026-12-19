@@ -1,0 +1,5 @@
+depot,fuite_attendue,fuite_vue,correct,dates_testees,dates_fautives,premiere_date,modes,essais_en_erreur,modes_en_erreur,secondes
+akash-kumar5 (étiquettes HMM globales),True,True,True,450,309,2000-12-18,"amplitude_x5,prix_constant,reechantillonnage,signe_inverse,troncature",0,,26.8
+LSEG (numéros d'états bruts),False,False,True,30,0,,,0,,25.0
+QuhiQuhihi (filtre avant mensuel),False,False,True,30,0,,,13,prix_constant,27.2
+jackson (matrice de transition sur le passé),False,False,True,450,0,,,21,troncature,9.2

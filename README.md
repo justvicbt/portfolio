@@ -12,6 +12,7 @@ Je l'enrichis au fur et à mesure, donc repassez de temps en temps.
 |---|---|---|---|---|
 | [Paddock, le hub F1](./projets/paddock) | Mes analyses de Formule 1 réunies sur une seule base, chargée course par course : dégradation des pneus et 1 contre 2 arrêts, risque d'undercut en Monte Carlo, usure des pneus dans un duel, carte de vitesse d'un tour et tableau de bord qui rejoue les courses | Data | Python, SQL (SQLite), pandas, statsmodels, Streamlit, Plotly | En cours (v1 du hub) |
 | [Bot Figgie](./projets/bot-figgie) | Un bot pour Figgie, le jeu de marché de Jane Street : simulateur testé, adversaires variés et mesure par donnes dupliquées, avant un bot qui apprend de chaque partie | IA | Python | Version finale (phase 5v) |
+| [Régimes de marché](./projets/regimes) | Des bots de trading qui s'adaptent à la phase du marché, menés comme une recherche réfutable : protocoles préenregistrés, journal de tous les essais. Résultats : sur 5 marchés, un détecteur de régime ne fait pas mieux qu'un ciblage de volatilité, et le biais d'anticipation des backtests de régimes se réplique partout. Un outil vérifie que les signaux ne lisent pas le futur | Finance quantitative | Python, pandas, hmmlearn, jumpmodels, pytest | En cours (Plan F + outil anti-anticipation) |
 
 ## Comment c'est rangé
 
@@ -21,7 +22,8 @@ Je l'enrichis au fur et à mesure, donc repassez de temps en temps.
 ├── .gitignore
 ├── projets/                     # un dossier par projet
 │   ├── paddock/                 # Paddock, le hub F1 (cinq analyses, une base commune)
-│   └── bot-figgie/              # Bot Figgie (autonome)
+│   ├── bot-figgie/              # Bot Figgie (autonome)
+│   └── regimes/                 # Régimes de marché (veille, expériences, outil anti-anticipation)
 └── modele-projet/
     └── README.md                # le modèle de README que je recopie pour chaque nouveau projet
 ```

@@ -1,0 +1,5 @@
+marche,H9,H17,H8,H8_parts_HMM_JM,H12_JM,H7,dd_JM/dd_BH
+SPX,réfutée,non réfutée,non réfutée,"[np.float64(0.965), np.float64(0.984)]",biais significatif,non réfutée,0.411
+DAX,réfutée,non réfutée,non concluant,"[np.float64(0.318), np.float64(0.932)]",biais significatif,non réfutée,0.561
+N225,réfutée,non réfutée,réfutée,"[np.float64(0.773), np.float64(0.67)]",biais significatif,non réfutée,0.768
+FTSE,réfutée,non réfutée,non concluant,"[np.float64(0.507), np.float64(0.819)]",biais significatif,non réfutée,0.638

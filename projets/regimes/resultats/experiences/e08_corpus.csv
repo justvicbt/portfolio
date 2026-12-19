@@ -1,0 +1,601 @@
+cas,libelle,fuite_attendue,graine,version,fuite_vue,correct,premiere_date,modes,dates_testees,secondes
+5,Normalisation sur toute la série,True,0,durcie,True,True,2000-12-18,troncature,450,0.0
+5,Normalisation sur toute la série,True,0,minimale,True,True,2000-12-19,troncature,30,0.0
+6,Variable décalée shift(-1),True,0,durcie,True,True,2000-12-18,troncature,450,0.0
+6,Variable décalée shift(-1),True,0,minimale,True,True,2000-12-19,troncature,30,0.0
+7,bfill sur des trous,True,0,durcie,True,True,2000-12-27,troncature,450,0.01
+7,bfill sur des trous,True,0,minimale,True,True,2000-12-27,troncature,30,0.0
+8,Moyenne mobile centrée (3 jours de futur),True,0,durcie,True,True,2000-12-18,troncature,450,0.0
+8,Moyenne mobile centrée (3 jours de futur),True,0,minimale,True,True,2000-12-19,troncature,30,0.0
+9,M1 : fuite au dernier jour ouvré de chaque trimestre,True,0,durcie,True,True,2000-12-29,troncature,450,0.02
+9,M1 : fuite au dernier jour ouvré de chaque trimestre,True,0,minimale,False,False,,,30,0.01
+10,M2 : seuil rare sur le futur (5 jours > +25 %),True,0,durcie,True,True,2001-01-02,amplitude_x5,450,0.01
+10,M2 : seuil rare sur le futur (5 jours > +25 %),True,0,minimale,False,False,,,30,0.0
+13,Règle 200 jours et ciblage de volatilité (E04),False,0,durcie,False,True,,,450,1.05
+13,Règle 200 jours et ciblage de volatilité (E04),False,0,minimale,False,True,,,30,0.01
+14,Variables d'E00 (moyennes exponentielles),False,0,durcie,False,True,,,450,1.61
+14,Variables d'E00 (moyennes exponentielles),False,0,minimale,False,True,,,30,0.02
+15,Normalisation sur fenêtre qui s'agrandit,False,0,durcie,False,True,,,450,0.69
+15,Normalisation sur fenêtre qui s'agrandit,False,0,minimale,False,True,,,30,0.01
+1,E00 A : HMM ajusté et décodé sur toute la série,True,0,durcie,True,True,2008-01-02,troncature,50,2.06
+1,E00 A : HMM ajusté et décodé sur toute la série,True,0,minimale,False,False,,,30,39.01
+2,E00 B : Viterbi sur le test,True,0,durcie,True,True,2008-05-15,troncature,500,0.25
+2,E00 B : Viterbi sur le test,True,0,minimale,False,False,,,30,0.11
+3,E00 B' : lissage avant-arrière,True,0,durcie,True,True,2008-01-14,troncature,500,0.03
+3,E00 B' : lissage avant-arrière,True,0,minimale,True,True,2008-07-24,troncature,30,0.01
+4,JM predict() sur le test,True,0,durcie,True,True,2008-01-02,troncature,500,0.01
+4,JM predict() sur le test,True,0,minimale,True,True,2008-04-11,troncature,30,0.02
+11,E00 C : filtre avant du HMM,False,0,durcie,False,True,,,50,88.72
+11,E00 C : filtre avant du HMM,False,0,minimale,False,True,,,30,8.96
+12,JM predict_online,False,0,durcie,False,True,,,500,34.89
+12,JM predict_online,False,0,minimale,False,True,,,30,0.36
+5,Normalisation sur toute la série,True,1,durcie,True,True,2000-12-18,troncature,450,0.0
+5,Normalisation sur toute la série,True,1,minimale,True,True,2001-01-03,troncature,30,0.0
+6,Variable décalée shift(-1),True,1,durcie,True,True,2000-12-18,troncature,450,0.0
+6,Variable décalée shift(-1),True,1,minimale,True,True,2001-01-03,troncature,30,0.0
+7,bfill sur des trous,True,1,durcie,True,True,2000-12-27,troncature,450,0.01
+7,bfill sur des trous,True,1,minimale,True,True,2001-02-07,troncature,30,0.0
+8,Moyenne mobile centrée (3 jours de futur),True,1,durcie,True,True,2000-12-18,troncature,450,0.0
+8,Moyenne mobile centrée (3 jours de futur),True,1,minimale,True,True,2001-01-03,troncature,30,0.0
+9,M1 : fuite au dernier jour ouvré de chaque trimestre,True,1,durcie,True,True,2000-12-29,troncature,450,0.02
+9,M1 : fuite au dernier jour ouvré de chaque trimestre,True,1,minimale,False,False,,,30,0.01
+10,M2 : seuil rare sur le futur (5 jours > +25 %),True,1,durcie,True,True,2001-06-14,amplitude_x5,450,0.16
+10,M2 : seuil rare sur le futur (5 jours > +25 %),True,1,minimale,False,False,,,30,0.0
+13,Règle 200 jours et ciblage de volatilité (E04),False,1,durcie,False,True,,,450,1.07
+13,Règle 200 jours et ciblage de volatilité (E04),False,1,minimale,False,True,,,30,0.01
+14,Variables d'E00 (moyennes exponentielles),False,1,durcie,False,True,,,450,1.63
+14,Variables d'E00 (moyennes exponentielles),False,1,minimale,False,True,,,30,0.02
+15,Normalisation sur fenêtre qui s'agrandit,False,1,durcie,False,True,,,450,0.71
+15,Normalisation sur fenêtre qui s'agrandit,False,1,minimale,False,True,,,30,0.01
+1,E00 A : HMM ajusté et décodé sur toute la série,True,1,durcie,True,True,2008-01-02,troncature,50,2.09
+1,E00 A : HMM ajusté et décodé sur toute la série,True,1,minimale,True,True,2010-01-28,troncature,30,5.84
+2,E00 B : Viterbi sur le test,True,1,durcie,True,True,2008-05-15,troncature,500,0.24
+2,E00 B : Viterbi sur le test,True,1,minimale,False,False,,,30,0.11
+3,E00 B' : lissage avant-arrière,True,1,durcie,True,True,2008-01-14,troncature,500,0.03
+3,E00 B' : lissage avant-arrière,True,1,minimale,True,True,2008-06-17,troncature,30,0.01
+4,JM predict() sur le test,True,1,durcie,True,True,2008-01-02,troncature,500,0.01
+4,JM predict() sur le test,True,1,minimale,True,True,2008-07-30,troncature,30,0.02
+11,E00 C : filtre avant du HMM,False,1,durcie,False,True,,,50,88.86
+11,E00 C : filtre avant du HMM,False,1,minimale,False,True,,,30,8.87
+12,JM predict_online,False,1,durcie,False,True,,,500,34.9
+12,JM predict_online,False,1,minimale,False,True,,,30,0.36
+5,Normalisation sur toute la série,True,2,durcie,True,True,2000-12-18,troncature,450,0.0
+5,Normalisation sur toute la série,True,2,minimale,True,True,2001-01-19,troncature,30,0.0
+6,Variable décalée shift(-1),True,2,durcie,True,True,2000-12-18,troncature,450,0.0
+6,Variable décalée shift(-1),True,2,minimale,True,True,2001-01-19,troncature,30,0.0
+7,bfill sur des trous,True,2,durcie,True,True,2000-12-27,troncature,450,0.01
+7,bfill sur des trous,True,2,minimale,True,True,2001-02-09,troncature,30,0.0
+8,Moyenne mobile centrée (3 jours de futur),True,2,durcie,True,True,2000-12-18,troncature,450,0.0
+8,Moyenne mobile centrée (3 jours de futur),True,2,minimale,True,True,2001-01-19,troncature,30,0.0
+9,M1 : fuite au dernier jour ouvré de chaque trimestre,True,2,durcie,True,True,2000-12-29,troncature,450,0.02
+9,M1 : fuite au dernier jour ouvré de chaque trimestre,True,2,minimale,False,False,,,30,0.01
+10,M2 : seuil rare sur le futur (5 jours > +25 %),True,2,durcie,True,True,2001-01-01,amplitude_x5,450,0.01
+10,M2 : seuil rare sur le futur (5 jours > +25 %),True,2,minimale,False,False,,,30,0.0
+13,Règle 200 jours et ciblage de volatilité (E04),False,2,durcie,False,True,,,450,1.07
+13,Règle 200 jours et ciblage de volatilité (E04),False,2,minimale,False,True,,,30,0.01
+14,Variables d'E00 (moyennes exponentielles),False,2,durcie,False,True,,,450,1.62
+14,Variables d'E00 (moyennes exponentielles),False,2,minimale,False,True,,,30,0.02
+15,Normalisation sur fenêtre qui s'agrandit,False,2,durcie,False,True,,,450,0.71
+15,Normalisation sur fenêtre qui s'agrandit,False,2,minimale,False,True,,,30,0.01
+1,E00 A : HMM ajusté et décodé sur toute la série,True,2,durcie,True,True,2008-01-02,troncature,50,2.08
+1,E00 A : HMM ajusté et décodé sur toute la série,True,2,minimale,False,False,,,30,41.07
+2,E00 B : Viterbi sur le test,True,2,durcie,True,True,2008-05-15,troncature,500,0.26
+2,E00 B : Viterbi sur le test,True,2,minimale,False,False,,,30,0.12
+3,E00 B' : lissage avant-arrière,True,2,durcie,True,True,2008-01-14,troncature,500,0.03
+3,E00 B' : lissage avant-arrière,True,2,minimale,True,True,2009-07-14,troncature,30,0.01
+4,JM predict() sur le test,True,2,durcie,True,True,2008-01-02,troncature,500,0.01
+4,JM predict() sur le test,True,2,minimale,False,False,,,30,0.22
+11,E00 C : filtre avant du HMM,False,2,durcie,False,True,,,50,88.56
+11,E00 C : filtre avant du HMM,False,2,minimale,False,True,,,30,8.86
+12,JM predict_online,False,2,durcie,False,True,,,500,35.08
+12,JM predict_online,False,2,minimale,False,True,,,30,0.36
+5,Normalisation sur toute la série,True,3,durcie,True,True,2000-12-18,troncature,450,0.0
+5,Normalisation sur toute la série,True,3,minimale,True,True,2001-01-05,troncature,30,0.0
+6,Variable décalée shift(-1),True,3,durcie,True,True,2000-12-18,troncature,450,0.0
+6,Variable décalée shift(-1),True,3,minimale,True,True,2001-01-05,troncature,30,0.0
+7,bfill sur des trous,True,3,durcie,True,True,2000-12-27,troncature,450,0.01
+7,bfill sur des trous,True,3,minimale,True,True,2001-03-23,troncature,30,0.0
+8,Moyenne mobile centrée (3 jours de futur),True,3,durcie,True,True,2000-12-18,troncature,450,0.0
+8,Moyenne mobile centrée (3 jours de futur),True,3,minimale,True,True,2001-01-05,troncature,30,0.0
+9,M1 : fuite au dernier jour ouvré de chaque trimestre,True,3,durcie,True,True,2000-12-29,troncature,450,0.02
+9,M1 : fuite au dernier jour ouvré de chaque trimestre,True,3,minimale,False,False,,,30,0.01
+10,M2 : seuil rare sur le futur (5 jours > +25 %),True,3,durcie,True,True,2001-01-02,amplitude_x5,450,0.01
+10,M2 : seuil rare sur le futur (5 jours > +25 %),True,3,minimale,False,False,,,30,0.0
+13,Règle 200 jours et ciblage de volatilité (E04),False,3,durcie,False,True,,,450,1.08
+13,Règle 200 jours et ciblage de volatilité (E04),False,3,minimale,False,True,,,30,0.01
+14,Variables d'E00 (moyennes exponentielles),False,3,durcie,False,True,,,450,1.63
+14,Variables d'E00 (moyennes exponentielles),False,3,minimale,False,True,,,30,0.02
+15,Normalisation sur fenêtre qui s'agrandit,False,3,durcie,False,True,,,450,0.71
+15,Normalisation sur fenêtre qui s'agrandit,False,3,minimale,False,True,,,30,0.01
+1,E00 A : HMM ajusté et décodé sur toute la série,True,3,durcie,True,True,2008-01-02,troncature,50,2.09
+1,E00 A : HMM ajusté et décodé sur toute la série,True,3,minimale,True,True,2010-08-30,troncature,30,8.78
+2,E00 B : Viterbi sur le test,True,3,durcie,True,True,2008-05-15,troncature,500,0.25
+2,E00 B : Viterbi sur le test,True,3,minimale,False,False,,,30,0.11
+3,E00 B' : lissage avant-arrière,True,3,durcie,True,True,2008-01-14,troncature,500,0.03
+3,E00 B' : lissage avant-arrière,True,3,minimale,True,True,2008-07-18,troncature,30,0.01
+4,JM predict() sur le test,True,3,durcie,True,True,2008-01-02,troncature,500,0.01
+4,JM predict() sur le test,True,3,minimale,True,True,2008-07-18,troncature,30,0.01
+11,E00 C : filtre avant du HMM,False,3,durcie,False,True,,,50,88.9
+11,E00 C : filtre avant du HMM,False,3,minimale,False,True,,,30,8.5
+12,JM predict_online,False,3,durcie,False,True,,,500,34.9
+12,JM predict_online,False,3,minimale,False,True,,,30,0.35
+5,Normalisation sur toute la série,True,4,durcie,True,True,2000-12-18,troncature,450,0.0
+5,Normalisation sur toute la série,True,4,minimale,True,True,2001-01-23,troncature,30,0.0
+6,Variable décalée shift(-1),True,4,durcie,True,True,2000-12-18,troncature,450,0.0
+6,Variable décalée shift(-1),True,4,minimale,True,True,2001-01-23,troncature,30,0.0
+7,bfill sur des trous,True,4,durcie,True,True,2000-12-27,troncature,450,0.01
+7,bfill sur des trous,True,4,minimale,True,True,2001-07-13,troncature,30,0.0
+8,Moyenne mobile centrée (3 jours de futur),True,4,durcie,True,True,2000-12-18,troncature,450,0.0
+8,Moyenne mobile centrée (3 jours de futur),True,4,minimale,True,True,2001-01-23,troncature,30,0.0
+9,M1 : fuite au dernier jour ouvré de chaque trimestre,True,4,durcie,True,True,2000-12-29,troncature,450,0.02
+9,M1 : fuite au dernier jour ouvré de chaque trimestre,True,4,minimale,True,True,2002-06-28,troncature,30,0.01
+10,M2 : seuil rare sur le futur (5 jours > +25 %),True,4,durcie,True,True,2000-12-19,amplitude_x5,450,0.0
+10,M2 : seuil rare sur le futur (5 jours > +25 %),True,4,minimale,False,False,,,30,0.0
+13,Règle 200 jours et ciblage de volatilité (E04),False,4,durcie,False,True,,,450,1.08
+13,Règle 200 jours et ciblage de volatilité (E04),False,4,minimale,False,True,,,30,0.01
+14,Variables d'E00 (moyennes exponentielles),False,4,durcie,False,True,,,450,1.63
+14,Variables d'E00 (moyennes exponentielles),False,4,minimale,False,True,,,30,0.02
+15,Normalisation sur fenêtre qui s'agrandit,False,4,durcie,False,True,,,450,0.71
+15,Normalisation sur fenêtre qui s'agrandit,False,4,minimale,False,True,,,30,0.01
+1,E00 A : HMM ajusté et décodé sur toute la série,True,4,durcie,True,True,2008-01-02,troncature,50,2.1
+1,E00 A : HMM ajusté et décodé sur toute la série,True,4,minimale,True,True,2014-04-10,troncature,30,10.87
+2,E00 B : Viterbi sur le test,True,4,durcie,True,True,2008-05-15,troncature,500,0.26
+2,E00 B : Viterbi sur le test,True,4,minimale,False,False,,,30,0.12
+3,E00 B' : lissage avant-arrière,True,4,durcie,True,True,2008-01-14,troncature,500,0.03
+3,E00 B' : lissage avant-arrière,True,4,minimale,True,True,2014-04-10,troncature,30,0.03
+4,JM predict() sur le test,True,4,durcie,True,True,2008-01-02,troncature,500,0.01
+4,JM predict() sur le test,True,4,minimale,True,True,2022-08-29,troncature,30,0.16
+11,E00 C : filtre avant du HMM,False,4,durcie,False,True,,,50,88.63
+11,E00 C : filtre avant du HMM,False,4,minimale,False,True,,,30,9.36
+12,JM predict_online,False,4,durcie,False,True,,,500,35.04
+12,JM predict_online,False,4,minimale,False,True,,,30,0.38
+5,Normalisation sur toute la série,True,5,durcie,True,True,2000-12-18,troncature,450,0.0
+5,Normalisation sur toute la série,True,5,minimale,True,True,2000-12-18,troncature,30,0.0
+6,Variable décalée shift(-1),True,5,durcie,True,True,2000-12-18,troncature,450,0.0
+6,Variable décalée shift(-1),True,5,minimale,True,True,2000-12-18,troncature,30,0.0
+7,bfill sur des trous,True,5,durcie,True,True,2000-12-27,troncature,450,0.01
+7,bfill sur des trous,True,5,minimale,True,True,2000-12-29,troncature,30,0.0
+8,Moyenne mobile centrée (3 jours de futur),True,5,durcie,True,True,2000-12-18,troncature,450,0.0
+8,Moyenne mobile centrée (3 jours de futur),True,5,minimale,True,True,2000-12-18,troncature,30,0.0
+9,M1 : fuite au dernier jour ouvré de chaque trimestre,True,5,durcie,True,True,2000-12-29,troncature,450,0.02
+9,M1 : fuite au dernier jour ouvré de chaque trimestre,True,5,minimale,True,True,2000-12-29,troncature,30,0.0
+10,M2 : seuil rare sur le futur (5 jours > +25 %),True,5,durcie,True,True,2001-01-24,amplitude_x5,450,0.04
+10,M2 : seuil rare sur le futur (5 jours > +25 %),True,5,minimale,False,False,,,30,0.0
+13,Règle 200 jours et ciblage de volatilité (E04),False,5,durcie,False,True,,,450,1.08
+13,Règle 200 jours et ciblage de volatilité (E04),False,5,minimale,False,True,,,30,0.01
+14,Variables d'E00 (moyennes exponentielles),False,5,durcie,False,True,,,450,1.63
+14,Variables d'E00 (moyennes exponentielles),False,5,minimale,False,True,,,30,0.02
+15,Normalisation sur fenêtre qui s'agrandit,False,5,durcie,False,True,,,450,0.71
+15,Normalisation sur fenêtre qui s'agrandit,False,5,minimale,False,True,,,30,0.01
+1,E00 A : HMM ajusté et décodé sur toute la série,True,5,durcie,True,True,2008-01-02,troncature,50,2.12
+1,E00 A : HMM ajusté et décodé sur toute la série,True,5,minimale,True,True,2008-05-16,troncature,30,2.94
+2,E00 B : Viterbi sur le test,True,5,durcie,True,True,2008-05-15,troncature,500,0.25
+2,E00 B : Viterbi sur le test,True,5,minimale,True,True,2008-05-16,troncature,30,0.01
+3,E00 B' : lissage avant-arrière,True,5,durcie,True,True,2008-01-14,troncature,500,0.03
+3,E00 B' : lissage avant-arrière,True,5,minimale,True,True,2008-05-16,troncature,30,0.01
+4,JM predict() sur le test,True,5,durcie,True,True,2008-01-02,troncature,500,0.01
+4,JM predict() sur le test,True,5,minimale,False,False,,,30,0.2
+11,E00 C : filtre avant du HMM,False,5,durcie,False,True,,,50,88.65
+11,E00 C : filtre avant du HMM,False,5,minimale,False,True,,,30,8.54
+12,JM predict_online,False,5,durcie,False,True,,,500,34.92
+12,JM predict_online,False,5,minimale,False,True,,,30,0.35
+5,Normalisation sur toute la série,True,6,durcie,True,True,2000-12-18,troncature,450,0.0
+5,Normalisation sur toute la série,True,6,minimale,True,True,2000-12-21,troncature,30,0.0
+6,Variable décalée shift(-1),True,6,durcie,True,True,2000-12-18,troncature,450,0.0
+6,Variable décalée shift(-1),True,6,minimale,True,True,2000-12-21,troncature,30,0.0
+7,bfill sur des trous,True,6,durcie,True,True,2000-12-27,troncature,450,0.01
+7,bfill sur des trous,True,6,minimale,True,True,2001-07-25,troncature,30,0.0
+8,Moyenne mobile centrée (3 jours de futur),True,6,durcie,True,True,2000-12-18,troncature,450,0.0
+8,Moyenne mobile centrée (3 jours de futur),True,6,minimale,True,True,2000-12-21,troncature,30,0.0
+9,M1 : fuite au dernier jour ouvré de chaque trimestre,True,6,durcie,True,True,2000-12-29,troncature,450,0.02
+9,M1 : fuite au dernier jour ouvré de chaque trimestre,True,6,minimale,False,False,,,30,0.01
+10,M2 : seuil rare sur le futur (5 jours > +25 %),True,6,durcie,True,True,2000-12-28,amplitude_x5,450,0.01
+10,M2 : seuil rare sur le futur (5 jours > +25 %),True,6,minimale,False,False,,,30,0.0
+13,Règle 200 jours et ciblage de volatilité (E04),False,6,durcie,False,True,,,450,1.08
+13,Règle 200 jours et ciblage de volatilité (E04),False,6,minimale,False,True,,,30,0.01
+14,Variables d'E00 (moyennes exponentielles),False,6,durcie,False,True,,,450,1.62
+14,Variables d'E00 (moyennes exponentielles),False,6,minimale,False,True,,,30,0.02
+15,Normalisation sur fenêtre qui s'agrandit,False,6,durcie,False,True,,,450,0.71
+15,Normalisation sur fenêtre qui s'agrandit,False,6,minimale,False,True,,,30,0.01
+1,E00 A : HMM ajusté et décodé sur toute la série,True,6,durcie,True,True,2008-01-02,troncature,50,2.11
+1,E00 A : HMM ajusté et décodé sur toute la série,True,6,minimale,False,False,,,30,40.82
+2,E00 B : Viterbi sur le test,True,6,durcie,True,True,2008-05-15,troncature,500,0.27
+2,E00 B : Viterbi sur le test,True,6,minimale,False,False,,,30,0.12
+3,E00 B' : lissage avant-arrière,True,6,durcie,True,True,2008-01-14,troncature,500,0.03
+3,E00 B' : lissage avant-arrière,True,6,minimale,True,True,2008-02-26,troncature,30,0.01
+4,JM predict() sur le test,True,6,durcie,True,True,2008-01-02,troncature,500,0.01
+4,JM predict() sur le test,True,6,minimale,False,False,,,30,0.25
+11,E00 C : filtre avant du HMM,False,6,durcie,False,True,,,50,89.05
+11,E00 C : filtre avant du HMM,False,6,minimale,False,True,,,30,9.23
+12,JM predict_online,False,6,durcie,False,True,,,500,35.12
+12,JM predict_online,False,6,minimale,False,True,,,30,0.38
+5,Normalisation sur toute la série,True,7,durcie,True,True,2000-12-18,troncature,450,0.0
+5,Normalisation sur toute la série,True,7,minimale,True,True,2000-12-20,troncature,30,0.0
+6,Variable décalée shift(-1),True,7,durcie,True,True,2000-12-18,troncature,450,0.0
+6,Variable décalée shift(-1),True,7,minimale,True,True,2000-12-20,troncature,30,0.0
+7,bfill sur des trous,True,7,durcie,True,True,2000-12-27,troncature,450,0.01
+7,bfill sur des trous,True,7,minimale,True,True,2001-03-07,troncature,30,0.0
+8,Moyenne mobile centrée (3 jours de futur),True,7,durcie,True,True,2000-12-18,troncature,450,0.0
+8,Moyenne mobile centrée (3 jours de futur),True,7,minimale,True,True,2000-12-20,troncature,30,0.0
+9,M1 : fuite au dernier jour ouvré de chaque trimestre,True,7,durcie,True,True,2000-12-29,troncature,450,0.02
+9,M1 : fuite au dernier jour ouvré de chaque trimestre,True,7,minimale,False,False,,,30,0.01
+10,M2 : seuil rare sur le futur (5 jours > +25 %),True,7,durcie,True,True,2000-12-20,amplitude_x5,450,0.0
+10,M2 : seuil rare sur le futur (5 jours > +25 %),True,7,minimale,False,False,,,30,0.0
+13,Règle 200 jours et ciblage de volatilité (E04),False,7,durcie,False,True,,,450,1.08
+13,Règle 200 jours et ciblage de volatilité (E04),False,7,minimale,False,True,,,30,0.01
+14,Variables d'E00 (moyennes exponentielles),False,7,durcie,False,True,,,450,1.62
+14,Variables d'E00 (moyennes exponentielles),False,7,minimale,False,True,,,30,0.02
+15,Normalisation sur fenêtre qui s'agrandit,False,7,durcie,False,True,,,450,0.71
+15,Normalisation sur fenêtre qui s'agrandit,False,7,minimale,False,True,,,30,0.01
+1,E00 A : HMM ajusté et décodé sur toute la série,True,7,durcie,True,True,2008-01-02,troncature,50,2.14
+1,E00 A : HMM ajusté et décodé sur toute la série,True,7,minimale,True,True,2020-11-27,troncature,30,27.75
+2,E00 B : Viterbi sur le test,True,7,durcie,True,True,2008-05-15,troncature,500,0.27
+2,E00 B : Viterbi sur le test,True,7,minimale,False,False,,,30,0.12
+3,E00 B' : lissage avant-arrière,True,7,durcie,True,True,2008-01-14,troncature,500,0.03
+3,E00 B' : lissage avant-arrière,True,7,minimale,True,True,2008-02-04,troncature,30,0.01
+4,JM predict() sur le test,True,7,durcie,True,True,2008-01-02,troncature,500,0.01
+4,JM predict() sur le test,True,7,minimale,False,False,,,30,0.24
+11,E00 C : filtre avant du HMM,False,7,durcie,False,True,,,50,89.02
+11,E00 C : filtre avant du HMM,False,7,minimale,False,True,,,30,8.97
+12,JM predict_online,False,7,durcie,False,True,,,500,34.87
+12,JM predict_online,False,7,minimale,False,True,,,30,0.37
+5,Normalisation sur toute la série,True,8,durcie,True,True,2000-12-18,troncature,450,0.0
+5,Normalisation sur toute la série,True,8,minimale,True,True,2001-01-10,troncature,30,0.0
+6,Variable décalée shift(-1),True,8,durcie,True,True,2000-12-18,troncature,450,0.0
+6,Variable décalée shift(-1),True,8,minimale,True,True,2001-01-10,troncature,30,0.0
+7,bfill sur des trous,True,8,durcie,True,True,2000-12-27,troncature,450,0.01
+7,bfill sur des trous,True,8,minimale,True,True,2001-01-10,troncature,30,0.0
+8,Moyenne mobile centrée (3 jours de futur),True,8,durcie,True,True,2000-12-18,troncature,450,0.0
+8,Moyenne mobile centrée (3 jours de futur),True,8,minimale,True,True,2001-01-10,troncature,30,0.0
+9,M1 : fuite au dernier jour ouvré de chaque trimestre,True,8,durcie,True,True,2000-12-29,troncature,450,0.02
+9,M1 : fuite au dernier jour ouvré de chaque trimestre,True,8,minimale,True,True,2001-03-30,troncature,30,0.0
+10,M2 : seuil rare sur le futur (5 jours > +25 %),True,8,durcie,True,True,2001-02-23,amplitude_x5,450,0.06
+10,M2 : seuil rare sur le futur (5 jours > +25 %),True,8,minimale,False,False,,,30,0.0
+13,Règle 200 jours et ciblage de volatilité (E04),False,8,durcie,False,True,,,450,1.08
+13,Règle 200 jours et ciblage de volatilité (E04),False,8,minimale,False,True,,,30,0.01
+14,Variables d'E00 (moyennes exponentielles),False,8,durcie,False,True,,,450,1.62
+14,Variables d'E00 (moyennes exponentielles),False,8,minimale,False,True,,,30,0.02
+15,Normalisation sur fenêtre qui s'agrandit,False,8,durcie,False,True,,,450,0.71
+15,Normalisation sur fenêtre qui s'agrandit,False,8,minimale,False,True,,,30,0.01
+1,E00 A : HMM ajusté et décodé sur toute la série,True,8,durcie,True,True,2008-01-02,troncature,50,2.13
+1,E00 A : HMM ajusté et décodé sur toute la série,True,8,minimale,False,False,,,30,42.26
+2,E00 B : Viterbi sur le test,True,8,durcie,True,True,2008-05-15,troncature,500,0.27
+2,E00 B : Viterbi sur le test,True,8,minimale,True,True,2012-01-11,troncature,30,0.04
+3,E00 B' : lissage avant-arrière,True,8,durcie,True,True,2008-01-14,troncature,500,0.03
+3,E00 B' : lissage avant-arrière,True,8,minimale,True,True,2008-09-02,troncature,30,0.01
+4,JM predict() sur le test,True,8,durcie,True,True,2008-01-02,troncature,500,0.02
+4,JM predict() sur le test,True,8,minimale,True,True,2008-09-02,troncature,30,0.02
+11,E00 C : filtre avant du HMM,False,8,durcie,False,True,,,50,89.39
+11,E00 C : filtre avant du HMM,False,8,minimale,False,True,,,30,8.67
+12,JM predict_online,False,8,durcie,False,True,,,500,35.01
+12,JM predict_online,False,8,minimale,False,True,,,30,0.35
+5,Normalisation sur toute la série,True,9,durcie,True,True,2000-12-18,troncature,450,0.0
+5,Normalisation sur toute la série,True,9,minimale,True,True,2000-12-20,troncature,30,0.0
+6,Variable décalée shift(-1),True,9,durcie,True,True,2000-12-18,troncature,450,0.0
+6,Variable décalée shift(-1),True,9,minimale,True,True,2000-12-20,troncature,30,0.0
+7,bfill sur des trous,True,9,durcie,True,True,2000-12-27,troncature,450,0.01
+7,bfill sur des trous,True,9,minimale,True,True,2001-01-25,troncature,30,0.0
+8,Moyenne mobile centrée (3 jours de futur),True,9,durcie,True,True,2000-12-18,troncature,450,0.0
+8,Moyenne mobile centrée (3 jours de futur),True,9,minimale,True,True,2000-12-20,troncature,30,0.0
+9,M1 : fuite au dernier jour ouvré de chaque trimestre,True,9,durcie,True,True,2000-12-29,troncature,450,0.02
+9,M1 : fuite au dernier jour ouvré de chaque trimestre,True,9,minimale,True,True,2002-06-28,troncature,30,0.01
+10,M2 : seuil rare sur le futur (5 jours > +25 %),True,9,durcie,True,True,2001-03-26,amplitude_x5,450,0.09
+10,M2 : seuil rare sur le futur (5 jours > +25 %),True,9,minimale,False,False,,,30,0.0
+13,Règle 200 jours et ciblage de volatilité (E04),False,9,durcie,False,True,,,450,1.07
+13,Règle 200 jours et ciblage de volatilité (E04),False,9,minimale,False,True,,,30,0.01
+14,Variables d'E00 (moyennes exponentielles),False,9,durcie,False,True,,,450,1.72
+14,Variables d'E00 (moyennes exponentielles),False,9,minimale,False,True,,,30,0.02
+15,Normalisation sur fenêtre qui s'agrandit,False,9,durcie,False,True,,,450,0.71
+15,Normalisation sur fenêtre qui s'agrandit,False,9,minimale,False,True,,,30,0.01
+1,E00 A : HMM ajusté et décodé sur toute la série,True,9,durcie,True,True,2008-01-02,troncature,50,2.15
+1,E00 A : HMM ajusté et décodé sur toute la série,True,9,minimale,True,True,2010-06-23,troncature,30,8.25
+2,E00 B : Viterbi sur le test,True,9,durcie,True,True,2008-05-15,troncature,500,0.25
+2,E00 B : Viterbi sur le test,True,9,minimale,True,True,2020-12-10,troncature,30,0.07
+3,E00 B' : lissage avant-arrière,True,9,durcie,True,True,2008-01-14,troncature,500,0.03
+3,E00 B' : lissage avant-arrière,True,9,minimale,True,True,2008-06-11,troncature,30,0.01
+4,JM predict() sur le test,True,9,durcie,True,True,2008-01-02,troncature,500,0.01
+4,JM predict() sur le test,True,9,minimale,True,True,2023-01-26,troncature,30,0.18
+11,E00 C : filtre avant du HMM,False,9,durcie,False,True,,,50,88.88
+11,E00 C : filtre avant du HMM,False,9,minimale,False,True,,,30,9.35
+12,JM predict_online,False,9,durcie,False,True,,,500,34.95
+12,JM predict_online,False,9,minimale,False,True,,,30,0.38
+5,Normalisation sur toute la série,True,10,durcie,True,True,2000-12-18,troncature,450,0.0
+5,Normalisation sur toute la série,True,10,minimale,True,True,2000-12-21,troncature,30,0.0
+6,Variable décalée shift(-1),True,10,durcie,True,True,2000-12-18,troncature,450,0.0
+6,Variable décalée shift(-1),True,10,minimale,True,True,2000-12-21,troncature,30,0.0
+7,bfill sur des trous,True,10,durcie,True,True,2000-12-27,troncature,450,0.01
+7,bfill sur des trous,True,10,minimale,True,True,2001-03-08,troncature,30,0.0
+8,Moyenne mobile centrée (3 jours de futur),True,10,durcie,True,True,2000-12-18,troncature,450,0.0
+8,Moyenne mobile centrée (3 jours de futur),True,10,minimale,True,True,2000-12-21,troncature,30,0.0
+9,M1 : fuite au dernier jour ouvré de chaque trimestre,True,10,durcie,True,True,2000-12-29,troncature,450,0.02
+9,M1 : fuite au dernier jour ouvré de chaque trimestre,True,10,minimale,False,False,,,30,0.01
+10,M2 : seuil rare sur le futur (5 jours > +25 %),True,10,durcie,True,True,2001-01-05,amplitude_x5,450,0.02
+10,M2 : seuil rare sur le futur (5 jours > +25 %),True,10,minimale,False,False,,,30,0.0
+13,Règle 200 jours et ciblage de volatilité (E04),False,10,durcie,False,True,,,450,1.08
+13,Règle 200 jours et ciblage de volatilité (E04),False,10,minimale,False,True,,,30,0.01
+14,Variables d'E00 (moyennes exponentielles),False,10,durcie,False,True,,,450,1.73
+14,Variables d'E00 (moyennes exponentielles),False,10,minimale,False,True,,,30,0.02
+15,Normalisation sur fenêtre qui s'agrandit,False,10,durcie,False,True,,,450,0.71
+15,Normalisation sur fenêtre qui s'agrandit,False,10,minimale,False,True,,,30,0.01
+1,E00 A : HMM ajusté et décodé sur toute la série,True,10,durcie,True,True,2008-01-02,troncature,50,2.14
+1,E00 A : HMM ajusté et décodé sur toute la série,True,10,minimale,True,True,2010-06-25,troncature,30,5.95
+2,E00 B : Viterbi sur le test,True,10,durcie,True,True,2008-05-15,troncature,500,0.25
+2,E00 B : Viterbi sur le test,True,10,minimale,False,False,,,30,0.11
+3,E00 B' : lissage avant-arrière,True,10,durcie,True,True,2008-01-14,troncature,500,0.03
+3,E00 B' : lissage avant-arrière,True,10,minimale,True,True,2010-06-25,troncature,30,0.02
+4,JM predict() sur le test,True,10,durcie,True,True,2008-01-02,troncature,500,0.01
+4,JM predict() sur le test,True,10,minimale,False,False,,,30,0.24
+11,E00 C : filtre avant du HMM,False,10,durcie,False,True,,,50,88.83
+11,E00 C : filtre avant du HMM,False,10,minimale,False,True,,,30,9.17
+12,JM predict_online,False,10,durcie,False,True,,,500,34.81
+12,JM predict_online,False,10,minimale,False,True,,,30,0.37
+5,Normalisation sur toute la série,True,11,durcie,True,True,2000-12-18,troncature,450,0.0
+5,Normalisation sur toute la série,True,11,minimale,True,True,2001-01-03,troncature,30,0.0
+6,Variable décalée shift(-1),True,11,durcie,True,True,2000-12-18,troncature,450,0.0
+6,Variable décalée shift(-1),True,11,minimale,True,True,2001-01-03,troncature,30,0.0
+7,bfill sur des trous,True,11,durcie,True,True,2000-12-27,troncature,450,0.01
+7,bfill sur des trous,True,11,minimale,True,True,2001-09-19,troncature,30,0.0
+8,Moyenne mobile centrée (3 jours de futur),True,11,durcie,True,True,2000-12-18,troncature,450,0.0
+8,Moyenne mobile centrée (3 jours de futur),True,11,minimale,True,True,2001-01-03,troncature,30,0.0
+9,M1 : fuite au dernier jour ouvré de chaque trimestre,True,11,durcie,True,True,2000-12-29,troncature,450,0.02
+9,M1 : fuite au dernier jour ouvré de chaque trimestre,True,11,minimale,False,False,,,30,0.01
+10,M2 : seuil rare sur le futur (5 jours > +25 %),True,11,durcie,True,True,2001-01-02,amplitude_x5,450,0.01
+10,M2 : seuil rare sur le futur (5 jours > +25 %),True,11,minimale,False,False,,,30,0.0
+13,Règle 200 jours et ciblage de volatilité (E04),False,11,durcie,False,True,,,450,1.08
+13,Règle 200 jours et ciblage de volatilité (E04),False,11,minimale,False,True,,,30,0.01
+14,Variables d'E00 (moyennes exponentielles),False,11,durcie,False,True,,,450,1.72
+14,Variables d'E00 (moyennes exponentielles),False,11,minimale,False,True,,,30,0.02
+15,Normalisation sur fenêtre qui s'agrandit,False,11,durcie,False,True,,,450,0.71
+15,Normalisation sur fenêtre qui s'agrandit,False,11,minimale,False,True,,,30,0.01
+1,E00 A : HMM ajusté et décodé sur toute la série,True,11,durcie,True,True,2008-01-02,troncature,50,2.15
+1,E00 A : HMM ajusté et décodé sur toute la série,True,11,minimale,False,False,,,30,43.8
+2,E00 B : Viterbi sur le test,True,11,durcie,True,True,2008-05-15,troncature,500,0.28
+2,E00 B : Viterbi sur le test,True,11,minimale,False,False,,,30,0.12
+3,E00 B' : lissage avant-arrière,True,11,durcie,True,True,2008-01-14,troncature,500,0.03
+3,E00 B' : lissage avant-arrière,True,11,minimale,True,True,2008-06-24,troncature,30,0.01
+4,JM predict() sur le test,True,11,durcie,True,True,2008-01-02,troncature,500,0.01
+4,JM predict() sur le test,True,11,minimale,True,True,2019-02-01,troncature,30,0.14
+11,E00 C : filtre avant du HMM,False,11,durcie,False,True,,,50,89.05
+11,E00 C : filtre avant du HMM,False,11,minimale,False,True,,,30,8.83
+12,JM predict_online,False,11,durcie,False,True,,,500,34.61
+12,JM predict_online,False,11,minimale,False,True,,,30,0.36
+5,Normalisation sur toute la série,True,12,durcie,True,True,2000-12-18,troncature,450,0.0
+5,Normalisation sur toute la série,True,12,minimale,True,True,2000-12-19,troncature,30,0.0
+6,Variable décalée shift(-1),True,12,durcie,True,True,2000-12-18,troncature,450,0.0
+6,Variable décalée shift(-1),True,12,minimale,True,True,2000-12-19,troncature,30,0.0
+7,bfill sur des trous,True,12,durcie,True,True,2000-12-27,troncature,450,0.01
+7,bfill sur des trous,True,12,minimale,True,True,2001-01-24,troncature,30,0.0
+8,Moyenne mobile centrée (3 jours de futur),True,12,durcie,True,True,2000-12-18,troncature,450,0.0
+8,Moyenne mobile centrée (3 jours de futur),True,12,minimale,True,True,2000-12-19,troncature,30,0.0
+9,M1 : fuite au dernier jour ouvré de chaque trimestre,True,12,durcie,True,True,2000-12-29,troncature,450,0.02
+9,M1 : fuite au dernier jour ouvré de chaque trimestre,True,12,minimale,False,False,,,30,0.01
+10,M2 : seuil rare sur le futur (5 jours > +25 %),True,12,durcie,True,True,2000-12-20,amplitude_x5,450,0.0
+10,M2 : seuil rare sur le futur (5 jours > +25 %),True,12,minimale,False,False,,,30,0.0
+13,Règle 200 jours et ciblage de volatilité (E04),False,12,durcie,False,True,,,450,1.07
+13,Règle 200 jours et ciblage de volatilité (E04),False,12,minimale,False,True,,,30,0.01
+14,Variables d'E00 (moyennes exponentielles),False,12,durcie,False,True,,,450,1.63
+14,Variables d'E00 (moyennes exponentielles),False,12,minimale,False,True,,,30,0.02
+15,Normalisation sur fenêtre qui s'agrandit,False,12,durcie,False,True,,,450,0.71
+15,Normalisation sur fenêtre qui s'agrandit,False,12,minimale,False,True,,,30,0.01
+1,E00 A : HMM ajusté et décodé sur toute la série,True,12,durcie,True,True,2008-01-02,troncature,50,2.17
+1,E00 A : HMM ajusté et décodé sur toute la série,True,12,minimale,True,True,2010-08-31,troncature,30,8.3
+2,E00 B : Viterbi sur le test,True,12,durcie,True,True,2008-05-15,troncature,500,0.26
+2,E00 B : Viterbi sur le test,True,12,minimale,False,False,,,30,0.12
+3,E00 B' : lissage avant-arrière,True,12,durcie,True,True,2008-01-14,troncature,500,0.03
+3,E00 B' : lissage avant-arrière,True,12,minimale,True,True,2009-10-13,troncature,30,0.01
+4,JM predict() sur le test,True,12,durcie,True,True,2008-01-02,troncature,500,0.01
+4,JM predict() sur le test,True,12,minimale,True,True,2016-01-19,troncature,30,0.11
+11,E00 C : filtre avant du HMM,False,12,durcie,False,True,,,50,88.9
+11,E00 C : filtre avant du HMM,False,12,minimale,False,True,,,30,8.65
+12,JM predict_online,False,12,durcie,False,True,,,500,35.0
+12,JM predict_online,False,12,minimale,False,True,,,30,0.35
+5,Normalisation sur toute la série,True,13,durcie,True,True,2000-12-18,troncature,450,0.0
+5,Normalisation sur toute la série,True,13,minimale,True,True,2000-12-19,troncature,30,0.0
+6,Variable décalée shift(-1),True,13,durcie,True,True,2000-12-18,troncature,450,0.0
+6,Variable décalée shift(-1),True,13,minimale,True,True,2000-12-19,troncature,30,0.0
+7,bfill sur des trous,True,13,durcie,True,True,2000-12-27,troncature,450,0.01
+7,bfill sur des trous,True,13,minimale,True,True,2001-01-26,troncature,30,0.0
+8,Moyenne mobile centrée (3 jours de futur),True,13,durcie,True,True,2000-12-18,troncature,450,0.0
+8,Moyenne mobile centrée (3 jours de futur),True,13,minimale,True,True,2000-12-19,troncature,30,0.0
+9,M1 : fuite au dernier jour ouvré de chaque trimestre,True,13,durcie,True,True,2000-12-29,troncature,450,0.02
+9,M1 : fuite au dernier jour ouvré de chaque trimestre,True,13,minimale,False,False,,,30,0.01
+10,M2 : seuil rare sur le futur (5 jours > +25 %),True,13,durcie,True,True,2000-12-25,amplitude_x5,450,0.01
+10,M2 : seuil rare sur le futur (5 jours > +25 %),True,13,minimale,False,False,,,30,0.0
+13,Règle 200 jours et ciblage de volatilité (E04),False,13,durcie,False,True,,,450,1.08
+13,Règle 200 jours et ciblage de volatilité (E04),False,13,minimale,False,True,,,30,0.01
+14,Variables d'E00 (moyennes exponentielles),False,13,durcie,False,True,,,450,1.63
+14,Variables d'E00 (moyennes exponentielles),False,13,minimale,False,True,,,30,0.02
+15,Normalisation sur fenêtre qui s'agrandit,False,13,durcie,False,True,,,450,0.71
+15,Normalisation sur fenêtre qui s'agrandit,False,13,minimale,False,True,,,30,0.01
+1,E00 A : HMM ajusté et décodé sur toute la série,True,13,durcie,True,True,2008-01-02,troncature,50,2.2
+1,E00 A : HMM ajusté et décodé sur toute la série,True,13,minimale,True,True,2016-01-04,troncature,30,15.52
+2,E00 B : Viterbi sur le test,True,13,durcie,True,True,2008-05-15,troncature,500,0.28
+2,E00 B : Viterbi sur le test,True,13,minimale,False,False,,,30,0.13
+3,E00 B' : lissage avant-arrière,True,13,durcie,True,True,2008-01-14,troncature,500,0.03
+3,E00 B' : lissage avant-arrière,True,13,minimale,True,True,2010-03-18,troncature,30,0.02
+4,JM predict() sur le test,True,13,durcie,True,True,2008-01-02,troncature,500,0.01
+4,JM predict() sur le test,True,13,minimale,True,True,2009-04-15,troncature,30,0.02
+11,E00 C : filtre avant du HMM,False,13,durcie,False,True,,,50,89.53
+11,E00 C : filtre avant du HMM,False,13,minimale,False,True,,,30,9.43
+12,JM predict_online,False,13,durcie,False,True,,,500,35.22
+12,JM predict_online,False,13,minimale,False,True,,,30,0.38
+5,Normalisation sur toute la série,True,14,durcie,True,True,2000-12-18,troncature,450,0.0
+5,Normalisation sur toute la série,True,14,minimale,True,True,2000-12-18,troncature,30,0.0
+6,Variable décalée shift(-1),True,14,durcie,True,True,2000-12-18,troncature,450,0.0
+6,Variable décalée shift(-1),True,14,minimale,True,True,2000-12-18,troncature,30,0.0
+7,bfill sur des trous,True,14,durcie,True,True,2000-12-27,troncature,450,0.01
+7,bfill sur des trous,True,14,minimale,True,True,2001-01-25,troncature,30,0.0
+8,Moyenne mobile centrée (3 jours de futur),True,14,durcie,True,True,2000-12-18,troncature,450,0.0
+8,Moyenne mobile centrée (3 jours de futur),True,14,minimale,True,True,2000-12-18,troncature,30,0.0
+9,M1 : fuite au dernier jour ouvré de chaque trimestre,True,14,durcie,True,True,2000-12-29,troncature,450,0.02
+9,M1 : fuite au dernier jour ouvré de chaque trimestre,True,14,minimale,True,True,2001-09-28,troncature,30,0.0
+10,M2 : seuil rare sur le futur (5 jours > +25 %),True,14,durcie,True,True,2001-01-11,amplitude_x5,450,0.02
+10,M2 : seuil rare sur le futur (5 jours > +25 %),True,14,minimale,False,False,,,30,0.0
+13,Règle 200 jours et ciblage de volatilité (E04),False,14,durcie,False,True,,,450,1.08
+13,Règle 200 jours et ciblage de volatilité (E04),False,14,minimale,False,True,,,30,0.01
+14,Variables d'E00 (moyennes exponentielles),False,14,durcie,False,True,,,450,1.63
+14,Variables d'E00 (moyennes exponentielles),False,14,minimale,False,True,,,30,0.02
+15,Normalisation sur fenêtre qui s'agrandit,False,14,durcie,False,True,,,450,0.71
+15,Normalisation sur fenêtre qui s'agrandit,False,14,minimale,False,True,,,30,0.01
+1,E00 A : HMM ajusté et décodé sur toute la série,True,14,durcie,True,True,2008-01-02,troncature,50,2.24
+1,E00 A : HMM ajusté et décodé sur toute la série,True,14,minimale,False,False,,,30,53.11
+2,E00 B : Viterbi sur le test,True,14,durcie,True,True,2008-05-15,troncature,500,0.35
+2,E00 B : Viterbi sur le test,True,14,minimale,False,False,,,30,0.13
+3,E00 B' : lissage avant-arrière,True,14,durcie,True,True,2008-01-14,troncature,500,0.03
+3,E00 B' : lissage avant-arrière,True,14,minimale,True,True,2008-01-04,troncature,30,0.01
+4,JM predict() sur le test,True,14,durcie,True,True,2008-01-02,troncature,500,0.02
+4,JM predict() sur le test,True,14,minimale,True,True,2018-10-24,troncature,30,0.11
+11,E00 C : filtre avant du HMM,False,14,durcie,False,True,,,50,91.61
+11,E00 C : filtre avant du HMM,False,14,minimale,False,True,,,30,8.95
+12,JM predict_online,False,14,durcie,False,True,,,500,35.04
+12,JM predict_online,False,14,minimale,False,True,,,30,0.37
+5,Normalisation sur toute la série,True,15,durcie,True,True,2000-12-18,troncature,450,0.0
+5,Normalisation sur toute la série,True,15,minimale,True,True,2000-12-28,troncature,30,0.0
+6,Variable décalée shift(-1),True,15,durcie,True,True,2000-12-18,troncature,450,0.0
+6,Variable décalée shift(-1),True,15,minimale,True,True,2000-12-28,troncature,30,0.0
+7,bfill sur des trous,True,15,durcie,True,True,2000-12-27,troncature,450,0.01
+7,bfill sur des trous,True,15,minimale,True,True,2000-12-28,troncature,30,0.0
+8,Moyenne mobile centrée (3 jours de futur),True,15,durcie,True,True,2000-12-18,troncature,450,0.0
+8,Moyenne mobile centrée (3 jours de futur),True,15,minimale,True,True,2000-12-28,troncature,30,0.0
+9,M1 : fuite au dernier jour ouvré de chaque trimestre,True,15,durcie,True,True,2000-12-29,troncature,450,0.02
+9,M1 : fuite au dernier jour ouvré de chaque trimestre,True,15,minimale,False,False,,,30,0.01
+10,M2 : seuil rare sur le futur (5 jours > +25 %),True,15,durcie,True,True,2001-01-15,amplitude_x5,450,0.03
+10,M2 : seuil rare sur le futur (5 jours > +25 %),True,15,minimale,False,False,,,30,0.0
+13,Règle 200 jours et ciblage de volatilité (E04),False,15,durcie,False,True,,,450,1.08
+13,Règle 200 jours et ciblage de volatilité (E04),False,15,minimale,False,True,,,30,0.01
+14,Variables d'E00 (moyennes exponentielles),False,15,durcie,False,True,,,450,1.63
+14,Variables d'E00 (moyennes exponentielles),False,15,minimale,False,True,,,30,0.02
+15,Normalisation sur fenêtre qui s'agrandit,False,15,durcie,False,True,,,450,0.71
+15,Normalisation sur fenêtre qui s'agrandit,False,15,minimale,False,True,,,30,0.01
+1,E00 A : HMM ajusté et décodé sur toute la série,True,15,durcie,True,True,2008-01-02,troncature,50,2.97
+1,E00 A : HMM ajusté et décodé sur toute la série,True,15,minimale,True,True,2010-05-10,troncature,30,9.45
+2,E00 B : Viterbi sur le test,True,15,durcie,True,True,2008-05-15,troncature,500,0.29
+2,E00 B : Viterbi sur le test,True,15,minimale,True,True,2012-01-06,troncature,30,0.03
+3,E00 B' : lissage avant-arrière,True,15,durcie,True,True,2008-01-14,troncature,500,0.03
+3,E00 B' : lissage avant-arrière,True,15,minimale,True,True,2008-04-23,troncature,30,0.01
+4,JM predict() sur le test,True,15,durcie,True,True,2008-01-02,troncature,500,0.01
+4,JM predict() sur le test,True,15,minimale,True,True,2008-04-23,troncature,30,0.02
+11,E00 C : filtre avant du HMM,False,15,durcie,False,True,,,50,89.19
+11,E00 C : filtre avant du HMM,False,15,minimale,False,True,,,30,9.06
+12,JM predict_online,False,15,durcie,False,True,,,500,35.16
+12,JM predict_online,False,15,minimale,False,True,,,30,0.37
+5,Normalisation sur toute la série,True,16,durcie,True,True,2000-12-18,troncature,450,0.0
+5,Normalisation sur toute la série,True,16,minimale,True,True,2000-12-25,troncature,30,0.0
+6,Variable décalée shift(-1),True,16,durcie,True,True,2000-12-18,troncature,450,0.0
+6,Variable décalée shift(-1),True,16,minimale,True,True,2000-12-25,troncature,30,0.0
+7,bfill sur des trous,True,16,durcie,True,True,2000-12-27,troncature,450,0.01
+7,bfill sur des trous,True,16,minimale,True,True,2000-12-29,troncature,30,0.0
+8,Moyenne mobile centrée (3 jours de futur),True,16,durcie,True,True,2000-12-18,troncature,450,0.0
+8,Moyenne mobile centrée (3 jours de futur),True,16,minimale,True,True,2000-12-25,troncature,30,0.0
+9,M1 : fuite au dernier jour ouvré de chaque trimestre,True,16,durcie,True,True,2000-12-29,troncature,450,0.02
+9,M1 : fuite au dernier jour ouvré de chaque trimestre,True,16,minimale,True,True,2000-12-29,troncature,30,0.0
+10,M2 : seuil rare sur le futur (5 jours > +25 %),True,16,durcie,True,True,2001-01-15,amplitude_x5,450,0.03
+10,M2 : seuil rare sur le futur (5 jours > +25 %),True,16,minimale,False,False,,,30,0.0
+13,Règle 200 jours et ciblage de volatilité (E04),False,16,durcie,False,True,,,450,1.08
+13,Règle 200 jours et ciblage de volatilité (E04),False,16,minimale,False,True,,,30,0.01
+14,Variables d'E00 (moyennes exponentielles),False,16,durcie,False,True,,,450,1.73
+14,Variables d'E00 (moyennes exponentielles),False,16,minimale,False,True,,,30,0.02
+15,Normalisation sur fenêtre qui s'agrandit,False,16,durcie,False,True,,,450,0.71
+15,Normalisation sur fenêtre qui s'agrandit,False,16,minimale,False,True,,,30,0.01
+1,E00 A : HMM ajusté et décodé sur toute la série,True,16,durcie,True,True,2008-01-02,troncature,50,3.2
+1,E00 A : HMM ajusté et décodé sur toute la série,True,16,minimale,False,False,,,30,59.54
+2,E00 B : Viterbi sur le test,True,16,durcie,True,True,2008-05-15,troncature,500,0.34
+2,E00 B : Viterbi sur le test,True,16,minimale,False,False,,,30,0.13
+3,E00 B' : lissage avant-arrière,True,16,durcie,True,True,2008-01-14,troncature,500,0.03
+3,E00 B' : lissage avant-arrière,True,16,minimale,True,True,2008-05-12,troncature,30,0.01
+4,JM predict() sur le test,True,16,durcie,True,True,2008-01-02,troncature,500,0.02
+4,JM predict() sur le test,True,16,minimale,True,True,2011-08-09,troncature,30,0.05
+11,E00 C : filtre avant du HMM,False,16,durcie,False,True,,,50,92.53
+11,E00 C : filtre avant du HMM,False,16,minimale,False,True,,,30,8.84
+12,JM predict_online,False,16,durcie,False,True,,,500,36.54
+12,JM predict_online,False,16,minimale,False,True,,,30,0.37
+5,Normalisation sur toute la série,True,17,durcie,True,True,2000-12-18,troncature,450,0.0
+5,Normalisation sur toute la série,True,17,minimale,True,True,2000-12-26,troncature,30,0.0
+6,Variable décalée shift(-1),True,17,durcie,True,True,2000-12-18,troncature,450,0.0
+6,Variable décalée shift(-1),True,17,minimale,True,True,2000-12-26,troncature,30,0.0
+7,bfill sur des trous,True,17,durcie,True,True,2000-12-27,troncature,450,0.01
+7,bfill sur des trous,True,17,minimale,True,True,2001-02-07,troncature,30,0.0
+8,Moyenne mobile centrée (3 jours de futur),True,17,durcie,True,True,2000-12-18,troncature,450,0.0
+8,Moyenne mobile centrée (3 jours de futur),True,17,minimale,True,True,2000-12-26,troncature,30,0.0
+9,M1 : fuite au dernier jour ouvré de chaque trimestre,True,17,durcie,True,True,2000-12-29,troncature,450,0.02
+9,M1 : fuite au dernier jour ouvré de chaque trimestre,True,17,minimale,False,False,,,30,0.01
+10,M2 : seuil rare sur le futur (5 jours > +25 %),True,17,durcie,True,True,2001-01-29,amplitude_x5,450,0.04
+10,M2 : seuil rare sur le futur (5 jours > +25 %),True,17,minimale,False,False,,,30,0.0
+13,Règle 200 jours et ciblage de volatilité (E04),False,17,durcie,False,True,,,450,1.1
+13,Règle 200 jours et ciblage de volatilité (E04),False,17,minimale,False,True,,,30,0.01
+14,Variables d'E00 (moyennes exponentielles),False,17,durcie,False,True,,,450,1.63
+14,Variables d'E00 (moyennes exponentielles),False,17,minimale,False,True,,,30,0.02
+15,Normalisation sur fenêtre qui s'agrandit,False,17,durcie,False,True,,,450,0.71
+15,Normalisation sur fenêtre qui s'agrandit,False,17,minimale,False,True,,,30,0.01
+1,E00 A : HMM ajusté et décodé sur toute la série,True,17,durcie,True,True,2008-01-02,troncature,50,3.57
+1,E00 A : HMM ajusté et décodé sur toute la série,True,17,minimale,True,True,2010-08-12,troncature,30,14.06
+2,E00 B : Viterbi sur le test,True,17,durcie,True,True,2008-05-15,troncature,500,0.36
+2,E00 B : Viterbi sur le test,True,17,minimale,False,False,,,30,0.13
+3,E00 B' : lissage avant-arrière,True,17,durcie,True,True,2008-01-14,troncature,500,0.03
+3,E00 B' : lissage avant-arrière,True,17,minimale,True,True,2008-04-04,troncature,30,0.01
+4,JM predict() sur le test,True,17,durcie,True,True,2008-01-02,troncature,500,0.02
+4,JM predict() sur le test,True,17,minimale,True,True,2008-04-04,troncature,30,0.02
+11,E00 C : filtre avant du HMM,False,17,durcie,False,True,,,50,93.27
+11,E00 C : filtre avant du HMM,False,17,minimale,False,True,,,30,9.23
+12,JM predict_online,False,17,durcie,False,True,,,500,38.1
+12,JM predict_online,False,17,minimale,False,True,,,30,0.39
+5,Normalisation sur toute la série,True,18,durcie,True,True,2000-12-18,troncature,450,0.0
+5,Normalisation sur toute la série,True,18,minimale,True,True,2001-02-05,troncature,30,0.0
+6,Variable décalée shift(-1),True,18,durcie,True,True,2000-12-18,troncature,450,0.0
+6,Variable décalée shift(-1),True,18,minimale,True,True,2001-02-05,troncature,30,0.0
+7,bfill sur des trous,True,18,durcie,True,True,2000-12-27,troncature,450,0.01
+7,bfill sur des trous,True,18,minimale,True,True,2001-06-01,troncature,30,0.0
+8,Moyenne mobile centrée (3 jours de futur),True,18,durcie,True,True,2000-12-18,troncature,450,0.0
+8,Moyenne mobile centrée (3 jours de futur),True,18,minimale,True,True,2001-02-05,troncature,30,0.0
+9,M1 : fuite au dernier jour ouvré de chaque trimestre,True,18,durcie,True,True,2000-12-29,troncature,450,0.02
+9,M1 : fuite au dernier jour ouvré de chaque trimestre,True,18,minimale,True,True,2002-03-29,troncature,30,0.0
+10,M2 : seuil rare sur le futur (5 jours > +25 %),True,18,durcie,True,True,2000-12-18,amplitude_x5,450,0.0
+10,M2 : seuil rare sur le futur (5 jours > +25 %),True,18,minimale,False,False,,,30,0.0
+13,Règle 200 jours et ciblage de volatilité (E04),False,18,durcie,False,True,,,450,1.14
+13,Règle 200 jours et ciblage de volatilité (E04),False,18,minimale,False,True,,,30,0.01
+14,Variables d'E00 (moyennes exponentielles),False,18,durcie,False,True,,,450,1.83
+14,Variables d'E00 (moyennes exponentielles),False,18,minimale,False,True,,,30,0.02
+15,Normalisation sur fenêtre qui s'agrandit,False,18,durcie,False,True,,,450,0.75
+15,Normalisation sur fenêtre qui s'agrandit,False,18,minimale,False,True,,,30,0.01
+1,E00 A : HMM ajusté et décodé sur toute la série,True,18,durcie,True,True,2008-01-02,troncature,50,3.9
+1,E00 A : HMM ajusté et décodé sur toute la série,True,18,minimale,True,True,2019-02-22,troncature,30,33.5
+2,E00 B : Viterbi sur le test,True,18,durcie,True,True,2008-05-15,troncature,500,0.35
+2,E00 B : Viterbi sur le test,True,18,minimale,False,False,,,30,0.14
+3,E00 B' : lissage avant-arrière,True,18,durcie,True,True,2008-01-14,troncature,500,0.03
+3,E00 B' : lissage avant-arrière,True,18,minimale,True,True,2010-01-15,troncature,30,0.01
+4,JM predict() sur le test,True,18,durcie,True,True,2008-01-02,troncature,500,0.02
+4,JM predict() sur le test,True,18,minimale,False,False,,,30,0.27
+11,E00 C : filtre avant du HMM,False,18,durcie,False,True,,,50,96.01
+11,E00 C : filtre avant du HMM,False,18,minimale,False,True,,,30,10.32
+12,JM predict_online,False,18,durcie,False,True,,,500,39.22
+12,JM predict_online,False,18,minimale,False,True,,,30,0.43
+5,Normalisation sur toute la série,True,19,durcie,True,True,2000-12-18,troncature,450,0.0
+5,Normalisation sur toute la série,True,19,minimale,True,True,2001-01-03,troncature,30,0.0
+6,Variable décalée shift(-1),True,19,durcie,True,True,2000-12-18,troncature,450,0.0
+6,Variable décalée shift(-1),True,19,minimale,True,True,2001-01-03,troncature,30,0.0
+7,bfill sur des trous,True,19,durcie,True,True,2000-12-27,troncature,450,0.01
+7,bfill sur des trous,True,19,minimale,True,True,2001-08-22,troncature,30,0.0
+8,Moyenne mobile centrée (3 jours de futur),True,19,durcie,True,True,2000-12-18,troncature,450,0.0
+8,Moyenne mobile centrée (3 jours de futur),True,19,minimale,True,True,2001-01-03,troncature,30,0.0
+9,M1 : fuite au dernier jour ouvré de chaque trimestre,True,19,durcie,True,True,2000-12-29,troncature,450,0.02
+9,M1 : fuite au dernier jour ouvré de chaque trimestre,True,19,minimale,False,False,,,30,0.01
+10,M2 : seuil rare sur le futur (5 jours > +25 %),True,19,durcie,True,True,2001-02-23,amplitude_x5,450,0.07
+10,M2 : seuil rare sur le futur (5 jours > +25 %),True,19,minimale,False,False,,,30,0.0
+13,Règle 200 jours et ciblage de volatilité (E04),False,19,durcie,False,True,,,450,1.19
+13,Règle 200 jours et ciblage de volatilité (E04),False,19,minimale,False,True,,,30,0.01
+14,Variables d'E00 (moyennes exponentielles),False,19,durcie,False,True,,,450,1.85
+14,Variables d'E00 (moyennes exponentielles),False,19,minimale,False,True,,,30,0.02
+15,Normalisation sur fenêtre qui s'agrandit,False,19,durcie,False,True,,,450,0.76
+15,Normalisation sur fenêtre qui s'agrandit,False,19,minimale,False,True,,,30,0.01
+1,E00 A : HMM ajusté et décodé sur toute la série,True,19,durcie,True,True,2008-01-02,troncature,50,4.03
+1,E00 A : HMM ajusté et décodé sur toute la série,True,19,minimale,False,False,,,30,68.08
+2,E00 B : Viterbi sur le test,True,19,durcie,True,True,2008-05-15,troncature,500,0.39
+2,E00 B : Viterbi sur le test,True,19,minimale,False,False,,,30,0.15
+3,E00 B' : lissage avant-arrière,True,19,durcie,True,True,2008-01-14,troncature,500,0.04
+3,E00 B' : lissage avant-arrière,True,19,minimale,True,True,2008-07-01,troncature,30,0.01
+4,JM predict() sur le test,True,19,durcie,True,True,2008-01-02,troncature,500,0.02
+4,JM predict() sur le test,True,19,minimale,False,False,,,30,0.26
+11,E00 C : filtre avant du HMM,False,19,durcie,False,True,,,50,98.3
+11,E00 C : filtre avant du HMM,False,19,minimale,False,True,,,30,10.25
+12,JM predict_online,False,19,durcie,False,True,,,500,39.34
+12,JM predict_online,False,19,minimale,False,True,,,30,0.41
