@@ -21,7 +21,7 @@ Cinq au plus en même temps. Les autres attendent, pour ne pas lancer une piste 
 |---|---|---|
 | 1 | NP-04 — Mesures sur plusieurs épisodes et puissance (outil) | **Fait le 19/12/2026** : `outils/risque.py`, `outils/puissance.py`, section Puissance du modèle de protocole |
 | 2 | NP-07 — Placebo du ciblage de volatilité (E12, H48) | **Fait le 19/12/2026 : non concluant** (3 marchés sur 8 en CDaR, 6 sur 8 en drawdown maximal) |
-| 3 | NP-14 — Rendement total et cash rémunéré (E13, H56) | Vérifier qu'aucune conclusion ne s'inverse |
+| 3 | NP-14 — Rendement total et cash rémunéré (E13, H56) | Vérifier qu'aucune conclusion ne s'inverse. Protocole rédigé (États-Unis), en attente de validation |
 | 4 | NP-05 — Test conjoint multi-marchés (E14, H50) | Ferme R34 |
 | 5 | Forward E11 et R35 | En cours jusqu'à mi-février 2027 |
 

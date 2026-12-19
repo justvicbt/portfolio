@@ -93,7 +93,7 @@ Une ligne par hypothèse. Chacune a un **test décisif** et un **seuil fixés av
 | H53 | Une borne conforme (ACI) de la volatilité réduit la CDaR à exposition moyenne égale | E18 : comparaison à exposition moyenne égale | IC de l'écart de CDaR contenant zéro | NP-06 | ⬜ proposée par la revue critique du 19/12/2026 |
 | H54 | Un panier actions/obligations/or sous contrôle de volatilité domine le ciblage de volatilité sur un seul indice (CDaR, y compris 2022) | E19 : écarts appariés de CDaR et de Sharpe | IC contenant zéro | NP-09 | ⬜ proposée par la revue critique du 19/12/2026 |
 | H55 | Une tendance lente (EWM 50–200) ajoutée au ciblage de volatilité réduit la CDaR (remplace P18) | E20 | CDaR pas réduite, ou coût en Sharpe hors crise supérieur au gain | NP-11 | ⬜ proposée par la revue critique du 19/12/2026 |
-| H56 | Passer en rendement total avec cash rémunéré n'inverse aucune conclusion d'E04, E05, E09, E10 | E13 : mêmes écarts appariés recalculés | Un IC change de signe significatif, ou H9/H10 changent de statut | NP-14 | ⬜ proposée par la revue critique du 19/12/2026 |
+| H56 | Passer en rendement total avec cash rémunéré n'inverse aucune conclusion d'E04, E05, E09, E10 | E13 : mêmes écarts appariés recalculés (États-Unis : S&P 500 en rendement total, Nasdaq-100 cash seul) | Un seul des 18 contrôles change (verdict H9/H47, statut d'IC, rang H48) | NP-14 | ⬜ protocole [E13](protocoles/E13_rendement_total.md) rédigé le 19/12/2026, en attente de validation |
 
 ## Règle d'arrêt du projet (rappel du plan)
 

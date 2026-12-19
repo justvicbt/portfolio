@@ -38,6 +38,7 @@ python -m experiences.e05_couts_crise     # E05 coûts de crise (refuse de tourn
 python -m experiences.e10_jm_vol          # E10 JM × vol contre vol seul (refuse de tourner tant que le protocole n'est pas validé)
 python -m experiences.e11_forward jour    # E11 forward test quotidien (« enveloppe », « demarrer » ; refuse avant validation)
 python -m experiences.e12_placebo_vol      # E12 placebo du ciblage de vol (« puissance » : MDE sur l'entraînement ; refuse avant validation)
+python -m experiences.e13_rendement_total  # E13 rendement total + cash (« controle » : structure ; refuse avant validation)
 python -m experiences.mde_a_posteriori     # MDE a posteriori d'E04, E09, E10 (lit les IC publiés)
 python -m experiences.reserve_us          # gèle la réserve US 1926–1984 (structure seulement, aucun rendement)
 # E11 tourne seul via launchd (~/Library/LaunchAgents/regimes.forward-e11.plist, tous les jours à 7 h 30, journal data/forward/launchd.log).

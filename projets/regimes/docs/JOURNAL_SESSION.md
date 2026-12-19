@@ -247,7 +247,10 @@ Lire la revue critique fournie par Victor (« Régimes : revue critique, veille 
 - **Réserve US 1926–1984 figée** (`experiences/reserve_us.py`) : SHA-256 `22ddbe90…199fa`, 15 821 séances, structure seulement, aucun rendement lu.
 - **E12** : protocole (choix de Victor : 8 marchés, CDaR 95 %, 6 sur 8, exposition constante en secondaire, 16 essais), code verrouillé, 7 tests dont un test du test. Commité par Victor (`c8d598b`), validé, lancé (8 s). **H48 non concluant : 3 marchés sur 8** (S&P 500, Nasdaq-100, TSX) sur la CDaR, 6 sur 8 sur le drawdown maximal ; Hang Seng 5 % ; FTSE à 0,1 point du seuil. Prédiction confirmée.
 
+- **E13 préparé, pas lancé** (choix de Victor : États-Unis, contrôles E04/E09/E10/E12, réfutée au moindre changement). S&P 500 en rendement total (`^SP500TR`), Nasdaq-100 cash seul, RF de Kenneth French lu à partir de 1985 seulement, dernier taux prolongé sur 32 séances. Code verrouillé, 5 tests.
+
 ### Surprises / erreurs
+- **`^NDXT` n'est pas le Nasdaq-100 en rendement total** (c'est le Nasdaq-100 Technology Sector) : vu à la corrélation de 0,95 et au dividende implicite négatif sur 2006–2007. Pas de Nasdaq-100 TR gratuit ; FRED ne répond pas aux téléchargements automatiques.
 - **Sur l'entraînement 1990–2007, le timing du ciblage de volatilité ne bat ses placebos (95 %) que sur 2 marchés sur 8** (Nasdaq-100, TSX). Vérifié sur simulé que le placebo n'est pas en cause. Les baisses lentes de 2000–2003 et du Japon n'ont pas assez de pic de volatilité. Prédiction d'E12 ajustée en conséquence : non concluant.
 - Erreur de ma part dans un test (fenêtre de la CED calculée de tête), corrigée.
 
