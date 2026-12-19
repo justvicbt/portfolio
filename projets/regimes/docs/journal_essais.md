@@ -19,4 +19,6 @@ Règle : une ligne par configuration distincte évaluée sur des données de tes
 
 | 19/12/2026 | E10 — JM × vol contre vol seul (H47, R32) | 9 (ciblage de vol, JM D+1, JM × vol × 3 marchés jamais vus ; les 5 marchés déjà vus sont confirmatoires, sans essai nouveau) | Hang Seng, S&P/TSX, SMI, test 2008–2026 | H47 réfutée 3/3 (règle de H9, faible puissance) : écart de drawdown +20,6 / +10,0 / +2,1 pt, IC contenant zéro. H9 réfutée 3/3 de plus (8 marchés au total) | [e10_jm_vol.md](../resultats/experiences/e10_jm_vol.md) |
 
-**Compteur cumulé d'essais sur données de test : 99** (90 avant E10, 70 avant E05, inchangé par E08 ; 26 avant E09, 19 avant E04, 15 avant E03). E00 est une mesure de biais, pas une recherche de stratégie. On le compte quand même, par prudence.
+| 19/12/2026 | E12 — placebo du ciblage de volatilité (H48) | 16 (placebo par blocs de 60 j et exposition constante × 8 marchés ; le ciblage lui-même déjà compté) | 8 marchés déjà vus (confirmatoire), tests 2008–2024/2026 | H48 non concluant : le ciblage bat 95 % de ses placebos (CDaR 95 %) sur 3 marchés sur 8 seulement (NDX, SPX, TSX) ; 6 sur 8 sur le drawdown maximal ; Hang Seng 5 %. Aucun IC contre l'exposition constante n'exclut zéro | [e12_placebo_vol.md](../resultats/experiences/e12_placebo_vol.md) |
+
+**Compteur cumulé d'essais sur données de test : 115** (99 avant E12, 90 avant E10, 70 avant E05, inchangé par E08 ; 26 avant E09, 19 avant E04, 15 avant E03). E00 est une mesure de biais, pas une recherche de stratégie. On le compte quand même, par prudence.

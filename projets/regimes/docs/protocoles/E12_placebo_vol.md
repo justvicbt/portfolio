@@ -2,7 +2,7 @@
 
 *Protocole préenregistré : ce fichier est rempli et commité **avant** de lancer l'expérience sur les données de test. Après le lancement, on n'y change plus que la section « Résultat » et « Écarts au protocole ».*
 
-- **Date du préenregistrement** : 19/12/2026. Origine : revue critique du 19/12/2026 (FAI-04, NP-07). Choix de Victor du 19/12/2026 : 8 marchés ; CDaR à 95 % ; conclusion à 6 marchés sur 8 ; exposition constante en secondaire (16 essais). **Statut : en attente de la validation finale de Victor. Rien ne sera lancé sur les données de test avant.**
+- **Date du préenregistrement** : 19/12/2026. Origine : revue critique du 19/12/2026 (FAI-04, NP-07). Choix de Victor du 19/12/2026 : 8 marchés ; CDaR à 95 % ; conclusion à 6 marchés sur 8 ; exposition constante en secondaire (16 essais). **Statut : validé par Victor le 19/12/2026, avant tout lancement sur les données de test** (protocole commité tel quel en `c8d598b`, seule cette ligne a changé).
 - **Hypothèse testée** : **H48** ([registre](../hypotheses.md)) : *le timing du ciblage de volatilité réduit le risque de drawdown au-delà de ce que donnent les mêmes poids placés au hasard.*
 - **Piste** : NP-07 ([pistes](../pistes.md)).
 
@@ -80,7 +80,12 @@ Sur les 8 marchés :
 - **Le compteur passe à 115 essais.**
 
 ## Résultat
-*(rempli après l'expérience)*
+*Lancé le 19/12/2026 après validation (8 s). Détail : [`e12_placebo_vol.md`](../../resultats/experiences/e12_placebo_vol.md).*
+
+- Garde-fou passé sur les 8 marchés.
+- **Placebos battus (CDaR 95 %, 10 pb)** : S&P 500 100 %, Nasdaq-100 99,5 %, TSX 98,6 %, FTSE 94,9 %, SMI 94,2 %, DAX 87,2 %, Nikkei 76,4 %, Hang Seng 5,4 %. **H48 non concluant (3 sur 8)**. La prédiction (non concluant, 3 à 5) est confirmée.
+- Secondaires : sans coûts, 5 sur 8 (le verdict ne change pas) ; sur le drawdown maximal, 6 sur 8 au-dessus de 95 % ; contre l'exposition constante, écarts de CDaR positifs sur 7 marchés mais aucun IC n'exclut zéro ; corrélation moyenne des rendements 0,46.
+- 16 essais au journal, compteur 99 → 115. Conséquence écrite d'avance pour « non concluant » : le dire tel quel et passer la question à un test plus puissant (E15, E14).
 
 ## Écarts au protocole
-*(tout changement après le lancement, avec la raison)*
+- Aucun dans la méthode, les paramètres ou le critère.
