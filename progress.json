@@ -1,11 +1,10 @@
 {
   "project": "Régimes de marché",
-  "updated": "2026-12-18T23:04:33+01:00",
-  "status": "en pause",
-  "percent": 83,
-  "current": "Validation d'E05 par Victor",
+  "updated": "2026-12-19T10:38:53+01:00",
+  "status": "en cours",
+  "percent": 71,
+  "current": "Lancer E05 sur 5 marchés",
   "done": [
-    "Décision D1 : plans F + D",
     "E08 outil anti-anticipation",
     "Tests durcis E00 et E04",
     "Audit des signaux (604 dates)",
@@ -14,9 +13,12 @@
     "README racine : projet ajouté",
     "Protocole E05 rédigé",
     "Code et tests d'E05 (simulé)",
-    "Journal de session à jour"
+    "Journal de session à jour",
+    "Protocole E05 validé"
   ],
   "next": [
-    "Lancer E05 sur 5 marchés"
+    "Revue et résultat d'E05",
+    "Journal des essais (70 à 90)",
+    "Préenregistrer R32"
   ]
 }
