@@ -23,6 +23,7 @@ Ce que je m'attends à voir, avec un chiffre si possible.
 
 ## Variantes et nombre d'essais
 Liste exacte des variantes évaluées sur le test. Ce nombre s'ajoute au compteur du journal.
+**Budget** : essais consommés par ce protocole, compteur avant et après, et reste sur le budget de 200 (voir `journal_essais.md`).
 
 ## Métriques
 Principale (une seule) et secondaires. Par défaut, en secondaires : CDaR à 95 %, Ulcer, durée sous l'eau et CVaR à 95 % (`outils/risque.py`), car le drawdown maximal ne repose que sur un épisode.

@@ -69,7 +69,7 @@ Aucun IC n'exclut zéro. Comme prévu par la puissance (MDE de 8 à 21 points), 
 
 ## Ce qu'on en retient
 
-- La référence de production n'a pas mieux passé l'épreuve du placebo que le détecteur : son timing n'est démontré que sur 3 marchés sur 8 en CDaR. **Ce qu'elle apporte de façon solide, c'est une protection contre les krachs rapides**, pas une baisse générale du risque de drawdown.
+- La référence de production n'a pas mieux passé l'épreuve du placebo que le détecteur : son timing n'est démontré que sur 3 marchés sur 8 en CDaR. **Ce qu'elle apporte nettement, c'est un meilleur pire épisode**, pas une baisse générale du risque de drawdown. Que ce soit une protection contre les krachs rapides (et pas les baisses lentes) est une conjecture, non testée (revue critique n°2, FAI-13 ; test prévu : H57 v2).
 - Elle a un angle mort connu (baisses lentes, Hang Seng) et peut retarder les reprises (FTSE).
 - Conséquence prévue par le protocole pour « non concluant » : le dire tel quel et passer la question à un test plus puissant (histoire longue E15, test conjoint E14). Le forward E11 n'est pas concerné : il mesure la fidélité, pas la performance. La décision de micro-capital devra tenir compte de ce résultat.
 

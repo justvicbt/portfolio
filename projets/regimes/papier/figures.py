@@ -67,7 +67,7 @@ def fig_biais(t: dict, chemin: Path) -> None:
     ax.invert_yaxis()
     ax.set_xlabel(t["biais_x"])
     ax.set_title(t["biais_t"], fontsize=9)
-    fig.savefig(chemin)
+    fig.savefig(chemin, metadata={"CreationDate": None})
     plt.close(fig)
 
 
@@ -99,7 +99,7 @@ def fig_ecarts(t: dict, chemin: Path) -> None:
     ax.set_xlabel(t["ecart_x"])
     ax.set_title(t["ecart_t"], fontsize=9)
     ax.legend(fontsize=7, frameon=False, loc="upper center", bbox_to_anchor=(0.45, -0.18), ncol=3)
-    fig.savefig(chemin)
+    fig.savefig(chemin, metadata={"CreationDate": None})
     plt.close(fig)
 
 
@@ -115,7 +115,7 @@ def fig_placebo(t: dict, chemin: Path) -> None:
     ax.set_ylim(0, 105)
     ax.set_title(t["placebo_t"], fontsize=9)
     ax.legend(fontsize=7, frameon=False, loc="upper center", bbox_to_anchor=(0.5, -0.32), ncol=3)
-    fig.savefig(chemin)
+    fig.savefig(chemin, metadata={"CreationDate": None})
     plt.close(fig)
 
 
@@ -133,7 +133,7 @@ def fig_couts(t: dict, chemin: Path) -> None:
     ax.set_ylim(0, 1.05)
     ax.set_title(t["e05_t"], fontsize=9)
     ax.legend(fontsize=7, frameon=False, loc="upper center", bbox_to_anchor=(0.5, -0.38), ncol=2)
-    fig.savefig(chemin)
+    fig.savefig(chemin, metadata={"CreationDate": None})
     plt.close(fig)
 
 
@@ -151,7 +151,7 @@ def fig_outil(t: dict, chemin: Path, langue: str) -> None:
     ax.set_xlim(0, 21)
     ax.set_title(t["e08_t"], fontsize=9)
     ax.legend(fontsize=7, frameon=False, loc="upper center", bbox_to_anchor=(0.3, -0.18), ncol=2)
-    fig.savefig(chemin)
+    fig.savefig(chemin, metadata={"CreationDate": None})
     plt.close(fig)
 
 
@@ -180,7 +180,7 @@ def fig_courbes(t: dict, chemin: Path, series: dict) -> None:
     ax.set_ylabel(t["valeur"])
     ax.set_title(t["courbe_t"], fontsize=9)
     ax.legend(fontsize=7, frameon=False, loc="upper left")
-    fig.savefig(chemin)
+    fig.savefig(chemin, metadata={"CreationDate": None})
     plt.close(fig)
 
 

@@ -1,0 +1,37 @@
+# YAML consolidé du « dossier complet pour Claude Code » (19/12/2026), partie G.1, copié le 20/12/2026 à la demande de Victor.
+# Le PDF source reste chez Victor. Ordre de priorité en cas de contradiction : CLAUDE.md, partie A, partie D, partie C, annexe (revue n°1).
+dossier: complet-2026-12-19
+priorite_des_sources: [CLAUDE.md, partie_A, partie_D, partie_C, annexe_revue_1]
+papiers:
+  P1: {contenu: [E00, E03, E04, E05, E08, E09, E10, E12, E13, E14, DEC-06, NP-21], reserve: non}
+  P2: {contenu: [NP-28, NP-26, DEC-01, DEC-03, NP-27, NP-16, NP-09], tests_finaux: [CAC40, US_1926_1984]}
+  P3: {contenu: [DEC-02], periode: "1985-2026"}
+  N1: {contenu: [NP-20, DEC-07, NP-23]}
+feuille_de_route:
+  phase_1: [FAI-14+E14, fiches+budget, NP-28, DEC-06+NP-21, P1_v2]
+  phase_2: [NP-26/E21, DEC-01/E28, NP-23, NP-20, fin_E11+decisions]
+  phase_3: [NP-27/E22, NP-16/E20, DEC-03/E30, DEC-02/E29, DEC-07/E34, DEC-04, DEC-05]
+  phase_4: [NP-30_preenregistrement_unique, E15+CAC40, redaction_P2]
+remplacements:
+  NP-11: NP-16
+  NP-15.seuils: NP-26
+  NP-17: NP-27 (Wang-Yan 2021)
+  NP-18: NP-27 (Bongaerts 2020)
+  H55: "H55 v2"
+  H57: "H57 v2"
+  H58: "H58 v2"
+  H59: "H59 v2"
+nouveaux_identifiants:
+  hypotheses: [H57-H71, H64]
+  protocoles: [E21-E34]
+  reserve: [R39, R40, R41]
+budget_essais:                     # FAI-20, décidé par Victor le 20/12/2026
+  total_avant_tests_finaux: 200
+  consommes_au_20_12_2026: 123
+interdits:
+  - modifier E11 avant la 40e séance
+  - lancer sur le test sans protocole validé
+  - lire une performance sur 1926-1984 (marché ou facteurs) ou sur le CAC 40 avant le test final unique
+  - appeler découverte un résultat obtenu sur des données déjà vues
+  - inventer un seuil quand une version publiée existe (sinon le déclarer en secondaire)
+  - git push, fusion vers main, co-auteur Claude

@@ -87,7 +87,7 @@ Le biais vaut +0,39 de Sharpe pour le jump model (IC 95 % : +0,18 à +0,58), **m
 
 **Le JM par-dessus le ciblage de volatilité** ([E10](resultats/experiences/e10_jm_vol.md), 3 marchés jamais vus : Hang Seng, TSX, SMI) : multiplier la position du ciblage de vol par le signal du JM ne réduit pas le drawdown de façon mesurable (+20,6, +10,0 et +2,1 points, IC contenant zéro ; H47 réfutée, faible puissance). Le JM seul non plus : **H9 est réfutée sur 8 marchés**. Sur le Hang Seng, le ciblage de vol lui-même ne protège pas de la baisse lente de 2018–2024 (−59 % contre −60 % pour le buy & hold).
 
-**La référence passe-t-elle le placebo ?** ([E12](resultats/experiences/e12_placebo_vol.md), 8 marchés, à la suite d'une revue critique) : mêmes positions que le ciblage de volatilité, remises au hasard par blocs de 60 jours. Sur le **drawdown maximal**, le vrai ciblage bat au moins 95 % de ses placebos sur 6 marchés sur 8 ; sur la **CDaR à 95 %** (pires jours de plusieurs épisodes), sur 3 seulement, et le Hang Seng fait pire que 95 % d'entre eux. H48 non concluant : le timing du ciblage protège des krachs rapides, pas du risque de drawdown en général.
+**La référence passe-t-elle le placebo ?** ([E12](resultats/experiences/e12_placebo_vol.md), 8 marchés, à la suite d'une revue critique) : mêmes positions que le ciblage de volatilité, remises au hasard par blocs de 60 jours. Sur le **drawdown maximal**, le vrai ciblage bat au moins 95 % de ses placebos sur 6 marchés sur 8 ; sur la **CDaR à 95 %** (pires jours de plusieurs épisodes), sur 3 seulement, et le Hang Seng fait pire que 95 % d'entre eux. H48 non concluant : le timing du ciblage ne se distingue nettement du hasard que sur le pire épisode. Qu'il protège des krachs rapides et non des baisses lentes est une conjecture, pas encore testée.
 
 **Avec dividendes et cash rémunéré** ([E13](resultats/experiences/e13_rendement_total.md), États-Unis) : aucune conclusion ne change (0 sur 18 contrôles). Sur le S&P 500 en rendement total, le ciblage de volatilité a un Sharpe de 0,76 contre 0,61 pour le buy & hold, et un drawdown maximal de −23,5 % contre −51,8 % ; l'écart de Sharpe reste non significatif.
 
@@ -105,7 +105,7 @@ Le biais vaut +0,39 de Sharpe pour le jump model (IC 95 % : +0,18 à +0,58), **m
 - Six pistes de découverte en sortent, chacune avec son test d'échec fixé à l'avance : [`docs/pistes.md`](docs/pistes.md).
 - Sur 5 marchés, un détecteur de régime ne fait pas mieux qu'un ciblage de volatilité de 3 lignes. La référence simple à battre doit être écrite avant le détecteur, pas après.
 - Un résultat qui tient sur un marché ne tient pas forcément ailleurs : le placebo d'E03, la supériorité du HMM et la règle 200 jours se sont tous effondrés à la réplication. Le biais d'anticipation, lui, a tenu partout.
-- La référence simple doit passer les mêmes épreuves que le modèle qu'elle a battu. Le ciblage de volatilité, jugé par un placebo, ne protège nettement que des krachs rapides (E12).
+- La référence simple doit passer les mêmes épreuves que le modèle qu'elle a battu. Le ciblage de volatilité, jugé par un placebo, ne bat nettement le hasard que sur le pire épisode (E12). Une explication écrite après coup (krachs rapides contre baisses lentes) reste une conjecture tant qu'elle n'est pas testée.
 - Un résultat qui va dans le même sens sur 8 marchés sans être significatif nulle part reste une absence de preuve. Il mérite un test plus puissant fixé à l'avance, pas une conclusion (R34).
 - Un test de troncature sur quelques dates peut rater le décodage d'un bloc, car l'état ne change qu'autour des bascules de régime. Pour un détecteur de régime, il faut tester **toutes** les dates.
 
@@ -188,7 +188,7 @@ En cours (19/12/2026 ; forward test E11 en marche).
 - **E05 fait le 19/12/2026** : le ciblage de volatilité résiste aux coûts de crise sur les 5 marchés (H10 non réfutée).
 - **E10 fait le 19/12/2026** : le JM n'ajoute rien de mesurable au ciblage de volatilité sur 3 marchés jamais vus (H47 réfutée).
 - **Forward test en cours depuis le 19/12/2026** ([E11](docs/protocoles/E11_forward_vol_spx.md)) : ciblage de volatilité sur le S&P 500, 40 séances, simulation maison. Il mesure la fidélité du signal en direct (H45), pas la performance. État : [`resultats/forward/etat.md`](resultats/forward/etat.md).
-- **Revue critique du 19/12/2026** : outils de puissance, réserve US 1926–1984 figée, E12 fait (le timing du ciblage de volatilité n'est démontré que contre les krachs rapides), E13 fait (dividendes et cash ne changent aucune conclusion aux États-Unis).
+- **Revue critique du 19/12/2026** : outils de puissance, réserve US 1926–1984 figée, E12 fait (le timing du ciblage ne bat nettement le hasard que sur le pire épisode), E13 fait (dividendes et cash ne changent aucune conclusion aux États-Unis).
 - **Prochaines étapes** : suivre le forward ; test conjoint (E14) et fiches de lecture ; à la fin du forward, décider du micro-capital en tenant compte d'E12, et reformuler le critère F4.
 - **Garde-fous** : le CAC 40 est réservé au test final. Le journal compte 123 essais.
 

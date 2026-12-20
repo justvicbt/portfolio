@@ -268,6 +268,33 @@ Selon le plan de la revue : test conjoint multi-marchés (E14, ferme R34), lectu
 
 ---
 
+## Session 8 — 20/12/2026 (Mac, CLI) : dossier complet, dépendance entre marchés, protocole E14
+
+### Objectif
+Lire le « dossier complet pour Claude Code » (46 pages : revue n°2, littérature publiée, pistes de découverte, 4 papiers, feuille de route en 17 tâches) et commencer la tâche 1 : dépendance entre marchés (FAI-14) et test conjoint E14 ; correction FAI-13 du papier.
+
+### Fait
+- **Dossier lu et vérifié** dans le dépôt (corrélation d'E12 sur rendements du même jour, ligne 164 ; `regimes` 5 commits devant `main` ; numéros H57+, E14+, R39+ libres). YAML consolidé copié dans `docs/dossier_2026-12-19.yaml`, référencé dans CLAUDE.md.
+- **Budget d'essais : 200 au total avant les tests finaux** (décision de Victor) ; ligne en tête de `journal_essais.md`, champ Budget dans `_modele.md`.
+- **Dépendance entre marchés** (`experiences/dependance_marches.py`, exploratoire, 0 essai) : sur 2008–2026, ρ̄ = 0,47 le même jour, 0,69 corrigée des retards, 0,66 en hebdomadaire → **n_eff ≈ 1,4 marché sur 8**. Test du test : un marché qui réagit avec un jour de retard paraît indépendant le même jour, lié en hebdomadaire.
+- **E14 préparé, pas lancé** : protocole (H50, Δ̄ de CDaR JM × vol − vol sur 8 marchés, bootstrap conjoint par blocs de 60 jours, fenêtre commune 2008 → 2024-09-27, 1 essai), code verrouillé, 5 tests dont un test du test.
+- **FAI-13** : le mécanisme d'E12 (krachs rapides contre baisses lentes) passe au conditionnel dans le papier (résumé, sections 5 et 6, conclusion, FR et EN), le README, le registre et le résultat d'E12. La corrélation de 0,46 du papier est remplacée par la mesure hebdomadaire (0,66, n_eff ≈ 1,4). Papier reconstruit.
+
+### Surprises / erreurs
+- **Erreur de ma part, corrigée** : le papier présentait le mécanisme d'E12 comme établi alors qu'il est écrit après coup et non testé (la revue l'a relevé).
+- **Puissance d'E14 sur l'entraînement trompeuse** : le JM y est en échantillon (ajusté sur 1990–2007), l'écart moyen y vaut +48,7 pt. Ce n'est pas l'effet attendu. MDE recoupé avec les IC publiés d'E10 : 19 à 25 pt, contre un effet plausible d'environ +6,5 pt. Prédiction : réfutée (absence de preuve).
+
+### Essais ajoutés au journal (compteur : 123 → 123)
+Aucun : dépendance exploratoire, E14 non lancé. Budget restant : 77.
+
+### Hypothèses mises à jour
+- H50 : protocole E14 rédigé. H48 : mécanisme marqué conjecture.
+
+### Prochaine session
+Victor valide E14 → lancement, revue, résultat, journal (123 → 124), papier. Puis tâche 2 de la feuille de route : fiches d'antériorité. Le forward E11 continue.
+
+---
+
 ## Modèle pour les sessions suivantes
 
 ```

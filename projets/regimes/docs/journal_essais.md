@@ -4,6 +4,8 @@ Chaque backtest lancé est noté ici, **y compris ceux qui échouent ou qu'on ab
 
 Règle : une ligne par configuration distincte évaluée sur des données de test, avec date, commit, nombre de variantes et verdict.
 
+**Budget (décidé par Victor le 20/12/2026, revue critique FAI-20) : 200 essais au total avant les tests finaux** (CAC 40, US 1926–1984). Chaque protocole annonce sa consommation avant le lancement. Les tests finaux eux-mêmes sont comptés à part, dans leur préenregistrement unique.
+
 | Date | Essai | Variantes évaluées | Données | Verdict | Détail |
 |---|---|---|---|---|---|
 | 16/12/2026 | E00 — mesure du biais d'anticipation | 15 (2 modèles × A, B, C + 4 délais ; B' pour le HMM) + référence | Nasdaq-100, test 2008–2024 | Biais confirmé et significatif. Version honnête ≈ buy & hold en Sharpe, drawdown −28 % au lieu de −50 % | [e00_anticipation.md](../resultats/experiences/e00_anticipation.md) |

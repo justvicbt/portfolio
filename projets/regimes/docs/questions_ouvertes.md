@@ -38,6 +38,7 @@
 | P6 | Valider le protocole E11 (forward test, `protocoles/E11_forward_vol_spx.md`), puis autoriser l'exécution quotidienne (tâche planifiée macOS, hors du dossier du projet). **Validé et autorisé le 19/12/2026 ; forward démarré.** |
 | P8 | Valider le protocole E12 (`protocoles/E12_placebo_vol.md`, placebo du ciblage de volatilité) avant son lancement. **Validé et lancé le 19/12/2026 : non concluant.** |
 | P9 | Valider le protocole E13 (`protocoles/E13_rendement_total.md`, rendement total et cash, États-Unis) avant son lancement. **Validé et lancé le 19/12/2026 : non réfutée.** |
+| P10 | Valider le protocole E14 (`protocoles/E14_conjoint.md`, test conjoint JM × vol − vol, 1 essai) avant son lancement. |
 | P7 | Reformuler le critère F4 du Plan F (« battre la référence en forward ») : presque inatteignable sur des durées raisonnables (R35). **Texte proposé par la revue critique (FAI-10)** : un détecteur entre en production s'il (1) bat la référence dans un backtest préenregistré, avec un DSR ≥ 0,95 calculé sur le compteur complet ; (2) passe un forward de fidélité (H45) ; (3) reste dans l'enveloppe simulée du forward. Le forward devient une porte de sécurité, pas de performance. À valider par Victor. |
 | P2 | Garder les 4 hôtes ajoutés à l'environnement cloud par défaut (arXiv, OpenAlex, Semantic Scholar, Crossref), ou les retirer dans les réglages de l'environnement ? |
 | P3 | Ranger le PDF du plan v2 dans `docs/` (versionné) ? |
