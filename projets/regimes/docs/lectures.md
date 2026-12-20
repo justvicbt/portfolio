@@ -22,6 +22,25 @@ Légende : **★★★** à lire avant de coder la piste concernée · **★★*
 | ★★ | Bailey, Borwein, López de Prado & Zhu (2014), *Pseudo-Mathematics and Financial Charlatanism*, Notices AMS (cit. loc. 41) | Vulgarisation du surapprentissage | — |
 | ★ | Falck, Rej & Thesmar (2022), *When do systematic strategies decay?*, Quantitative Finance | Dérive des stratégies | P22 |
 
+## Fiches d'antériorité du 20/12/2026 (dossier complet, tâche 2)
+
+Accès au texte indiqué en tête de chaque fiche : **intégral** (lu dans le PDF auteur ou en accès libre), **agent** (texte arXiv lu par un agent de lecture web, non relu par moi), **résumé** (texte payant ou inaccessible : champs détaillés non vérifiés, à relire avant tout protocole qui en dépend).
+
+| Fiche | Accès | Pistes |
+|---|---|---|
+| [Cederburg et al. 2020](fiches/2020_cederburg_vol-geree.md), portefeuilles gérés par la volatilité (JFE) | intégral | référence de production, DEC-02 |
+| [Wang & Yan 2021](fiches/2021_wang_vol-baissiere.md), volatilité baissière (JBF) | intégral | NP-27 |
+| [Harvey et al. 2018](fiches/2018_harvey_ciblage-vol.md), effet du ciblage de volatilité (JPM) | intégral | DEC-03 |
+| [Bongaerts, Kang & van Dijk 2020](fiches/2020_bongaerts_ciblage-conditionnel.md), ciblage conditionnel (FAJ) | intégral | NP-27, P16 |
+| [Kurth et al. 2026](fiches/2026_kurth_tendance.md), la tendance est-elle encore une amie ? (arXiv) | agent | P18, NP-16 |
+| [Gençay 2026](fiches/2026_gencay_evaluation-honnete.md), évaluation honnête (arXiv) | agent | NP-10, budget |
+| [Dao et al. 2016](fiches/2016_dao_convexite-tendance.md), convexité de la tendance (arXiv) | agent | NP-16, NP-25 |
+| [Chen 2026](fiches/2026_chen_reprises.md), contractions et reprises (arXiv) | agent (partiel) | FAI-15, NP-23 |
+| [Kaminski & Lo 2014](fiches/2014_kaminski_stop-loss.md), règles d'arrêt (JFM) | résumé | NP-28, NP-03 |
+| [Pagan & Sossounov 2003](fiches/2003_pagan_marches-baissiers.md), marchés haussiers et baissiers (JAE) | résumé | NP-26 |
+| [Liu, Tang & Zhou 2019](fiches/2019_liu_vol-timing.md), le ciblage marche-t-il vraiment ? (JPM) | résumé | référence de production |
+| [Kim, Tse & Wald 2016](fiches/2016_kim_tsmom-vol.md), momentum et mise à l'échelle (JFM) | résumé | NP-16 |
+
 ## 2. Détection de régime
 
 | Prio | Référence | Pourquoi | Pistes |

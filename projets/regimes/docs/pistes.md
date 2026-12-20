@@ -46,7 +46,7 @@ Cinq au plus en même temps. Les autres attendent, pour ne pas lancer une piste 
 | P13 | Coûts de transaction dépendant du régime | Validation | 🟡 | S | ★★★ |
 | P14 | Régimes définis par l'utilité économique | Détecteur | 🟡 | M | ★ |
 | P15 | Momentum à vitesse adaptative | Stratégie | 🔴 (Wood et al. 2021) | M | ★ |
-| P16 | Ciblage de volatilité conditionnel au régime | Stratégie | 🟡 | S | ★★ |
+| P16 | Ciblage de volatilité conditionnel au régime · *déjà publiée : Bongaerts, Kang & van Dijk 2020, [fiche](fiches/2020_bongaerts_ciblage-conditionnel.md) ; reprise par NP-27* | Stratégie | 🟡 | S | ★★ |
 | P17 | Portage crypto (funding) conditionnel au régime | Stratégie | 🟡 | M | ★ |
 | P18 | « Crisis alpha » : tendance courte réservée aux crises (contredite, voir NP-11) | Stratégie | 🟡 | S | ★ |
 | P19 | Hystérésis optimale sous coûts (zone de non-transaction) | Allocation | 🔴/🟡 | S | ★★ |
