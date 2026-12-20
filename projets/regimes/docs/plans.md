@@ -4,6 +4,50 @@ Plusieurs façons de mener le projet, selon le temps disponible et ce que tu veu
 
 Hypothèse de temps : 6 à 8 h par semaine en alternance (plan v2, section 14).
 
+## Plan en vigueur au 20/12/2026 : la feuille de route du « dossier complet »
+
+Le dossier complet pour Claude Code du 19/12/2026 (revue critique n°2, littérature publiée, pistes de découverte ; YAML dans [`dossier_2026-12-19.yaml`](dossier_2026-12-19.yaml)) **remplace la recommandation et le calendrier ci-dessous**, gardés comme historique. Les plans A à H restent le vocabulaire de référence.
+
+**Où en sont les plans** :
+- **B (tuer vite)** : fait. E03, E04, E05, E09, puis E10, E12, E13, E14. Le détecteur n'apporte rien de mesurable sur 8 marchés ; le ciblage de volatilité résiste aux coûts et au rendement total, mais son timing ne bat nettement le hasard que sur le pire épisode (E12).
+- **D (outil anti-anticipation)** : fait. E08, audit de la chaîne, documentation (`outils/README.md`).
+- **F (référence en production)** : en cours. Forward E11 (fidélité, 40 séances, fin vers mi-février 2027). Critère F4 à reformuler (P7, F4 v2).
+- **C, E, G** : non commencés ; C et E possibles plus tard (papier P3, méta-recherche NP-22).
+- **H (mémoire)** : le papier P2 en est la base possible (D7).
+
+**Quatre papiers** (un papier = une affirmation résumable en une phrase) :
+
+| Papier | En une phrase | Contenu | Données | Échéance indicative |
+|---|---|---|---|---|
+| **P1** (existant, `papier/`) | Une bonne part des gains publiés des détecteurs vient de décodages qui lisent le test ; en ligne, le détecteur ne bat pas un ciblage de volatilité, dont le timing ne bat lui-même le hasard que sur le pire épisode | E00–E14, DEC-06, NP-21 | déjà vues | janvier 2027 |
+| **P2** | Quand le ciblage de volatilité protège-t-il ? Une loi par épisode, testée sur un siècle de données jamais vues | NP-28, NP-26, DEC-01, DEC-03, NP-27, NP-16 | exploration 1990–2026, découverte sur la réserve | après les tests finaux (2027) |
+| **P3** (optionnel) | Timing ou prudence ? Placebos à exposition égale sur une centaine de facteurs | DEC-02 | 1985–2026 | printemps 2027 |
+| **N1** (note courte) | Surveiller à tout instant un modèle de risque de portefeuille (e-processus) | NP-20, DEC-07, NP-23 | 8 marchés, journal d'E11 | mars 2027 |
+
+**Feuille de route** (une ligne = une ou plusieurs sessions) :
+
+| # | Phase | Tâche | Papier | État au 20/12/2026 |
+|---|---|---|---|---|
+| 1 | 1 | Dépendance entre marchés (FAI-14) ; E14 | P1 | **Fait** : n_eff ≈ 1,4 ; H50 réfutée |
+| 2 | 1 | 12 fiches d'antériorité ; budget d'essais (FAI-20) | Tous | **Fait** : 12 fiches (4 sur résumé seul) ; budget 200 |
+| 3 | 1 | Pré-test d'autocorrélation sur l'entraînement (NP-28), aucun essai | P2 | À faire (relire Kaminski-Lo d'abord) |
+| 4 | 1 | Fuite de fuseau horaire (DEC-06, E33) et cas M3 pour l'outil (NP-21, E24) | P1 | À faire |
+| 5 | 1 | Papier P1 v2 : FAI-13 (fait), FAI-17, D9, travaux liés, disponibilité des données ; endorser | P1 | En partie |
+| 6 | 2 | Datation Pagan-Sossounov et modèles nuls (NP-26, E21) | P2 | À faire (relire Pagan-Sossounov d'abord) |
+| 7 | 2 | DEC-01 : dérivation, simulation, formule figée, puis épisodes vus (exploratoire, E28) | P2 | À faire |
+| 8 | 2 | Scénarios transplantés et fiche de risque de modèle citant SR 26-2 (NP-23) | N1 | À faire |
+| 9 | 2 | e-processus sur simulé, puis en ombre sur E11 ; F4 v2 (NP-20) | N1 | À faire |
+| 10 | 2 | Fin du forward E11 : bilan H45 ; décisions F4, D3, D5 avec la fiche de risque | — | Vers mi-février 2027 |
+| 11 | 3 | E22 avec variantes publiées : Wang-Yan et Bongaerts (NP-27) | P2 | À faire (paramètres relevés dans les fiches) |
+| 12 | 3 | Deux vitesses (NP-16, E20), prédiction réécrite avec Kim-Tse-Wald | P2 | À faire |
+| 13 | 3 | DEC-03 sur 30 à 60 actifs (E30), univers partagé avec NP-09 | P2 | À faire |
+| 14 | 3 | DEC-02 sur 1985–2026 (E29) | P3 | À faire |
+| 15 | 3 | DEC-07 (E34) ; puis DEC-04 et DEC-05 selon le budget | N1, P2 | À faire |
+| 16 | 4 | Préenregistrement final unique et public (NP-30) : H49, H65, H55 v2 si retenue | P2, P3 | À faire |
+| 17 | 4 | Tests finaux, une seule fois : CAC 40 et US 1926–1984 (E15) ; rédaction de P2 | P2 | À faire |
+
+**Règles propres à cette feuille de route** : préférer les paramètres publiés aux seuils maison (FAI-21) ; une réserve (CAC 40, US 1926–1984) ne se consomme qu'une fois, dans un préenregistrement final unique et public ; aucune donnée d'avant 1985 en exploration ; seul un test sur données jamais vues peut s'appeler découverte ; **budget : 200 essais au total avant les tests finaux** (124 consommés) ; le papier se met à jour après chaque expérience.
+
 ## Résumé comparatif
 
 | Plan | En une phrase | Durée | Risque d'échec | Valeur portfolio | Valeur trading | Valeur mémoire |
@@ -123,7 +167,7 @@ Combiner **B + C** (ou **B + E**) avec un chapitre gouvernance : « Valider un s
 | Ton mémoire | B → E ou C | H |
 | Apprendre au maximum | B → C → A | — |
 
-## Recommandation : B puis C, avec F en parallèle dès que possible
+## Recommandation d'origine (historique, remplacée par la feuille de route ci-dessus) : B puis C, avec F en parallèle dès que possible
 
 1. **Semaines 1–6, Plan B** : E03, E04, E05, puis E00 sur plusieurs marchés. Chaque résultat va dans le journal et le registre.
 2. **Semaines 4–10, préparation de F** : pipeline de données propre et référence simple en paper trading (ça tourne seul pendant qu'on cherche).
@@ -132,7 +176,7 @@ Combiner **B + C** (ou **B + E**) avec un chapitre gouvernance : « Valider un s
    - le détecteur a de la valeur → Plan A phases 3–7, avec les meilleurs détecteurs du banc ;
    - il n'en a pas → publier les résultats négatifs (B + C), garder la référence en production, et passer à E ou à D.
 
-## Les 10 prochaines sessions (CLI sur le Mac)
+## Les 10 premières sessions prévues (historique : faites ou remplacées par la feuille de route)
 
 | # | Session (2–3 h) | Entrée | Sortie |
 |---|---|---|---|

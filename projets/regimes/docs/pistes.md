@@ -13,17 +13,19 @@ Le but n'est pas d'assembler l'existant, mais de trouver du nouveau. Chaque pist
 
 **Coût** : S = quelques soirées sur le code existant · M = 2 à 4 semaines · L = plus d'un mois ou données nouvelles.
 
-## Pistes actives (revue critique du 19/12/2026)
+## Pistes actives (feuille de route du dossier complet, mise à jour le 20/12/2026)
 
-Cinq au plus en même temps. Les autres attendent, pour ne pas lancer une piste « parce qu'elle est là » (chaque essai entre dans le compteur).
+Cinq au plus en même temps. Les autres attendent, pour ne pas lancer une piste « parce qu'elle est là » (chaque essai entre dans le compteur ; budget de 200 avant les tests finaux, 124 consommés).
 
 | Ordre | Piste | Pourquoi maintenant |
 |---|---|---|
-| 1 | NP-04 — Mesures sur plusieurs épisodes et puissance (outil) | **Fait le 19/12/2026** : `outils/risque.py`, `outils/puissance.py`, section Puissance du modèle de protocole |
-| 2 | NP-07 — Placebo du ciblage de volatilité (E12, H48) | **Fait le 19/12/2026 : non concluant** (3 marchés sur 8 en CDaR, 6 sur 8 en drawdown maximal) |
-| 3 | NP-14 — Rendement total et cash rémunéré (E13, H56) | **Fait le 19/12/2026 : aucune conclusion ne s'inverse** (États-Unis, 0 changement sur 18) |
-| 4 | NP-05 — Test conjoint multi-marchés (E14, H50) | **Fait le 20/12/2026 : H50 réfutée**, R34 fermée |
-| 5 | Forward E11 et R35 | En cours jusqu'à mi-février 2027 |
+| 1 | NP-28 — Pré-test d'autocorrélation (condition de Kaminski-Lo) | Tâche 3 ; exploratoire sur l'entraînement, aucun essai ; conditionne E17, E20, E22 |
+| 2 | DEC-06 / NP-21 — Fuite de fuseau horaire (E33, E24) | Tâche 4 ; protège toutes les pistes multi-marchés ; nouveau cas pour l'outil |
+| 3 | NP-24 — Papier P1 v2 (FAI-17, D9, travaux liés, données) | Tâche 5 ; FAI-13 déjà corrigée |
+| 4 | NP-26 — Datation publiée des épisodes et modèles nuls (E21) | Tâche 6 ; base de P2 |
+| 5 | Forward E11 | En cours jusqu'à mi-février 2027 |
+
+**Faites** (revue n°1) : NP-04 (outils), NP-07 (E12, non concluant), NP-14 (E13, non réfutée), NP-05 (E14, H50 réfutée, R34 fermée).
 
 **Gelées** (supposent un détecteur utile, qui n'a montré aucun avantage : H9 réfutée sur 8 marchés) : P1, P2, P4, P10, P11, P12, P27, P32, P33. Elles ne reprennent que dans un banc d'essai de détecteurs (Plan C).
 
@@ -48,7 +50,7 @@ Cinq au plus en même temps. Les autres attendent, pour ne pas lancer une piste 
 | P15 | Momentum à vitesse adaptative | Stratégie | 🔴 (Wood et al. 2021) | M | ★ |
 | P16 | Ciblage de volatilité conditionnel au régime · *déjà publiée : Bongaerts, Kang & van Dijk 2020, [fiche](fiches/2020_bongaerts_ciblage-conditionnel.md) ; reprise par NP-27* | Stratégie | 🟡 | S | ★★ |
 | P17 | Portage crypto (funding) conditionnel au régime | Stratégie | 🟡 | M | ★ |
-| P18 | « Crisis alpha » : tendance courte réservée aux crises (contredite, voir NP-11) | Stratégie | 🟡 | S | ★ |
+| P18 | « Crisis alpha » : tendance courte réservée aux crises (contredite, voir NP-16) | Stratégie | 🟡 | S | ★ |
 | P19 | Hystérésis optimale sous coûts (zone de non-transaction) | Allocation | 🔴/🟡 | S | ★★ |
 | P20 | Rebalancement partiel vers la cible (Gârleanu-Pedersen) | Allocation | 🟡 | S | ★★ |
 | P21 | Poids plancher optimal par stratégie | Allocation | 🟢 | S | ★ |
@@ -339,4 +341,39 @@ Source : document « Régimes : revue critique, veille arXiv étendue et nouvell
 | NP-12 | Conditions d'un LLM sans anticipation (mise à jour de P36) | — | doc | S | ★ |
 | NP-13 | Signatures et Wasserstein seulement dans un banc d'essai (Plan C) | — | Plan C | M | ★ |
 | NP-14 | Réanalyse en rendement total et cash rémunéré | H56 | E13 | S | ★★★ |
+
+## Pistes du dossier complet du 19/12/2026 (NP-15 à NP-30, DEC-01 à DEC-07)
+
+Source : `docs/dossier_2026-12-19.yaml` (PDF chez Victor). « Remplacée » = la version publiée ou reformulée fait foi.
+
+| ID | Piste | Hyp. | Protocole | Papier | État |
+|---|---|---|---|---|---|
+| NP-15 | Taxonomie des épisodes : tester le mécanisme d'E12 | H57 | E21 | P2 | Seuils maison **remplacés par NP-26** |
+| NP-16 | Défense à deux vitesses : ciblage + tendance lente | H55 v2 | E20 | P2 | Maintenue ; remplace NP-11 ; prédiction à réécrire (Kim-Tse-Wald) |
+| NP-17 | Ciblage par la seule volatilité baissière | H58 | E22 | P2 | **Remplacée par NP-27** (Wang-Yan) |
+| NP-18 | Règle de réentrée maison | H59 | E22 | P2 | **Retirée au profit de NP-27** (Bongaerts), gardée en réserve |
+| NP-19 | Diagramme de phase simulé : où chaque défense gagne | H60 | E23 | P2 | À faire |
+| NP-20 | Surveillance valide à tout instant (e-valeurs) ; F4 v2 | — | outil | N1 | À faire |
+| NP-21 | Fuseaux horaires : nouveau type de fuite pour l'outil | H61 | E24 | P1 | Active |
+| NP-22 | Placebo des stratégies publiées (méta-recherche) | H62 | E25 | — | À faire |
+| NP-23 | Scénarios transplantés et fiche de risque (SR 26-2) | — | outil | N1 | À faire ; P30 passe à ★★★ |
+| NP-24 | Rendre le papier publiable | — | doc | P1 | Active |
+| NP-25 | Retour de l'idée d'origine : régime défini par la vitesse des pertes | H63 | E26 | P2 | À faire ; tranche D8 |
+| NP-26 | Datation publiée (Pagan-Sossounov) et modèle nul | H57 v2 | E21 | P2 | Active |
+| NP-27 | E22 avec variantes publiées : Wang-Yan et Bongaerts | H58 v2, H59 v2 | E22 | P2 | À faire (paramètres relevés dans les fiches) |
+| NP-28 | Pré-test d'autocorrélation (Kaminski-Lo) | — | exploratoire | P2 | Active |
+| NP-29 | Régime de sentiment (Barroso-Detzel) | H64 | E27 | — | ★, à faire si budget |
+| NP-30 | Préenregistrement public et horodaté des tests finaux | — | doc | P2, P3 | À faire avant E15 |
+| DEC-01 | Loi de la protection du ciblage et de la taxe de reprise | H65 | E28 | P2 | À faire (théorie et simulation d'abord) |
+| DEC-02 | Timing ou prudence, sur ~100 facteurs | H66 | E29 | P3 | À faire (1985–2026 seulement) |
+| DEC-03 | L'effet de levier prédit-il où le ciblage protège ? | H67 | E30 | P2 | À faire |
+| DEC-04 | Empreinte endogène / exogène d'un choc pour réinvestir | H68 | E31 | P2 | ★★, selon budget |
+| DEC-05 | La foule des fonds à volatilité cible | H69 | E32 | P2 | ★★, selon budget |
+| DEC-06 | Le prix d'une erreur de fuseau horaire | H70 | E33 | P1 | Active |
+| DEC-07 | Détecter plus tôt la panne d'un modèle de risque | H71 | E34 | N1 | À faire |
+
+**Réserve ajoutée** :
+- R39. Exécuter à l'ouverture européenne avec l'information de la dernière clôture américaine (liée à NP-21).
+- R40. Protection convexe (options, VIX) contre les sauts de nuit (arXiv 2607.00883), en attente de données gratuites.
+- R41. Les jours où le ciblage sort sont-ils ceux où tout le marché sort ? Recouvrement avec les jours de volume et de volatilité extrêmes, puis multiplicateur de coût spécifique dans E05 (BCE 2020, FMI 2018).
 

@@ -192,7 +192,7 @@ En cours (19/12/2026 ; forward test E11 en marche).
 - **Forward test en cours depuis le 19/12/2026** ([E11](docs/protocoles/E11_forward_vol_spx.md)) : ciblage de volatilité sur le S&P 500, 40 séances, simulation maison. Il mesure la fidélité du signal en direct (H45), pas la performance. État : [`resultats/forward/etat.md`](resultats/forward/etat.md).
 - **Revue critique du 19/12/2026** : outils de puissance, réserve US 1926–1984 figée, E12 fait (le timing du ciblage ne bat nettement le hasard que sur le pire épisode), E13 fait (dividendes et cash ne changent aucune conclusion aux États-Unis).
 - **E14 fait le 20/12/2026** : le JM n'apporte rien de mesurable en moyenne sur 8 marchés (H50 réfutée, absence de preuve).
-- **Prochaines étapes** : suivre le forward ; test conjoint (E14) et fiches de lecture ; à la fin du forward, décider du micro-capital en tenant compte d'E12, et reformuler le critère F4.
+- **Feuille de route (dossier complet du 19/12/2026, [`docs/plans.md`](docs/plans.md))** : quatre papiers (P1 existant, P2 « quand le ciblage protège-t-il ? », P3 optionnel, note N1) et 17 tâches en 4 phases. Faites : dépendance entre marchés et E14, 12 fiches d'antériorité. Ensuite : pré-test d'autocorrélation, fuite de fuseau horaire, papier P1 v2, datation des épisodes ; fin du forward vers mi-février 2027 ; préenregistrement final unique, puis tests sur le CAC 40 et les États-Unis 1926–1984. Budget : 200 essais (124 consommés).
 - **Garde-fous** : le CAC 40 est réservé au test final. Le journal compte 124 essais, sur un budget de 200 avant les tests finaux.
 
 Voir [`docs/plans.md`](docs/plans.md) et [`docs/JOURNAL_SESSION.md`](docs/JOURNAL_SESSION.md).

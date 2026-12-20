@@ -282,6 +282,8 @@ Lire le « dossier complet pour Claude Code » (46 pages : revue n°2, littérat
 
 - **Tâche 2 : 12 fiches d'antériorité** (`docs/fiches/`, liste dans `lectures.md`). Accès : 4 en texte intégral lu par moi (Cederburg 2020, Wang-Yan 2021, Harvey 2018, Bongaerts 2020 ; PDF d'auteurs ou accès libre, texte extrait localement avec pypdf dans un environnement isolé du scratchpad), 4 arXiv lus par un agent de lecture web (Kurth, Gençay, Dao ; Chen en partie), 4 sur résumé seulement (Kaminski-Lo : dépôt du MIT refusé ; Pagan-Sossounov, Liu-Tang-Zhou, Kim-Tse-Wald : payants). P16 marquée « déjà publiée » (Bongaerts). Paramètres publiés relevés pour NP-27 : quintiles de la volatilité mensuelle passée, rééquilibrage mensuel, version sans levier (Bongaerts) ; semi-volatilité des rendements négatifs du mois (Wang-Yan).
 
+- **Documents de plan alignés sur le dossier complet** (demande de Victor en fin de session) : `plans.md` (feuille de route en 17 tâches et 4 papiers, état de chaque plan, anciens calendriers marqués historiques), `hypotheses.md` (H55 v2, H57 v2, H58 v2, H59 v2, H60 à H71), `pistes.md` (5 pistes actives de la phase 1, tableau NP-15 à NP-30 et DEC-01 à DEC-07 avec remplacements, R39 à R41), `questions_ouvertes.md` (D8 et D9 avec les recommandations du dossier, F4 v2, P11 endorser, P12 préenregistrement public, P13 fusion vers `main`), README (feuille de route).
+
 ### Surprises / erreurs
 - **Erreur de ma part, corrigée** : j'avais écrit dans la fiche Liu-Tang-Zhou un DOI non vérifié ; retiré.
 - **Ce que disent les fiches pour la référence de production** : le ciblage classique n'améliore qu'environ une stratégie sur deux (Cederburg : 53 sur 103) et peut aggraver les drawdowns (Bongaerts : Royaume-Uni +9,8 points, Canada +4,0) ; cohérent avec E12.
