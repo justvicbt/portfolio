@@ -1,0 +1,19 @@
+marche,comparaison,controle,avant,apres,change,part_battue
+NDX,4 · JM D+1 − 3 · Ciblage de volatilité,IC drawdown,contient 0,contient 0,False,
+NDX,4 · JM D+1 − 3 · Ciblage de volatilité,IC Sharpe (20 j),contient 0,contient 0,False,
+NDX,4 · JM D+1 − 3 · Ciblage de volatilité,verdict H9,réfutée,réfutée,False,
+NDX,7 · JM × ciblage de volatilité − 3 · Ciblage de volatilité,IC drawdown,contient 0,contient 0,False,
+NDX,7 · JM × ciblage de volatilité − 3 · Ciblage de volatilité,IC Sharpe (20 j),contient 0,contient 0,False,
+NDX,7 · JM × ciblage de volatilité − 3 · Ciblage de volatilité,verdict H47,réfutée,réfutée,False,
+NDX,3 · Ciblage de volatilité − 0 · Buy & hold,IC drawdown,> 0,> 0,False,
+NDX,3 · Ciblage de volatilité − 0 · Buy & hold,IC Sharpe (20 j),contient 0,contient 0,False,
+NDX,ciblage contre ses placebos (E12),soutient H48,True,True,False,0.993
+SPX,4 · JM D+1 − 3 · Ciblage de volatilité,IC drawdown,contient 0,contient 0,False,
+SPX,4 · JM D+1 − 3 · Ciblage de volatilité,IC Sharpe (20 j),contient 0,contient 0,False,
+SPX,4 · JM D+1 − 3 · Ciblage de volatilité,verdict H9,réfutée,réfutée,False,
+SPX,7 · JM × ciblage de volatilité − 3 · Ciblage de volatilité,IC drawdown,contient 0,contient 0,False,
+SPX,7 · JM × ciblage de volatilité − 3 · Ciblage de volatilité,IC Sharpe (20 j),contient 0,contient 0,False,
+SPX,7 · JM × ciblage de volatilité − 3 · Ciblage de volatilité,verdict H47,réfutée,réfutée,False,
+SPX,3 · Ciblage de volatilité − 0 · Buy & hold,IC drawdown,> 0,> 0,False,
+SPX,3 · Ciblage de volatilité − 0 · Buy & hold,IC Sharpe (20 j),contient 0,contient 0,False,
+SPX,ciblage contre ses placebos (E12),soutient H48,True,True,False,0.998

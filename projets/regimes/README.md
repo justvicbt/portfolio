@@ -87,6 +87,12 @@ Le biais vaut +0,39 de Sharpe pour le jump model (IC 95 % : +0,18 à +0,58), **m
 
 **Le JM par-dessus le ciblage de volatilité** ([E10](resultats/experiences/e10_jm_vol.md), 3 marchés jamais vus : Hang Seng, TSX, SMI) : multiplier la position du ciblage de vol par le signal du JM ne réduit pas le drawdown de façon mesurable (+20,6, +10,0 et +2,1 points, IC contenant zéro ; H47 réfutée, faible puissance). Le JM seul non plus : **H9 est réfutée sur 8 marchés**. Sur le Hang Seng, le ciblage de vol lui-même ne protège pas de la baisse lente de 2018–2024 (−59 % contre −60 % pour le buy & hold).
 
+**La référence passe-t-elle le placebo ?** ([E12](resultats/experiences/e12_placebo_vol.md), 8 marchés, à la suite d'une revue critique) : mêmes positions que le ciblage de volatilité, remises au hasard par blocs de 60 jours. Sur le **drawdown maximal**, le vrai ciblage bat au moins 95 % de ses placebos sur 6 marchés sur 8 ; sur la **CDaR à 95 %** (pires jours de plusieurs épisodes), sur 3 seulement, et le Hang Seng fait pire que 95 % d'entre eux. H48 non concluant : le timing du ciblage ne se distingue nettement du hasard que sur le pire épisode. Qu'il protège des krachs rapides et non des baisses lentes est une conjecture, pas encore testée.
+
+**Avec dividendes et cash rémunéré** ([E13](resultats/experiences/e13_rendement_total.md), États-Unis) : aucune conclusion ne change (0 sur 18 contrôles). Sur le S&P 500 en rendement total, le ciblage de volatilité a un Sharpe de 0,76 contre 0,61 pour le buy & hold, et un drawdown maximal de −23,5 % contre −51,8 % ; l'écart de Sharpe reste non significatif.
+
+**Test conjoint sur les 8 marchés** ([E14](resultats/experiences/e14_conjoint.md)) : en rééchantillonnant les marchés sur les mêmes dates, l'écart moyen de CDaR du JM × ciblage sur le ciblage seul vaut +6,7 points, IC [−3,3 ; +21,0]. Le « 8 sur 8 » ponctuel ne survit pas à la dépendance entre marchés (environ 1,4 à 1,9 marché indépendant sur 8).
+
 **Outil anti-anticipation** ([E08](resultats/experiences/e08_harnais.md), [audit](resultats/audit/audit_signaux.md)) :
 - **Sur un corpus de 15 cas × 20 graines**, il trouve les 200 fuites, sans fausse alerte sur les 100 cas propres. Une troncature sur 30 dates tirées au hasard en rate 64, dont le Viterbi d'E00 16 fois sur 20.
 - **Sur 4 dépôts GitHub**, il juge les 4 comme prévu.
@@ -101,6 +107,7 @@ Le biais vaut +0,39 de Sharpe pour le jump model (IC 95 % : +0,18 à +0,58), **m
 - Six pistes de découverte en sortent, chacune avec son test d'échec fixé à l'avance : [`docs/pistes.md`](docs/pistes.md).
 - Sur 5 marchés, un détecteur de régime ne fait pas mieux qu'un ciblage de volatilité de 3 lignes. La référence simple à battre doit être écrite avant le détecteur, pas après.
 - Un résultat qui tient sur un marché ne tient pas forcément ailleurs : le placebo d'E03, la supériorité du HMM et la règle 200 jours se sont tous effondrés à la réplication. Le biais d'anticipation, lui, a tenu partout.
+- La référence simple doit passer les mêmes épreuves que le modèle qu'elle a battu. Le ciblage de volatilité, jugé par un placebo, ne bat nettement le hasard que sur le pire épisode (E12). Une explication écrite après coup (krachs rapides contre baisses lentes) reste une conjecture tant qu'elle n'est pas testée.
 - Un résultat qui va dans le même sens sur 8 marchés sans être significatif nulle part reste une absence de preuve. Il mérite un test plus puissant fixé à l'avance, pas une conclusion (R34).
 - Un test de troncature sur quelques dates peut rater le décodage d'un bloc, car l'état ne change qu'autour des bascules de régime. Pour un détecteur de régime, il faut tester **toutes** les dates.
 
@@ -116,6 +123,8 @@ Le biais vaut +0,39 de Sharpe pour le jump model (IC 95 % : +0,18 à +0,58), **m
 - **E08 (outil anti-anticipation)** : `outils/anticipation.py` retrouve les 200 fuites d'un corpus de test sans fausse alerte, là où une troncature sur 30 dates au hasard en rate 64 ([détail](resultats/experiences/e08_harnais.md)). Le corpus a été construit par moi, l'outil ne perturbe que les rendements et les prix, il s'applique à une fonction de signal (pas à une boucle de backtest), et un rapport « aucune fuite vue » ne prouve rien. L'audit de la chaîne du projet porte sur une seule série simulée.
 - **E05 (coûts de crise)** : le barème ×1/2/4 est une hypothèse, pas une calibration sur des spreads réels, et il n'y a pas d'impact de marché. Le drawdown maximal repose sur la crise de 2008 presque partout, et la réduction de drawdown n'est significative que sur le Nasdaq-100 et le S&P 500 ([détail](resultats/experiences/e05_couts_crise.md)).
 - **E10 (JM × vol)** : IC de drawdown de 33 à 64 points de large, donc un gain de quelques points resterait invisible. Les drawdowns maximaux comparés ne sont pas les mêmes épisodes selon la variante, et le JM évite 2008 parce qu'il est déjà hors du marché au début du test ([détail](resultats/experiences/e10_jm_vol.md)).
+- **E12 (placebo du ciblage)** : 8 marchés déjà vus et corrélés (0,46), une seule taille de bloc, exposition constante calculée sur la période de test. Le verdict dépend de la métrique (drawdown maximal ou CDaR), et c'est dit ([détail](resultats/experiences/e12_placebo_vol.md)).
+- **Rendements** : seuls les États-Unis ont été vérifiés en rendement total avec cash rémunéré (E13, Nasdaq-100 sans dividendes). Les autres marchés restent en indices de prix (sauf le DAX), avec un cash à 0 %.
 - Rien ici n'est un conseil en investissement.
 
 ## Documentation
@@ -126,8 +135,9 @@ Le biais vaut +0,39 de Sharpe pour le jump model (IC 95 % : +0,18 à +0,58), **m
 | [`docs/pistes.md`](docs/pistes.md) | 36 pistes de découverte (nouveauté, coût, priorité) + 33 idées en réserve |
 | [`docs/hypotheses.md`](docs/hypotheses.md) | Registre de 46 hypothèses, chacune avec son test et son seuil d'échec |
 | [`docs/plans.md`](docs/plans.md) | 8 plans possibles, matrice de décision, recommandation, 10 prochaines sessions |
+| [`papier/`](papier/README.md) | Le papier du projet, en français et en anglais (format arXiv, PDF compilés), mis à jour après chaque expérience |
 | [`outils/README.md`](outils/README.md) | L'outil anti-anticipation : principe, utilisation, limites, validation |
-| [`docs/protocoles/`](docs/protocoles/) | Protocoles préenregistrés E01–E11 et modèle (E03, E04, E05, E08, E09 et E10 lancés ; E11 en cours) |
+| [`docs/protocoles/`](docs/protocoles/) | Protocoles préenregistrés E01–E14 et modèle (E03, E04, E05, E08, E09, E10, E12, E13 et E14 lancés ; E11 en cours) |
 | [`docs/lectures.md`](docs/lectures.md) | Liste de lecture classée et modèle de fiche |
 | [`docs/donnees.md`](docs/donnees.md) | Sources de données à évaluer, checklist qualité |
 | [`docs/journal_essais.md`](docs/journal_essais.md) | Journal des essais (compteur pour le Deflated Sharpe Ratio) |
@@ -180,7 +190,9 @@ En cours (19/12/2026 ; forward test E11 en marche).
 - **E05 fait le 19/12/2026** : le ciblage de volatilité résiste aux coûts de crise sur les 5 marchés (H10 non réfutée).
 - **E10 fait le 19/12/2026** : le JM n'ajoute rien de mesurable au ciblage de volatilité sur 3 marchés jamais vus (H47 réfutée).
 - **Forward test en cours depuis le 19/12/2026** ([E11](docs/protocoles/E11_forward_vol_spx.md)) : ciblage de volatilité sur le S&P 500, 40 séances, simulation maison. Il mesure la fidélité du signal en direct (H45), pas la performance. État : [`resultats/forward/etat.md`](resultats/forward/etat.md).
-- **Prochaines étapes** : suivre le forward ; à la fin, décider du micro-capital (broker, limites en code) et reformuler le critère F4 du plan.
-- **Garde-fous** : le CAC 40 est réservé au test final. Le journal compte 99 essais.
+- **Revue critique du 19/12/2026** : outils de puissance, réserve US 1926–1984 figée, E12 fait (le timing du ciblage ne bat nettement le hasard que sur le pire épisode), E13 fait (dividendes et cash ne changent aucune conclusion aux États-Unis).
+- **E14 fait le 20/12/2026** : le JM n'apporte rien de mesurable en moyenne sur 8 marchés (H50 réfutée, absence de preuve).
+- **Feuille de route (dossier complet du 19/12/2026, [`docs/plans.md`](docs/plans.md))** : quatre papiers (P1 existant, P2 « quand le ciblage protège-t-il ? », P3 optionnel, note N1) et 17 tâches en 4 phases. Faites : dépendance entre marchés et E14, 12 fiches d'antériorité. Ensuite : pré-test d'autocorrélation, fuite de fuseau horaire, papier P1 v2, datation des épisodes ; fin du forward vers mi-février 2027 ; préenregistrement final unique, puis tests sur le CAC 40 et les États-Unis 1926–1984. Budget : 200 essais (124 consommés).
+- **Garde-fous** : le CAC 40 est réservé au test final. Le journal compte 124 essais, sur un budget de 200 avant les tests finaux.
 
 Voir [`docs/plans.md`](docs/plans.md) et [`docs/JOURNAL_SESSION.md`](docs/JOURNAL_SESSION.md).

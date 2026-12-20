@@ -1,0 +1,75 @@
+"""Tests des mesures sur plusieurs épisodes et de la puissance (NP-04), sur séries construites à la main."""
+import numpy as np
+import pytest
+
+from experiences.e04_reference import GRAINE, N_BOOT, drawdown_max, ic_ecart_drawdown
+from outils.puissance import indices_bootstrap, mde_bootstrap, mde_depuis_ic
+from outils.risque import cdar, ced, cvar, drawdowns, duree_sous_eau, ulcer
+
+R = np.array([0.10, -0.50, 1.00, -0.10, 0.05])     # valeurs 1,1 ; 0,55 ; 1,1 ; 0,99 ; 1,0395
+
+
+def test_drawdowns_a_la_main():
+    np.testing.assert_allclose(drawdowns(R), [0, -0.5, 0, -0.1, 1.0395 / 1.1 - 1])
+    assert drawdowns([-0.2])[0] == pytest.approx(-0.2)          # le départ compte comme un plus haut
+
+
+def test_cdar_bornes_et_valeur():
+    assert cdar(R, 0.99) == pytest.approx(-0.5)                  # α → 1 : drawdown maximal
+    assert cdar(R, 0.0) == pytest.approx(drawdowns(R).mean())    # α = 0 : drawdown moyen
+    assert cdar(R, 0.6) == pytest.approx((-0.5 - 0.1) / 2)       # k = ⌈0,4 × 5⌉ = 2 pires
+
+
+def test_ulcer_duree_cvar():
+    dd = drawdowns(R)
+    assert ulcer(R) == pytest.approx(np.sqrt(np.mean(dd ** 2)))
+    assert duree_sous_eau(R) == 2                                # jours 4 et 5 sous le plus haut
+    assert duree_sous_eau([0.01, 0.02]) == 0
+    assert cvar(R, 0.6) == pytest.approx((-0.5 - 0.1) / 2)
+
+
+def test_ced_fenetres():
+    r = np.array([0.0, -0.5, 0.0, 0.0, -0.1, 0.0])
+    # fenêtres de 3 jours : drawdowns maximaux −0,5, −0,5, −0,1, −0,1
+    assert ced(r, alpha=0.75, horizon=3) == pytest.approx(-0.5)  # k = 1
+    assert ced(r, alpha=0.0, horizon=3) == pytest.approx((-0.5 - 0.5 - 0.1 - 0.1) / 4)
+    with pytest.raises(ValueError):
+        ced(r, horizon=10)
+
+
+def test_vectorise_comme_ligne_par_ligne():
+    rng = np.random.default_rng(1)
+    m = rng.normal(0, 0.01, (4, 300))
+    np.testing.assert_allclose(cdar(m), [cdar(x) for x in m])
+    np.testing.assert_allclose(ulcer(m), [ulcer(x) for x in m])
+    np.testing.assert_allclose(drawdowns(m).min(axis=1), drawdown_max(m), atol=1e-12)   # comme E04
+
+
+def test_mde_depuis_ic():
+    assert mde_depuis_ic(3.92) == pytest.approx(1.96 + 0.8416, abs=1e-3)   # erreur type 1
+    assert mde_depuis_ic(33) == pytest.approx(23.6, abs=0.1)              # E10, TSX
+
+
+def test_blocs_fixes_identiques_a_e04():
+    rng = np.random.default_rng(7)
+    r1, r2 = rng.normal(0.0004, 0.01, 1200), rng.normal(0.0003, 0.012, 1200)
+    idx = indices_bootstrap(len(r1), 250, N_BOOT, np.random.default_rng(GRAINE))
+    ecarts = drawdown_max(r1[idx]) - drawdown_max(r2[idx])
+    _, bas, haut = ic_ecart_drawdown(r1, r2)
+    assert np.quantile(ecarts, 0.025) == bas and np.quantile(ecarts, 0.975) == haut
+
+
+def test_bootstrap_stationnaire_longueur_moyenne():
+    idx = indices_bootstrap(5000, 50, 2, np.random.default_rng(3), stationnaire=True)
+    ruptures = (np.diff(idx, axis=1) != 1).mean()
+    assert ruptures == pytest.approx(1 / 50, rel=0.25)          # nouveau bloc ≈ 1 jour sur 50
+    assert idx.min() >= 0 and idx.max() < 5000
+
+
+def test_mde_bootstrap_detecte_un_gros_ecart_pas_un_nul():
+    rng = np.random.default_rng(5)
+    r = rng.normal(0.0003, 0.01, 2000)
+    m = mde_bootstrap(r, r, cdar, bloc=60, n=200)
+    assert m["ecart"] == 0 and m["erreur_type"] == 0            # même série : aucun écart possible
+    m2 = mde_bootstrap(0.5 * r, r, cdar, bloc=60, n=200)
+    assert m2["ecart"] > 0 and m2["mde"] > 0

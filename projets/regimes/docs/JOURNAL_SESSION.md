@@ -234,6 +234,73 @@ Suivre E11 (`resultats/forward/etat.md`) ; commiter le journal du forward de tem
 
 ---
 
+## Session 7 — 19/12/2026 (Mac, CLI) : revue critique, outils de puissance, réserve US, E12, E13
+
+### Objectif
+Lire la revue critique fournie par Victor (« Régimes : revue critique, veille arXiv étendue et nouvelles pistes », 19 pages, 12 faiblesses FAI-01 à FAI-12, 14 pistes NP-01 à NP-14) et commencer par ce qu'il a retenu : registres, outils de mesure et de puissance, gel de l'ère US 1926–1984, protocole E12.
+
+### Fait
+- **Revue vérifiée** : les 10 papiers « dans le corpus » y sont, P18 était bien ★★, 47 hypothèses. Accord sur les 12 faiblesses ; réserves : FAI-02 plutôt de gravité moyenne, `@signal` obligatoire trop lourd pour le code existant, critère de NP-07 lié à NP-05 (rendu autonome).
+- **Registres** : H48 à H56 ajoutées ; 5 pistes actives en tête de `pistes.md` ; 9 pistes gelées (supposent un détecteur utile) ; P18 rétrogradée (contredite par 2607.01550, déjà dans notre corpus) ; prérequis NP-12 dans P36 ; R37, R38 ; tableau NP-01 à NP-14 ; D8 (idée d'origine), Q1 (réserve US), P7 (texte de F4 proposé), P8 (valider E12).
+- **Outils (NP-04)** : `outils/risque.py` (CDaR, CED, Ulcer, durée sous l'eau, CVaR), `outils/puissance.py` (MDE, bootstrap à blocs fixes identique à E04, bootstrap stationnaire). Section « Puissance » obligatoire dans `_modele.md`.
+- **MDE a posteriori** (exploratoire, à partir des IC publiés) : JM − vol 15 à 30 pt de drawdown, JM × vol − vol 14 à 46 pt, vol − buy & hold 14 à 23 pt. Les « réfutées » d'E04, E09 et E10 sont des absences de preuve.
+- **Réserve US 1926–1984 figée** (`experiences/reserve_us.py`) : SHA-256 `22ddbe90…199fa`, 15 821 séances, structure seulement, aucun rendement lu.
+- **E12** : protocole (choix de Victor : 8 marchés, CDaR 95 %, 6 sur 8, exposition constante en secondaire, 16 essais), code verrouillé, 7 tests dont un test du test. Commité par Victor (`c8d598b`), validé, lancé (8 s). **H48 non concluant : 3 marchés sur 8** (S&P 500, Nasdaq-100, TSX) sur la CDaR, 6 sur 8 sur le drawdown maximal ; Hang Seng 5 % ; FTSE à 0,1 point du seuil. Prédiction confirmée.
+
+- **E13** (choix de Victor : États-Unis, contrôles E04/E09/E10/E12, réfutée au moindre changement). S&P 500 en rendement total (`^SP500TR`), Nasdaq-100 cash seul, RF de Kenneth French lu à partir de 1985 seulement, dernier taux prolongé sur 32 séances. Commité par Victor (`6896970`), validé, lancé (10 s). **H56 non réfutée : 0 changement sur 18.** Le point fragile (Sharpe vol − buy & hold, NDX) passe de −0,017 à −0,010 sans franchir zéro.
+
+- **Papier** (demande de Victor) : `papier/` en français et en anglais, format arXiv, 8 pages, 6 figures générées depuis les CSV (`papier/figures.py`), compilées avec Tectonic (installé via Homebrew avec son accord) ; `python -m papier.construire`. Auteur anonyme (choix de Victor) ; D9 ouverte (déclaration IA). Mise à jour après chaque expérience (étape 7 de `journal-essai`, règle dans CLAUDE.md).
+
+### Surprises / erreurs
+- En écrivant le papier, trois inexactitudes de ma première rédaction, corrigées avant compilation en relisant les fichiers de résultats : le placebo d'E03 s'était aussi répliqué sur le S&P 500 ; la corrélation de 0,46 porte sur les rendements du ciblage, pas sur ceux des marchés ; les IC font 19 (et non 20) à 64 points.
+- **`^NDXT` n'est pas le Nasdaq-100 en rendement total** (c'est le Nasdaq-100 Technology Sector) : vu à la corrélation de 0,95 et au dividende implicite négatif sur 2006–2007. Pas de Nasdaq-100 TR gratuit ; FRED ne répond pas aux téléchargements automatiques.
+- **Sur l'entraînement 1990–2007, le timing du ciblage de volatilité ne bat ses placebos (95 %) que sur 2 marchés sur 8** (Nasdaq-100, TSX). Vérifié sur simulé que le placebo n'est pas en cause. Les baisses lentes de 2000–2003 et du Japon n'ont pas assez de pic de volatilité. Prédiction d'E12 ajustée en conséquence : non concluant.
+- Erreur de ma part dans un test (fenêtre de la CED calculée de tête), corrigée.
+
+### Essais ajoutés au journal (compteur : 99 → 123)
+E12 : 16 variantes (placebo et exposition constante × 8 marchés). E13 : 8 variantes (4 × 2 marchés). Le reste (outils, MDE, réserve) s'est fait sur l'entraînement, sur simulé ou à partir d'IC déjà publiés.
+
+### Hypothèses mises à jour
+- H48 à H56 ajoutées (à tester). H48 : ⬜ → non concluant (E12). H56 : ⬜ → ✅ (E13).
+
+### Prochaine session
+Selon le plan de la revue : test conjoint multi-marchés (E14, ferme R34), lectures (6 fiches). Mettre le papier à jour après chaque expérience. Trancher D9. Tenir compte d'E12 dans la décision de micro-capital. Le forward E11 continue sans intervention.
+
+---
+
+## Session 8 — 20/12/2026 (Mac, CLI) : dossier complet, dépendance entre marchés, E14, fiches d'antériorité
+
+### Objectif
+Lire le « dossier complet pour Claude Code » (46 pages : revue n°2, littérature publiée, pistes de découverte, 4 papiers, feuille de route en 17 tâches) et commencer la tâche 1 : dépendance entre marchés (FAI-14) et test conjoint E14 ; correction FAI-13 du papier.
+
+### Fait
+- **Dossier lu et vérifié** dans le dépôt (corrélation d'E12 sur rendements du même jour, ligne 164 ; `regimes` 5 commits devant `main` ; numéros H57+, E14+, R39+ libres). YAML consolidé copié dans `docs/dossier_2026-12-19.yaml`, référencé dans CLAUDE.md.
+- **Budget d'essais : 200 au total avant les tests finaux** (décision de Victor) ; ligne en tête de `journal_essais.md`, champ Budget dans `_modele.md`.
+- **Dépendance entre marchés** (`experiences/dependance_marches.py`, exploratoire, 0 essai) : sur 2008–2026, ρ̄ = 0,47 le même jour, 0,69 corrigée des retards, 0,66 en hebdomadaire → **n_eff ≈ 1,4 marché sur 8**. Test du test : un marché qui réagit avec un jour de retard paraît indépendant le même jour, lié en hebdomadaire.
+- **E14** : protocole (H50, Δ̄ de CDaR JM × vol − vol sur 8 marchés, bootstrap conjoint par blocs de 60 jours, fenêtre commune 2008 → 2024-09-27, 1 essai), code verrouillé, 5 tests dont un test du test. Commité par Victor (`915e540`), validé, lancé (43 s). **H50 réfutée** : Δ̄ +6,7 pt, IC [−3,3 ; +21,0], même verdict pour toutes les tailles de blocs ; Hang Seng +27,2 pt porte la moitié de l'écart. R34 fermée. Papier mis à jour (section 5, annexes, compteur 124).
+- **FAI-13** : le mécanisme d'E12 (krachs rapides contre baisses lentes) passe au conditionnel dans le papier (résumé, sections 5 et 6, conclusion, FR et EN), le README, le registre et le résultat d'E12. La corrélation de 0,46 du papier est remplacée par la mesure hebdomadaire (0,66, n_eff ≈ 1,4). Papier reconstruit.
+
+- **Tâche 2 : 12 fiches d'antériorité** (`docs/fiches/`, liste dans `lectures.md`). Accès : 4 en texte intégral lu par moi (Cederburg 2020, Wang-Yan 2021, Harvey 2018, Bongaerts 2020 ; PDF d'auteurs ou accès libre, texte extrait localement avec pypdf dans un environnement isolé du scratchpad), 4 arXiv lus par un agent de lecture web (Kurth, Gençay, Dao ; Chen en partie), 4 sur résumé seulement (Kaminski-Lo : dépôt du MIT refusé ; Pagan-Sossounov, Liu-Tang-Zhou, Kim-Tse-Wald : payants). P16 marquée « déjà publiée » (Bongaerts). Paramètres publiés relevés pour NP-27 : quintiles de la volatilité mensuelle passée, rééquilibrage mensuel, version sans levier (Bongaerts) ; semi-volatilité des rendements négatifs du mois (Wang-Yan).
+
+- **Documents de plan alignés sur le dossier complet** (demande de Victor en fin de session) : `plans.md` (feuille de route en 17 tâches et 4 papiers, état de chaque plan, anciens calendriers marqués historiques), `hypotheses.md` (H55 v2, H57 v2, H58 v2, H59 v2, H60 à H71), `pistes.md` (5 pistes actives de la phase 1, tableau NP-15 à NP-30 et DEC-01 à DEC-07 avec remplacements, R39 à R41), `questions_ouvertes.md` (D8 et D9 avec les recommandations du dossier, F4 v2, P11 endorser, P12 préenregistrement public, P13 fusion vers `main`), README (feuille de route).
+
+### Surprises / erreurs
+- **Erreur de ma part, corrigée** : j'avais écrit dans la fiche Liu-Tang-Zhou un DOI non vérifié ; retiré.
+- **Ce que disent les fiches pour la référence de production** : le ciblage classique n'améliore qu'environ une stratégie sur deux (Cederburg : 53 sur 103) et peut aggraver les drawdowns (Bongaerts : Royaume-Uni +9,8 points, Canada +4,0) ; cohérent avec E12.
+- **Erreur de ma part, corrigée** : le papier présentait le mécanisme d'E12 comme établi alors qu'il est écrit après coup et non testé (la revue l'a relevé).
+- **Puissance d'E14 sur l'entraînement trompeuse** : le JM y est en échantillon (ajusté sur 1990–2007), l'écart moyen y vaut +48,7 pt. Ce n'est pas l'effet attendu. MDE recoupé avec les IC publiés d'E10 : 19 à 25 pt, contre un effet plausible d'environ +6,5 pt. Prédiction : réfutée (absence de preuve).
+
+### Essais ajoutés au journal (compteur : 123 → 124)
+E14 : 1 essai. Dépendance exploratoire : aucun. Budget restant : 76.
+
+### Hypothèses mises à jour
+- H50 : ⬜ → ❌ (E14, absence de preuve). H48 : mécanisme marqué conjecture.
+
+### Prochaine session
+Relire en entier Kaminski-Lo et Pagan-Sossounov avant les protocoles qui en dépendent (NP-28, NP-26). Tâche 3 : pré-test d'autocorrélation (NP-28), exploratoire sur l'entraînement. Le forward E11 continue.
+
+---
+
 ## Modèle pour les sessions suivantes
 
 ```

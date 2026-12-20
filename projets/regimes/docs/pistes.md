@@ -13,28 +13,44 @@ Le but n'est pas d'assembler l'existant, mais de trouver du nouveau. Chaque pist
 
 **Coût** : S = quelques soirées sur le code existant · M = 2 à 4 semaines · L = plus d'un mois ou données nouvelles.
 
+## Pistes actives (feuille de route du dossier complet, mise à jour le 20/12/2026)
+
+Cinq au plus en même temps. Les autres attendent, pour ne pas lancer une piste « parce qu'elle est là » (chaque essai entre dans le compteur ; budget de 200 avant les tests finaux, 124 consommés).
+
+| Ordre | Piste | Pourquoi maintenant |
+|---|---|---|
+| 1 | NP-28 — Pré-test d'autocorrélation (condition de Kaminski-Lo) | Tâche 3 ; exploratoire sur l'entraînement, aucun essai ; conditionne E17, E20, E22 |
+| 2 | DEC-06 / NP-21 — Fuite de fuseau horaire (E33, E24) | Tâche 4 ; protège toutes les pistes multi-marchés ; nouveau cas pour l'outil |
+| 3 | NP-24 — Papier P1 v2 (FAI-17, D9, travaux liés, données) | Tâche 5 ; FAI-13 déjà corrigée |
+| 4 | NP-26 — Datation publiée des épisodes et modèles nuls (E21) | Tâche 6 ; base de P2 |
+| 5 | Forward E11 | En cours jusqu'à mi-février 2027 |
+
+**Faites** (revue n°1) : NP-04 (outils), NP-07 (E12, non concluant), NP-14 (E13, non réfutée), NP-05 (E14, H50 réfutée, R34 fermée).
+
+**Gelées** (supposent un détecteur utile, qui n'a montré aucun avantage : H9 réfutée sur 8 marchés) : P1, P2, P4, P10, P11, P12, P27, P32, P33. Elles ne reprennent que dans un banc d'essai de détecteurs (Plan C).
+
 ## Vue d'ensemble
 
 | # | Piste | Couche | Nouveauté | Coût | Priorité |
 |---|---|---|---|---|---|
-| P1 | Lissage à retard fixe | Détecteur | 🟢 | S | ★★★ |
-| P2 | Alignement des états au réentraînement | Détecteur | 🟢 (mesure) | S | ★★★ |
+| P1 | Lissage à retard fixe · *gelée* | Détecteur | 🟢 | S | ★★★ |
+| P2 | Alignement des états au réentraînement · *gelée* | Détecteur | 🟢 (mesure) | S | ★★★ |
 | P3 | Harnais anti-anticipation dynamique | Validation | 🟡 (papiers 2026) | M | ★★★ |
-| P4 | Incertitude du détecteur → exposition totale | Allocation | 🟢 | S | ★★ |
+| P4 | Incertitude du détecteur → exposition totale · *gelée* | Allocation | 🟢 | S | ★★ |
 | P5 | Régimes de stratégies plutôt que de marché | Détecteur | 🟡 | M | ★★ |
 | P6 | Détecteur entraîné sur un panel de marchés | Détecteur | 🟡 | L | ★★ |
 | P7 | Corrélations et absorption ratio comme variables | Détecteur | 🔴/🟡 | S | ★ |
 | P8 | Structure par terme du VIX comme variable | Détecteur | 🟡 | M | ★★ |
 | P9 | Détection de ruptures comme déclencheur de réentraînement | Détecteur | 🟡 | M | ★★ |
-| P10 | Ensemble de détecteurs, désaccord comme incertitude | Détecteur | 🟢 | S | ★★ |
-| P11 | Modèles semi-markoviens (durée explicite) | Détecteur | 🟡 | M | ★ |
-| P12 | Régimes multi-échelles (jour × semaine) | Détecteur | 🟡 | M | ★ |
+| P10 | Ensemble de détecteurs, désaccord comme incertitude · *gelée* | Détecteur | 🟢 | S | ★★ |
+| P11 | Modèles semi-markoviens (durée explicite) · *gelée* | Détecteur | 🟡 | M | ★ |
+| P12 | Régimes multi-échelles (jour × semaine) · *gelée* | Détecteur | 🟡 | M | ★ |
 | P13 | Coûts de transaction dépendant du régime | Validation | 🟡 | S | ★★★ |
 | P14 | Régimes définis par l'utilité économique | Détecteur | 🟡 | M | ★ |
 | P15 | Momentum à vitesse adaptative | Stratégie | 🔴 (Wood et al. 2021) | M | ★ |
-| P16 | Ciblage de volatilité conditionnel au régime | Stratégie | 🟡 | S | ★★ |
+| P16 | Ciblage de volatilité conditionnel au régime · *déjà publiée : Bongaerts, Kang & van Dijk 2020, [fiche](fiches/2020_bongaerts_ciblage-conditionnel.md) ; reprise par NP-27* | Stratégie | 🟡 | S | ★★ |
 | P17 | Portage crypto (funding) conditionnel au régime | Stratégie | 🟡 | M | ★ |
-| P18 | « Crisis alpha » : tendance courte réservée aux crises | Stratégie | 🟡 | S | ★★ |
+| P18 | « Crisis alpha » : tendance courte réservée aux crises (contredite, voir NP-16) | Stratégie | 🟡 | S | ★ |
 | P19 | Hystérésis optimale sous coûts (zone de non-transaction) | Allocation | 🔴/🟡 | S | ★★ |
 | P20 | Rebalancement partiel vers la cible (Gârleanu-Pedersen) | Allocation | 🟡 | S | ★★ |
 | P21 | Poids plancher optimal par stratégie | Allocation | 🟢 | S | ★ |
@@ -43,13 +59,13 @@ Le but n'est pas d'assembler l'existant, mais de trouver du nouveau. Chaque pist
 | P24 | Combien de papiers de régimes utilisent des probabilités lissées ? | Méta-recherche | 🟢 | M | ★★ |
 | P25 | Simulateur à régimes connus (vérité terrain) | Validation | 🟡 | M | ★★★ |
 | P26 | Réévaluer les résultats publiés (DSR, PBO) | Méta-recherche | 🟡 | M | ★ |
-| P27 | Fréquence de réentraînement optimale | Détecteur | 🟢 | S | ★★ |
+| P27 | Fréquence de réentraînement optimale · *gelée* | Détecteur | 🟢 | S | ★★ |
 | P28 | Test placebo : régimes aléatoires de même durée | Validation | 🟢 (application) | S | ★★★ |
 | P29 | Exécution à l'ouverture ou à la clôture | Exécution | 🟡 | S | ★ |
 | P30 | Fiche de risque de modèle pour un système à régimes | Gouvernance | 🟢 (format) | S | ★★ |
 | P31 | Le détecteur prévoit-il la volatilité plutôt que le rendement ? | Détecteur | 🟡 | S | ★★★ |
-| P32 | Régimes asymétriques : entrée rapide, sortie lente | Allocation | 🟢 | S | ★★ |
-| P33 | Transfert du détecteur actions vers la crypto | Détecteur | 🟢 | M | ★ |
+| P32 | Régimes asymétriques : entrée rapide, sortie lente · *gelée* | Allocation | 🟢 | S | ★★ |
+| P33 | Transfert du détecteur actions vers la crypto · *gelée* | Détecteur | 🟢 | M | ★ |
 | P34 | Détecteur sur les rendements intrajournaliers agrégés | Détecteur | 🟡 | L | ★ |
 | P35 | Régimes de liquidité crypto (volume, spread, carnet) | Détecteur | 🟡 | L | ★ |
 | P36 | LLM comme lecteur de régime (actualités, banques centrales) | Détecteur | 🟡 | L | ★ |
@@ -144,7 +160,10 @@ Le but n'est pas d'assembler l'existant, mais de trouver du nouveau. Chaque pist
 **Idée.** Un LLM lit les communiqués des banques centrales et les gros titres, et produit un score de stress quotidien utilisé comme variable.
 **Piège majeur.** Le LLM a été entraîné sur des données qui incluent le futur des dates testées (anticipation par connaissance du modèle). Voir Zhang & Stadie 2026 sur la fuite temporelle des LLM. Seule une évaluation après la date de coupure du modèle a du sens.
 
+**Prérequis ajoutés le 19/12/2026 (NP-12)** : seulement des modèles chronologiquement cohérents (entraînés sur des textes antérieurs à chaque date, He et al. 2025, 2502.21206) ou des textes anonymisés, plus un test de propension d'anticipation (2512.23847, 2612.05165). Non lus : fiches à faire avant tout protocole.
+
 ## B. Stratégies
+
 
 ### P15 — Momentum à vitesse adaptative 🔴 M ★
 **Antériorité.** Wood, Roberts & Zohren 2021, « Slow Momentum with Fast Reversion » (détection de ruptures + apprentissage profond) ; le dépôt kieranjwood/slow-momentum-fast-reversion est dans l'audit.
@@ -159,7 +178,8 @@ Le but n'est pas d'assembler l'existant, mais de trouver du nouveau. Chaque pist
 **Hypothèse.** Le portage cash-and-carry (spot acheté, perpétuel vendu) a un rendement positif hors crise, mais subit des pertes de liquidation en crise. Le couper quand le détecteur signale une crise améliore le ratio rendement/drawdown.
 **Antériorité.** He, Manela, Ross & von Wachter 2022, « Fundamentals of Perpetual Futures ».
 
-### P18 — « Crisis alpha » : tendance courte réservée aux crises 🟡 S ★★
+### P18 — « Crisis alpha » : tendance courte réservée aux crises 🟡 S ★ (rétrogradée le 19/12/2026)
+**Contredite par notre propre corpus.** Kurth, Eisler, Rej et Bouchaud 2026 (arXiv 2607.01550) : la tendance rapide (EWM 5–20) a cessé de payer vers 2009 sur les indices actions et les devises (Sharpe 0,84 sur 1995–2009, 0,12 sur 2009–2025), la tendance lente résiste mieux. Remplacée par NP-11 (tendance lente). Erreur de méthode : la piste a été écrite sans fiche d'antériorité.
 **Hypothèse.** Un suivi de tendance **court** (5 à 20 jours), activé seulement en régime de crise, capte les baisses prolongées sans payer les allers-retours le reste du temps.
 **Test qui tue.** Le drawdown du portefeuille global ne baisse pas, ou le coût en Sharpe hors crise dépasse le gain.
 
@@ -295,6 +315,65 @@ Idées brutes, sans tri ni vérification. À promouvoir en piste (avec hypothès
 - R31. Durcir nos tests de troncature contre les trois façons de rater une fuite décrites par Fonseca 2026 : toutes les dates plutôt qu'un échantillon, perturbations de plusieurs amplitudes et signes, et perturbations ciblées pour faire franchir le seuil du régime 0/1. Mesurer combien de fuites plantées chaque version rate. Voir [fiche Fonseca 2026](fiches/2026_fonseca_non-interference.md).
 - R32. JM × ciblage de volatilité contre ciblage de volatilité seul (écart apparié non testé dans E04) : le détecteur ajoute-t-il quelque chose **par-dessus** la volatilité ? À préenregistrer, et seulement sur un autre marché que le Nasdaq-100. Voir [E04](../resultats/experiences/e04_reference.md). **→ H47, protocole [E10](protocoles/E10_jm_vol_nouveaux_marches.md) (19/12/2026)** : JM × vol déjà calculé en estimation ponctuelle sur les 5 marchés d'E04/E09, donc test principal sur 3 marchés jamais vus.
 - R33. Règle 200 jours seule : meilleur drawdown et meilleur Calmar d'E04, sans modèle. À traiter comme du bruit tant qu'elle n'est pas confirmée sur les marchés de H12.
-- R34. Le JM × vol a un écart de drawdown ponctuel positif contre le ciblage de vol seul sur **8 marchés sur 8** (+1,6 à +20,6 pt, E04, E09, E10), sans aucun IC significatif. Vrai petit effet ou hasard corrélé (2008 et 2020 partout) ? Il faudrait un critère qui a de la puissance, fixé à l'avance (par exemple un test sur les drawdowns de tous les épisodes, pas seulement le maximum). Attention : le timing du JM en 2008 tient en partie au calendrier (déjà hors du marché au début du test, voir [E10](../resultats/experiences/e10_jm_vol.md)). Garde-fou de lecture : des marchés corrélés comptent pour moins de 8. Avec n_eff = n / (1 + (n − 1) ρ), 8 marchés dont les écarts ont une corrélation ρ = 0,5 valent environ 1,8 marché indépendant (formule d'effet de plan, rappelée par un guide de @kocer_eth lu le 19/12/2026). Mesurer ρ sur les séries d'écarts avant toute lecture du « 8 sur 8 ».
+- R34. Le JM × vol a un écart de drawdown ponctuel positif contre le ciblage de vol seul sur **8 marchés sur 8** (+1,6 à +20,6 pt, E04, E09, E10), sans aucun IC significatif. Vrai petit effet ou hasard corrélé (2008 et 2020 partout) ? Il faudrait un critère qui a de la puissance, fixé à l'avance (par exemple un test sur les drawdowns de tous les épisodes, pas seulement le maximum). Attention : le timing du JM en 2008 tient en partie au calendrier (déjà hors du marché au début du test, voir [E10](../resultats/experiences/e10_jm_vol.md)). Garde-fou de lecture : des marchés corrélés comptent pour moins de 8. Avec n_eff = n / (1 + (n − 1) ρ), 8 marchés dont les écarts ont une corrélation ρ = 0,5 valent environ 1,8 marché indépendant (formule d'effet de plan, rappelée par un guide de @kocer_eth lu le 19/12/2026). Mesurer ρ sur les séries d'écarts avant toute lecture du « 8 sur 8 ». **20/12/2026** : dépendance mesurée (hebdomadaire 0,66 sur 2008–2026, n_eff ≈ 1,4, `resultats/experiences/dependance_marches.md`) ; test conjoint préenregistré : [E14](protocoles/E14_conjoint.md). **Fermée le 20/12/2026 : H50 réfutée** (Δ̄ +6,7 pt, IC [−3,3 ; +21,0]).
 - R35. **Forward test du ciblage de vol (Plan F, F2) : enveloppe et critère d'arrêt écrits le premier jour.** (1) Simuler avant de commencer la distribution des résultats sur la durée prévue (bootstrap par blocs des rendements d'entraînement) : drawdown médian, pire 1 sur 20, part des chemins perdants. (2) Écrire d'avance le niveau qui coupe le forward (sortie de l'enveloppe, pas « quand ça fait mal »). (3) Dire ce que le forward peut mesurer : avec un Sharpe de 0,6, atteindre t = 2 demande environ (2 / 0,6)² ≈ 11 ans ; 6 à 8 semaines ne mesurent donc que la fidélité d'exécution (H44, H45), pas l'avantage. Conséquence pour F4 (« un détecteur n'entre en production que s'il bat la référence en forward ») : critère presque inatteignable, à reformuler. Source des idées : guide de @kocer_eth (sections 16, 18, 20), lu le 19/12/2026.
 - R36. **Limites dans du code que la stratégie ne peut pas modifier** avant le micro-capital (Plan F) : position maximale, perte journalière qui arrête, liste fermée d'actifs, nombre d'ordres par jour, clés d'API sans droit de retrait. Chaque ordre refusé est journalisé. Source : même guide (section 14). À relier à D3 (broker).
+- R37. Calibrer les coûts de crise (barème ×1/2/4 d'E05) par des estimateurs de spread sur prix quotidiens d'ETF (Roll, Corwin-Schultz, Abdi-Ranaldo), sur 2008, 2020 et 2022 (revue critique FAI-11 ; Aldridge 2026, 2606.29018, non lu).
+- R38. Décider d'agir par une règle d'arrêt optimal sur le filtre plutôt que par un seuil fixe (Engelund 2026, 2610.20366, non lu) ; sur simulé (E06) d'abord (NP-08).
+
+## Pistes de la revue critique du 19/12/2026 (NP-01 à NP-14)
+
+Source : document « Régimes : revue critique, veille arXiv étendue et nouvelles pistes » fourni par Victor le 19/12/2026. Numéros d'hypothèses et de protocoles proposés, vérifiés libres. Les papiers cités n'ont pas encore de fiche : en faire avant tout protocole (règle proposée par FAI-05).
+
+| ID | Piste | Hyp. | Protocole | Coût | Priorité |
+|---|---|---|---|---|---|
+| NP-01 | Ère US jamais vue 1926–1984 comme second test final (figer les données maintenant, lancer en dernier) | H49 | E15 | S / M | ★★★ (figer) |
+| NP-02 | Tournoi estimateur × contrôleur pour le ciblage de vol | H51 | E16 | M | ★★ |
+| NP-03 | Frein de drawdown par-dessus le ciblage de vol | H52 | E17 | S | ★★ |
+| NP-04 | Mesures sur plusieurs épisodes (CDaR, CED, Ulcer, durée sous l'eau, CVaR) et puissance | — | outil | S | ★★★ |
+| NP-05 | Test conjoint multi-marchés (ferme R34) | H50 | E14 | S | ★★ |
+| NP-06 | Exposition réglée par une borne conforme de la volatilité | H53 | E18 | M | ★ |
+| NP-07 | Placebo du ciblage de volatilité (même exigence que pour le détecteur) | H48 | E12 | S | ★★★ |
+| NP-08 | Décision par arrêt optimal plutôt que par seuil | — | R38 | L | ★ |
+| NP-09 | Multi-actifs simple (actions, obligations, or) sous contrôle de vol | H54 | E19 | M | ★★ |
+| NP-10 | Anticipation impossible à écrire (`DonneesADate`) et registre de toutes les exécutions | — | outil | M | ★★★ |
+| NP-11 | Tendance lente comme complément de crise (remplace P18) | H55 | E20 | S | ★ |
+| NP-12 | Conditions d'un LLM sans anticipation (mise à jour de P36) | — | doc | S | ★ |
+| NP-13 | Signatures et Wasserstein seulement dans un banc d'essai (Plan C) | — | Plan C | M | ★ |
+| NP-14 | Réanalyse en rendement total et cash rémunéré | H56 | E13 | S | ★★★ |
+
+## Pistes du dossier complet du 19/12/2026 (NP-15 à NP-30, DEC-01 à DEC-07)
+
+Source : `docs/dossier_2026-12-19.yaml` (PDF chez Victor). « Remplacée » = la version publiée ou reformulée fait foi.
+
+| ID | Piste | Hyp. | Protocole | Papier | État |
+|---|---|---|---|---|---|
+| NP-15 | Taxonomie des épisodes : tester le mécanisme d'E12 | H57 | E21 | P2 | Seuils maison **remplacés par NP-26** |
+| NP-16 | Défense à deux vitesses : ciblage + tendance lente | H55 v2 | E20 | P2 | Maintenue ; remplace NP-11 ; prédiction à réécrire (Kim-Tse-Wald) |
+| NP-17 | Ciblage par la seule volatilité baissière | H58 | E22 | P2 | **Remplacée par NP-27** (Wang-Yan) |
+| NP-18 | Règle de réentrée maison | H59 | E22 | P2 | **Retirée au profit de NP-27** (Bongaerts), gardée en réserve |
+| NP-19 | Diagramme de phase simulé : où chaque défense gagne | H60 | E23 | P2 | À faire |
+| NP-20 | Surveillance valide à tout instant (e-valeurs) ; F4 v2 | — | outil | N1 | À faire |
+| NP-21 | Fuseaux horaires : nouveau type de fuite pour l'outil | H61 | E24 | P1 | Active |
+| NP-22 | Placebo des stratégies publiées (méta-recherche) | H62 | E25 | — | À faire |
+| NP-23 | Scénarios transplantés et fiche de risque (SR 26-2) | — | outil | N1 | À faire ; P30 passe à ★★★ |
+| NP-24 | Rendre le papier publiable | — | doc | P1 | Active |
+| NP-25 | Retour de l'idée d'origine : régime défini par la vitesse des pertes | H63 | E26 | P2 | À faire ; tranche D8 |
+| NP-26 | Datation publiée (Pagan-Sossounov) et modèle nul | H57 v2 | E21 | P2 | Active |
+| NP-27 | E22 avec variantes publiées : Wang-Yan et Bongaerts | H58 v2, H59 v2 | E22 | P2 | À faire (paramètres relevés dans les fiches) |
+| NP-28 | Pré-test d'autocorrélation (Kaminski-Lo) | — | exploratoire | P2 | Active |
+| NP-29 | Régime de sentiment (Barroso-Detzel) | H64 | E27 | — | ★, à faire si budget |
+| NP-30 | Préenregistrement public et horodaté des tests finaux | — | doc | P2, P3 | À faire avant E15 |
+| DEC-01 | Loi de la protection du ciblage et de la taxe de reprise | H65 | E28 | P2 | À faire (théorie et simulation d'abord) |
+| DEC-02 | Timing ou prudence, sur ~100 facteurs | H66 | E29 | P3 | À faire (1985–2026 seulement) |
+| DEC-03 | L'effet de levier prédit-il où le ciblage protège ? | H67 | E30 | P2 | À faire |
+| DEC-04 | Empreinte endogène / exogène d'un choc pour réinvestir | H68 | E31 | P2 | ★★, selon budget |
+| DEC-05 | La foule des fonds à volatilité cible | H69 | E32 | P2 | ★★, selon budget |
+| DEC-06 | Le prix d'une erreur de fuseau horaire | H70 | E33 | P1 | Active |
+| DEC-07 | Détecter plus tôt la panne d'un modèle de risque | H71 | E34 | N1 | À faire |
+
+**Réserve ajoutée** :
+- R39. Exécuter à l'ouverture européenne avec l'information de la dernière clôture américaine (liée à NP-21).
+- R40. Protection convexe (options, VIX) contre les sauts de nuit (arXiv 2607.00883), en attente de données gratuites.
+- R41. Les jours où le ciblage sort sont-ils ceux où tout le marché sort ? Recouvrement avec les jours de volume et de volatilité extrêmes, puis multiplicateur de coût spécifique dans E05 (BCE 2020, FMI 2018).
+

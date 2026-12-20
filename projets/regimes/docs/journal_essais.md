@@ -4,6 +4,8 @@ Chaque backtest lancé est noté ici, **y compris ceux qui échouent ou qu'on ab
 
 Règle : une ligne par configuration distincte évaluée sur des données de test, avec date, commit, nombre de variantes et verdict.
 
+**Budget (décidé par Victor le 20/12/2026, revue critique FAI-20) : 200 essais au total avant les tests finaux** (CAC 40, US 1926–1984). Chaque protocole annonce sa consommation avant le lancement. Les tests finaux eux-mêmes sont comptés à part, dans leur préenregistrement unique.
+
 | Date | Essai | Variantes évaluées | Données | Verdict | Détail |
 |---|---|---|---|---|---|
 | 16/12/2026 | E00 — mesure du biais d'anticipation | 15 (2 modèles × A, B, C + 4 délais ; B' pour le HMM) + référence | Nasdaq-100, test 2008–2024 | Biais confirmé et significatif. Version honnête ≈ buy & hold en Sharpe, drawdown −28 % au lieu de −50 % | [e00_anticipation.md](../resultats/experiences/e00_anticipation.md) |
@@ -19,4 +21,10 @@ Règle : une ligne par configuration distincte évaluée sur des données de tes
 
 | 19/12/2026 | E10 — JM × vol contre vol seul (H47, R32) | 9 (ciblage de vol, JM D+1, JM × vol × 3 marchés jamais vus ; les 5 marchés déjà vus sont confirmatoires, sans essai nouveau) | Hang Seng, S&P/TSX, SMI, test 2008–2026 | H47 réfutée 3/3 (règle de H9, faible puissance) : écart de drawdown +20,6 / +10,0 / +2,1 pt, IC contenant zéro. H9 réfutée 3/3 de plus (8 marchés au total) | [e10_jm_vol.md](../resultats/experiences/e10_jm_vol.md) |
 
-**Compteur cumulé d'essais sur données de test : 99** (90 avant E10, 70 avant E05, inchangé par E08 ; 26 avant E09, 19 avant E04, 15 avant E03). E00 est une mesure de biais, pas une recherche de stratégie. On le compte quand même, par prudence.
+| 19/12/2026 | E12 — placebo du ciblage de volatilité (H48) | 16 (placebo par blocs de 60 j et exposition constante × 8 marchés ; le ciblage lui-même déjà compté) | 8 marchés déjà vus (confirmatoire), tests 2008–2024/2026 | H48 non concluant : le ciblage bat 95 % de ses placebos (CDaR 95 %) sur 3 marchés sur 8 seulement (NDX, SPX, TSX) ; 6 sur 8 sur le drawdown maximal ; Hang Seng 5 %. Aucun IC contre l'exposition constante n'exclut zéro | [e12_placebo_vol.md](../resultats/experiences/e12_placebo_vol.md) |
+
+| 19/12/2026 | E13 — rendement total et cash rémunéré (H56) | 8 (ciblage de vol, JM D+1, JM × vol et placebos d'E12 × 2 marchés, réévalués avec dividendes et cash) | Nasdaq-100 (cash seul) et S&P 500 (^SP500TR), tests 2008–2024/2026 | H56 non réfutée : 0 changement sur 18 contrôles (IC, verdicts H9/H47, rang H48) | [e13_rendement_total.md](../resultats/experiences/e13_rendement_total.md) |
+
+| 20/12/2026 | E14 — test conjoint multi-marchés (H50, ferme R34) | 1 (un test conjoint sur des variantes déjà comptées : JM × vol et ciblage, 8 marchés) | 8 marchés déjà vus, fenêtre commune 2008 → 2024-09-27 | H50 réfutée (absence de preuve) : Δ̄ de CDaR +6,7 pt, IC [−3,3 ; +21,0] ; même verdict avec toutes les tailles de blocs ; Hang Seng +27,2 pt | [e14_conjoint.md](../resultats/experiences/e14_conjoint.md) |
+
+**Compteur cumulé d'essais sur données de test : 124** (budget 200, reste 76 ; 123 avant E14, 115 avant E13, 99 avant E12, 90 avant E10, 70 avant E05, inchangé par E08 ; 26 avant E09, 19 avant E04, 15 avant E03). E00 est une mesure de biais, pas une recherche de stratégie. On le compte quand même, par prudence.

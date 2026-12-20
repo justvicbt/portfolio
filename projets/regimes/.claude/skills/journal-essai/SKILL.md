@@ -12,3 +12,4 @@ argument-hint: "<numéro d'expérience EXX>"
 4. Mets à jour le statut des hypothèses concernées dans `docs/hypotheses.md` (✅ / ❌ / non concluant), avec un lien vers le résultat.
 5. Si le meilleur Sharpe du projet change, recalcule le Deflated Sharpe Ratio avec le compteur cumulé (Bailey & López de Prado 2014) et note-le.
 6. Ajoute une entrée datée à `docs/JOURNAL_SESSION.md` : ce qui a été fait, ce qui a surpris, la suite.
+7. Mets à jour le **papier** (`papier/fr/regimes_fr.tex` et `papier/en/regimes_en.tex`, de la même façon dans les deux langues, chiffres repris des fichiers de résultats), puis `python -m papier.construire`. Voir `papier/README.md`.

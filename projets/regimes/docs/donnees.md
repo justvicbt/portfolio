@@ -48,6 +48,15 @@ Script : `python -m experiences.marches` → `data/marches/*.csv` (non versionn�
 | **Interactive Brokers** (API historique) | Avec un compte | Mêmes données que l'exécution | Limites de rythme ; pratique pour la phase forward. |
 | **Euronext / sites des émetteurs d'ETF** | Oui | Compositions, frais des ETF européens (PEA ou CTO) | Utile pour le choix du véhicule de production. |
 
+## Réserve du second test final : US 1926–1984 (figée le 19/12/2026)
+
+Revue critique FAI-08, choix de Victor : le CAC 40 est très corrélé au DAX et au FTSE déjà vus, donc on réserve aussi une **ère jamais touchée**.
+- Source : facteurs Fama-French quotidiens (Kenneth French Data Library), marché = Mkt-RF + RF, dividendes compris.
+- Script : `python -m experiences.reserve_us` → zip dans `data/reserve/` (non versionné), rapport [`resultats/donnees/reserve_us.md`](../resultats/donnees/reserve_us.md).
+- **SHA-256 du zip téléchargé le 19/12/2026 : `22ddbe90cb8a14084074524f6c5c2b7d64f79ae31c7575143cefc0e68e0199fa`.**
+- Structure de 1926-07-01 à 1984-12-31 : 15 821 séances, 0 doublon, 0 cellule vide ou non numérique, 1 158 samedis (la bourse ouvrait le samedi jusqu'en 1952), 1 trou de plus de 5 jours (12 jours, mars 1933). **Aucune statistique de rendement calculée.**
+- **Interdit avant le test final (E15)** : lire ou calculer un rendement de 1926–1984. Les années 1985 et suivantes du même fichier ne sont pas réservées (utiles pour E13, rendement total US).
+
 ## Séries longues et facteurs (mensuel surtout)
 
 | Source | Contenu | Usage |

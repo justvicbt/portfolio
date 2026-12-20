@@ -1,0 +1,51 @@
+"""Puissance statistique : effet minimal détectable (MDE) d'un écart apparié (revue critique FAI-01, NP-04).
+
+À utiliser AVANT un lancement, sur l'entraînement ou sur des données simulées, jamais sur le test.
+
+- `mde_depuis_ic(largeur)` : ordre de grandeur à partir de la largeur d'un IC à 95 % déjà publié
+  (erreur type ≈ largeur / 3,92 ; MDE = (z_{1−α/2} + z_puissance) × erreur type ≈ 2,8 erreurs types).
+- `indices_bootstrap(T, bloc, n, rng, stationnaire)` : blocs fixes (comme E00/E04) ou bootstrap
+  stationnaire de Politis et Romano (1994), blocs de longueur géométrique de moyenne `bloc`.
+- `mde_bootstrap(r1, r2, metrique, ...)` : erreur type de l'écart metrique(r1) − metrique(r2) par
+  bootstrap apparié (les deux séries reprennent les MÊMES jours), puis MDE.
+"""
+from statistics import NormalDist
+
+import numpy as np
+
+
+def facteur_mde(puissance: float = 0.80, niveau: float = 0.95) -> float:
+    z = NormalDist().inv_cdf
+    return z(1 - (1 - niveau) / 2) + z(puissance)
+
+
+def mde_depuis_ic(largeur: float, puissance: float = 0.80, niveau: float = 0.95) -> float:
+    erreur_type = largeur / (2 * NormalDist().inv_cdf(1 - (1 - niveau) / 2))
+    return facteur_mde(puissance, niveau) * erreur_type
+
+
+def indices_bootstrap(T: int, bloc: int, n: int, rng: np.random.Generator,
+                      stationnaire: bool = False) -> np.ndarray:
+    """Matrice (n, T) d'indices de jours. Blocs fixes : débuts tirés uniformément, blocs recollés.
+    Stationnaire : à chaque jour, nouveau bloc avec probabilité 1 / bloc, sinon jour suivant (circulaire)."""
+    if not stationnaire:                  # exactement le schéma de e04.ic_ecart_drawdown (mêmes tirages)
+        debuts = rng.integers(0, T - bloc, size=(n, T // bloc + 1))
+        return (debuts[:, :, None] + np.arange(bloc)).reshape(n, -1)[:, :T]
+    idx = np.empty((n, T), dtype=int)
+    idx[:, 0] = rng.integers(0, T, size=n)
+    nouveau = rng.random((n, T)) < 1 / bloc
+    sauts = rng.integers(0, T, size=(n, T))
+    for t in range(1, T):
+        idx[:, t] = np.where(nouveau[:, t], sauts[:, t], (idx[:, t - 1] + 1) % T)
+    return idx
+
+
+def mde_bootstrap(r1, r2, metrique, bloc: int = 250, n: int = 1000, graine: int = 20261219,
+                  stationnaire: bool = False, puissance: float = 0.80) -> dict:
+    """`metrique` prend une matrice (n, T) de rendements et rend un vecteur (n,)."""
+    r1, r2 = np.asarray(r1, dtype=float), np.asarray(r2, dtype=float)
+    idx = indices_bootstrap(len(r1), bloc, n, np.random.default_rng(graine), stationnaire)
+    ecarts = metrique(r1[idx]) - metrique(r2[idx])
+    erreur_type = float(np.std(ecarts, ddof=1))
+    return {"ecart": float(metrique(r1[None, :])[0] - metrique(r2[None, :])[0]),
+            "erreur_type": erreur_type, "mde": facteur_mde(puissance) * erreur_type}

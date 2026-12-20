@@ -23,9 +23,15 @@ Ce que je m'attends à voir, avec un chiffre si possible.
 
 ## Variantes et nombre d'essais
 Liste exacte des variantes évaluées sur le test. Ce nombre s'ajoute au compteur du journal.
+**Budget** : essais consommés par ce protocole, compteur avant et après, et reste sur le budget de 200 (voir `journal_essais.md`).
 
 ## Métriques
-Principale (une seule) et secondaires.
+Principale (une seule) et secondaires. Par défaut, en secondaires : CDaR à 95 %, Ulcer, durée sous l'eau et CVaR à 95 % (`outils/risque.py`), car le drawdown maximal ne repose que sur un épisode.
+
+## Puissance (obligatoire, ajoutée le 19/12/2026)
+- **Effet minimal détectable (MDE)** de la métrique principale, à 80 % de puissance et 95 % de confiance (`outils/puissance.py`).
+- **Données utilisées** : l'entraînement ou des données simulées, **jamais le test**. Dire lesquelles.
+- **Décision si le MDE est trop grand** (plus grand que l'effet plausible) : changer de métrique, allonger les données, ou écrire d'avance que « réfutée » voudra dire « absence de preuve ».
 
 ## Critère de décision (fixé à l'avance)
 - **Hypothèse non réfutée si** :
