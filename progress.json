@@ -1,9 +1,9 @@
 {
   "project": "Régimes de marché",
-  "updated": "2026-12-19T15:51:01+01:00",
-  "status": "en pause",
-  "percent": 59,
-  "current": "Forward test automatique (1/40)",
+  "updated": "2026-12-20T09:23:50+01:00",
+  "status": "en cours",
+  "percent": 62,
+  "current": "Dépendance entre marchés et E14",
   "done": [
     "Veille et audit de 84 dépôts",
     "E00 : biais d'anticipation mesuré",
@@ -17,11 +17,10 @@
     "Papier FR et EN au format arXiv"
   ],
   "next": [
-    "Test conjoint multi-marchés (E14)",
-    "Six fiches de lecture",
+    "Protocole E14 (test conjoint)",
+    "Fiches d'antériorité (12)",
+    "Papier P1 v2",
     "Forward test : 40 séances",
-    "Décider du micro-capital",
-    "Reformuler le critère F4",
     "Tests finaux : CAC 40 et US 1926-1984"
   ]
 }
