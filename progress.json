@@ -1,26 +1,29 @@
 {
   "project": "Régimes de marché",
-  "updated": "2026-12-20T09:41:40+01:00",
-  "status": "en cours",
-  "percent": 62,
-  "current": "Choix de la suite après les fiches",
+  "updated": "2026-12-20T10:02:33+01:00",
+  "status": "en pause",
+  "percent": 53,
+  "current": "Forward test automatique (1/40)",
   "done": [
+    "E00 : biais d'anticipation mesuré",
+    "E03 E04 E09 E10 : H9 réfutée",
     "E08 : outil anti-anticipation validé",
-    "E05 : coûts de crise, H10 tient",
-    "E10 : 3 nouveaux marchés, H47 réfutée",
+    "E05 et E13 : la référence tient",
     "E12 : placebo du ciblage, non concluant",
-    "E13 : rendement total, H56 tient",
-    "E11 : forward test lancé",
-    "Papier FR et EN au format arXiv",
-    "Dépendance mesurée : n_eff 1,4 sur 8",
     "E14 : test conjoint, H50 réfutée",
-    "12 fiches d'antériorité"
+    "Dépendance mesurée : n_eff 1,4 sur 8",
+    "12 fiches d'antériorité",
+    "Papier P1 FR et EN à jour (E14)",
+    "Feuille de route en 17 tâches"
   ],
   "next": [
     "Pré-test d'autocorrélation",
-    "Cas fuseau horaire pour l'outil",
-    "Papier P1 v2",
-    "Forward test : 40 séances",
+    "Fuite de fuseau horaire (DEC-06)",
+    "Papier P1 v2 (auteur, IA, données)",
+    "Datation des épisodes (NP-26)",
+    "Loi de protection (DEC-01)",
+    "Fin du forward E11 (mi-février)",
+    "Préenregistrement final public",
     "Tests finaux : CAC 40 et US 1926-1984"
   ]
 }
