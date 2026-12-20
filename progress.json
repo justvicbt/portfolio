@@ -1,11 +1,10 @@
 {
   "project": "Régimes de marché",
-  "updated": "2026-12-20T09:23:50+01:00",
-  "status": "en cours",
+  "updated": "2026-12-20T09:29:10+01:00",
+  "status": "en pause",
   "percent": 62,
-  "current": "Dépendance entre marchés et E14",
+  "current": "Validation d'E14 par Victor",
   "done": [
-    "Veille et audit de 84 dépôts",
     "E00 : biais d'anticipation mesuré",
     "E03 E04 E09 : H9 réfutée",
     "E08 : outil anti-anticipation validé",
@@ -14,10 +13,11 @@
     "E12 : placebo du ciblage, non concluant",
     "E13 : rendement total, H56 tient",
     "E11 : forward test lancé",
-    "Papier FR et EN au format arXiv"
+    "Papier FR et EN au format arXiv",
+    "Dépendance mesurée : n_eff 1,4 sur 8"
   ],
   "next": [
-    "Protocole E14 (test conjoint)",
+    "Lancer E14 (test conjoint)",
     "Fiches d'antériorité (12)",
     "Papier P1 v2",
     "Forward test : 40 séances",
