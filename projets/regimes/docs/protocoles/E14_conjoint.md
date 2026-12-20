@@ -2,7 +2,7 @@
 
 *Protocole préenregistré : ce fichier est rempli et commité **avant** de lancer l'expérience sur les données de test. Après le lancement, on n'y change plus que la section « Résultat » et « Écarts au protocole ».*
 
-- **Date du préenregistrement** : 20/12/2026. Origine : revue critique n°1 (FAI-03, NP-05) et n°2 (FAI-14), feuille de route du dossier complet, tâche 1 (choix de Victor du 20/12/2026). **Statut : en attente de la validation finale de Victor. Rien ne sera lancé sur les données de test avant.**
+- **Date du préenregistrement** : 20/12/2026. Origine : revue critique n°1 (FAI-03, NP-05) et n°2 (FAI-14), feuille de route du dossier complet, tâche 1 (choix de Victor du 20/12/2026). **Statut : validé par Victor le 20/12/2026, avant tout lancement sur les données de test** (protocole commité tel quel en `915e540`, seule cette ligne a changé).
 - **Hypothèse testée** : **H50** ([registre](../hypotheses.md)) : *l'écart de drawdown JM × ciblage − ciblage seul est positif en moyenne sur les 8 marchés.* Ferme la piste R34 (« 8 marchés sur 8 » en estimation ponctuelle, sans aucun IC significatif).
 - **Papier** : P1.
 
@@ -58,7 +58,12 @@ Aucune nouvelle stratégie : un seul test conjoint sur des variantes déjà comp
 - **Le bootstrap d'une mesure de chemin (CDaR)** reste indicatif, comme celui du drawdown.
 
 ## Résultat
-*(rempli après l'expérience)*
+*Lancé le 20/12/2026 après validation (43 s). Détail : [`e14_conjoint.md`](../../resultats/experiences/e14_conjoint.md).*
+
+- Garde-fou passé sur les 8 marchés.
+- **Δ̄ = +6,7 points, IC à 95 % [−3,3 ; +21,0] : H50 réfutée** (absence de preuve). La prédiction est confirmée, y compris l'ordre de grandeur (+6,5 points attendus).
+- Secondaires : même verdict avec un bootstrap stationnaire et avec des blocs de 20, 120 et 250 jours ; Hang Seng +27,2 points, FTSE −1,5 ; corrélation hebdomadaire des écarts 0,47 (n_eff ≈ 1,9).
+- 1 essai au journal, compteur 123 → 124, budget restant 76. R34 fermée.
 
 ## Écarts au protocole
-*(tout changement après le lancement, avec la raison)*
+- Aucun. Le calcul « sans le Hang Seng » de la fiche de résultat est descriptif, fait après coup.

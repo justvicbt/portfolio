@@ -18,6 +18,9 @@ SOURCES = (DOSSIER / "fr" / "regimes_fr.tex", DOSSIER / "en" / "regimes_en.tex")
 def main() -> None:
     if shutil.which("tectonic") is None:
         sys.exit("Tectonic absent : brew install tectonic")
+    for tex in SOURCES:                # sous XeTeX, « » bruts s'affichent mal : utiliser \og … \fg{}
+        if any(c in tex.read_text() for c in "«»"):
+            sys.exit(f"{tex.name} contient des guillemets « » bruts : les remplacer par \\og … \\fg{{}}")
     figures.main()
     for k, tex in enumerate(SOURCES, 1):
         r = subprocess.run(["tectonic", "--keep-logs", tex.name], cwd=tex.parent, capture_output=True, text=True)

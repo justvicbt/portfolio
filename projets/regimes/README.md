@@ -91,6 +91,8 @@ Le biais vaut +0,39 de Sharpe pour le jump model (IC 95 % : +0,18 à +0,58), **m
 
 **Avec dividendes et cash rémunéré** ([E13](resultats/experiences/e13_rendement_total.md), États-Unis) : aucune conclusion ne change (0 sur 18 contrôles). Sur le S&P 500 en rendement total, le ciblage de volatilité a un Sharpe de 0,76 contre 0,61 pour le buy & hold, et un drawdown maximal de −23,5 % contre −51,8 % ; l'écart de Sharpe reste non significatif.
 
+**Test conjoint sur les 8 marchés** ([E14](resultats/experiences/e14_conjoint.md)) : en rééchantillonnant les marchés sur les mêmes dates, l'écart moyen de CDaR du JM × ciblage sur le ciblage seul vaut +6,7 points, IC [−3,3 ; +21,0]. Le « 8 sur 8 » ponctuel ne survit pas à la dépendance entre marchés (environ 1,4 à 1,9 marché indépendant sur 8).
+
 **Outil anti-anticipation** ([E08](resultats/experiences/e08_harnais.md), [audit](resultats/audit/audit_signaux.md)) :
 - **Sur un corpus de 15 cas × 20 graines**, il trouve les 200 fuites, sans fausse alerte sur les 100 cas propres. Une troncature sur 30 dates tirées au hasard en rate 64, dont le Viterbi d'E00 16 fois sur 20.
 - **Sur 4 dépôts GitHub**, il juge les 4 comme prévu.
@@ -135,7 +137,7 @@ Le biais vaut +0,39 de Sharpe pour le jump model (IC 95 % : +0,18 à +0,58), **m
 | [`docs/plans.md`](docs/plans.md) | 8 plans possibles, matrice de décision, recommandation, 10 prochaines sessions |
 | [`papier/`](papier/README.md) | Le papier du projet, en français et en anglais (format arXiv, PDF compilés), mis à jour après chaque expérience |
 | [`outils/README.md`](outils/README.md) | L'outil anti-anticipation : principe, utilisation, limites, validation |
-| [`docs/protocoles/`](docs/protocoles/) | Protocoles préenregistrés E01–E13 et modèle (E03, E04, E05, E08, E09, E10, E12 et E13 lancés ; E11 en cours) |
+| [`docs/protocoles/`](docs/protocoles/) | Protocoles préenregistrés E01–E14 et modèle (E03, E04, E05, E08, E09, E10, E12, E13 et E14 lancés ; E11 en cours) |
 | [`docs/lectures.md`](docs/lectures.md) | Liste de lecture classée et modèle de fiche |
 | [`docs/donnees.md`](docs/donnees.md) | Sources de données à évaluer, checklist qualité |
 | [`docs/journal_essais.md`](docs/journal_essais.md) | Journal des essais (compteur pour le Deflated Sharpe Ratio) |
@@ -189,7 +191,8 @@ En cours (19/12/2026 ; forward test E11 en marche).
 - **E10 fait le 19/12/2026** : le JM n'ajoute rien de mesurable au ciblage de volatilité sur 3 marchés jamais vus (H47 réfutée).
 - **Forward test en cours depuis le 19/12/2026** ([E11](docs/protocoles/E11_forward_vol_spx.md)) : ciblage de volatilité sur le S&P 500, 40 séances, simulation maison. Il mesure la fidélité du signal en direct (H45), pas la performance. État : [`resultats/forward/etat.md`](resultats/forward/etat.md).
 - **Revue critique du 19/12/2026** : outils de puissance, réserve US 1926–1984 figée, E12 fait (le timing du ciblage ne bat nettement le hasard que sur le pire épisode), E13 fait (dividendes et cash ne changent aucune conclusion aux États-Unis).
+- **E14 fait le 20/12/2026** : le JM n'apporte rien de mesurable en moyenne sur 8 marchés (H50 réfutée, absence de preuve).
 - **Prochaines étapes** : suivre le forward ; test conjoint (E14) et fiches de lecture ; à la fin du forward, décider du micro-capital en tenant compte d'E12, et reformuler le critère F4.
-- **Garde-fous** : le CAC 40 est réservé au test final. Le journal compte 123 essais.
+- **Garde-fous** : le CAC 40 est réservé au test final. Le journal compte 124 essais, sur un budget de 200 avant les tests finaux.
 
 Voir [`docs/plans.md`](docs/plans.md) et [`docs/JOURNAL_SESSION.md`](docs/JOURNAL_SESSION.md).
