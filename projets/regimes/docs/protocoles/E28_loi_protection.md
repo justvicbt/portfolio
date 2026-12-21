@@ -2,7 +2,7 @@
 
 *Protocole préenregistré : ce fichier est rempli et commité **avant** de lancer l'expérience sur les données de test. Après le lancement, on n'y change plus que la section « Résultat » et « Écarts au protocole ».*
 
-- **Date du préenregistrement** : 22/12/2026. Origine : dossier complet v2, DEC-01, tâche 7, étape 2. **Génératif** (FAI-34) : épisodes déjà vus. **Statut : en attente de la validation finale de Victor. Rien ne sera lancé sur les données de test avant.**
+- **Date du préenregistrement** : 22/12/2026. Origine : dossier complet v2, DEC-01, tâche 7, étape 2. **Génératif** (FAI-34) : épisodes déjà vus. **Statut : validé par Victor le 22/12/2026, avant tout lancement sur les données de test** (protocole commité tel quel en `e10f28e`, seule cette ligne a changé).
 - **Hypothèse testée** : **H65** ([registre](../hypotheses.md)) : *la formule de DEC-01, figée avant toute lecture des épisodes, prédit la part de perte évitée par le ciblage, épisode par épisode, mieux qu'une constante.* Décision de Victor (22/12/2026) : c'est une **loi explicative**. Ses entrées sont des descripteurs réalisés de l'épisode ; la part évitée n'est jamais utilisée pour régler la formule.
 - **Papier** : P2.
 
@@ -75,7 +75,19 @@ R² hors échantillon positif, entre 0,1 et 0,5, plus bas que dans les mondes si
 - **Bruit de l'estimateur ignoré** par la formule (biais connu de 0,01 à 0,04 sur simulé).
 
 ## Résultat
-*(rempli après l'expérience)*
+*Lancé le 22/12/2026 après validation (`python -m experiences.e28_loi_protection`, 1 s) ; sorties `resultats/experiences/e28_episodes.csv`, `e28_verdict.csv`.*
+
+- **Principal (perte d'au moins 10 %)** : 30 épisodes évalués, constante calculée sur 33 ; **R² hors échantillon −0,15**, IC [−0,63 ; +0,25] ; erreur absolue de la formule **0,232**, contre **0,204** pour la constante.
+- **H65 non démontrée**, et pas contredite : l'IC contient zéro.
+- **Prédiction fausse** : j'attendais un R² positif (0,1 à 0,5) ; il est négatif.
+- **Secondaire (tous les épisodes)** : 32 évalués ; R² −0,23, IC [−0,84 ; +0,24] ; erreurs absolues 0,235 contre 0,198.
+- **Diagnostic (contrôle descriptif fait après coup, non préenregistré)** :
+  - la formule **classe bien** les épisodes (corrélation de rang 0,72 entre parts prédite et réalisée) ;
+  - mais elle **surestime le niveau** de la protection de **0,23** en moyenne (prédite 0,28, réalisée 0,05). C'est ce biais, pas le classement, qui rend le R² négatif ;
+  - les plus grosses erreurs sont des baisses lentes où le ciblage a perdu *plus* que le buy & hold : Nikkei 2024–2025 (part −0,63), TSX 2014–2016 (−0,27), FTSE 2015 (−0,09).
+  - Sur simulé, le biais n'était que de 0,01 à 0,04 : les vrais épisodes contiennent ce que les mondes GARCH et GJR ne contiennent pas, c'est-à-dire des remontées d'exposition avant de nouvelles pertes et des sauts.
+- **Conséquence (écrite d'avance)** : la formule n'entre pas telle quelle dans le préenregistrement final. Une version recalibrée en niveau serait une **nouvelle variante**. Elle ne peut pas être réglée sur ces épisodes, désormais vus avec la formule : piste NP-43, à décider.
+- **Essais** : 1 (compteur 126 → 127) ; tests : +1 (H65).
 
 ## Écarts au protocole
-*(tout changement après le lancement, avec la raison)*
+- Aucun sur le calcul. Le diagnostic (biais, corrélation de rang, plus grosses erreurs) est un contrôle fait après coup, signalé comme tel.

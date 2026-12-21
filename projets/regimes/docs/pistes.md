@@ -392,4 +392,4 @@ Source : `docs/dossier_2026-12-19.yaml` (PDF chez Victor). « Remplacée » = la
 | NP-42 | P3 : comparateur multifactoriel conditionnel et réduction bayésienne | H66 v2 | E29 | P3 | À faire (tâche 14) |
 
 - R42. Réserve US quotidienne 1885–1925 (Schwert 1990) : figer la structure sans lire un rendement (comme `reserve_us.py`), après vérification de la disponibilité et de la licence du fichier ; testée une seule fois avec le CAC 40 et 1926–1984.
-
+| NP-43 | Loi de protection recalibrée en niveau (DEC-01) : la formule figée classe bien les épisodes (rang 0,72) mais surestime la protection de 0,23 (E28). Corriger le niveau (par exemple par un facteur fixé sur simulé ou par un mécanisme manquant, comme la remontée d'exposition avant de nouvelles pertes), sans régler sur les épisodes de 1990–2026, désormais vus | H65 v2 | à définir | P2 | Proposée le 22/12/2026, à décider par Victor |

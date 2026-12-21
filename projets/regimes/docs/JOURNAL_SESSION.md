@@ -423,8 +423,19 @@ E35 : 0 essai, 0 test. E36 : 1 essai, 1 test (16 tests). Budget restant : 75.
 - `dec01_simulation.monde_simule` garde désormais la perte et le creux de chaque épisode, pour que la puissance applique exactement les règles du protocole.
 - Prédiction : H65 non démontrée, R² positif (0,1 à 0,5).
 
+### Lancement d'E28 (22/12/2026, validé par Victor, commit `e10f28e`)
+- **H65 non démontrée ; prédiction fausse** (j'attendais un R² positif) :
+  - R² hors échantillon −0,15, IC [−0,63 ; +0,25], sur 30 épisodes ;
+  - erreur absolue 0,232 pour la formule, contre 0,204 pour la constante.
+- **Diagnostic après coup** (signalé) :
+  - la formule classe bien les épisodes (rang 0,72) mais surestime la protection de 0,23 en moyenne (prédite 0,28, réalisée 0,05) ;
+  - les plus grosses erreurs sont des baisses lentes où le ciblage perd plus que le buy & hold (Nikkei 2024–2025, TSX 2014–2016) ;
+  - sur simulé, le biais n'était que de 0,01 à 0,04 : les mondes GARCH et GJR ne contiennent pas ce mécanisme.
+- Piste **NP-43** proposée : recalibrer le niveau sans régler sur les épisodes déjà vus (à décider par Victor).
+- Compteur 127, tests 21. Papier (FR, EN) : phrase sur E28 dans le paragraphe E12, registre, journal ; annexe C à compléter avec le commit du résultat.
+
 ### Prochaine session
-Victor valide E28 → lancement, résultats. Puis tâche 8 (NP-23, scénarios transplantés et fiche de risque). Décision D12 avant la tâche 16. Vérifier la licence du fichier de Schwert (R42). Décision D12 avant la tâche 16.
+Annexe C : commit du résultat d'E28. Décider de NP-43. Puis tâche 8 (NP-23 : scénarios transplantés et fiche de risque). Décision D12 avant la tâche 16. Vérifier la licence du fichier de Schwert (R42). Décision D12 avant la tâche 16.
 
 ---
 
