@@ -370,8 +370,18 @@ E35 : 0 essai, 0 test. E36 : 1 essai, 1 test (16 tests). Budget restant : 75.
 - **E33 : H70 contredite en médiane** (−0,02, IC [−0,04 ; +0,01]) : prédiction juste pour la médiane et pour S2 (+2,95 : Sharpe 2,16 par date contre −0,79 horodaté, négatif à cause des coûts ; brut +0,54). **Fausse pour S3** : −0,42, l'erreur fait perdre du Sharpe ; mécanisme reproduit sur simulé (contrôle après coup, signalé). À t + 2, l'erreur disparaît presque.
 - Compteur de tests : 18 ; essais inchangés (125). Papier mis à jour (FR, EN) : résumé, paragraphe « Fuseaux horaires », registre, journal.
 
+### Tâche 5 : papier P1 v2 (FAI-17, NP-24), 21/12/2026
+- **Décisions de Victor (D9)** : « Victor Bessaguet, chercheur indépendant » ; lien vers le dépôt public.
+- **Ajouté (FR et EN)** :
+  - section « Travaux liés » (détecteurs, ciblage de volatilité, fuites), seulement à partir des fiches ;
+  - sections « Disponibilité des données et du code » et « Usage d'outils d'IA » ;
+  - annexe C des commits (protocole puis résultat, pour 15 expériences ; E00 signalée comme non préenregistrée) ;
+  - 5 références : Bongaerts, Gençay, Harvey, Liu-Tang-Zhou, Wang-Yan.
+- **Empreintes** : SHA-256 complets des 9 fichiers de marché (identiques à ceux notés le 19/12) et du fichier Nasdaq-100 d'E00, publiés dans `resultats/donnees/empreintes.md` ; jusqu'ici, ils n'étaient que dans `data/SOURCES.md`, non versionné.
+- **Reste pour Victor** : endorser arXiv et relecture extérieure (P11) ; prénom de l'auteur de Gençay (2026) à compléter.
+
 ### Prochaine session
-Tâche 5 : papier P1 v2 (FAI-17 auteur et déclaration d'IA, D9, travaux liés, disponibilité des données). Vérifier la licence du fichier de Schwert (R42). Décision D12 avant la tâche 16. Vérifier la licence du fichier de Schwert (R42). Décision D12 avant la tâche 16.
+Tâche 5a : R42, vérifier la licence et la disponibilité du fichier quotidien de Schwert (1885–1925), puis figer sa structure sans lire de rendement. Puis tâche 6 (NP-26 et NP-41, relire Pagan-Sossounov en entier). Décision D12 avant la tâche 16. Vérifier la licence du fichier de Schwert (R42). Décision D12 avant la tâche 16.
 
 ---
 

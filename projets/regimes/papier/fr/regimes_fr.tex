@@ -15,7 +15,7 @@
 \newcommand{\pt}{\,pt}
 
 \title{Biais d'anticipation dans la détection de régimes de marché\\et limites du ciblage de volatilité :\\une étude préenregistrée sur huit marchés actions}
-\author{Auteur anonyme\thanks{Version de travail, mise à jour après chaque expérience. Code, données de résultats, protocoles préenregistrés et journal des essais : dépôt du projet \og Régimes de marché\fg{}. Version du \today.}}
+\author{Victor Bessaguet\\ \small Chercheur indépendant\thanks{Version de travail, mise à jour après chaque expérience. Code, protocoles préenregistrés, journal des essais et résultats : \url{https://github.com/justvicbt/portfolio} (dossier \texttt{projets/regimes}). Version du \today.}}
 \date{}
 
 \begin{document}
@@ -38,6 +38,14 @@ Ce travail répond à ces deux questions avec des règles fixées avant de regar
 \end{enumerate}
 Les résultats négatifs sont rapportés au même niveau que les positifs.
 
+\section{Travaux liés}\label{sec:travaux}
+
+\paragraph{Détecteurs de régimes.} Les modèles à changement de régime remontent à Hamilton \cite{hamilton1989} ; Ang et Bekaert \cite{ang2002} en tirent une allocation internationale, et les \emph{statistical jump models} \cite{nystrup2017,shu2024} donnent des régimes plus stables. Shu, Yu et Mulvey \cite{shu2024} évaluent le leur en ligne, avec coûts et délai, sur trois marchés : sur le S\&P~500, son Sharpe est de 0{,}68 contre 0{,}48 pour le buy \& hold, et son drawdown maximal de $-26{,}6~\%$ contre $-55{,}2~\%$. Ils ne donnent ni intervalle de confiance, ni comparaison avec une référence simple comme le ciblage de volatilité : c'est ce que nous ajoutons.
+
+\paragraph{Ciblage de volatilité.} Moreira et Muir \cite{moreira2017} réduisent l'exposition quand la volatilité monte. Harvey et al. \cite{harvey2018} trouvent que ce ciblage améliore le Sharpe des actifs risqués (actions, crédit) et réduit partout les queues gauches. Sur 103 stratégies, Cederburg et al. \cite{cederburg2020} trouvent que la version gérée ne fait mieux hors échantillon qu'à peu près une fois sur deux (53 cas sur 103). Liu, Tang et Zhou \cite{liu2019} signalent un biais d'anticipation dans la mise à l'échelle de Moreira et Muir et, une fois corrigé, des drawdowns de 68 à 93~\%. Wang et Yan \cite{wang2021} proposent de cibler la volatilité baissière ; Bongaerts, Kang et van Dijk \cite{bongaerts2020}, de n'ajuster l'exposition que dans les extrêmes de volatilité, et trouvent que le ciblage classique aggrave le drawdown au Royaume-Uni et au Canada. Ces travaux jugent surtout le Sharpe et l'alpha ; nous jugeons le drawdown et la CDaR, contre des placebos à exposition égale.
+
+\paragraph{Fuites et évaluation honnête.} Bailey et López de Prado \cite{bailey2014} corrigent le Sharpe du nombre d'essais. Gençay \cite{gencay2026} montre qu'une fuite volontaire obtient pourtant un Deflated Sharpe Ratio de 1{,}00 : la correction statistique ne voit pas l'anticipation. Fonseca \cite{fonseca2026} formalise l'absence d'anticipation comme une non-interférence temporelle, et Zhang et al. \cite{zhang2026} mesurent l'inflation de Sharpe produite par chaque violation, dominée par les fenêtres centrées et l'exécution à l'ouverture du jour même. Notre veille (arrêtée en décembre 2026) n'a pas trouvé de mesure de l'erreur d'alignement entre fuseaux horaires (section~\ref{sec:outil}).
+
 \section{Données et méthode}\label{sec:methode}
 
 \paragraph{Marchés.} Nasdaq-100 (fichier d'origine de la bibliothèque \texttt{jumpmodels}), S\&P~500, DAX (indice de rendement total), Nikkei~225, FTSE~100, puis Hang Seng, S\&P/TSX et SMI, jamais regardés avant l'expérience E10. Clôtures journalières, Yahoo Finance. Entraînement 1990--2007, test du 1\textsuperscript{er} janvier 2008 au 27 septembre 2024 (Nasdaq-100) ou au 16 décembre 2026 (les autres). Deux réserves ne sont pas encore touchées et serviront une seule fois, au test final : le CAC~40, et le marché américain 1926--1984 (facteurs quotidiens de Kenneth French), figé par empreinte SHA-256 sans qu'aucun rendement ait été lu.
@@ -48,7 +56,7 @@ Les résultats négatifs sont rapportés au même niveau que les positifs.
 
 \paragraph{Coûts et statistiques.} 10~pb par unité de changement de position, stress à 20 et 30~pb. Toute comparaison est un écart apparié avec un intervalle de confiance à 95~\% par bootstrap par blocs : blocs de 20, 60 et 120 jours pour le Sharpe, de 250 jours pour le drawdown (indicatif). Depuis la revue critique de décembre 2026, chaque protocole doit donner l'effet minimal détectable (MDE) de sa métrique principale, calculé sur l'entraînement ou sur simulé (bootstrap à blocs fixes ou stationnaire \cite{politis1994}), et utiliser en secondaire des mesures qui moyennent plusieurs épisodes : CDaR à 95~\% \cite{chekhlov2005}, CED \cite{goldberg2016}, durée sous l'eau.
 
-\paragraph{Préenregistrement et journal.} Chaque expérience E\textit{xx} a un protocole (hypothèse, données, variantes exactes, métrique principale unique, critère \og réfutée / non réfutée / non concluant\fg{}, prédiction) commité avant tout lancement sur le test, et un garde-fou qui vérifie que la chaîne redonne à $10^{-9}$ près les chiffres déjà publiés. Le journal compte toutes les variantes évaluées sur le test, échecs compris : 125 à ce jour, sur un budget de 200 fixé avant les tests finaux. Aucun ratio de Sharpe n'est présenté comme une découverte.
+\paragraph{Préenregistrement et journal.} Chaque expérience E\textit{xx} a un protocole (hypothèse, données, variantes exactes, métrique principale unique, critère \og réfutée / non réfutée / non concluant\fg{}, prédiction) commité avant tout lancement sur le test (sauf E00, l'expérience de départ, antérieure à cette règle ; annexe~\ref{sec:commits}), et un garde-fou qui vérifie que la chaîne redonne à $10^{-9}$ près les chiffres déjà publiés. Le journal compte toutes les variantes évaluées sur le test, échecs compris : 125 à ce jour, sur un budget de 200 fixé avant les tests finaux. Aucun ratio de Sharpe n'est présenté comme une découverte.
 
 \section{Le biais d'anticipation}\label{sec:biais}
 
@@ -138,6 +146,12 @@ Depuis le 19 décembre 2026, le ciblage de volatilité tourne en direct sur le S
 
 Sur huit marchés actions et avec une inférence honnête, un détecteur de régime ne fait pas mieux de façon mesurable qu'un ciblage de volatilité. Le gain souvent rapporté vient en grande partie d'un décodage qui lit la période de test. Le ciblage de volatilité résiste aux coûts et au rendement total, mais son timing n'est pas démontré : testé conjointement sur sept marchés contre des placebos de même exposition, son avantage moyen de CDaR n'est pas significatif ($p = 0{,}074$). L'idée qu'il protège des krachs rapides et non des baisses lentes reste à tester. Deux leçons de méthode en ressortent : une référence simple doit être écrite avant le modèle et passer les mêmes épreuves que lui ; une anticipation se voit en exécutant le calcul à toutes les dates, plutôt qu'en lisant le code.
 
+\section*{Disponibilité des données et du code}
+Le code, les protocoles préenregistrés, le journal des essais et les résultats (fichiers CSV) sont publics : \url{https://github.com/justvicbt/portfolio} (dossier \texttt{projets/regimes}). L'annexe~\ref{sec:commits} donne, pour chaque expérience, le commit du protocole et celui de son résultat ; l'historique d'un dépôt Git n'est pas un horodatage par un tiers, et le préenregistrement des tests finaux sur les réserves sera déposé publiquement. Les données de marché ne sont pas redistribuées : clôtures journalières de Yahoo Finance (huit indices, et le CAC~40 réservé), fichier Nasdaq-100 de la bibliothèque \texttt{jumpmodels}, facteurs quotidiens de Kenneth French pour la réserve américaine. Les scripts du dépôt les téléchargent, et les empreintes SHA-256 des fichiers utilisés sont publiées (\texttt{resultats/donnees/empreintes.md}). Yahoo Finance peut réviser ses historiques : un nouveau téléchargement peut différer. Les figures sont produites à partir des CSV du dépôt, et les chiffres du texte en sont repris.
+
+\section*{Usage d'outils d'intelligence artificielle}
+Le code, les calculs et la rédaction de ce papier ont été réalisés avec un assistant d'IA générative (Claude, d'Anthropic), utilisé comme outil de programmation et de rédaction. L'auteur a posé les questions, validé chaque protocole avant son lancement, pris les décisions de méthode et relu les résultats ; il est responsable de l'ensemble du contenu. Les erreurs trouvées dans le code produit avec l'assistant, et leur correction, sont consignées dans le journal du projet.
+
 \appendix
 \section{Registre des hypothèses tranchées}
 
@@ -189,10 +203,41 @@ Total & 125 & \\
 \end{tabular}
 \end{center}
 
+\section{Protocoles et commits}\label{sec:commits}
+Commits du dépôt public où chaque protocole a été enregistré, puis où son résultat a été ajouté (le protocole précède toujours le résultat).
+\begin{center}\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Expérience & Hypothèses & Protocole & Résultat \\
+\midrule
+E00 & H5 & non préenregistrée & \texttt{1b4b1e8} \\
+E03 & H8 & \texttt{1b4b1e8} & \texttt{2df18a3} \\
+E04 & H9, H17 & \texttt{2df18a3} & \texttt{44fbe31} \\
+E09 & H9, H12, H17 & \texttt{44fbe31} & \texttt{2f593fd} \\
+E08 & H46 & \texttt{2f593fd} & \texttt{82e0486} \\
+E05 & H10 & \texttt{c7b6503} & \texttt{5b9ad0f} \\
+E10 & H47 & \texttt{d2058f4} & \texttt{7e06726} \\
+E11 & H45 & \texttt{b4c34b0} & en cours \\
+E12 & H48 & \texttt{c8d598b} & \texttt{f412df6} \\
+E13 & H56 & \texttt{6896970} & \texttt{658c232} \\
+E14 & H50 & \texttt{915e540} & \texttt{4cecdd3} \\
+E35 & --- & \texttt{1adadbe} & \texttt{089c609} \\
+E36 & H72 & \texttt{1adadbe} & \texttt{089c609} \\
+E24 & H61 & \texttt{281a4a6} & \texttt{24a9b4a} \\
+E33 & H70 & \texttt{281a4a6} & \texttt{24a9b4a} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
 \begin{thebibliography}{99}\small
 \bibitem{ang2002} A.~Ang et G.~Bekaert (2002). International asset allocation with regime shifts. \emph{Review of Financial Studies}, 15(4).
 \bibitem{bailey2014} D.~H.~Bailey et M.~López de Prado (2014). The Deflated Sharpe Ratio: correcting for selection bias, backtest overfitting, and non-normality. \emph{Journal of Portfolio Management}, 40(5).
 \bibitem{cederburg2020} S.~Cederburg, M.~S.~O'Doherty, F.~Wang et X.~S.~Yan (2020). On the performance of volatility-managed portfolios. \emph{Journal of Financial Economics}, 138(1).
+\bibitem{bongaerts2020} D.~Bongaerts, X.~Kang et M.~van Dijk (2020). Conditional volatility targeting. \emph{Financial Analysts Journal}, 76(4), 54--71.
+\bibitem{gencay2026} Gençay (2026). What survives honest evaluation? arXiv:2608.27734.
+\bibitem{harvey2018} C.~R.~Harvey, E.~Hoyle, R.~Korgaonkar, S.~Rattray, M.~Sargaison et O.~Van Hemert (2018). The impact of volatility targeting. \emph{Journal of Portfolio Management}, 45(1), 14--33.
+\bibitem{liu2019} F.~Liu, X.~Tang et G.~Zhou (2019). Volatility-managed portfolio: does it really work? \emph{Journal of Portfolio Management}, 46(1), 38--51.
+\bibitem{wang2021} F.~Wang et X.~S.~Yan (2021). Downside risk and the performance of volatility-managed portfolios. \emph{Journal of Banking and Finance}, 131, 106198.
 \bibitem{chekhlov2005} A.~Chekhlov, S.~Uryasev et M.~Zabarankin (2005). Drawdown measure in portfolio optimization. \emph{International Journal of Theoretical and Applied Finance}, 8(1).
 \bibitem{fonseca2026} X.~Fonseca (2026). Look-ahead-freedom as temporal non-interference: a verifiable correctness property for backtesting and agentic trading pipelines. arXiv:2607.04958.
 \bibitem{goldberg2016} L.~R.~Goldberg et O.~Mahmoud (2016). Drawdown: from practice to theory and back again. arXiv:1404.7493.
