@@ -13,6 +13,8 @@
 | D5 | Capital maximal engagé en forward | — | Un montant dont la perte totale ne change rien | |
 | D6 | Créneau hebdomadaire fixe | — | 2 créneaux de 3 h valent mieux que des sprints irréguliers | |
 | D7 | Le projet devient-il le mémoire de MSc ? | Oui (Plan H) / non | À discuter avec l'école : B + C ou B + E s'y prêtent bien | |
+| D10 | Agrandir la réserve avec le quotidien américain 1885–1925 (R42) ? | Oui / non / plus tard | Oui : quarante ans de crises jamais vues (FAI-27) | **Acceptée le 20/12/2026**, sous réserve de licence et de disponibilité du fichier de Schwert |
+| D11 | Deux compteurs et règle de seuil en ligne (NP-37) ? | Deux compteurs ; ou tout NP-37 (LORD) ; ou rien | Deux compteurs, garder 200 | **Décidé le 20/12/2026** : deux compteurs (variantes, tests), budget de 200 conservé, LORD non retenu (dépendance entre tests sur les mêmes marchés) |
 | D9 | Papier (`papier/`) : nom de l'auteur, et déclaration d'usage d'un assistant IA ? | Anonyme / nom de Victor ; avec ou sans déclaration | **Dossier complet (FAI-17)** : nom de Victor + courte déclaration (code et rédaction assistés, protocoles et décisions validés par l'auteur). arXiv demande que l'auteur assume tout le contenu, refuse une IA comme auteur et attend qu'un usage important d'IA soit signalé ; un dépôt anonyme ne s'accorde pas avec ce cadre | Anonyme pour l'instant (19/12/2026) ; à trancher avant tout dépôt |
 | D8 | L'idée d'origine (une stratégie par régime : H2, H3) est-elle abandonnée ou reportée ? | Abandonnée (le dire dans le README, geler H2/H3) / reportée (tester H2 sur simulé E06, puis multi-actifs NP-09) | Revue critique FAI-07 : elle n'a jamais été testée, donc elle n'est pas réfutée ; le README doit le dire **Dossier complet** : réponse proposée « reportée », tranchée par NP-25 (H63) : si un sélecteur par vitesse des pertes ne bat pas le minimum simple, l'idée d'origine est abandonnée avec une raison mesurée. | |
 
@@ -39,6 +41,8 @@
 | P8 | Valider le protocole E12 (`protocoles/E12_placebo_vol.md`, placebo du ciblage de volatilité) avant son lancement. **Validé et lancé le 19/12/2026 : non concluant.** |
 | P9 | Valider le protocole E13 (`protocoles/E13_rendement_total.md`, rendement total et cash, États-Unis) avant son lancement. **Validé et lancé le 19/12/2026 : non réfutée.** |
 | P10 | Valider le protocole E14 (`protocoles/E14_conjoint.md`, test conjoint JM × vol − vol, 1 essai) avant son lancement. **Validé et lancé le 20/12/2026 : réfutée.** |
+| P14 | Valider le protocole E35 (`protocoles/E35_recalcul.md`, recalcul des IC publiés avec blocs circulaires, 0 essai). |
+| P15 | Valider le protocole E36 (`protocoles/E36_placebo_conjoint.md`, placebo conjoint sur 7 marchés, 1 essai). |
 | P11 | Trouver un *endorser* arXiv pour le papier P1 (enseignant de l'INSEEC ou de l'ESSCA actif en q-fin) et une relecture extérieure avant tout dépôt (FAI-17, NP-24). |
 | P12 | Préenregistrement public et horodaté des tests finaux (OSF ou équivalent, ou au minimum un tag signé poussé) avant de lancer E15 et le CAC 40 (FAI-22, NP-30). |
 | P13 | Fusionner `regimes` dans `main` à chaque jalon pour que le portfolio public soit à jour (FAI-19) ; jamais sans accord. Jalon possible : E12 à E14, fiches et papier. |

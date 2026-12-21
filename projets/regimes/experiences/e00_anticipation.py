@@ -135,7 +135,7 @@ def ic_ecart_sharpe(r1: pd.Series, r2: pd.Series, n: int = 2000, bloc: int = 20,
     def sh(x):
         return x.mean(axis=0) / x.std(axis=0) * np.sqrt(252)
     ecarts = np.empty(n)
-    debuts_max = T - bloc
+    debuts_max = T - bloc                # non circulaire : bords sous-pondérés (FAI-24, E35)
     for i in range(n):
         debuts = rng.integers(0, debuts_max, size=T // bloc + 1)
         idx = (debuts[:, None] + np.arange(bloc)).ravel()[:T]

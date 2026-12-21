@@ -21,7 +21,7 @@ from experiences.e00_anticipation import COUT, DEBUT_TEST, DEBUT_TRAIN, FIN_TEST
 from experiences.e03_placebo import metriques, rendements
 from experiences.e09_replication import VOL
 from experiences.e10_jm_vol import JMVOL, donnees_marche, positions
-from outils.puissance import facteur_mde, indices_bootstrap
+from outils.puissance import facteur_mde, indices_bootstrap_ancien as indices_bootstrap   # schéma publié (FAI-24 : recalcul circulaire dans E35)
 from outils.risque import cdar
 
 PROTOCOLE = Path(__file__).resolve().parents[1] / "docs" / "protocoles" / "E14_conjoint.md"

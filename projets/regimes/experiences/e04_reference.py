@@ -93,7 +93,7 @@ def ic_ecart_drawdown(r1: np.ndarray, r2: np.ndarray, bloc: int = BLOC_DD, n: in
     """
     T = len(r1)
     rng = np.random.default_rng(graine)
-    debuts = rng.integers(0, T - bloc, size=(n, T // bloc + 1))
+    debuts = rng.integers(0, T - bloc, size=(n, T // bloc + 1))   # non circulaire : bords sous-pondérés (FAI-24, E35)
     idx = (debuts[:, :, None] + np.arange(bloc)).reshape(n, -1)[:, :T]
     ecarts = drawdown_max(r1[idx]) - drawdown_max(r2[idx])
     point = float(drawdown_max(r1)[0] - drawdown_max(r2)[0])

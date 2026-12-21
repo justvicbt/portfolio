@@ -22,7 +22,7 @@ Lire dans cet ordre : `docs/JOURNAL_SESSION.md` (ce qui a été fait et pourquoi
 - Ne jamais commiter `data/` (caches, clones, données), `.env`, des clés d'API ou des données sous licence restrictive.
 
 ## Feuille de route
-- Source : le « dossier complet pour Claude Code » du 19/12/2026 (PDF chez Victor), résumé dans `docs/dossier_2026-12-19.yaml` (phases, papiers P1/P2/P3/N1, remplacements, interdits). Une réserve (CAC 40, US 1926–1984) ne se consomme qu'une fois, dans un préenregistrement final unique ; aucune donnée d'avant 1985 en exploration ; préférer les paramètres publiés aux seuils maison. **Budget : 200 essais au total avant les tests finaux.**
+- Source : le « dossier complet pour Claude Code (v2) » du 20/12/2026 (PDF chez Victor), résumé dans `docs/dossier_2026-12-20_v2.yaml` (remplace `dossier_2026-12-19.yaml`) (phases, papiers P1/P2/P3/N1, remplacements, interdits). Une réserve (CAC 40, US 1926–1984) ne se consomme qu'une fois, dans un préenregistrement final unique ; aucune donnée d'avant 1985 en exploration ; préférer les paramètres publiés aux seuils maison. **Budget : 200 essais au total avant les tests finaux**, deux compteurs (variantes, tests). Un test confirmatoire n'est lancé que si son MDE vaut au plus 1,5 fois l'effet plausible ; un IC qui contient zéro s'écrit « non démontrée, effet inférieur à X ». Tout recalcul sur données de test passe aussi par un protocole validé. Nouvelles expériences : `outils/puissance.indices_bootstrap` (blocs circulaires) ; `indices_bootstrap_ancien` seulement pour reproduire E12/E14.
 
 ## Papier
 - Le papier `papier/` (français et anglais, format arXiv) est **mis à jour après chaque expérience** consignée au journal (étape 7 de la skill `journal-essai`) : mêmes changements dans les deux langues, chiffres repris des fichiers de résultats, puis `python -m papier.construire`. Auteur anonyme pour l'instant.
@@ -48,6 +48,8 @@ python -m experiences.e13_rendement_total  # E13 rendement total + cash (« cont
 python -m papier.construire               # papier FR + EN (figures depuis les CSV, PDF via Tectonic) : à relancer après chaque expérience
 python -m experiences.dependance_marches  # dépendance entre marchés (1 j, corrigée, 2 j, hebdo) et n_eff, exploratoire
 python -m experiences.e14_conjoint        # E14 test conjoint 8 marchés (« puissance » : MDE sur l'entraînement ; refuse avant validation)
+python -m experiences.e35_recalcul        # E35 recalcul des IC publiés, bootstrap circulaire (0 essai ; refuse avant validation)
+python -m experiences.e36_placebo_conjoint # E36 placebo conjoint, 7 marchés (« puissance » ; refuse avant validation)
 python -m experiences.mde_a_posteriori     # MDE a posteriori d'E04, E09, E10 (lit les IC publiés)
 python -m experiences.reserve_us          # gèle la réserve US 1926–1984 (structure seulement, aucun rendement)
 # E11 tourne seul via launchd (~/Library/LaunchAgents/regimes.forward-e11.plist, tous les jours à 7 h 30, journal data/forward/launchd.log).

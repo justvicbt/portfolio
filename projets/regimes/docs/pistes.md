@@ -13,19 +13,19 @@ Le but n'est pas d'assembler l'existant, mais de trouver du nouveau. Chaque pist
 
 **Coût** : S = quelques soirées sur le code existant · M = 2 à 4 semaines · L = plus d'un mois ou données nouvelles.
 
-## Pistes actives (feuille de route du dossier complet, mise à jour le 20/12/2026)
+## Pistes actives (feuille de route du dossier complet v2, mise à jour le 21/12/2026)
 
-Cinq au plus en même temps. Les autres attendent, pour ne pas lancer une piste « parce qu'elle est là » (chaque essai entre dans le compteur ; budget de 200 avant les tests finaux, 124 consommés).
+Cinq au plus en même temps. Les autres attendent, pour ne pas lancer une piste « parce qu'elle est là » (budget de 200 essais avant les tests finaux, 124 consommés ; règle MDE / effet plausible ≤ 1,5).
 
 | Ordre | Piste | Pourquoi maintenant |
 |---|---|---|
-| 1 | NP-28 — Pré-test d'autocorrélation (condition de Kaminski-Lo) | Tâche 3 ; exploratoire sur l'entraînement, aucun essai ; conditionne E17, E20, E22 |
-| 2 | DEC-06 / NP-21 — Fuite de fuseau horaire (E33, E24) | Tâche 4 ; protège toutes les pistes multi-marchés ; nouveau cas pour l'outil |
-| 3 | NP-24 — Papier P1 v2 (FAI-17, D9, travaux liés, données) | Tâche 5 ; FAI-13 déjà corrigée |
-| 4 | NP-26 — Datation publiée des épisodes et modèles nuls (E21) | Tâche 6 ; base de P2 |
+| 1 | NP-32 / NP-31 — Recalcul des IC (E35) et placebo conjoint (E36) | Tâches 2a et 2b ; protocoles rédigés le 21/12/2026, en attente de validation |
+| 2 | NP-35 — Puissance du test final à partir des dates d'épisodes publiées | Tâche 2c ; 0 essai ; conditionne la phrase de P2 |
+| 3 | NP-28 — Pré-test d'autocorrélation (Kaminski-Lo, lu en intégral) | Tâche 3 ; exploratoire sur l'entraînement |
+| 4 | DEC-06 / NP-21 — Fuite de fuseau horaire | Tâche 4 |
 | 5 | Forward E11 | En cours jusqu'à mi-février 2027 |
 
-**Faites** (revue n°1) : NP-04 (outils), NP-07 (E12, non concluant), NP-14 (E13, non réfutée), NP-05 (E14, H50 réfutée, R34 fermée).
+**Faites** : NP-04 (outils), NP-07 (E12, non concluant), NP-14 (E13, non réfutée), NP-05 (E14, H50 non démontrée, R34 fermée), tâches 1 et 2 du dossier (dépendance, 12 fiches). **Correctif du bootstrap (FAI-24)** fait le 20/12/2026 ; recalcul E35 à valider.
 
 **Gelées** (supposent un détecteur utile, qui n'a montré aucun avantage : H9 réfutée sur 8 marchés) : P1, P2, P4, P10, P11, P12, P27, P32, P33. Elles ne reprennent que dans un banc d'essai de détecteurs (Plan C).
 
@@ -376,4 +376,23 @@ Source : `docs/dossier_2026-12-19.yaml` (PDF chez Victor). « Remplacée » = la
 - R39. Exécuter à l'ouverture européenne avec l'information de la dernière clôture américaine (liée à NP-21).
 - R40. Protection convexe (options, VIX) contre les sauts de nuit (arXiv 2607.00883), en attente de données gratuites.
 - R41. Les jours où le ciblage sort sont-ils ceux où tout le marché sort ? Recouvrement avec les jours de volume et de volatilité extrêmes, puis multiplicateur de coût spécifique dans E05 (BCE 2020, FMI 2018).
+
+## Pistes de la revue n°4 (dossier v2, 20/12/2026 : NP-31 à NP-42)
+
+| ID | Piste | Hyp. | Protocole | Papier | État |
+|---|---|---|---|---|---|
+| NP-31 | Placebo conjoint d'E12 (corrige le décompte du résumé, FAI-23) | H72 | E36 | P1 | Protocole rédigé |
+| NP-32 | Recalcul des IC : blocs circulaires, centre bootstrap, IC basique, n_eff de la statistique | — | E35 | P1 | Correctif fait ; protocole rédigé |
+| NP-33 | Prédire le CAC 40 avant de le lire (intervalle de prédiction préenregistré) | H73 | test final | P2 | À faire (phase 4) |
+| NP-34 | Agrandir la réserve : quotidien américain 1885–1925 (Schwert), figé sans lecture | H49 étendue | R42 | P2 | **Acceptée par Victor** (20/12/2026), sous réserve de licence |
+| NP-35 | Puissance du test final calculée maintenant, à partir des dates d'épisodes publiées | — | outil | P2 | Active |
+| NP-36 | Ordre fixe des hypothèses du test final (gatekeeping) | — | doc | P2 | À faire (phase 4) |
+| NP-37 | Deux compteurs, nombre effectif de variantes, budget d'erreur en ligne | — | doc + code | — | **Décidé** : deux compteurs, budget de 200 conservé, règle LORD non retenue |
+| NP-38 | Trois statuts et bornes d'effet ; TOST dans le modèle de protocole | — | doc | P1 | **Fait** le 21/12/2026 (`_modele.md`, H9, H47, H50) |
+| NP-39 | Fuite de connaissance chez les agents : conception anonymisée et décalée | H74 | E37 | — | À faire si crédits |
+| NP-40 | Une fuite publiée : la constante d'échelle de Moreira-Muir (cas M4) | H75 | E38 | P1 | À faire (tâche 13a) |
+| NP-41 | H57 v3 : nul GJR contre GARCH symétrique, pour isoler l'effet de levier | H57 v3 | E21 | P2 | À faire (tâche 6) |
+| NP-42 | P3 : comparateur multifactoriel conditionnel et réduction bayésienne | H66 v2 | E29 | P3 | À faire (tâche 14) |
+
+- R42. Réserve US quotidienne 1885–1925 (Schwert 1990) : figer la structure sans lire un rendement (comme `reserve_us.py`), après vérification de la disponibilité et de la licence du fichier ; testée une seule fois avec le CAC 40 et 1926–1984.
 

@@ -301,6 +301,38 @@ Relire en entier Kaminski-Lo et Pagan-Sossounov avant les protocoles qui en dép
 
 ---
 
+## Session 9 — 20 et 21/12/2026 (Mac, CLI) : dossier v2, correctif du bootstrap, protocoles E35 et E36
+
+### Objectif
+Lire le dossier complet v2 (62 pages, revue n°4) et Kaminski-Lo en texte intégral, puis la tâche 2a : corriger le bootstrap, préparer E35 et E36, mettre à jour le modèle de protocole et les registres.
+
+### Fait
+- **Kaminski-Lo** lu en intégral (version SSRN 2007 fournie par Victor) : fiche complétée (propositions 1 à 3 ; condition ρσ > π pour qu'une règle d'arrêt paie).
+- **Dossier v2 lu** ; YAML dans `docs/dossier_2026-12-20_v2.yaml`, référencé dans CLAUDE.md.
+- **FAI-24 confirmé par simulation** puis **corrigé** : `indices_bootstrap` passe en blocs circulaires (test de fréquence uniforme ; l'ancien schéma, gardé sous `indices_bootstrap_ancien`, échoue au test). E12 et E14 utilisent explicitement l'ancien schéma pour rester reproductibles ; E00 et E04 ont gardé leur copie, signalée en commentaire.
+- **E35** (recalcul des IC publiés d'E04, E09, E10, E12, E14 : blocs circulaires, centre bootstrap, IC basique, n_eff des répliques ; garde-fou : l'ancien schéma redonne le publié ; 0 essai) : protocole, code verrouillé, 4 tests.
+- **E36** (placebo conjoint d'E12, H72 : 7 marchés sans le Nasdaq-100, 2008 → 2026-12-16, mêmes permutations pour tous ; 1 essai) : puissance sur l'entraînement (écart-type 2,5 pt, MDE 6,1 pt ; effet plausible +6,4 pt tiré d'E12 publié → règle 1,5 respectée) ; protocole, code verrouillé, 5 tests dont un test du test.
+- **Décisions de Victor** : R42 (réserve 1885–1925) acceptée sous réserve de licence ; deux compteurs (variantes, tests), budget de 200 conservé.
+- **Modèle de protocole** : règle MDE / effet plausible ≤ 1,5, plus petite valeur d'effet d'intérêt (TOST), estimand et poids, unité d'inférence et blocs circulaires, placebo, trois statuts.
+- **Registres** : H9, H47 et H50 réécrites « non démontrée, effet inférieur à X » ; H49 étendue, H57 v3, H66 v2, H72 à H75 ; NP-31 à NP-42, R42 ; D10, D11, P14, P15 ; journal des essais à deux compteurs (15 tests, 124 variantes) ; `plans.md` (feuille de route v2), README.
+- **Papier** (FR et EN) : FAI-28 (plus de « réfutée » seul), FAI-25 et FAI-33 (paragraphe « Bootstrap et fenêtre »), sans nouveau chiffre avant E35 et E36. FAI-23 (décompte du résumé) attend E36.
+
+### Surprises / erreurs
+- **Erreur de ma part** : le bootstrap à blocs fixes, recopié du schéma d'E04, ne tirait jamais le dernier jour et sous-pondérait les bords (blocs de 250 jours : 180e jour à 75 %). Relevé par la revue n°4, confirmé, corrigé ; le recalcul des intervalles publiés attend la validation d'E35.
+- La fonction `test_conjoint` d'E36 était prise pour un test par pytest : renommée `placebo_conjoint`.
+- E36 n'est pas une preuve indépendante d'E12 (mêmes données) : il corrige la manière de conclure. C'est écrit dans le protocole.
+
+### Essais ajoutés au journal (compteur : 124 → 124)
+Aucun lancement. Budget restant : 76.
+
+### Hypothèses mises à jour
+- H9, H47, H50 : libellé « non démontrée, effet inférieur à X » (NP-38). Nouvelles : H49 étendue, H57 v3, H66 v2, H72 à H75.
+
+### Prochaine session
+Victor valide E35 et E36 (après commit) → lancement, résultats, papier (FAI-23 avec E36). Puis tâche 2c (puissance du test final), tâche 3 (NP-28). Vérifier la licence du fichier de Schwert (R42).
+
+---
+
 ## Modèle pour les sessions suivantes
 
 ```

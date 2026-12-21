@@ -3,7 +3,7 @@ import numpy as np
 import pytest
 
 from experiences.e04_reference import GRAINE, N_BOOT, drawdown_max, ic_ecart_drawdown
-from outils.puissance import indices_bootstrap, mde_bootstrap, mde_depuis_ic
+from outils.puissance import indices_bootstrap, indices_bootstrap_ancien, mde_bootstrap, mde_depuis_ic
 from outils.risque import cdar, ced, cvar, drawdowns, duree_sous_eau, ulcer
 
 R = np.array([0.10, -0.50, 1.00, -0.10, 0.05])     # valeurs 1,1 ; 0,55 ; 1,1 ; 0,99 ; 1,0395
@@ -50,10 +50,10 @@ def test_mde_depuis_ic():
     assert mde_depuis_ic(33) == pytest.approx(23.6, abs=0.1)              # E10, TSX
 
 
-def test_blocs_fixes_identiques_a_e04():
+def test_ancienne_version_identique_a_e04():
     rng = np.random.default_rng(7)
     r1, r2 = rng.normal(0.0004, 0.01, 1200), rng.normal(0.0003, 0.012, 1200)
-    idx = indices_bootstrap(len(r1), 250, N_BOOT, np.random.default_rng(GRAINE))
+    idx = indices_bootstrap_ancien(len(r1), 250, N_BOOT, np.random.default_rng(GRAINE))
     ecarts = drawdown_max(r1[idx]) - drawdown_max(r2[idx])
     _, bas, haut = ic_ecart_drawdown(r1, r2)
     assert np.quantile(ecarts, 0.025) == bas and np.quantile(ecarts, 0.975) == haut
@@ -73,3 +73,21 @@ def test_mde_bootstrap_detecte_un_gros_ecart_pas_un_nul():
     assert m["ecart"] == 0 and m["erreur_type"] == 0            # même série : aucun écart possible
     m2 = mde_bootstrap(0.5 * r, r, cdar, bloc=60, n=200)
     assert m2["ecart"] > 0 and m2["mde"] > 0
+
+
+def test_blocs_circulaires_frequence_uniforme_et_dernier_jour_tire():
+    """FAI-24 : chaque jour doit être tiré aussi souvent, bords compris (blocs circulaires, Politis-Romano 1992)."""
+    T, n = 1000, 4000
+    for bloc in (60, 250):
+        idx = indices_bootstrap(T, bloc, n, np.random.default_rng(1))
+        assert idx.shape == (n, T) and idx.min() >= 0 and idx.max() < T
+        f = np.bincount(idx.ravel(), minlength=T)
+        assert f[-1] > 0 and f[0] > 0
+        attendu = n                                  # n × T tirages répartis sur T jours
+        assert np.abs(f / attendu - 1).max() < 0.15  # erreur d'échantillonnage seulement
+
+
+def test_du_test_l_ancienne_version_sous_pondere_les_bords():
+    T, n = 1000, 4000
+    f = np.bincount(indices_bootstrap_ancien(T, 250, n, np.random.default_rng(1)).ravel(), minlength=T)
+    assert f[-1] == 0 and f[0] < 0.05 * f[T // 2]
