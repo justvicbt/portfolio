@@ -1,9 +1,9 @@
 {
   "project": "Régimes de marché",
-  "updated": "2026-12-21T17:30:40+01:00",
-  "status": "en pause",
+  "updated": "2026-12-21T17:37:04+01:00",
+  "status": "en cours",
   "percent": 71,
-  "current": "Commit de la loi v2 par Victor",
+  "current": "Variantes publiées du ciblage (E22)",
   "done": [
     "E21 : protection et choc de vol",
     "Loi de protection figée (simulé)",
@@ -17,7 +17,6 @@
     "Loi de protection v2 figée"
   ],
   "next": [
-    "Variantes publiées du ciblage (E22)",
     "Fin du forward E11 (mi-février)",
     "Tests finaux : CAC 40 et US 1926-1984"
   ]
