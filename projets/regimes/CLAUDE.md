@@ -55,6 +55,7 @@ python -m experiences.np28_autocorrelation # NP-28 ratios de variance et autocor
 python -m experiences.e24_fuseaux_outil   # E24 outil horodaté contre fuite de fuseau, simulé (refuse avant validation)
 python -m experiences.e33_fuseaux_sharpe  # E33 Sharpe illusoire de l'alignement par date, entraînement (refuse avant validation)
 python -m experiences.e21_choc_protection # E21 choc × protection contre nuls GARCH/GJR (« puissance » : entraînement ; refuse avant validation)
+python -m experiences.dec01_simulation   # DEC-01 : loi de protection vérifiée sur simulé seulement (formule figée : outils/protection.py)
 python -m experiences.mde_a_posteriori     # MDE a posteriori d'E04, E09, E10 (lit les IC publiés)
 python -m experiences.reserve_us          # gèle la réserve US 1926–1984 (structure seulement, aucun rendement)
 python -m experiences.reserve_schwert     # gèle la réserve US 1885–1925 de Schwert (R42 ; structure seulement ; fichier non redistribué)

@@ -407,8 +407,14 @@ E35 : 0 essai, 0 test. E36 : 1 essai, 1 test (16 tests). Budget restant : 75.
 - Compteur 125 → 126 ; tests 18 → 20. Papier (FR, EN) : paragraphe E12 complété, registre, journal, annexe C (commit du résultat à remplir après le push), Pagan-Sossounov cités.
 - Après le lancement : `sort=True` explicite dans `pd.concat` (avertissement de pandas, sans effet sur le résultat), noté au protocole.
 
+### Tâche 7, étape 1 : loi de protection figée sur simulé (DEC-01), 22/12/2026
+- Annexe C du papier : commit du résultat d'E21 (`6d6b40b`) rempli.
+- **Décision de Victor** : H65 est une loi explicative. Les entrées sont des descripteurs réalisés de l'épisode (σ0, σ1, T, perte) ; la part évitée n'est jamais utilisée pour régler la formule. Cela tranche une contradiction du dossier, qui demandait des paramètres « jamais mesurés à la fin » alors que σ1 et T le sont forcément.
+- **`outils/protection.py`** (5 tests) ; **`experiences/dec01_simulation.py`**, sur simulé seulement : la formule linéaire du dossier surestimait la protection de 0,04 à 0,09 (composition) ; la version composée est figée. R² hors échantillon simulé : 0,56 (GARCH), 0,45 (GJR). La formule seule ne fait pas culminer la protection à vitesse intermédiaire.
+- À déclarer dans E28 : j'ai vu les résumés d'E21, pas la formule appliquée aux épisodes.
+
 ### Prochaine session
-Remplir l'annexe C du papier avec le commit du résultat d'E21. Puis tâche 7 (DEC-01, E28 : dérivation, simulation, formule figée avant les épisodes vus). Décision D12 avant la tâche 16. Vérifier la licence du fichier de Schwert (R42). Décision D12 avant la tâche 16.
+Après le commit de la formule par Victor : protocole E28 (génératif, H65), avec la règle pour les épisodes à petite perte du buy & hold fixée d'avance. Décision D12 avant la tâche 16. Vérifier la licence du fichier de Schwert (R42). Décision D12 avant la tâche 16.
 
 ---
 
