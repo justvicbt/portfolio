@@ -479,8 +479,13 @@ E35 : 0 essai, 0 test. E36 : 1 essai, 1 test (16 tests). Budget restant : 75.
 - Prédiction juste sur le fond, fausse de peu sur les seuils écrits.
 - **Papier** : table des hypothèses trop large (signalé par Victor) passée en `tabularx` à la largeur de la page. Le script de construction signale maintenant tout débordement de plus d'un point ; ce contrôle a été vérifié sur une table volontairement trop large. Phrase sur E40 ajoutée.
 
+### Loi v2 (NP-43), 21/12/2026
+- **Second mécanisme trop faible** : rebonds liés à la volatilité, avec b = 0,0027 estimé sur l'entraînement (t = 1,1). Sur le modèle jouet, la correction n'est que de 0,001 à 0,006, contre 0,145 de timing.
+- **Décision de Victor** : v2 = v1 − δ, δ = 0,1121, mesuré sur les 33 épisodes de l'entraînement. Figée dans `outils/protection.py` (test ajouté). **H65 v2** ajoutée au registre, pour le test final unique sur la réserve seulement.
+- **Limite connue** : le biais de 2008–2026 (0,23) est le double de δ.
+
 ### Prochaine session
-NP-43 étape suivante : loi v2 avec un terme de timing, construite sur simulé (mécanisme : rebonds en forte volatilité), figée, testée seulement sur la réserve. Tâche 10 à la fin d'E11. Relecture de la fiche de risque. `np20_ombre` à relancer de temps en temps. Vérifier la licence du fichier de Schwert (R42). Décision D12 avant la tâche 16.
+NP-43 terminée. Il reste en phase 2 : la tâche 10 (fin d'E11, vers mi-février) ; en phase 3 : les tâches 11 à 15 (NP-27/E22, NP-16/E20, DEC-03, NP-40/E38, DEC-02). Relecture de la fiche de risque. `np20_ombre` à relancer de temps en temps. Vérifier la licence du fichier de Schwert (R42). Décision D12 avant la tâche 16.
 
 ---
 

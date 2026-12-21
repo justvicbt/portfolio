@@ -43,3 +43,10 @@ def test_la_strategie_du_projet_retrouve_la_formule_composee():
     # test du test : la formule linéaire du dossier est plus loin du réalisé
     assert abs(np.mean(reals) - part_evitee_predite(0.12, 0.40, 40, 0.15)) > abs(
         np.mean(reals) - part_evitee_predite(0.12, 0.40, 40, 0.15, -0.30))
+
+
+def test_loi_v2_decalee_du_delta_d_entrainement():
+    from outils.protection import DELTA_V2, part_evitee_predite_v2
+    v1 = part_evitee_predite(0.12, 0.40, 40, 0.15, -0.30)
+    assert part_evitee_predite_v2(0.12, 0.40, 40, 0.15, -0.30) == pytest.approx(v1 - DELTA_V2)
+    assert DELTA_V2 == pytest.approx(0.1121)

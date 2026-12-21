@@ -40,3 +40,17 @@ def part_evitee_predite(sigma0: float, sigma1: float, T: int, cible: float, pert
     if perte is None:
         return float(1 - w)
     return float(1 - ((1 + perte) ** w - 1) / perte)
+
+
+# ---------- Version 2 (NP-43, figée le 21/12/2026 ; décision de Victor) ----------
+# Deux mécanismes ont échoué à expliquer le biais de la v1 (Jensen, sur simulé ; rebonds liés à la volatilité, trop
+# faibles : resultats/np43_mecanisme.md). La v2 garde le classement de la v1 et corrige seulement son niveau, par
+# l'erreur moyenne (prédite − réalisée) mesurée sur les 33 épisodes de l'ENTRAÎNEMENT (pics de 1990–2007, perte du
+# buy & hold d'au moins 10 %, 8 marchés). Elle ne sera évaluée qu'une fois, sur la réserve (test final unique) :
+# jamais sur 2008–2026.
+DELTA_V2 = 0.1121
+
+
+def part_evitee_predite_v2(sigma0: float, sigma1: float, T: int, cible: float, perte: float) -> float:
+    """Loi v2 = loi v1 composée − DELTA_V2."""
+    return part_evitee_predite(sigma0, sigma1, T, cible, perte) - DELTA_V2

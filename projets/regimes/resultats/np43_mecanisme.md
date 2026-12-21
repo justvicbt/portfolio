@@ -23,3 +23,26 @@
 - forme des baisses lentes : remontées d'exposition avant de nouvelles pertes.
 
 Construire un monde simulé qui reproduise justement +0,23 reviendrait à régler la loi sur un résultat déjà vu.
+
+## Second candidat : rebonds liés à la volatilité (après E40), trop faible
+
+*21/12/2026 · paramètre estimé sur l'entraînement 1990–2007 seulement ; modèle jouet ; aucun épisode de 2008–2026 relu.*
+
+**Mécanisme** (suggéré par E40 : 61 % des hausses réalisées en exposition basse) : la perte de la stratégie vaut à peu près w̄·L + T·cov(w_t, r_t). Si r_t ≈ a + b·σ̂_{t−2}, alors cov(w, r) = b·cov(w, σ̂), calculable sur le chemin de volatilité de la formule.
+
+**Estimation de b** (règle fixée avant le calcul : pente à l'intérieur des épisodes baissiers de l'entraînement) :
+- dans les épisodes : **b = 0,0027** par unité de volatilité annualisée (erreur type robuste 0,0024 ; t = 1,1 ; 8 928 jours) ;
+- tous les jours (secondaire) : b = 0,0016 (t = 1,2).
+
+Le signe est celui du mécanisme, mais la pente n'est pas significative.
+
+**Taille de la correction** (modèle jouet) : de **+0,001 à +0,006** de part évitée selon l'épisode (σ0 de 0,12 à 0,18, σ1 de 0,25 à 0,60, T de 40 à 300 jours), contre une erreur de timing de 0,145 dans E40.
+
+**Résultat : insuffisant.** Le modèle jouet n'a qu'un saut de volatilité au début de l'épisode, que l'estimateur rattrape en une trentaine de jours. Le coût de timing réel vient sans doute de pics répétés à l'intérieur des épisodes, avec des rebonds qui tombent dans ces pics. Une pente linéaire estimée sur l'entraînement ne le capte pas.
+
+## Décision et loi v2 figée (21/12/2026)
+Décision de Victor : la v2 garde le classement de la v1 (corrélation de rang 0,72 dans E28) et corrige seulement son niveau.
+- **v2 = v1 − δ**, δ = **0,1121** : erreur moyenne (prédite − réalisée) de la v1 sur les **33 épisodes de l'entraînement** (pics de 1990–2007, perte du buy & hold d'au moins 10 %, 8 marchés ; médiane 0,101, écart-type 0,094). Ces données sont autorisées pour fixer un paramètre.
+- Figée dans `outils/protection.py` (`part_evitee_predite_v2`, `DELTA_V2`).
+- **Évaluée une seule fois, sur la réserve** (préenregistrement final), contre la même constante qu'E28 (part réalisée moyenne des épisodes de l'entraînement). **Jamais sur 2008–2026.**
+- **Limite connue d'avance** : le biais observé dans E28 sur 2008–2026 (0,23) est le double de δ (0,11). Le niveau des épisodes de la réserve peut différer encore ; la v2 ne corrige qu'un biais moyen d'entraînement.
