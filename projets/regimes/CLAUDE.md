@@ -51,6 +51,7 @@ python -m experiences.e14_conjoint        # E14 test conjoint 8 marchés (« pui
 python -m experiences.e35_recalcul        # E35 recalcul des IC publiés, bootstrap circulaire (0 essai ; refuse avant validation)
 python -m experiences.e36_placebo_conjoint # E36 placebo conjoint, 7 marchés (« puissance » ; refuse avant validation)
 python -m experiences.puissance_finale     # NP-35 puissance du test final (dates publiées + entraînement ; aucune donnée de la réserve)
+python -m experiences.np28_autocorrelation # NP-28 ratios de variance et autocorrélations, entraînement seulement (0 essai)
 python -m experiences.mde_a_posteriori     # MDE a posteriori d'E04, E09, E10 (lit les IC publiés)
 python -m experiences.reserve_us          # gèle la réserve US 1926–1984 (structure seulement, aucun rendement)
 # E11 tourne seul via launchd (~/Library/LaunchAgents/regimes.forward-e11.plist, tous les jours à 7 h 30, journal data/forward/launchd.log).

@@ -20,7 +20,6 @@ Cinq au plus en même temps. Les autres attendent, pour ne pas lancer une piste 
 | Ordre | Piste | Pourquoi maintenant |
 |---|---|---|
 | 1 | NP-32 / NP-31 — Recalcul des IC (E35) et placebo conjoint (E36) | Tâches 2a et 2b ; protocoles rédigés le 21/12/2026, en attente de validation |
-| 3 | NP-28 — Pré-test d'autocorrélation (Kaminski-Lo, lu en intégral) | Tâche 3 ; exploratoire sur l'entraînement |
 | 4 | DEC-06 / NP-21 — Fuite de fuseau horaire | Tâche 4 |
 | 5 | Forward E11 | En cours jusqu'à mi-février 2027 |
 
@@ -360,7 +359,7 @@ Source : `docs/dossier_2026-12-19.yaml` (PDF chez Victor). « Remplacée » = la
 | NP-25 | Retour de l'idée d'origine : régime défini par la vitesse des pertes | H63 | E26 | P2 | À faire ; tranche D8 |
 | NP-26 | Datation publiée (Pagan-Sossounov) et modèle nul | H57 v2 | E21 | P2 | Active |
 | NP-27 | E22 avec variantes publiées : Wang-Yan et Bongaerts | H58 v2, H59 v2 | E22 | P2 | À faire (paramètres relevés dans les fiches) |
-| NP-28 | Pré-test d'autocorrélation (Kaminski-Lo) | — | exploratoire | P2 | Active |
+| NP-28 | Pré-test d'autocorrélation (Kaminski-Lo) | — | exploratoire | P2 | **Fait** le 21/12/2026 ([NP-28](../resultats/experiences/np28_autocorrelation.md)) : aucun momentum ni retour à la moyenne sur l'entraînement |
 | NP-29 | Régime de sentiment (Barroso-Detzel) | H64 | E27 | — | ★, à faire si budget |
 | NP-30 | Préenregistrement public et horodaté des tests finaux | — | doc | P2, P3 | À faire avant E15 |
 | DEC-01 | Loi de la protection du ciblage et de la taxe de reprise | H65 | E28 | P2 | À faire (théorie et simulation d'abord) |

@@ -352,8 +352,14 @@ E35 : 0 essai, 0 test. E36 : 1 essai, 1 test (16 tests). Budget restant : 75.
   - borne de H50 donnée avec sa version circulaire (21–22 pt) ;
   - style : gras décoratif, superlatif, « spectaculaire », réserves empilées retirés. 122 tests.
 
+### Tâche 3 : pré-test d'autocorrélation (NP-28), 21/12/2026, 0 essai, entraînement seulement
+- **Erreur de lecture corrigée** : ma fiche Kaminski-Lo disait que la condition ρσ > π est nécessaire (« seulement si ») ; la proposition 2 donne une borne inférieure, donc une condition suffisante. Fiche et rapport NP-35 corrigés.
+- **Erreur dans mon code, trouvée à la première sortie** : la lecture ne traitait pas une prime négative (Nikkei 1990–2007, où Kaminski-Lo prédisent un gain de toute règle d'arrêt). Corrigée, avec un test.
+- Résultat : aucun ratio de variance significatif, aucune autocorrélation significative ; ρ ≈ 0 à 20–60 j (condition suffisante exclue sur 5 marchés) ; ρ ≈ +0,1 à 120–250 j mais non tranché (17 à 37 observations).
+- Prédictions écrites : E17 coûte du rendement espéré ; E20 coûte 1,4 à 3,1 %/an sous marche aléatoire ; E22 hors du champ de Kaminski-Lo. Rapport : `resultats/experiences/np28_autocorrelation.md`.
+
 ### Prochaine session
-Tâche 3 (NP-28, pré-test d'autocorrélation de Kaminski-Lo sur l'entraînement, qui dira aussi si H55 v2 est plausible). Vérifier la licence du fichier de Schwert (R42). Décision D12 (phrase de P2) avant la tâche 16.
+Tâche 4 : DEC-06 (fuite de fuseau horaire, E33) et cas M3 pour l'outil (NP-21, E24). Vérifier la licence du fichier de Schwert (R42). Décision D12 (phrase de P2) avant la tâche 16.
 
 ---
 
