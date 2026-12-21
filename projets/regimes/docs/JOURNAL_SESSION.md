@@ -484,8 +484,13 @@ E35 : 0 essai, 0 test. E36 : 1 essai, 1 test (16 tests). Budget restant : 75.
 - **Décision de Victor** : v2 = v1 − δ, δ = 0,1121, mesuré sur les 33 épisodes de l'entraînement. Figée dans `outils/protection.py` (test ajouté). **H65 v2** ajoutée au registre, pour le test final unique sur la réserve seulement.
 - **Limite connue** : le biais de 2008–2026 (0,23) est le double de δ.
 
+### Tâche 11 : E22, variantes publiées du ciblage (21/12/2026)
+- Règles relues dans les textes intégraux : Wang-Yan (σ_baisse mensuelle, éq. 3 et 5) et Bongaerts (quintile haut, éq. 3), rééquilibrage mensuel, sans levier, dernier jour du mois exclu (convention t + 2).
+- **Puissance** (entraînement) : Wang-Yan +4,8 pt de CDaR, MDE 4,2, donc confirmatoire ; Bongaerts −1,1 pt, donc estimation. Expositions moyennes : Wang-Yan 0,80, Bongaerts 0,90, standard 0,82.
+- Protocole, code verrouillé, 7 tests (dont l'anticipation des positions mensuelles et son test du test). 14 essais prévus.
+
 ### Prochaine session
-NP-43 terminée. Il reste en phase 2 : la tâche 10 (fin d'E11, vers mi-février) ; en phase 3 : les tâches 11 à 15 (NP-27/E22, NP-16/E20, DEC-03, NP-40/E38, DEC-02). Relecture de la fiche de risque. `np20_ombre` à relancer de temps en temps. Vérifier la licence du fichier de Schwert (R42). Décision D12 avant la tâche 16.
+Victor valide E22 → lancement. Puis tâche 12 (NP-16, E20 : tendance à deux vitesses, H55 v2). Tâche 10 à la fin d'E11. Relecture de la fiche de risque. Vérifier la licence du fichier de Schwert (R42). Décision D12 avant la tâche 16.
 
 ---
 

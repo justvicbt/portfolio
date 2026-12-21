@@ -61,6 +61,7 @@ python -m experiences.e39_scenarios      # E39 scénarios transplantés pour la 
 python -m experiences.np20_simulation     # NP-20 e-processus de calibration : fausses alertes et délai (simulé, entraînement)
 python -m experiences.np20_ombre          # NP-20 e-processus en ombre sur E11 (lecture seule)
 python -m experiences.e40_decomposition  # E40 décomposition exposition / timing (génératif ; refuse avant validation)
+python -m experiences.e22_variantes      # E22 variantes publiées du ciblage (« puissance » : entraînement ; refuse avant validation)
 python -m experiences.mde_a_posteriori     # MDE a posteriori d'E04, E09, E10 (lit les IC publiés)
 python -m experiences.reserve_us          # gèle la réserve US 1926–1984 (structure seulement, aucun rendement)
 python -m experiences.reserve_schwert     # gèle la réserve US 1885–1925 de Schwert (R42 ; structure seulement ; fichier non redistribué)
