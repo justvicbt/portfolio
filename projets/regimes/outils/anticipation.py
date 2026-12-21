@@ -228,3 +228,31 @@ def verifier_horodate(calcul, donnees: pd.DataFrame, fermetures: dict, decision:
                 if arret_premiere_fuite:
                     return rapport
     return rapport
+
+
+# ---------- Gravité d'une fuite, métrique par métrique (NP-40, protocole E38) ----------
+
+def version_temps_reel(calcul, donnees: pd.DataFrame, dates) -> pd.Series:
+    """Signal tel qu'il aurait été connu : en chaque date T de `dates`, calcul(données jusqu'à T) pris en T ; valeur
+    gardée jusqu'à la date suivante (signal à changements peu fréquents, par exemple mensuel)."""
+    valeurs = {T: float(np.asarray(calcul(donnees.loc[:T]).loc[T]).ravel()[0]) for T in dates}
+    return pd.Series(valeurs).reindex(donnees.index).ffill()
+
+
+def gravite_par_metrique(calcul, donnees: pd.DataFrame, dates, metriques: dict, rendement: str = "ret") -> dict:
+    """Métriques de la stratégie position × rendement du lendemain, avec le signal complet (éventuellement fuyant)
+    et avec sa version en temps réel ; renvoie {métrique: (complet, temps réel, écart)}. Un écart nul sur une
+    métrique veut dire que la fuite ne la touche pas, pas que le calcul est propre."""
+    r = donnees[rendement]
+    complet = calcul(donnees)
+    complet = complet.iloc[:, 0] if isinstance(complet, pd.DataFrame) else complet
+    reel = version_temps_reel(calcul, donnees, dates)
+    debut = pd.Index(dates)[0]
+    sa, sb = (complet.shift(1) * r).loc[debut:], (reel.shift(1) * r).loc[debut:]
+    communs = sa.notna() & sb.notna()                     # mêmes jours pour les deux stratégies
+    sa, sb = sa[communs], sb[communs]
+    out = {}
+    for nom, f in metriques.items():
+        a, b = f(sa, r), f(sb, r)
+        out[nom] = (a, b, a - b)
+    return out

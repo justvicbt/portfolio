@@ -52,6 +52,7 @@
 | P21 | ~~Valider E40~~ : validé et lancé le 21/12/2026 (le timing domine). |
 | P22 | ~~Valider E22~~ : validé et lancé le 21/12/2026 (H58 v2 et H59 v2 non démontrées). |
 | P23 | ~~Valider E20~~ : validé et lancé le 21/12/2026 (H55 v2 non démontrée). |
+| P24 | Valider le protocole E38 (`protocoles/E38_m4.md`, cas M4 de Moreira-Muir et gravité par métrique, simulé, 0 essai). |
 | P11 | Trouver un *endorser* arXiv pour le papier P1 (enseignant de l'INSEEC ou de l'ESSCA actif en q-fin) et une relecture extérieure avant tout dépôt (FAI-17, NP-24). **Plus tard (21/12/2026)**, à la main de Victor ; compléter aussi le prénom de Gençay (2026). |
 | P12 | Préenregistrement public et horodaté des tests finaux (OSF ou équivalent, ou au minimum un tag signé poussé) avant de lancer E15 et le CAC 40 (FAI-22, NP-30). **Décidé le 21/12/2026 : OSF** (Victor crée le compte et dépose le fichier préparé). |
 | P13 | Fusionner `regimes` dans `main` à chaque jalon pour que le portfolio public soit à jour (FAI-19) ; jamais sans accord. Jalon possible : E12 à E14, fiches et papier. **Fait le 21/12/2026** : fusion `11b9863` poussée sur main, avec l'accord de Victor. |

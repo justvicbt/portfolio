@@ -105,3 +105,7 @@ rapport = verifier_horodate(calcul, donnees, fermetures, decision=("Asia/Tokyo",
 
 Une cellule est future si son marché clôture après la clôture du marché de décision le jour T (UTC, heure d'été comprise ; une clôture au même instant est supposée connue). Avec une seule horloge, l'outil revient à la version par dates.
 
+## Gravité d'une fuite : `gravite_par_metrique`
+
+Une fuite ne touche pas toutes les métriques. `gravite_par_metrique(calcul, donnees, dates, metriques)` reconstruit la version en temps réel du signal (en chaque date, le calcul fait avec les seules données jusque-là), puis compare les métriques de la stratégie « position × rendement du lendemain » avec le signal complet et avec sa version en temps réel, sur les mêmes jours. Exemple (protocole E38) : la constante d'échelle de Moreira-Muir, calée sur tout l'échantillon, ne change presque pas le Sharpe mais change le drawdown et l'alpha.
+

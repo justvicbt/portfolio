@@ -503,8 +503,15 @@ E35 : 0 essai, 0 test. E36 : 1 essai, 1 test (16 tests). Budget restant : 75.
 - **H55 v2 non démontrée** : +5,1 pt de CDaR, IC percentile [−2,9 ; +9,6] (le basique [+0,5 ; +13,1] exclurait zéro) ; mécanisme non testable (29 épisodes mixtes, 1 rapide, aucun lent) ; coût −1,0 %/an (conforme à NP-28), −4,3 % sur 120 jours après les creux.
 - Prédiction fausse sur l'IC, juste sur le reste. Compteur 148 (reste 52), tests 24. Papier mis à jour ; annexe C à remplir après le push.
 
+### Tâche 13a : E38, cas M4 (21/12/2026)
+- Annexe C : commit du résultat d'E20 (`d489e1e`).
+- **Outil** : `gravite_par_metrique` et `version_temps_reel` (README).
+- **E38** : cas M4 (c* de Moreira-Muir calé sur tout l'échantillon) et cas propre, 20 graines, outils durci et minimal, gravité sur 4 métriques ; descriptif sur le S&P 500 d'entraînement.
+- **Deux défauts de mon code trouvés par les tests avant le lancement** : constante du cas propre recalée chaque jour au lieu de chaque mois ; stratégies comparées sur des jours différents. Corrigés.
+- Protocole et code verrouillé, 4 tests.
+
 ### Prochaine session
-Annexe C (E20). Tâche 13 (DEC-03, E30 : 30 à 60 actifs) et 13a (NP-40, E38 : cas M4 de Moreira-Muir). Tâche 10 à la fin d'E11. Relecture de la fiche de risque. Vérifier la licence du fichier de Schwert (R42). Décision D12 avant la tâche 16.
+Victor valide E38 → lancement. Puis tâche 13 (DEC-03, E30). Tâche 10 à la fin d'E11. Relecture de la fiche de risque. Vérifier la licence du fichier de Schwert (R42). Décision D12 avant la tâche 16.
 
 ---
 
