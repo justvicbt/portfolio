@@ -79,6 +79,8 @@ On a pre-registered corpus of 15 cases (10 leaks, 5 clean cases) $\times$ 20 see
 
 \paragraph{Time zones (E24, E33).} In a table aligned by date, the New York close of day $T$ sits on the same row as a decision taken in Tokyo that day, about 15 hours earlier: truncating or perturbing the rows after $T$ does not touch it. A timestamped version of the tool defines the future by closing instants (UTC, daylight saving included). On a simulated corpus of three markets (20 seeds, three leaks of this kind and three legitimate same-day reads), the date-based version sees 0 leaks out of 60 and the timestamped version 60 out of 60, with no false alarm; with a single clock, both give the same verdicts on the E08 corpus. Before any run, this version also found a leak in our own code (thresholds computed over the whole period). To size the error, five multi-market strategies fixed in advance were computed on the 1990--2007 training period, aligned by date and then by closing time, with next-day execution. The median Sharpe difference is $-0.02$ (CI [$-0.04$, +0.01]): the error is negligible for the three strategies based on smoothed volatilities. But a leader-follower strategy (invested in Asia and Europe when the S\&P~500 rose) goes from a Sharpe ratio of $-0.79$ to 2.16 ($+2.95$), and a cross-sectional momentum loses 0.42: the cross-market median read in Tokyo then contains the same-day US return, which predicts Tokyo's next-day return, and the signal flips (mechanism reproduced on simulated data). The error can thus distort a backtest in either direction. With a one-day execution delay, as in this project, it almost disappears (median difference +0.01).
 
+\paragraph{A published leak (E38).} Moreira and Muir's scaling constant \cite{moreira2017}, set so that the managed portfolio has the original's volatility over the full sample, reads the future \cite{liu2019}. The tool sees it in 20 simulated markets out of 20, with no false alarm on the version set on past data only. A new function measures its severity metric by metric: contrary to the idea that it would leave the Sharpe ratio untouched, it moves every metric, in a direction that changes from market to market (maximum drawdown from $-11$ to +12 points). On the S\&P~500 over 1990--2007, it flatters the strategy (Sharpe ratio 0.80 against 0.70, alpha of 6.5\% against 4.0\% per year).
+
 \begin{figure}[h]
 \centering\includegraphics[width=0.72\linewidth]{outil.pdf}
 \caption{Known leaks found out of 20 seeds by the hardened tool (every date, four perturbations) and by a truncation on 30 random dates (E08).}
@@ -177,6 +179,7 @@ H65 & A frozen law predicts protection better than a constant & E28 & not demons
 H58 v2 & Downside-volatility targeting beats the standard (CDaR) & E22 & not demonstrated ($< 8.6$ pt) \\
 H59 v2 & Conditional (extremes-only) targeting beats the standard & E22 & not demonstrated ($< 5.0$ pt) \\
 H55 v2 & Targeting plus a 200-day trend beats targeting alone (CDaR) & E20 & not demonstrated (CI $\ni 0$) \\
+H75 & The tool sees leak M4, with ``no effect on the Sharpe ratio'' & E38 & not demonstrated (seen 20/20) \\
 H56 & Total return changes no conclusion & E13 & not refuted (0/18) \\
 H45 & Live signal identical to backtest & E11 & ongoing \\
 \bottomrule
@@ -208,6 +211,7 @@ E28 & 1 & frozen protection law \\
 E40 & 0 & exposure / timing decomposition \\
 E22 & 14 & published targeting variants \\
 E20 & 7 & two-speed defence \\
+E38 & 0 & published leak M4 (simulated) \\
 \midrule
 Total & 148 & \\
 \bottomrule
@@ -240,6 +244,7 @@ E21 & H57 v2, v3 & \texttt{34ff4e0} & \texttt{6d6b40b} \\
 E28 & H65 & \texttt{e10f28e} & \texttt{6a4f010} \\
 E22 & H58 v2, H59 v2 & \texttt{e2432bc} & \texttt{266602c} \\
 E20 & H55 v2 & \texttt{6a725e0} & \texttt{d489e1e} \\
+E38 & H75 & \texttt{72a9555} & to come \\
 \bottomrule
 \end{tabular}
 \end{center}

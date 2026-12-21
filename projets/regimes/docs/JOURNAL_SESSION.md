@@ -510,8 +510,13 @@ E35 : 0 essai, 0 test. E36 : 1 essai, 1 test (16 tests). Budget restant : 75.
 - **Deux défauts de mon code trouvés par les tests avant le lancement** : constante du cas propre recalée chaque jour au lieu de chaque mois ; stratégies comparées sur des jours différents. Corrigés.
 - Protocole et code verrouillé, 4 tests.
 
+### Lancement d'E38 (21/12/2026, validé par Victor, commit `72a9555`)
+- **H75 non démontrée** : M4 vue 20/20 (outils durci et minimal), 0 fausse alerte ; mais la gravité est dispersée dans les deux sens (Sharpe « nul » dans 75 % des graines, drawdown « non nul » dans 60 %, alpha dans 65 %, seuil 90 %). Prédiction fausse sur la gravité.
+- Sur le S&P 500 d'entraînement, la fuite flatte la stratégie (Sharpe 0,80 contre 0,70 ; alpha 6,5 % contre 4,0 %).
+- Tests 25 ; essais inchangés (148). Papier : paragraphe « Une fuite publiée (E38) », registre, journal, annexe C à remplir.
+
 ### Prochaine session
-Victor valide E38 → lancement. Puis tâche 13 (DEC-03, E30). Tâche 10 à la fin d'E11. Relecture de la fiche de risque. Vérifier la licence du fichier de Schwert (R42). Décision D12 avant la tâche 16.
+Annexe C (E38). Tâche 13 (DEC-03, E30 : levier et valeur du timing, 30 à 60 actifs ; données à trouver). Tâche 10 à la fin d'E11. Relecture de la fiche de risque. Vérifier la licence du fichier de Schwert (R42). Décision D12 avant la tâche 16.
 
 ---
 

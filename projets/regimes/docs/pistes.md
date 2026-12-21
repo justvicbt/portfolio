@@ -387,7 +387,7 @@ Source : `docs/dossier_2026-12-19.yaml` (PDF chez Victor). « Remplacée » = la
 | NP-37 | Deux compteurs, nombre effectif de variantes, budget d'erreur en ligne | — | doc + code | — | **Décidé** : deux compteurs, budget de 200 conservé, règle LORD non retenue |
 | NP-38 | Trois statuts et bornes d'effet ; TOST dans le modèle de protocole | — | doc | P1 | **Fait** le 21/12/2026 (`_modele.md`, H9, H47, H50) |
 | NP-39 | Fuite de connaissance chez les agents : conception anonymisée et décalée | H74 | E37 | — | À faire si crédits |
-| NP-40 | Une fuite publiée : la constante d'échelle de Moreira-Muir (cas M4) | H75 | E38 | P1 | Protocole E38 rédigé le 21/12/2026 ; gravité par métrique ajoutée à l'outil ; en attente de validation |
+| NP-40 | Une fuite publiée : la constante d'échelle de Moreira-Muir (cas M4) | H75 | E38 | P1 | **Fait** (E38, 21/12/2026) : M4 vue 20/20 ; gravité dispersée ; outil enrichi de la gravité par métrique |
 | NP-41 | H57 v3 : nul GJR contre GARCH symétrique, pour isoler l'effet de levier | H57 v3 | E21 | P2 | **Fait** (E21) : sans objet |
 | NP-42 | P3 : comparateur multifactoriel conditionnel et réduction bayésienne | H66 v2 | E29 | P3 | À faire (tâche 14) |
 

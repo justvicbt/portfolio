@@ -79,6 +79,8 @@ Sur un corpus préenregistré de 15 cas (10 fuites, 5 cas propres) $\times$ 20 g
 
 \paragraph{Fuseaux horaires (E24, E33).} Dans un tableau aligné par date, la clôture de New York du jour $T$ est sur la même ligne qu'une décision prise à Tokyo ce jour-là, environ 15 heures plus tôt : tronquer ou perturber les lignes postérieures à $T$ ne la touche pas. Une version horodatée de l'outil définit le futur par les instants de clôture (UTC, heure d'été comprise). Sur un corpus simulé de trois marchés (20 graines, trois fuites de ce type et trois lectures légitimes du même jour), la version par dates voit 0 fuite sur 60 et la version horodatée 60 sur 60, sans fausse alerte ; à une seule horloge, les deux rendent les mêmes verdicts sur le corpus d'E08. Avant tout lancement, cette version a aussi trouvé une fuite dans notre propre code (des seuils calculés sur toute la période). Pour chiffrer l'erreur, cinq stratégies multi-marchés fixées d'avance ont été calculées sur l'entraînement 1990--2007, alignées par date puis par heure de clôture, avec exécution le lendemain. L'écart de Sharpe médian est de $-0{,}02$ (IC [$-0{,}04$~; +0{,}01]) : l'erreur est négligeable pour les trois stratégies fondées sur des volatilités lissées. Mais une stratégie meneur-suiveur (investie en Asie et en Europe si le S\&P~500 a monté) passe d'un Sharpe de $-0{,}79$ à 2{,}16 ($+2{,}95$), et un momentum croisé perd 0{,}42 : la médiane des marchés lue à Tokyo contient alors le rendement américain du jour, qui annonce celui de Tokyo le lendemain, et le signal se retourne (mécanisme reproduit sur données simulées). L'erreur peut donc fausser un backtest dans les deux sens. Avec un jour de délai d'exécution, comme dans ce projet, elle disparaît presque (écart médian +0{,}01).
 
+\paragraph{Une fuite publiée (E38).} La constante d'échelle de Moreira et Muir \cite{moreira2017}, calée pour que le portefeuille géré ait la volatilité de l'original sur tout l'échantillon, lit le futur \cite{liu2019}. L'outil la voit dans 20 marchés simulés sur 20, sans fausse alerte sur la version calée sur le seul passé. Une nouvelle fonction en mesure la gravité métrique par métrique : contrairement à l'idée qu'elle ne toucherait pas le Sharpe, elle déplace toutes les métriques, dans un sens qui change d'un marché à l'autre (drawdown maximal de $-11$ à +12 points). Sur le S\&P~500 1990--2007, elle flatte la stratégie (Sharpe 0{,}80 contre 0{,}70, alpha de 6{,}5~\% contre 4{,}0~\% par an).
+
 \begin{figure}[h]
 \centering\includegraphics[width=0.72\linewidth]{outil.pdf}
 \caption{Fuites connues trouvées sur 20 graines par l'outil durci (toutes les dates, quatre perturbations) et par une troncature sur 30 dates au hasard (E08).}
@@ -177,6 +179,7 @@ H65 & Une loi figée prédit la protection mieux qu'une constante & E28 & non d�
 H58 v2 & Le ciblage par la volatilité baissière bat le standard (CDaR) & E22 & non démontrée ($< 8{,}6$ pt) \\
 H59 v2 & Le ciblage conditionnel aux extrêmes bat le standard & E22 & non démontrée ($< 5{,}0$ pt) \\
 H55 v2 & Ciblage et tendance 200 jours bat le ciblage seul (CDaR) & E20 & non démontrée (IC $\ni 0$) \\
+H75 & L'outil voit la fuite M4 et sa gravité est \og nulle sur le Sharpe\fg{} & E38 & non démontrée (vue 20/20) \\
 H56 & Le rendement total ne change aucune conclusion & E13 & non réfutée (0/18) \\
 H45 & Signal en direct identique au backtest & E11 & en cours \\
 \bottomrule
@@ -208,6 +211,7 @@ E28 & 1 & loi de protection figée \\
 E40 & 0 & décomposition exposition / timing \\
 E22 & 14 & variantes publiées du ciblage \\
 E20 & 7 & défense à deux vitesses \\
+E38 & 0 & fuite publiée M4 (simulé) \\
 \midrule
 Total & 148 & \\
 \bottomrule
@@ -240,6 +244,7 @@ E21 & H57 v2, v3 & \texttt{34ff4e0} & \texttt{6d6b40b} \\
 E28 & H65 & \texttt{e10f28e} & \texttt{6a4f010} \\
 E22 & H58 v2, H59 v2 & \texttt{e2432bc} & \texttt{266602c} \\
 E20 & H55 v2 & \texttt{6a725e0} & \texttt{d489e1e} \\
+E38 & H75 & \texttt{72a9555} & à venir \\
 \bottomrule
 \end{tabular}
 \end{center}
