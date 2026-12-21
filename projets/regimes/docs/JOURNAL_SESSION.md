@@ -453,8 +453,13 @@ E35 : 0 essai, 0 test. E36 : 1 essai, 1 test (16 tests). Budget restant : 75.
 - **P11** : plus tard. **D3 et D5** : après E11 et F4 v2. **D2 et D4** : ETF, 0 €. **D7** : à discuter avec l'école. **D6** : pas de créneau fixe.
 - **D1** close ; **P2** : hôtes gardés ; **P3** : non.
 
+### Lancement d'E39b (22/12/2026, validé par Victor, commit `7280483`)
+- Scénarios ramenés à σ* : l'arrêt se déclenche toujours (séances 36 à 127). La stratégie subit de 42 % (2020) à 98 % (Nikkei 2000–2003) de la perte du buy & hold.
+- Prédiction en partie fausse : j'attendais aucun arrêt dans certaines baisses lentes.
+- Fiche de risque complétée : le ciblage réduit environ de moitié la perte des krachs rapides, presque pas celle des baisses lentes, où c'est l'arrêt qui limite la perte.
+
 ### Prochaine session
-Victor commite, puis valide E39b → rejeu ramené à σ*, fiche de risque complétée. Puis tâche 9 (NP-20, e-processus sur simulé), puis NP-43. Vérifier la licence du fichier de Schwert (R42). Décision D12 avant la tâche 16.
+Tâche 9 (NP-20 : e-processus de calibration sur simulé, puis en ombre sur E11), puis NP-43. Relecture de la fiche de risque par Victor. Vérifier la licence du fichier de Schwert (R42). Décision D12 avant la tâche 16.
 
 ---
 

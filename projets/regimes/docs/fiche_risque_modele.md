@@ -37,7 +37,22 @@ Six épisodes passés, ramenés à la volatilité du S&P 500 au 18/12/2026 (26,9
 
 - **L'arrêt de sécurité (−9 %) se déclenche dans tous les scénarios**, entre la 3e et la 25e semaine. Il est donc un vrai garde-fou, et non une hypothèse lointaine.
 - **La stratégie divise la perte par 2 à 4 face au buy & hold**, mais reste sous l'eau pendant presque toute la durée des baisses lentes. Sans arrêt, elle perdrait près de la moitié du capital dans les scénarios Nikkei et Hang Seng.
-- **Réserve** : la remise à l'échelle à la volatilité actuelle, élevée, grossit les épisodes (facteurs de 1,3 à 3,1). Une version ramenée à σ* reste à faire, après validation.
+- **Réserve** : la remise à l'échelle à la volatilité actuelle, élevée, grossit les épisodes (facteurs de 1,3 à 3,1).
+
+**Sensibilité : épisodes ramenés à la cible σ* = 12,7 % (E39b, [protocole](protocoles/E39b_scenarios_cible.md))**, c'est-à-dire un épisode type partant d'un marché au niveau de volatilité visé :
+
+| Scénario | Facteur d'échelle | Perte max. stratégie | Perte max. buy & hold | Perte stratégie / buy & hold | Pire semaine | Position moyenne | Séance de l'arrêt (−9 %) |
+|---|---|---|---|---|---|---|---|
+| Nikkei 1990–1992 | 1,45 | −48 % | −78 % | 0,62 | −9,0 % | 0,39 | 36 |
+| Nikkei 2000–2003 | 0,62 | −44 % | −45 % | **0,98** | −5,8 % | 0,84 | 87 |
+| S&P 500 2008–2009 | 0,79 | −23 % | −45 % | 0,52 | −4,2 % | 0,65 | 127 |
+| FTSE 2008–2012 | 0,73 | −25 % | −35 % | 0,72 | −8,4 % | 0,84 | 123 |
+| S&P 500 2020 | 1,01 | −15 % | −34 % | 0,42 | −9,8 % | 0,60 | 39 |
+| Hang Seng 2018–2024 | 1,12 | −47 % | −61 % | 0,78 | −7,7 % | 0,57 | 63 |
+
+- **L'arrêt se déclenche toujours** (séances 36 à 127).
+- **La protection face au buy & hold est modeste** : la stratégie subit de 42 % à 98 % de la perte. Elle est quasi nulle dans la baisse lente du Nikkei 2000–2003 (−44 % contre −45 %).
+- **Conclusion pour la décision d'argent réel** : la stratégie réduit la perte dans les krachs rapides (environ de moitié). Elle ne protège presque pas dans les baisses lentes, et c'est l'arrêt de −9 %, pas le ciblage, qui limite alors la perte.
 
 ## 5. Déclencheurs d'arrêt et suivi
 - **Arrêt de sécurité** (E11) : drawdown du portefeuille papier sous −9,0 %, soit le pire cas sur vingt d'une enveloppe simulée sur l'entraînement.
