@@ -1,9 +1,9 @@
 {
   "project": "Régimes de marché",
-  "updated": "2026-12-21T11:35:43+01:00",
-  "status": "en pause",
+  "updated": "2026-12-21T11:56:28+01:00",
+  "status": "en cours",
   "percent": 59,
-  "current": "Commit d'E35 et E36 par Victor",
+  "current": "Puissance du test final (NP-35)",
   "done": [
     "E05 et E13 : la référence tient",
     "E12 : placebo du ciblage, non concluant",
@@ -17,7 +17,6 @@
     "E36 : timing du ciblage non démontré"
   ],
   "next": [
-    "Puissance du test final (NP-35)",
     "Pré-test d'autocorrélation",
     "Fuite de fuseau horaire (DEC-06)",
     "Papier P1 v2 (auteur, IA, données)",
