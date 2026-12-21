@@ -1,11 +1,10 @@
 {
   "project": "Régimes de marché",
-  "updated": "2026-12-20T15:10:33+01:00",
-  "status": "en cours",
-  "percent": 56,
-  "current": "Correctif du bootstrap (FAI-24)",
+  "updated": "2026-12-21T11:08:20+01:00",
+  "status": "en pause",
+  "percent": 53,
+  "current": "Validation d'E35 et E36 par Victor",
   "done": [
-    "E00 : biais d'anticipation mesuré",
     "E03 E04 E09 E10 : H9 réfutée",
     "E08 : outil anti-anticipation validé",
     "E05 et E13 : la référence tient",
@@ -14,14 +13,16 @@
     "Dépendance mesurée : n_eff 1,4 sur 8",
     "12 fiches d'antériorité",
     "Papier P1 FR et EN à jour (E14)",
-    "Feuille de route en 17 tâches"
+    "Feuille de route en 17 tâches",
+    "Bootstrap corrigé (blocs circulaires)"
   ],
   "next": [
-    "Protocoles E35 et E36",
+    "Lancer E35 (recalcul des IC)",
+    "Lancer E36 (placebo conjoint)",
+    "Puissance du test final (NP-35)",
     "Pré-test d'autocorrélation",
     "Fuite de fuseau horaire (DEC-06)",
     "Papier P1 v2 (auteur, IA, données)",
-    "Datation des épisodes (NP-26)",
     "Fin du forward E11 (mi-février)",
     "Tests finaux : CAC 40 et US 1926-1984"
   ]
