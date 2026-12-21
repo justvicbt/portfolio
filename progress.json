@@ -1,11 +1,10 @@
 {
   "project": "Régimes de marché",
-  "updated": "2026-12-21T12:53:15+01:00",
-  "status": "en cours",
+  "updated": "2026-12-21T13:15:46+01:00",
+  "status": "en pause",
   "percent": 67,
-  "current": "Fuseaux horaires (DEC-06, NP-21)",
+  "current": "Validation d'E24 et E33 par Victor",
   "done": [
-    "Dépendance mesurée : n_eff 1,4 sur 8",
     "12 fiches d'antériorité",
     "Papier P1 FR et EN à jour (E14)",
     "Feuille de route en 17 tâches",
@@ -14,9 +13,11 @@
     "E36 : timing du ciblage non démontré",
     "Puissance du test final calculée",
     "Relecture du code et des papiers",
-    "Pré-test d'autocorrélation (NP-28)"
+    "Pré-test d'autocorrélation (NP-28)",
+    "Outil horodaté (fuseaux horaires)"
   ],
   "next": [
+    "Lancer E24 et E33 (fuseaux)",
     "Papier P1 v2 (auteur, IA, données)",
     "Fin du forward E11 (mi-février)",
     "Tests finaux : CAC 40 et US 1926-1984"
