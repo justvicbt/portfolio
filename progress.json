@@ -1,9 +1,9 @@
 {
   "project": "Régimes de marché",
-  "updated": "2026-12-21T16:25:02+01:00",
+  "updated": "2026-12-21T16:30:05+01:00",
   "status": "en pause",
   "percent": 71,
-  "current": "Commit de la formule (DEC-01)",
+  "current": "Validation d'E28 par Victor",
   "done": [
     "Puissance du test final calculée",
     "Relecture du code et des papiers",
@@ -17,7 +17,7 @@
     "Loi de protection figée (simulé)"
   ],
   "next": [
-    "Protocole E28 (loi de protection)",
+    "Lancer E28 (loi de protection)",
     "Fin du forward E11 (mi-février)",
     "Tests finaux : CAC 40 et US 1926-1984"
   ]
