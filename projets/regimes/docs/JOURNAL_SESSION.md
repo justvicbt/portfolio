@@ -445,8 +445,16 @@ E35 : 0 essai, 0 test. E36 : 1 essai, 1 test (16 tests). Budget restant : 75.
 - **Limite apparue au rejeu** : la volatilité actuelle du S&P 500 est de 26,9 %, d'où des facteurs d'échelle de 1,3 à 3,1 et des chemins extrêmes. Une sensibilité ramenée à σ* reste à faire, après validation.
 - Fiche de risque complétée (section 4).
 
+### Décisions de Victor (22/12/2026, 14 questions)
+- **Scénarios** : sensibilité à σ* oui (avenant E39b, rédigé et verrouillé). **NP-43** : après NP-20, sur simulé seulement. **Fiche de risque** : Victor la relira.
+- **P13** : `regimes` fusionnée dans `main` et poussée (`11b9863`), avec son accord explicite.
+- **D12** : H49 préenregistrée comme estimation ; phrase de P2 réduite. **P12** : préenregistrement final sur OSF.
+- **D8** : idée d'origine reportée (H2, H3 gelées ; NP-25 tranchera). **F4 v2** adopté.
+- **P11** : plus tard. **D3 et D5** : après E11 et F4 v2. **D2 et D4** : ETF, 0 €. **D7** : à discuter avec l'école. **D6** : pas de créneau fixe.
+- **D1** close ; **P2** : hôtes gardés ; **P3** : non.
+
 ### Prochaine session
-Décider : sensibilité des scénarios à σ* ; NP-43. Puis tâche 9 (NP-20, e-processus sur simulé). Décision D12 avant la tâche 16. Vérifier la licence du fichier de Schwert (R42). Décision D12 avant la tâche 16.
+Victor commite, puis valide E39b → rejeu ramené à σ*, fiche de risque complétée. Puis tâche 9 (NP-20, e-processus sur simulé), puis NP-43. Vérifier la licence du fichier de Schwert (R42). Décision D12 avant la tâche 16.
 
 ---
 

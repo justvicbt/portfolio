@@ -44,3 +44,7 @@ def test_verrou_et_plages():
     assert not e39.protocole_valide("**Statut : en attente de la validation finale de Victor.")
     for m, d, f in e39.SCENARIOS.values():
         assert m in ("N225", "SPX", "FTSE", "HSI") and d < f
+
+
+def test_avenant_verrouille_separement():
+    assert e39.AVENANT.name == "E39b_scenarios_cible.md" and e39.AVENANT != e39.PROTOCOLE

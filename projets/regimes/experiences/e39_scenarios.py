@@ -7,7 +7,8 @@ l'échelle de la volatilité actuelle du S&P 500 (facteur = volatilité EWM actu
 du scénario sur les 250 séances avant la plage), puis rejoués à la suite des dernières clôtures connues par la
 stratégie d'E11, déjà investie depuis son démarrage (18/12/2026).
 
-    python -m experiences.e39_scenarios
+    python -m experiences.e39_scenarios          # échelle = volatilité actuelle (E39)
+    python -m experiences.e39_scenarios cible    # échelle = σ* (avenant E39b)
 """
 import sys
 from pathlib import Path
@@ -18,10 +19,11 @@ import pandas as pd
 from experiences.e00_anticipation import SORTIE
 from experiences.e04_reference import volatilite_ewm
 from experiences.e09_replication import charger_marche
-from experiences.e11_forward import BRUTS, SEUIL_ARRET, lire_brut, poids_forward, portefeuille, rendements_close
+from experiences.e11_forward import BRUTS, CIBLE, SEUIL_ARRET, lire_brut, poids_forward, portefeuille, rendements_close
 from veille.config import RACINE
 
 PROTOCOLE = RACINE / "docs" / "protocoles" / "E39_scenarios.md"
+AVENANT = RACINE / "docs" / "protocoles" / "E39b_scenarios_cible.md"   # sensibilité : échelle = σ* au lieu de la vol actuelle
 DEMARRAGE_E11 = pd.Timestamp("2026-12-18")
 SCENARIOS = {  # nom : (marché, début, fin)
     "Nikkei 1990–1992 (baisse lente)": ("N225", "1990-01-01", "1992-12-31"),
@@ -66,10 +68,12 @@ def mesures(pf: pd.DataFrame, debut_scen: pd.Timestamp, bh: pd.Series) -> dict:
 
 
 def main() -> None:
-    if not protocole_valide(PROTOCOLE.read_text()):
-        sys.exit("Protocole E39 non validé : lancement refusé (voir docs/protocoles/E39_scenarios.md).")
+    cible = len(sys.argv) > 1 and sys.argv[1] == "cible"
+    proto = AVENANT if cible else PROTOCOLE
+    if not protocole_valide(proto.read_text()):
+        sys.exit(f"Protocole {proto.stem} non validé : lancement refusé (voir docs/protocoles/{proto.name}).")
     close = historique()
-    sigma_now = float(volatilite_ewm(rendements_close(close)).iloc[-1])
+    sigma_now = CIBLE if cible else float(volatilite_ewm(rendements_close(close)).iloc[-1])
     lignes = []
     for k, (nom, (m, d, f)) in enumerate(SCENARIOS.items(), 1):
         ret = charger_marche(m)["ret"].dropna()
@@ -83,8 +87,8 @@ def main() -> None:
         lignes.append({"scenario": nom, "marche": m, "facteur_echelle": facteur, **mesures(pf, debut_scen, bh)})
         print(f"  {k}/{len(SCENARIOS)} {nom} : facteur {facteur:.2f}", flush=True)
     t = pd.DataFrame(lignes)
-    t.to_csv(SORTIE / "e39_scenarios.csv", index=False)
-    print(f"volatilité EWM actuelle du S&P 500 : {sigma_now:.3f} (dernière clôture {close.index[-1].date()})")
+    t.to_csv(SORTIE / ("e39b_scenarios_cible.csv" if cible else "e39_scenarios.csv"), index=False)
+    print(f"volatilité d'échelle : {sigma_now:.3f} ({'σ* d’E11' if cible else 'EWM actuelle du S&P 500'} ; dernière clôture {close.index[-1].date()})")
     print(t.round(3).to_string(index=False))
 
 
