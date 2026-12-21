@@ -1,0 +1,361 @@
+cas,libelle,graine,outil,fuite_attendue,fuite_vue,correct,dates_testees,modes,erreurs
+5,Normalisation sur toute la série,0,dates,True,True,True,450,troncature,0
+5,Normalisation sur toute la série,0,horodate,True,True,True,450,troncature,0
+6,Variable décalée shift(-1),0,dates,True,True,True,450,troncature,0
+6,Variable décalée shift(-1),0,horodate,True,True,True,450,troncature,0
+7,bfill sur des trous,0,dates,True,True,True,450,troncature,0
+7,bfill sur des trous,0,horodate,True,True,True,450,troncature,0
+8,Moyenne mobile centrée (3 jours de futur),0,dates,True,True,True,450,troncature,0
+8,Moyenne mobile centrée (3 jours de futur),0,horodate,True,True,True,450,troncature,0
+9,M1 : fuite au dernier jour ouvré de chaque trimestre,0,dates,True,True,True,450,troncature,0
+9,M1 : fuite au dernier jour ouvré de chaque trimestre,0,horodate,True,True,True,450,troncature,0
+10,M2 : seuil rare sur le futur (5 jours > +25 %),0,dates,True,True,True,450,amplitude_x5,0
+10,M2 : seuil rare sur le futur (5 jours > +25 %),0,horodate,True,True,True,450,amplitude_x5,0
+13,Règle 200 jours et ciblage de volatilité (E04),0,dates,False,False,True,450,,0
+13,Règle 200 jours et ciblage de volatilité (E04),0,horodate,False,False,True,450,,0
+14,Variables d'E00 (moyennes exponentielles),0,dates,False,False,True,450,,0
+14,Variables d'E00 (moyennes exponentielles),0,horodate,False,False,True,450,,0
+15,Normalisation sur fenêtre qui s'agrandit,0,dates,False,False,True,450,,0
+15,Normalisation sur fenêtre qui s'agrandit,0,horodate,False,False,True,450,,0
+5,Normalisation sur toute la série,1,dates,True,True,True,450,troncature,0
+5,Normalisation sur toute la série,1,horodate,True,True,True,450,troncature,0
+6,Variable décalée shift(-1),1,dates,True,True,True,450,troncature,0
+6,Variable décalée shift(-1),1,horodate,True,True,True,450,troncature,0
+7,bfill sur des trous,1,dates,True,True,True,450,troncature,0
+7,bfill sur des trous,1,horodate,True,True,True,450,troncature,0
+8,Moyenne mobile centrée (3 jours de futur),1,dates,True,True,True,450,troncature,0
+8,Moyenne mobile centrée (3 jours de futur),1,horodate,True,True,True,450,troncature,0
+9,M1 : fuite au dernier jour ouvré de chaque trimestre,1,dates,True,True,True,450,troncature,0
+9,M1 : fuite au dernier jour ouvré de chaque trimestre,1,horodate,True,True,True,450,troncature,0
+10,M2 : seuil rare sur le futur (5 jours > +25 %),1,dates,True,True,True,450,amplitude_x5,0
+10,M2 : seuil rare sur le futur (5 jours > +25 %),1,horodate,True,True,True,450,amplitude_x5,0
+13,Règle 200 jours et ciblage de volatilité (E04),1,dates,False,False,True,450,,0
+13,Règle 200 jours et ciblage de volatilité (E04),1,horodate,False,False,True,450,,0
+14,Variables d'E00 (moyennes exponentielles),1,dates,False,False,True,450,,0
+14,Variables d'E00 (moyennes exponentielles),1,horodate,False,False,True,450,,0
+15,Normalisation sur fenêtre qui s'agrandit,1,dates,False,False,True,450,,0
+15,Normalisation sur fenêtre qui s'agrandit,1,horodate,False,False,True,450,,0
+5,Normalisation sur toute la série,2,dates,True,True,True,450,troncature,0
+5,Normalisation sur toute la série,2,horodate,True,True,True,450,troncature,0
+6,Variable décalée shift(-1),2,dates,True,True,True,450,troncature,0
+6,Variable décalée shift(-1),2,horodate,True,True,True,450,troncature,0
+7,bfill sur des trous,2,dates,True,True,True,450,troncature,0
+7,bfill sur des trous,2,horodate,True,True,True,450,troncature,0
+8,Moyenne mobile centrée (3 jours de futur),2,dates,True,True,True,450,troncature,0
+8,Moyenne mobile centrée (3 jours de futur),2,horodate,True,True,True,450,troncature,0
+9,M1 : fuite au dernier jour ouvré de chaque trimestre,2,dates,True,True,True,450,troncature,0
+9,M1 : fuite au dernier jour ouvré de chaque trimestre,2,horodate,True,True,True,450,troncature,0
+10,M2 : seuil rare sur le futur (5 jours > +25 %),2,dates,True,True,True,450,amplitude_x5,0
+10,M2 : seuil rare sur le futur (5 jours > +25 %),2,horodate,True,True,True,450,amplitude_x5,0
+13,Règle 200 jours et ciblage de volatilité (E04),2,dates,False,False,True,450,,0
+13,Règle 200 jours et ciblage de volatilité (E04),2,horodate,False,False,True,450,,0
+14,Variables d'E00 (moyennes exponentielles),2,dates,False,False,True,450,,0
+14,Variables d'E00 (moyennes exponentielles),2,horodate,False,False,True,450,,0
+15,Normalisation sur fenêtre qui s'agrandit,2,dates,False,False,True,450,,0
+15,Normalisation sur fenêtre qui s'agrandit,2,horodate,False,False,True,450,,0
+5,Normalisation sur toute la série,3,dates,True,True,True,450,troncature,0
+5,Normalisation sur toute la série,3,horodate,True,True,True,450,troncature,0
+6,Variable décalée shift(-1),3,dates,True,True,True,450,troncature,0
+6,Variable décalée shift(-1),3,horodate,True,True,True,450,troncature,0
+7,bfill sur des trous,3,dates,True,True,True,450,troncature,0
+7,bfill sur des trous,3,horodate,True,True,True,450,troncature,0
+8,Moyenne mobile centrée (3 jours de futur),3,dates,True,True,True,450,troncature,0
+8,Moyenne mobile centrée (3 jours de futur),3,horodate,True,True,True,450,troncature,0
+9,M1 : fuite au dernier jour ouvré de chaque trimestre,3,dates,True,True,True,450,troncature,0
+9,M1 : fuite au dernier jour ouvré de chaque trimestre,3,horodate,True,True,True,450,troncature,0
+10,M2 : seuil rare sur le futur (5 jours > +25 %),3,dates,True,True,True,450,amplitude_x5,0
+10,M2 : seuil rare sur le futur (5 jours > +25 %),3,horodate,True,True,True,450,amplitude_x5,0
+13,Règle 200 jours et ciblage de volatilité (E04),3,dates,False,False,True,450,,0
+13,Règle 200 jours et ciblage de volatilité (E04),3,horodate,False,False,True,450,,0
+14,Variables d'E00 (moyennes exponentielles),3,dates,False,False,True,450,,0
+14,Variables d'E00 (moyennes exponentielles),3,horodate,False,False,True,450,,0
+15,Normalisation sur fenêtre qui s'agrandit,3,dates,False,False,True,450,,0
+15,Normalisation sur fenêtre qui s'agrandit,3,horodate,False,False,True,450,,0
+5,Normalisation sur toute la série,4,dates,True,True,True,450,troncature,0
+5,Normalisation sur toute la série,4,horodate,True,True,True,450,troncature,0
+6,Variable décalée shift(-1),4,dates,True,True,True,450,troncature,0
+6,Variable décalée shift(-1),4,horodate,True,True,True,450,troncature,0
+7,bfill sur des trous,4,dates,True,True,True,450,troncature,0
+7,bfill sur des trous,4,horodate,True,True,True,450,troncature,0
+8,Moyenne mobile centrée (3 jours de futur),4,dates,True,True,True,450,troncature,0
+8,Moyenne mobile centrée (3 jours de futur),4,horodate,True,True,True,450,troncature,0
+9,M1 : fuite au dernier jour ouvré de chaque trimestre,4,dates,True,True,True,450,troncature,0
+9,M1 : fuite au dernier jour ouvré de chaque trimestre,4,horodate,True,True,True,450,troncature,0
+10,M2 : seuil rare sur le futur (5 jours > +25 %),4,dates,True,True,True,450,amplitude_x5,0
+10,M2 : seuil rare sur le futur (5 jours > +25 %),4,horodate,True,True,True,450,amplitude_x5,0
+13,Règle 200 jours et ciblage de volatilité (E04),4,dates,False,False,True,450,,0
+13,Règle 200 jours et ciblage de volatilité (E04),4,horodate,False,False,True,450,,0
+14,Variables d'E00 (moyennes exponentielles),4,dates,False,False,True,450,,0
+14,Variables d'E00 (moyennes exponentielles),4,horodate,False,False,True,450,,0
+15,Normalisation sur fenêtre qui s'agrandit,4,dates,False,False,True,450,,0
+15,Normalisation sur fenêtre qui s'agrandit,4,horodate,False,False,True,450,,0
+5,Normalisation sur toute la série,5,dates,True,True,True,450,troncature,0
+5,Normalisation sur toute la série,5,horodate,True,True,True,450,troncature,0
+6,Variable décalée shift(-1),5,dates,True,True,True,450,troncature,0
+6,Variable décalée shift(-1),5,horodate,True,True,True,450,troncature,0
+7,bfill sur des trous,5,dates,True,True,True,450,troncature,0
+7,bfill sur des trous,5,horodate,True,True,True,450,troncature,0
+8,Moyenne mobile centrée (3 jours de futur),5,dates,True,True,True,450,troncature,0
+8,Moyenne mobile centrée (3 jours de futur),5,horodate,True,True,True,450,troncature,0
+9,M1 : fuite au dernier jour ouvré de chaque trimestre,5,dates,True,True,True,450,troncature,0
+9,M1 : fuite au dernier jour ouvré de chaque trimestre,5,horodate,True,True,True,450,troncature,0
+10,M2 : seuil rare sur le futur (5 jours > +25 %),5,dates,True,True,True,450,amplitude_x5,0
+10,M2 : seuil rare sur le futur (5 jours > +25 %),5,horodate,True,True,True,450,amplitude_x5,0
+13,Règle 200 jours et ciblage de volatilité (E04),5,dates,False,False,True,450,,0
+13,Règle 200 jours et ciblage de volatilité (E04),5,horodate,False,False,True,450,,0
+14,Variables d'E00 (moyennes exponentielles),5,dates,False,False,True,450,,0
+14,Variables d'E00 (moyennes exponentielles),5,horodate,False,False,True,450,,0
+15,Normalisation sur fenêtre qui s'agrandit,5,dates,False,False,True,450,,0
+15,Normalisation sur fenêtre qui s'agrandit,5,horodate,False,False,True,450,,0
+5,Normalisation sur toute la série,6,dates,True,True,True,450,troncature,0
+5,Normalisation sur toute la série,6,horodate,True,True,True,450,troncature,0
+6,Variable décalée shift(-1),6,dates,True,True,True,450,troncature,0
+6,Variable décalée shift(-1),6,horodate,True,True,True,450,troncature,0
+7,bfill sur des trous,6,dates,True,True,True,450,troncature,0
+7,bfill sur des trous,6,horodate,True,True,True,450,troncature,0
+8,Moyenne mobile centrée (3 jours de futur),6,dates,True,True,True,450,troncature,0
+8,Moyenne mobile centrée (3 jours de futur),6,horodate,True,True,True,450,troncature,0
+9,M1 : fuite au dernier jour ouvré de chaque trimestre,6,dates,True,True,True,450,troncature,0
+9,M1 : fuite au dernier jour ouvré de chaque trimestre,6,horodate,True,True,True,450,troncature,0
+10,M2 : seuil rare sur le futur (5 jours > +25 %),6,dates,True,True,True,450,amplitude_x5,0
+10,M2 : seuil rare sur le futur (5 jours > +25 %),6,horodate,True,True,True,450,prix_constant,0
+13,Règle 200 jours et ciblage de volatilité (E04),6,dates,False,False,True,450,,0
+13,Règle 200 jours et ciblage de volatilité (E04),6,horodate,False,False,True,450,,0
+14,Variables d'E00 (moyennes exponentielles),6,dates,False,False,True,450,,0
+14,Variables d'E00 (moyennes exponentielles),6,horodate,False,False,True,450,,0
+15,Normalisation sur fenêtre qui s'agrandit,6,dates,False,False,True,450,,0
+15,Normalisation sur fenêtre qui s'agrandit,6,horodate,False,False,True,450,,0
+5,Normalisation sur toute la série,7,dates,True,True,True,450,troncature,0
+5,Normalisation sur toute la série,7,horodate,True,True,True,450,troncature,0
+6,Variable décalée shift(-1),7,dates,True,True,True,450,troncature,0
+6,Variable décalée shift(-1),7,horodate,True,True,True,450,troncature,0
+7,bfill sur des trous,7,dates,True,True,True,450,troncature,0
+7,bfill sur des trous,7,horodate,True,True,True,450,troncature,0
+8,Moyenne mobile centrée (3 jours de futur),7,dates,True,True,True,450,troncature,0
+8,Moyenne mobile centrée (3 jours de futur),7,horodate,True,True,True,450,troncature,0
+9,M1 : fuite au dernier jour ouvré de chaque trimestre,7,dates,True,True,True,450,troncature,0
+9,M1 : fuite au dernier jour ouvré de chaque trimestre,7,horodate,True,True,True,450,troncature,0
+10,M2 : seuil rare sur le futur (5 jours > +25 %),7,dates,True,True,True,450,amplitude_x5,0
+10,M2 : seuil rare sur le futur (5 jours > +25 %),7,horodate,True,True,True,450,amplitude_x5,0
+13,Règle 200 jours et ciblage de volatilité (E04),7,dates,False,False,True,450,,0
+13,Règle 200 jours et ciblage de volatilité (E04),7,horodate,False,False,True,450,,0
+14,Variables d'E00 (moyennes exponentielles),7,dates,False,False,True,450,,0
+14,Variables d'E00 (moyennes exponentielles),7,horodate,False,False,True,450,,0
+15,Normalisation sur fenêtre qui s'agrandit,7,dates,False,False,True,450,,0
+15,Normalisation sur fenêtre qui s'agrandit,7,horodate,False,False,True,450,,0
+5,Normalisation sur toute la série,8,dates,True,True,True,450,troncature,0
+5,Normalisation sur toute la série,8,horodate,True,True,True,450,troncature,0
+6,Variable décalée shift(-1),8,dates,True,True,True,450,troncature,0
+6,Variable décalée shift(-1),8,horodate,True,True,True,450,troncature,0
+7,bfill sur des trous,8,dates,True,True,True,450,troncature,0
+7,bfill sur des trous,8,horodate,True,True,True,450,troncature,0
+8,Moyenne mobile centrée (3 jours de futur),8,dates,True,True,True,450,troncature,0
+8,Moyenne mobile centrée (3 jours de futur),8,horodate,True,True,True,450,troncature,0
+9,M1 : fuite au dernier jour ouvré de chaque trimestre,8,dates,True,True,True,450,troncature,0
+9,M1 : fuite au dernier jour ouvré de chaque trimestre,8,horodate,True,True,True,450,troncature,0
+10,M2 : seuil rare sur le futur (5 jours > +25 %),8,dates,True,True,True,450,amplitude_x5,0
+10,M2 : seuil rare sur le futur (5 jours > +25 %),8,horodate,True,True,True,450,amplitude_x5,0
+13,Règle 200 jours et ciblage de volatilité (E04),8,dates,False,False,True,450,,0
+13,Règle 200 jours et ciblage de volatilité (E04),8,horodate,False,False,True,450,,0
+14,Variables d'E00 (moyennes exponentielles),8,dates,False,False,True,450,,0
+14,Variables d'E00 (moyennes exponentielles),8,horodate,False,False,True,450,,0
+15,Normalisation sur fenêtre qui s'agrandit,8,dates,False,False,True,450,,0
+15,Normalisation sur fenêtre qui s'agrandit,8,horodate,False,False,True,450,,0
+5,Normalisation sur toute la série,9,dates,True,True,True,450,troncature,0
+5,Normalisation sur toute la série,9,horodate,True,True,True,450,troncature,0
+6,Variable décalée shift(-1),9,dates,True,True,True,450,troncature,0
+6,Variable décalée shift(-1),9,horodate,True,True,True,450,troncature,0
+7,bfill sur des trous,9,dates,True,True,True,450,troncature,0
+7,bfill sur des trous,9,horodate,True,True,True,450,troncature,0
+8,Moyenne mobile centrée (3 jours de futur),9,dates,True,True,True,450,troncature,0
+8,Moyenne mobile centrée (3 jours de futur),9,horodate,True,True,True,450,troncature,0
+9,M1 : fuite au dernier jour ouvré de chaque trimestre,9,dates,True,True,True,450,troncature,0
+9,M1 : fuite au dernier jour ouvré de chaque trimestre,9,horodate,True,True,True,450,troncature,0
+10,M2 : seuil rare sur le futur (5 jours > +25 %),9,dates,True,True,True,450,amplitude_x5,0
+10,M2 : seuil rare sur le futur (5 jours > +25 %),9,horodate,True,True,True,450,amplitude_x5,0
+13,Règle 200 jours et ciblage de volatilité (E04),9,dates,False,False,True,450,,0
+13,Règle 200 jours et ciblage de volatilité (E04),9,horodate,False,False,True,450,,0
+14,Variables d'E00 (moyennes exponentielles),9,dates,False,False,True,450,,0
+14,Variables d'E00 (moyennes exponentielles),9,horodate,False,False,True,450,,0
+15,Normalisation sur fenêtre qui s'agrandit,9,dates,False,False,True,450,,0
+15,Normalisation sur fenêtre qui s'agrandit,9,horodate,False,False,True,450,,0
+5,Normalisation sur toute la série,10,dates,True,True,True,450,troncature,0
+5,Normalisation sur toute la série,10,horodate,True,True,True,450,troncature,0
+6,Variable décalée shift(-1),10,dates,True,True,True,450,troncature,0
+6,Variable décalée shift(-1),10,horodate,True,True,True,450,troncature,0
+7,bfill sur des trous,10,dates,True,True,True,450,troncature,0
+7,bfill sur des trous,10,horodate,True,True,True,450,troncature,0
+8,Moyenne mobile centrée (3 jours de futur),10,dates,True,True,True,450,troncature,0
+8,Moyenne mobile centrée (3 jours de futur),10,horodate,True,True,True,450,troncature,0
+9,M1 : fuite au dernier jour ouvré de chaque trimestre,10,dates,True,True,True,450,troncature,0
+9,M1 : fuite au dernier jour ouvré de chaque trimestre,10,horodate,True,True,True,450,troncature,0
+10,M2 : seuil rare sur le futur (5 jours > +25 %),10,dates,True,True,True,450,amplitude_x5,0
+10,M2 : seuil rare sur le futur (5 jours > +25 %),10,horodate,True,True,True,450,amplitude_x5,0
+13,Règle 200 jours et ciblage de volatilité (E04),10,dates,False,False,True,450,,0
+13,Règle 200 jours et ciblage de volatilité (E04),10,horodate,False,False,True,450,,0
+14,Variables d'E00 (moyennes exponentielles),10,dates,False,False,True,450,,0
+14,Variables d'E00 (moyennes exponentielles),10,horodate,False,False,True,450,,0
+15,Normalisation sur fenêtre qui s'agrandit,10,dates,False,False,True,450,,0
+15,Normalisation sur fenêtre qui s'agrandit,10,horodate,False,False,True,450,,0
+5,Normalisation sur toute la série,11,dates,True,True,True,450,troncature,0
+5,Normalisation sur toute la série,11,horodate,True,True,True,450,troncature,0
+6,Variable décalée shift(-1),11,dates,True,True,True,450,troncature,0
+6,Variable décalée shift(-1),11,horodate,True,True,True,450,troncature,0
+7,bfill sur des trous,11,dates,True,True,True,450,troncature,0
+7,bfill sur des trous,11,horodate,True,True,True,450,troncature,0
+8,Moyenne mobile centrée (3 jours de futur),11,dates,True,True,True,450,troncature,0
+8,Moyenne mobile centrée (3 jours de futur),11,horodate,True,True,True,450,troncature,0
+9,M1 : fuite au dernier jour ouvré de chaque trimestre,11,dates,True,True,True,450,troncature,0
+9,M1 : fuite au dernier jour ouvré de chaque trimestre,11,horodate,True,True,True,450,troncature,0
+10,M2 : seuil rare sur le futur (5 jours > +25 %),11,dates,True,True,True,450,amplitude_x5,0
+10,M2 : seuil rare sur le futur (5 jours > +25 %),11,horodate,True,True,True,450,amplitude_x5,0
+13,Règle 200 jours et ciblage de volatilité (E04),11,dates,False,False,True,450,,0
+13,Règle 200 jours et ciblage de volatilité (E04),11,horodate,False,False,True,450,,0
+14,Variables d'E00 (moyennes exponentielles),11,dates,False,False,True,450,,0
+14,Variables d'E00 (moyennes exponentielles),11,horodate,False,False,True,450,,0
+15,Normalisation sur fenêtre qui s'agrandit,11,dates,False,False,True,450,,0
+15,Normalisation sur fenêtre qui s'agrandit,11,horodate,False,False,True,450,,0
+5,Normalisation sur toute la série,12,dates,True,True,True,450,troncature,0
+5,Normalisation sur toute la série,12,horodate,True,True,True,450,troncature,0
+6,Variable décalée shift(-1),12,dates,True,True,True,450,troncature,0
+6,Variable décalée shift(-1),12,horodate,True,True,True,450,troncature,0
+7,bfill sur des trous,12,dates,True,True,True,450,troncature,0
+7,bfill sur des trous,12,horodate,True,True,True,450,troncature,0
+8,Moyenne mobile centrée (3 jours de futur),12,dates,True,True,True,450,troncature,0
+8,Moyenne mobile centrée (3 jours de futur),12,horodate,True,True,True,450,troncature,0
+9,M1 : fuite au dernier jour ouvré de chaque trimestre,12,dates,True,True,True,450,troncature,0
+9,M1 : fuite au dernier jour ouvré de chaque trimestre,12,horodate,True,True,True,450,troncature,0
+10,M2 : seuil rare sur le futur (5 jours > +25 %),12,dates,True,True,True,450,amplitude_x5,0
+10,M2 : seuil rare sur le futur (5 jours > +25 %),12,horodate,True,True,True,450,amplitude_x5,0
+13,Règle 200 jours et ciblage de volatilité (E04),12,dates,False,False,True,450,,0
+13,Règle 200 jours et ciblage de volatilité (E04),12,horodate,False,False,True,450,,0
+14,Variables d'E00 (moyennes exponentielles),12,dates,False,False,True,450,,0
+14,Variables d'E00 (moyennes exponentielles),12,horodate,False,False,True,450,,0
+15,Normalisation sur fenêtre qui s'agrandit,12,dates,False,False,True,450,,0
+15,Normalisation sur fenêtre qui s'agrandit,12,horodate,False,False,True,450,,0
+5,Normalisation sur toute la série,13,dates,True,True,True,450,troncature,0
+5,Normalisation sur toute la série,13,horodate,True,True,True,450,troncature,0
+6,Variable décalée shift(-1),13,dates,True,True,True,450,troncature,0
+6,Variable décalée shift(-1),13,horodate,True,True,True,450,troncature,0
+7,bfill sur des trous,13,dates,True,True,True,450,troncature,0
+7,bfill sur des trous,13,horodate,True,True,True,450,troncature,0
+8,Moyenne mobile centrée (3 jours de futur),13,dates,True,True,True,450,troncature,0
+8,Moyenne mobile centrée (3 jours de futur),13,horodate,True,True,True,450,troncature,0
+9,M1 : fuite au dernier jour ouvré de chaque trimestre,13,dates,True,True,True,450,troncature,0
+9,M1 : fuite au dernier jour ouvré de chaque trimestre,13,horodate,True,True,True,450,troncature,0
+10,M2 : seuil rare sur le futur (5 jours > +25 %),13,dates,True,True,True,450,amplitude_x5,0
+10,M2 : seuil rare sur le futur (5 jours > +25 %),13,horodate,True,True,True,450,amplitude_x5,0
+13,Règle 200 jours et ciblage de volatilité (E04),13,dates,False,False,True,450,,0
+13,Règle 200 jours et ciblage de volatilité (E04),13,horodate,False,False,True,450,,0
+14,Variables d'E00 (moyennes exponentielles),13,dates,False,False,True,450,,0
+14,Variables d'E00 (moyennes exponentielles),13,horodate,False,False,True,450,,0
+15,Normalisation sur fenêtre qui s'agrandit,13,dates,False,False,True,450,,0
+15,Normalisation sur fenêtre qui s'agrandit,13,horodate,False,False,True,450,,0
+5,Normalisation sur toute la série,14,dates,True,True,True,450,troncature,0
+5,Normalisation sur toute la série,14,horodate,True,True,True,450,troncature,0
+6,Variable décalée shift(-1),14,dates,True,True,True,450,troncature,0
+6,Variable décalée shift(-1),14,horodate,True,True,True,450,troncature,0
+7,bfill sur des trous,14,dates,True,True,True,450,troncature,0
+7,bfill sur des trous,14,horodate,True,True,True,450,troncature,0
+8,Moyenne mobile centrée (3 jours de futur),14,dates,True,True,True,450,troncature,0
+8,Moyenne mobile centrée (3 jours de futur),14,horodate,True,True,True,450,troncature,0
+9,M1 : fuite au dernier jour ouvré de chaque trimestre,14,dates,True,True,True,450,troncature,0
+9,M1 : fuite au dernier jour ouvré de chaque trimestre,14,horodate,True,True,True,450,troncature,0
+10,M2 : seuil rare sur le futur (5 jours > +25 %),14,dates,True,True,True,450,amplitude_x5,0
+10,M2 : seuil rare sur le futur (5 jours > +25 %),14,horodate,True,True,True,450,amplitude_x5,0
+13,Règle 200 jours et ciblage de volatilité (E04),14,dates,False,False,True,450,,0
+13,Règle 200 jours et ciblage de volatilité (E04),14,horodate,False,False,True,450,,0
+14,Variables d'E00 (moyennes exponentielles),14,dates,False,False,True,450,,0
+14,Variables d'E00 (moyennes exponentielles),14,horodate,False,False,True,450,,0
+15,Normalisation sur fenêtre qui s'agrandit,14,dates,False,False,True,450,,0
+15,Normalisation sur fenêtre qui s'agrandit,14,horodate,False,False,True,450,,0
+5,Normalisation sur toute la série,15,dates,True,True,True,450,troncature,0
+5,Normalisation sur toute la série,15,horodate,True,True,True,450,troncature,0
+6,Variable décalée shift(-1),15,dates,True,True,True,450,troncature,0
+6,Variable décalée shift(-1),15,horodate,True,True,True,450,troncature,0
+7,bfill sur des trous,15,dates,True,True,True,450,troncature,0
+7,bfill sur des trous,15,horodate,True,True,True,450,troncature,0
+8,Moyenne mobile centrée (3 jours de futur),15,dates,True,True,True,450,troncature,0
+8,Moyenne mobile centrée (3 jours de futur),15,horodate,True,True,True,450,troncature,0
+9,M1 : fuite au dernier jour ouvré de chaque trimestre,15,dates,True,True,True,450,troncature,0
+9,M1 : fuite au dernier jour ouvré de chaque trimestre,15,horodate,True,True,True,450,troncature,0
+10,M2 : seuil rare sur le futur (5 jours > +25 %),15,dates,True,True,True,450,amplitude_x5,0
+10,M2 : seuil rare sur le futur (5 jours > +25 %),15,horodate,True,True,True,450,amplitude_x5,0
+13,Règle 200 jours et ciblage de volatilité (E04),15,dates,False,False,True,450,,0
+13,Règle 200 jours et ciblage de volatilité (E04),15,horodate,False,False,True,450,,0
+14,Variables d'E00 (moyennes exponentielles),15,dates,False,False,True,450,,0
+14,Variables d'E00 (moyennes exponentielles),15,horodate,False,False,True,450,,0
+15,Normalisation sur fenêtre qui s'agrandit,15,dates,False,False,True,450,,0
+15,Normalisation sur fenêtre qui s'agrandit,15,horodate,False,False,True,450,,0
+5,Normalisation sur toute la série,16,dates,True,True,True,450,troncature,0
+5,Normalisation sur toute la série,16,horodate,True,True,True,450,troncature,0
+6,Variable décalée shift(-1),16,dates,True,True,True,450,troncature,0
+6,Variable décalée shift(-1),16,horodate,True,True,True,450,troncature,0
+7,bfill sur des trous,16,dates,True,True,True,450,troncature,0
+7,bfill sur des trous,16,horodate,True,True,True,450,troncature,0
+8,Moyenne mobile centrée (3 jours de futur),16,dates,True,True,True,450,troncature,0
+8,Moyenne mobile centrée (3 jours de futur),16,horodate,True,True,True,450,troncature,0
+9,M1 : fuite au dernier jour ouvré de chaque trimestre,16,dates,True,True,True,450,troncature,0
+9,M1 : fuite au dernier jour ouvré de chaque trimestre,16,horodate,True,True,True,450,troncature,0
+10,M2 : seuil rare sur le futur (5 jours > +25 %),16,dates,True,True,True,450,amplitude_x5,0
+10,M2 : seuil rare sur le futur (5 jours > +25 %),16,horodate,True,True,True,450,amplitude_x5,0
+13,Règle 200 jours et ciblage de volatilité (E04),16,dates,False,False,True,450,,0
+13,Règle 200 jours et ciblage de volatilité (E04),16,horodate,False,False,True,450,,0
+14,Variables d'E00 (moyennes exponentielles),16,dates,False,False,True,450,,0
+14,Variables d'E00 (moyennes exponentielles),16,horodate,False,False,True,450,,0
+15,Normalisation sur fenêtre qui s'agrandit,16,dates,False,False,True,450,,0
+15,Normalisation sur fenêtre qui s'agrandit,16,horodate,False,False,True,450,,0
+5,Normalisation sur toute la série,17,dates,True,True,True,450,troncature,0
+5,Normalisation sur toute la série,17,horodate,True,True,True,450,troncature,0
+6,Variable décalée shift(-1),17,dates,True,True,True,450,troncature,0
+6,Variable décalée shift(-1),17,horodate,True,True,True,450,troncature,0
+7,bfill sur des trous,17,dates,True,True,True,450,troncature,0
+7,bfill sur des trous,17,horodate,True,True,True,450,troncature,0
+8,Moyenne mobile centrée (3 jours de futur),17,dates,True,True,True,450,troncature,0
+8,Moyenne mobile centrée (3 jours de futur),17,horodate,True,True,True,450,troncature,0
+9,M1 : fuite au dernier jour ouvré de chaque trimestre,17,dates,True,True,True,450,troncature,0
+9,M1 : fuite au dernier jour ouvré de chaque trimestre,17,horodate,True,True,True,450,troncature,0
+10,M2 : seuil rare sur le futur (5 jours > +25 %),17,dates,True,True,True,450,amplitude_x5,0
+10,M2 : seuil rare sur le futur (5 jours > +25 %),17,horodate,True,True,True,450,amplitude_x5,0
+13,Règle 200 jours et ciblage de volatilité (E04),17,dates,False,False,True,450,,0
+13,Règle 200 jours et ciblage de volatilité (E04),17,horodate,False,False,True,450,,0
+14,Variables d'E00 (moyennes exponentielles),17,dates,False,False,True,450,,0
+14,Variables d'E00 (moyennes exponentielles),17,horodate,False,False,True,450,,0
+15,Normalisation sur fenêtre qui s'agrandit,17,dates,False,False,True,450,,0
+15,Normalisation sur fenêtre qui s'agrandit,17,horodate,False,False,True,450,,0
+5,Normalisation sur toute la série,18,dates,True,True,True,450,troncature,0
+5,Normalisation sur toute la série,18,horodate,True,True,True,450,troncature,0
+6,Variable décalée shift(-1),18,dates,True,True,True,450,troncature,0
+6,Variable décalée shift(-1),18,horodate,True,True,True,450,troncature,0
+7,bfill sur des trous,18,dates,True,True,True,450,troncature,0
+7,bfill sur des trous,18,horodate,True,True,True,450,troncature,0
+8,Moyenne mobile centrée (3 jours de futur),18,dates,True,True,True,450,troncature,0
+8,Moyenne mobile centrée (3 jours de futur),18,horodate,True,True,True,450,troncature,0
+9,M1 : fuite au dernier jour ouvré de chaque trimestre,18,dates,True,True,True,450,troncature,0
+9,M1 : fuite au dernier jour ouvré de chaque trimestre,18,horodate,True,True,True,450,troncature,0
+10,M2 : seuil rare sur le futur (5 jours > +25 %),18,dates,True,True,True,450,amplitude_x5,0
+10,M2 : seuil rare sur le futur (5 jours > +25 %),18,horodate,True,True,True,450,amplitude_x5,0
+13,Règle 200 jours et ciblage de volatilité (E04),18,dates,False,False,True,450,,0
+13,Règle 200 jours et ciblage de volatilité (E04),18,horodate,False,False,True,450,,0
+14,Variables d'E00 (moyennes exponentielles),18,dates,False,False,True,450,,0
+14,Variables d'E00 (moyennes exponentielles),18,horodate,False,False,True,450,,0
+15,Normalisation sur fenêtre qui s'agrandit,18,dates,False,False,True,450,,0
+15,Normalisation sur fenêtre qui s'agrandit,18,horodate,False,False,True,450,,0
+5,Normalisation sur toute la série,19,dates,True,True,True,450,troncature,0
+5,Normalisation sur toute la série,19,horodate,True,True,True,450,troncature,0
+6,Variable décalée shift(-1),19,dates,True,True,True,450,troncature,0
+6,Variable décalée shift(-1),19,horodate,True,True,True,450,troncature,0
+7,bfill sur des trous,19,dates,True,True,True,450,troncature,0
+7,bfill sur des trous,19,horodate,True,True,True,450,troncature,0
+8,Moyenne mobile centrée (3 jours de futur),19,dates,True,True,True,450,troncature,0
+8,Moyenne mobile centrée (3 jours de futur),19,horodate,True,True,True,450,troncature,0
+9,M1 : fuite au dernier jour ouvré de chaque trimestre,19,dates,True,True,True,450,troncature,0
+9,M1 : fuite au dernier jour ouvré de chaque trimestre,19,horodate,True,True,True,450,troncature,0
+10,M2 : seuil rare sur le futur (5 jours > +25 %),19,dates,True,True,True,450,amplitude_x5,0
+10,M2 : seuil rare sur le futur (5 jours > +25 %),19,horodate,True,True,True,450,prix_constant,0
+13,Règle 200 jours et ciblage de volatilité (E04),19,dates,False,False,True,450,,0
+13,Règle 200 jours et ciblage de volatilité (E04),19,horodate,False,False,True,450,,0
+14,Variables d'E00 (moyennes exponentielles),19,dates,False,False,True,450,,0
+14,Variables d'E00 (moyennes exponentielles),19,horodate,False,False,True,450,,0
+15,Normalisation sur fenêtre qui s'agrandit,19,dates,False,False,True,450,,0
+15,Normalisation sur fenêtre qui s'agrandit,19,horodate,False,False,True,450,,0

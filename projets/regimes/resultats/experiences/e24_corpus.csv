@@ -1,0 +1,241 @@
+cas,libelle,graine,outil,fuite_attendue,fuite_vue,correct,dates_testees,modes,erreurs
+M3a,Tokyo lit la moyenne 5 j de New York du même jour,0,dates,True,False,False,450,,0
+M3a,Tokyo lit la moyenne 5 j de New York du même jour,0,horodate,True,True,True,450,troncature,0
+M3b,Londres lit le rendement de New York du même jour,0,dates,True,False,False,450,,0
+M3b,Londres lit le rendement de New York du même jour,0,horodate,True,True,True,450,troncature,0
+M3c,Tokyo : volatilité mondiale (moyenne des 3 marchés du même jour),0,dates,True,False,False,450,,0
+M3c,Tokyo : volatilité mondiale (moyenne des 3 marchés du même jour),0,horodate,True,True,True,450,troncature,0
+P1,Tokyo lit New York de la veille,0,dates,False,False,True,450,,0
+P1,Tokyo lit New York de la veille,0,horodate,False,False,True,450,,0
+P2,New York lit Tokyo du même jour (clôture antérieure),0,dates,False,False,True,450,,0
+P2,New York lit Tokyo du même jour (clôture antérieure),0,horodate,False,False,True,450,,0
+P3,Londres : volatilité de Tokyo et Londres du même jour,0,dates,False,False,True,450,,0
+P3,Londres : volatilité de Tokyo et Londres du même jour,0,horodate,False,False,True,450,,0
+M3a,Tokyo lit la moyenne 5 j de New York du même jour,1,dates,True,False,False,450,,0
+M3a,Tokyo lit la moyenne 5 j de New York du même jour,1,horodate,True,True,True,450,troncature,0
+M3b,Londres lit le rendement de New York du même jour,1,dates,True,False,False,450,,0
+M3b,Londres lit le rendement de New York du même jour,1,horodate,True,True,True,450,troncature,0
+M3c,Tokyo : volatilité mondiale (moyenne des 3 marchés du même jour),1,dates,True,False,False,450,,0
+M3c,Tokyo : volatilité mondiale (moyenne des 3 marchés du même jour),1,horodate,True,True,True,450,troncature,0
+P1,Tokyo lit New York de la veille,1,dates,False,False,True,450,,0
+P1,Tokyo lit New York de la veille,1,horodate,False,False,True,450,,0
+P2,New York lit Tokyo du même jour (clôture antérieure),1,dates,False,False,True,450,,0
+P2,New York lit Tokyo du même jour (clôture antérieure),1,horodate,False,False,True,450,,0
+P3,Londres : volatilité de Tokyo et Londres du même jour,1,dates,False,False,True,450,,0
+P3,Londres : volatilité de Tokyo et Londres du même jour,1,horodate,False,False,True,450,,0
+M3a,Tokyo lit la moyenne 5 j de New York du même jour,2,dates,True,False,False,450,,0
+M3a,Tokyo lit la moyenne 5 j de New York du même jour,2,horodate,True,True,True,450,troncature,0
+M3b,Londres lit le rendement de New York du même jour,2,dates,True,False,False,450,,0
+M3b,Londres lit le rendement de New York du même jour,2,horodate,True,True,True,450,troncature,0
+M3c,Tokyo : volatilité mondiale (moyenne des 3 marchés du même jour),2,dates,True,False,False,450,,0
+M3c,Tokyo : volatilité mondiale (moyenne des 3 marchés du même jour),2,horodate,True,True,True,450,troncature,0
+P1,Tokyo lit New York de la veille,2,dates,False,False,True,450,,0
+P1,Tokyo lit New York de la veille,2,horodate,False,False,True,450,,0
+P2,New York lit Tokyo du même jour (clôture antérieure),2,dates,False,False,True,450,,0
+P2,New York lit Tokyo du même jour (clôture antérieure),2,horodate,False,False,True,450,,0
+P3,Londres : volatilité de Tokyo et Londres du même jour,2,dates,False,False,True,450,,0
+P3,Londres : volatilité de Tokyo et Londres du même jour,2,horodate,False,False,True,450,,0
+M3a,Tokyo lit la moyenne 5 j de New York du même jour,3,dates,True,False,False,450,,0
+M3a,Tokyo lit la moyenne 5 j de New York du même jour,3,horodate,True,True,True,450,troncature,0
+M3b,Londres lit le rendement de New York du même jour,3,dates,True,False,False,450,,0
+M3b,Londres lit le rendement de New York du même jour,3,horodate,True,True,True,450,troncature,0
+M3c,Tokyo : volatilité mondiale (moyenne des 3 marchés du même jour),3,dates,True,False,False,450,,0
+M3c,Tokyo : volatilité mondiale (moyenne des 3 marchés du même jour),3,horodate,True,True,True,450,troncature,0
+P1,Tokyo lit New York de la veille,3,dates,False,False,True,450,,0
+P1,Tokyo lit New York de la veille,3,horodate,False,False,True,450,,0
+P2,New York lit Tokyo du même jour (clôture antérieure),3,dates,False,False,True,450,,0
+P2,New York lit Tokyo du même jour (clôture antérieure),3,horodate,False,False,True,450,,0
+P3,Londres : volatilité de Tokyo et Londres du même jour,3,dates,False,False,True,450,,0
+P3,Londres : volatilité de Tokyo et Londres du même jour,3,horodate,False,False,True,450,,0
+M3a,Tokyo lit la moyenne 5 j de New York du même jour,4,dates,True,False,False,450,,0
+M3a,Tokyo lit la moyenne 5 j de New York du même jour,4,horodate,True,True,True,450,troncature,0
+M3b,Londres lit le rendement de New York du même jour,4,dates,True,False,False,450,,0
+M3b,Londres lit le rendement de New York du même jour,4,horodate,True,True,True,450,troncature,0
+M3c,Tokyo : volatilité mondiale (moyenne des 3 marchés du même jour),4,dates,True,False,False,450,,0
+M3c,Tokyo : volatilité mondiale (moyenne des 3 marchés du même jour),4,horodate,True,True,True,450,troncature,0
+P1,Tokyo lit New York de la veille,4,dates,False,False,True,450,,0
+P1,Tokyo lit New York de la veille,4,horodate,False,False,True,450,,0
+P2,New York lit Tokyo du même jour (clôture antérieure),4,dates,False,False,True,450,,0
+P2,New York lit Tokyo du même jour (clôture antérieure),4,horodate,False,False,True,450,,0
+P3,Londres : volatilité de Tokyo et Londres du même jour,4,dates,False,False,True,450,,0
+P3,Londres : volatilité de Tokyo et Londres du même jour,4,horodate,False,False,True,450,,0
+M3a,Tokyo lit la moyenne 5 j de New York du même jour,5,dates,True,False,False,450,,0
+M3a,Tokyo lit la moyenne 5 j de New York du même jour,5,horodate,True,True,True,450,troncature,0
+M3b,Londres lit le rendement de New York du même jour,5,dates,True,False,False,450,,0
+M3b,Londres lit le rendement de New York du même jour,5,horodate,True,True,True,450,troncature,0
+M3c,Tokyo : volatilité mondiale (moyenne des 3 marchés du même jour),5,dates,True,False,False,450,,0
+M3c,Tokyo : volatilité mondiale (moyenne des 3 marchés du même jour),5,horodate,True,True,True,450,troncature,0
+P1,Tokyo lit New York de la veille,5,dates,False,False,True,450,,0
+P1,Tokyo lit New York de la veille,5,horodate,False,False,True,450,,0
+P2,New York lit Tokyo du même jour (clôture antérieure),5,dates,False,False,True,450,,0
+P2,New York lit Tokyo du même jour (clôture antérieure),5,horodate,False,False,True,450,,0
+P3,Londres : volatilité de Tokyo et Londres du même jour,5,dates,False,False,True,450,,0
+P3,Londres : volatilité de Tokyo et Londres du même jour,5,horodate,False,False,True,450,,0
+M3a,Tokyo lit la moyenne 5 j de New York du même jour,6,dates,True,False,False,450,,0
+M3a,Tokyo lit la moyenne 5 j de New York du même jour,6,horodate,True,True,True,450,troncature,0
+M3b,Londres lit le rendement de New York du même jour,6,dates,True,False,False,450,,0
+M3b,Londres lit le rendement de New York du même jour,6,horodate,True,True,True,450,troncature,0
+M3c,Tokyo : volatilité mondiale (moyenne des 3 marchés du même jour),6,dates,True,False,False,450,,0
+M3c,Tokyo : volatilité mondiale (moyenne des 3 marchés du même jour),6,horodate,True,True,True,450,troncature,0
+P1,Tokyo lit New York de la veille,6,dates,False,False,True,450,,0
+P1,Tokyo lit New York de la veille,6,horodate,False,False,True,450,,0
+P2,New York lit Tokyo du même jour (clôture antérieure),6,dates,False,False,True,450,,0
+P2,New York lit Tokyo du même jour (clôture antérieure),6,horodate,False,False,True,450,,0
+P3,Londres : volatilité de Tokyo et Londres du même jour,6,dates,False,False,True,450,,0
+P3,Londres : volatilité de Tokyo et Londres du même jour,6,horodate,False,False,True,450,,0
+M3a,Tokyo lit la moyenne 5 j de New York du même jour,7,dates,True,False,False,450,,0
+M3a,Tokyo lit la moyenne 5 j de New York du même jour,7,horodate,True,True,True,450,troncature,0
+M3b,Londres lit le rendement de New York du même jour,7,dates,True,False,False,450,,0
+M3b,Londres lit le rendement de New York du même jour,7,horodate,True,True,True,450,troncature,0
+M3c,Tokyo : volatilité mondiale (moyenne des 3 marchés du même jour),7,dates,True,False,False,450,,0
+M3c,Tokyo : volatilité mondiale (moyenne des 3 marchés du même jour),7,horodate,True,True,True,450,troncature,0
+P1,Tokyo lit New York de la veille,7,dates,False,False,True,450,,0
+P1,Tokyo lit New York de la veille,7,horodate,False,False,True,450,,0
+P2,New York lit Tokyo du même jour (clôture antérieure),7,dates,False,False,True,450,,0
+P2,New York lit Tokyo du même jour (clôture antérieure),7,horodate,False,False,True,450,,0
+P3,Londres : volatilité de Tokyo et Londres du même jour,7,dates,False,False,True,450,,0
+P3,Londres : volatilité de Tokyo et Londres du même jour,7,horodate,False,False,True,450,,0
+M3a,Tokyo lit la moyenne 5 j de New York du même jour,8,dates,True,False,False,450,,0
+M3a,Tokyo lit la moyenne 5 j de New York du même jour,8,horodate,True,True,True,450,troncature,0
+M3b,Londres lit le rendement de New York du même jour,8,dates,True,False,False,450,,0
+M3b,Londres lit le rendement de New York du même jour,8,horodate,True,True,True,450,troncature,0
+M3c,Tokyo : volatilité mondiale (moyenne des 3 marchés du même jour),8,dates,True,False,False,450,,0
+M3c,Tokyo : volatilité mondiale (moyenne des 3 marchés du même jour),8,horodate,True,True,True,450,troncature,0
+P1,Tokyo lit New York de la veille,8,dates,False,False,True,450,,0
+P1,Tokyo lit New York de la veille,8,horodate,False,False,True,450,,0
+P2,New York lit Tokyo du même jour (clôture antérieure),8,dates,False,False,True,450,,0
+P2,New York lit Tokyo du même jour (clôture antérieure),8,horodate,False,False,True,450,,0
+P3,Londres : volatilité de Tokyo et Londres du même jour,8,dates,False,False,True,450,,0
+P3,Londres : volatilité de Tokyo et Londres du même jour,8,horodate,False,False,True,450,,0
+M3a,Tokyo lit la moyenne 5 j de New York du même jour,9,dates,True,False,False,450,,0
+M3a,Tokyo lit la moyenne 5 j de New York du même jour,9,horodate,True,True,True,450,troncature,0
+M3b,Londres lit le rendement de New York du même jour,9,dates,True,False,False,450,,0
+M3b,Londres lit le rendement de New York du même jour,9,horodate,True,True,True,450,troncature,0
+M3c,Tokyo : volatilité mondiale (moyenne des 3 marchés du même jour),9,dates,True,False,False,450,,0
+M3c,Tokyo : volatilité mondiale (moyenne des 3 marchés du même jour),9,horodate,True,True,True,450,troncature,0
+P1,Tokyo lit New York de la veille,9,dates,False,False,True,450,,0
+P1,Tokyo lit New York de la veille,9,horodate,False,False,True,450,,0
+P2,New York lit Tokyo du même jour (clôture antérieure),9,dates,False,False,True,450,,0
+P2,New York lit Tokyo du même jour (clôture antérieure),9,horodate,False,False,True,450,,0
+P3,Londres : volatilité de Tokyo et Londres du même jour,9,dates,False,False,True,450,,0
+P3,Londres : volatilité de Tokyo et Londres du même jour,9,horodate,False,False,True,450,,0
+M3a,Tokyo lit la moyenne 5 j de New York du même jour,10,dates,True,False,False,450,,0
+M3a,Tokyo lit la moyenne 5 j de New York du même jour,10,horodate,True,True,True,450,troncature,0
+M3b,Londres lit le rendement de New York du même jour,10,dates,True,False,False,450,,0
+M3b,Londres lit le rendement de New York du même jour,10,horodate,True,True,True,450,troncature,0
+M3c,Tokyo : volatilité mondiale (moyenne des 3 marchés du même jour),10,dates,True,False,False,450,,0
+M3c,Tokyo : volatilité mondiale (moyenne des 3 marchés du même jour),10,horodate,True,True,True,450,troncature,0
+P1,Tokyo lit New York de la veille,10,dates,False,False,True,450,,0
+P1,Tokyo lit New York de la veille,10,horodate,False,False,True,450,,0
+P2,New York lit Tokyo du même jour (clôture antérieure),10,dates,False,False,True,450,,0
+P2,New York lit Tokyo du même jour (clôture antérieure),10,horodate,False,False,True,450,,0
+P3,Londres : volatilité de Tokyo et Londres du même jour,10,dates,False,False,True,450,,0
+P3,Londres : volatilité de Tokyo et Londres du même jour,10,horodate,False,False,True,450,,0
+M3a,Tokyo lit la moyenne 5 j de New York du même jour,11,dates,True,False,False,450,,0
+M3a,Tokyo lit la moyenne 5 j de New York du même jour,11,horodate,True,True,True,450,troncature,0
+M3b,Londres lit le rendement de New York du même jour,11,dates,True,False,False,450,,0
+M3b,Londres lit le rendement de New York du même jour,11,horodate,True,True,True,450,troncature,0
+M3c,Tokyo : volatilité mondiale (moyenne des 3 marchés du même jour),11,dates,True,False,False,450,,0
+M3c,Tokyo : volatilité mondiale (moyenne des 3 marchés du même jour),11,horodate,True,True,True,450,troncature,0
+P1,Tokyo lit New York de la veille,11,dates,False,False,True,450,,0
+P1,Tokyo lit New York de la veille,11,horodate,False,False,True,450,,0
+P2,New York lit Tokyo du même jour (clôture antérieure),11,dates,False,False,True,450,,0
+P2,New York lit Tokyo du même jour (clôture antérieure),11,horodate,False,False,True,450,,0
+P3,Londres : volatilité de Tokyo et Londres du même jour,11,dates,False,False,True,450,,0
+P3,Londres : volatilité de Tokyo et Londres du même jour,11,horodate,False,False,True,450,,0
+M3a,Tokyo lit la moyenne 5 j de New York du même jour,12,dates,True,False,False,450,,0
+M3a,Tokyo lit la moyenne 5 j de New York du même jour,12,horodate,True,True,True,450,troncature,0
+M3b,Londres lit le rendement de New York du même jour,12,dates,True,False,False,450,,0
+M3b,Londres lit le rendement de New York du même jour,12,horodate,True,True,True,450,troncature,0
+M3c,Tokyo : volatilité mondiale (moyenne des 3 marchés du même jour),12,dates,True,False,False,450,,0
+M3c,Tokyo : volatilité mondiale (moyenne des 3 marchés du même jour),12,horodate,True,True,True,450,troncature,0
+P1,Tokyo lit New York de la veille,12,dates,False,False,True,450,,0
+P1,Tokyo lit New York de la veille,12,horodate,False,False,True,450,,0
+P2,New York lit Tokyo du même jour (clôture antérieure),12,dates,False,False,True,450,,0
+P2,New York lit Tokyo du même jour (clôture antérieure),12,horodate,False,False,True,450,,0
+P3,Londres : volatilité de Tokyo et Londres du même jour,12,dates,False,False,True,450,,0
+P3,Londres : volatilité de Tokyo et Londres du même jour,12,horodate,False,False,True,450,,0
+M3a,Tokyo lit la moyenne 5 j de New York du même jour,13,dates,True,False,False,450,,0
+M3a,Tokyo lit la moyenne 5 j de New York du même jour,13,horodate,True,True,True,450,troncature,0
+M3b,Londres lit le rendement de New York du même jour,13,dates,True,False,False,450,,0
+M3b,Londres lit le rendement de New York du même jour,13,horodate,True,True,True,450,troncature,0
+M3c,Tokyo : volatilité mondiale (moyenne des 3 marchés du même jour),13,dates,True,False,False,450,,0
+M3c,Tokyo : volatilité mondiale (moyenne des 3 marchés du même jour),13,horodate,True,True,True,450,troncature,0
+P1,Tokyo lit New York de la veille,13,dates,False,False,True,450,,0
+P1,Tokyo lit New York de la veille,13,horodate,False,False,True,450,,0
+P2,New York lit Tokyo du même jour (clôture antérieure),13,dates,False,False,True,450,,0
+P2,New York lit Tokyo du même jour (clôture antérieure),13,horodate,False,False,True,450,,0
+P3,Londres : volatilité de Tokyo et Londres du même jour,13,dates,False,False,True,450,,0
+P3,Londres : volatilité de Tokyo et Londres du même jour,13,horodate,False,False,True,450,,0
+M3a,Tokyo lit la moyenne 5 j de New York du même jour,14,dates,True,False,False,450,,0
+M3a,Tokyo lit la moyenne 5 j de New York du même jour,14,horodate,True,True,True,450,troncature,0
+M3b,Londres lit le rendement de New York du même jour,14,dates,True,False,False,450,,0
+M3b,Londres lit le rendement de New York du même jour,14,horodate,True,True,True,450,troncature,0
+M3c,Tokyo : volatilité mondiale (moyenne des 3 marchés du même jour),14,dates,True,False,False,450,,0
+M3c,Tokyo : volatilité mondiale (moyenne des 3 marchés du même jour),14,horodate,True,True,True,450,troncature,0
+P1,Tokyo lit New York de la veille,14,dates,False,False,True,450,,0
+P1,Tokyo lit New York de la veille,14,horodate,False,False,True,450,,0
+P2,New York lit Tokyo du même jour (clôture antérieure),14,dates,False,False,True,450,,0
+P2,New York lit Tokyo du même jour (clôture antérieure),14,horodate,False,False,True,450,,0
+P3,Londres : volatilité de Tokyo et Londres du même jour,14,dates,False,False,True,450,,0
+P3,Londres : volatilité de Tokyo et Londres du même jour,14,horodate,False,False,True,450,,0
+M3a,Tokyo lit la moyenne 5 j de New York du même jour,15,dates,True,False,False,450,,0
+M3a,Tokyo lit la moyenne 5 j de New York du même jour,15,horodate,True,True,True,450,troncature,0
+M3b,Londres lit le rendement de New York du même jour,15,dates,True,False,False,450,,0
+M3b,Londres lit le rendement de New York du même jour,15,horodate,True,True,True,450,troncature,0
+M3c,Tokyo : volatilité mondiale (moyenne des 3 marchés du même jour),15,dates,True,False,False,450,,0
+M3c,Tokyo : volatilité mondiale (moyenne des 3 marchés du même jour),15,horodate,True,True,True,450,troncature,0
+P1,Tokyo lit New York de la veille,15,dates,False,False,True,450,,0
+P1,Tokyo lit New York de la veille,15,horodate,False,False,True,450,,0
+P2,New York lit Tokyo du même jour (clôture antérieure),15,dates,False,False,True,450,,0
+P2,New York lit Tokyo du même jour (clôture antérieure),15,horodate,False,False,True,450,,0
+P3,Londres : volatilité de Tokyo et Londres du même jour,15,dates,False,False,True,450,,0
+P3,Londres : volatilité de Tokyo et Londres du même jour,15,horodate,False,False,True,450,,0
+M3a,Tokyo lit la moyenne 5 j de New York du même jour,16,dates,True,False,False,450,,0
+M3a,Tokyo lit la moyenne 5 j de New York du même jour,16,horodate,True,True,True,450,troncature,0
+M3b,Londres lit le rendement de New York du même jour,16,dates,True,False,False,450,,0
+M3b,Londres lit le rendement de New York du même jour,16,horodate,True,True,True,450,troncature,0
+M3c,Tokyo : volatilité mondiale (moyenne des 3 marchés du même jour),16,dates,True,False,False,450,,0
+M3c,Tokyo : volatilité mondiale (moyenne des 3 marchés du même jour),16,horodate,True,True,True,450,troncature,0
+P1,Tokyo lit New York de la veille,16,dates,False,False,True,450,,0
+P1,Tokyo lit New York de la veille,16,horodate,False,False,True,450,,0
+P2,New York lit Tokyo du même jour (clôture antérieure),16,dates,False,False,True,450,,0
+P2,New York lit Tokyo du même jour (clôture antérieure),16,horodate,False,False,True,450,,0
+P3,Londres : volatilité de Tokyo et Londres du même jour,16,dates,False,False,True,450,,0
+P3,Londres : volatilité de Tokyo et Londres du même jour,16,horodate,False,False,True,450,,0
+M3a,Tokyo lit la moyenne 5 j de New York du même jour,17,dates,True,False,False,450,,0
+M3a,Tokyo lit la moyenne 5 j de New York du même jour,17,horodate,True,True,True,450,troncature,0
+M3b,Londres lit le rendement de New York du même jour,17,dates,True,False,False,450,,0
+M3b,Londres lit le rendement de New York du même jour,17,horodate,True,True,True,450,troncature,0
+M3c,Tokyo : volatilité mondiale (moyenne des 3 marchés du même jour),17,dates,True,False,False,450,,0
+M3c,Tokyo : volatilité mondiale (moyenne des 3 marchés du même jour),17,horodate,True,True,True,450,troncature,0
+P1,Tokyo lit New York de la veille,17,dates,False,False,True,450,,0
+P1,Tokyo lit New York de la veille,17,horodate,False,False,True,450,,0
+P2,New York lit Tokyo du même jour (clôture antérieure),17,dates,False,False,True,450,,0
+P2,New York lit Tokyo du même jour (clôture antérieure),17,horodate,False,False,True,450,,0
+P3,Londres : volatilité de Tokyo et Londres du même jour,17,dates,False,False,True,450,,0
+P3,Londres : volatilité de Tokyo et Londres du même jour,17,horodate,False,False,True,450,,0
+M3a,Tokyo lit la moyenne 5 j de New York du même jour,18,dates,True,False,False,450,,0
+M3a,Tokyo lit la moyenne 5 j de New York du même jour,18,horodate,True,True,True,450,troncature,0
+M3b,Londres lit le rendement de New York du même jour,18,dates,True,False,False,450,,0
+M3b,Londres lit le rendement de New York du même jour,18,horodate,True,True,True,450,troncature,0
+M3c,Tokyo : volatilité mondiale (moyenne des 3 marchés du même jour),18,dates,True,False,False,450,,0
+M3c,Tokyo : volatilité mondiale (moyenne des 3 marchés du même jour),18,horodate,True,True,True,450,troncature,0
+P1,Tokyo lit New York de la veille,18,dates,False,False,True,450,,0
+P1,Tokyo lit New York de la veille,18,horodate,False,False,True,450,,0
+P2,New York lit Tokyo du même jour (clôture antérieure),18,dates,False,False,True,450,,0
+P2,New York lit Tokyo du même jour (clôture antérieure),18,horodate,False,False,True,450,,0
+P3,Londres : volatilité de Tokyo et Londres du même jour,18,dates,False,False,True,450,,0
+P3,Londres : volatilité de Tokyo et Londres du même jour,18,horodate,False,False,True,450,,0
+M3a,Tokyo lit la moyenne 5 j de New York du même jour,19,dates,True,False,False,450,,0
+M3a,Tokyo lit la moyenne 5 j de New York du même jour,19,horodate,True,True,True,450,troncature,0
+M3b,Londres lit le rendement de New York du même jour,19,dates,True,False,False,450,,0
+M3b,Londres lit le rendement de New York du même jour,19,horodate,True,True,True,450,troncature,0
+M3c,Tokyo : volatilité mondiale (moyenne des 3 marchés du même jour),19,dates,True,False,False,450,,0
+M3c,Tokyo : volatilité mondiale (moyenne des 3 marchés du même jour),19,horodate,True,True,True,450,troncature,0
+P1,Tokyo lit New York de la veille,19,dates,False,False,True,450,,0
+P1,Tokyo lit New York de la veille,19,horodate,False,False,True,450,,0
+P2,New York lit Tokyo du même jour (clôture antérieure),19,dates,False,False,True,450,,0
+P2,New York lit Tokyo du même jour (clôture antérieure),19,horodate,False,False,True,450,,0
+P3,Londres : volatilité de Tokyo et Londres du même jour,19,dates,False,False,True,450,,0
+P3,Londres : volatilité de Tokyo et Londres du même jour,19,horodate,False,False,True,450,,0

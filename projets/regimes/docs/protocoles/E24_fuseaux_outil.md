@@ -2,7 +2,7 @@
 
 *Protocole préenregistré : ce fichier est rempli et commité **avant** de lancer l'expérience. Après le lancement, on n'y change plus que la section « Résultat » et « Écarts au protocole ».*
 
-- **Date du préenregistrement** : 21/12/2026. Origine : dossier complet v2, NP-21, tâche 4. Victor a décidé le 21/12/2026 que, comme E08, l'expérience attend la validation du protocole bien qu'elle ne tourne que sur des données simulées. **Statut : en attente de la validation finale de Victor. Rien ne sera lancé avant.**
+- **Date du préenregistrement** : 21/12/2026. Origine : dossier complet v2, NP-21, tâche 4. Victor a décidé le 21/12/2026 que, comme E08, l'expérience attend la validation du protocole bien qu'elle ne tourne que sur des données simulées. **Statut : validé par Victor le 21/12/2026, avant tout lancement** (protocole commité tel quel en `281a4a6`, seule cette ligne a changé).
 - **Hypothèse testée** : **H61** ([registre](../hypotheses.md)) : *l'outil E08, qui raisonne en dates, ne voit pas une variable qui utilise la clôture américaine du jour t pour une décision prise à la clôture asiatique du jour t (environ 15 heures de futur) ; une version horodatée de l'outil la voit, sans fausse alerte.*
 - **Papier** : P1 (section sur l'outil).
 
@@ -66,7 +66,13 @@ H61 démontrée. **Je connais déjà en partie la réponse** : les tests de l'ou
 - L'outil horodaté perturbe toutes les colonnes de la même façon générique ; une colonne de prix est traitée comme une colonne de rendements.
 
 ## Résultat
-*(rempli après l'expérience)*
+*Lancé le 21/12/2026 après validation (`python -m experiences.e24_fuseaux_outil`, 3 min) ; sorties `resultats/experiences/e24_corpus.csv` et `e24_e08_une_horloge.csv`.*
+
+- **H61 démontrée** : l'outil par dates voit **0** fuite M3 sur 60, l'outil horodaté **60 sur 60**. Les deux donnent **0 fausse alerte** sur les 60 cas propres qu'ils examinent chacun (soit 120 vérifications). 450 dates testées par cas, 0 essai en erreur. Prédiction juste.
+- L'outil horodaté trouve chaque fuite M3 par la **troncature** horodatée seule ; les perturbations n'ajoutent rien ici.
+- **Secondaire** : sur le corpus simulé d'E08 (un seul marché, 9 cas × 20 graines), les deux outils rendent le **même verdict dans 100 % des cas**, et tous les verdicts sont corrects.
+- **Avant le lancement**, l'outil horodaté a trouvé une fuite réelle dans ma première version d'E33 (seuils calculés sur toute la période).
+- **Essais** : 0 ; tests : +1 (H61).
 
 ## Écarts au protocole
-*(tout changement après le lancement, avec la raison)*
+- Aucun.

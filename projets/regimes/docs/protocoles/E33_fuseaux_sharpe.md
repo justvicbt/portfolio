@@ -2,7 +2,7 @@
 
 *Protocole préenregistré : ce fichier est rempli et commité **avant** de lancer l'expérience. Après le lancement, on n'y change plus que la section « Résultat » et « Écarts au protocole ».*
 
-- **Date du préenregistrement** : 21/12/2026. Origine : dossier complet v2, DEC-06, tâche 4. **Période décidée par Victor le 21/12/2026 : entraînement 1990–2007 seulement** (la mesure porte sur la taille d'un biais, pas sur le choix d'une stratégie). **Statut : en attente de la validation finale de Victor. Rien ne sera lancé avant.**
+- **Date du préenregistrement** : 21/12/2026. Origine : dossier complet v2, DEC-06, tâche 4. **Période décidée par Victor le 21/12/2026 : entraînement 1990–2007 seulement** (la mesure porte sur la taille d'un biais, pas sur le choix d'une stratégie). **Statut : validé par Victor le 21/12/2026, avant tout lancement** (protocole commité tel quel en `281a4a6`, seule cette ligne a changé).
 - **Hypothèse testée** : **H70** ([registre](../hypotheses.md)) : *sur une famille de 5 stratégies multi-marchés fixées d'avance, l'écart de Sharpe entre un backtest aligné par date et le même backtest aligné par heure de clôture dépasse 0,1 en médiane.*
 - **Papier** : P1 (outil et biais d'anticipation).
 
@@ -72,7 +72,24 @@ Non calculée sur les données : ce serait lire le résultat. Sur données simul
 - **Une seule période** de 18 ans ; aucune comparaison avec 2008–2026, par décision de Victor.
 
 ## Résultat
-*(rempli après l'expérience)*
+*Lancé le 21/12/2026 après validation (`python -m experiences.e33_fuseaux_sharpe`, 2 s) ; 4 683 jours de 1990 à 2007 ; sortie `resultats/experiences/e33_fuseaux_sharpe.csv`.*
+
+**Principal : H70 contredite** (t + 1) : écart de Sharpe médian **−0,02**, IC [−0,04 ; +0,01], sous le seuil de 0,1.
+
+| Stratégie | Sharpe par date | Sharpe horodaté | Écart | IC à 95 % |
+|---|---|---|---|---|
+| S1 volatilité globale (0/1) | 0,48 | 0,55 | −0,07 | [−0,17 ; +0,03] |
+| S2 meneur-suiveur | **2,16** | **−0,79** | **+2,95** | [+2,53 ; +3,36] |
+| S3 momentum croisé | −0,17 | 0,25 | **−0,42** | [−0,53 ; −0,31] |
+| S4 ciblage par la volatilité mondiale | 0,77 | 0,76 | +0,01 | [−0,00 ; +0,02] |
+| S5 panier inverse de la volatilité | 0,70 | 0,72 | −0,02 | [−0,04 ; −0,01] |
+
+- **Prédiction** : juste pour la médiane (sous 0,1) et pour S2 (au-dessus de 0,5). **Fausse pour S3**, prédit petit : son écart est grand et **négatif**. Dans cette stratégie, l'erreur de fuseau fait *perdre* du Sharpe.
+- **S2** : le Sharpe horodaté négatif vient des coûts (Sharpe brut +0,54, environ 132 changements de position par an, donc environ 13 % par an de frais à 10 pb). Aligné par date, le meneur-suiveur semble excellent (2,16) alors qu'il perd de l'argent après coûts.
+- **S3 (contrôle après coup, sur simulé)** : avec la seule transmission de New York vers le lendemain (40 %), l'écart de S3 vaut −0,65 ; sans transmission, −0,07. Le mécanisme est le suivant : la médiane des marchés lue à Tokyo contient le rendement américain du jour, qui annonce celui de Tokyo le lendemain, et le signal se retourne. Explication appuyée par simulation, non démontrée sur les données réelles.
+- **Secondaire (t + 2, convention du projet)** : écart médian +0,01, IC [−0,01 ; +0,04] ; S2 +0,27, IC [−0,18 ; +0,73]. Avec un jour de délai d'exécution, l'erreur de fuseau disparaît presque.
+- **Conséquence (écrite d'avance)** : l'erreur de fuseau est grave pour les stratégies qui lisent le rendement du jour d'un autre marché, dans les deux sens ; elle est négligeable pour celles qui lisent des volatilités lissées. Le cas est ajouté au corpus de l'outil (E24).
+- **Essais** : 0 (entraînement) ; tests : +1 (H70).
 
 ## Écarts au protocole
-*(tout changement après le lancement, avec la raison)*
+- Aucun sur le calcul. Les contrôles de S2 (Sharpe brut, rotation) et de S3 (simulation) ont été faits après coup, et sont signalés comme tels.

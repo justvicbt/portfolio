@@ -34,7 +34,7 @@ Le dossier complet v2 du 20/12/2026 (revues n°2 à n°4, littérature publiée,
 | 2b | 1 | Protocole E36 (placebo conjoint, H72, 1 essai) ; modèle de protocole (règle 1,5, estimand, unité d'inférence, trois statuts) | P1 | **Fait** : H72 non démontrée (p = 0,074) ; modèle mis à jour |
 | 2c | 1 | Puissance du test final à partir des dates d'épisodes publiées (NP-35), 0 essai | P2 | **Fait** ([rapport](../resultats/puissance_finale.md)) : 16 à 19 baisses en 1926–1984 ; MDE Spearman 0,56, H49 MDE 9,3 pt contre effet plausible 0,8–2 pt ; phrase de P2 à réduire (D12) |
 | 3 | 1 | Pré-test d'autocorrélation sur l'entraînement (NP-28) | P2 | **Fait** ([NP-28](../resultats/experiences/np28_autocorrelation.md)) : ρ ≈ 0 à 20–60 j ; non tranché à 120–250 j ; prédictions d'E17, E20, E22 écrites |
-| 4 | 1 | Fuite de fuseau horaire (DEC-06, E33) et cas M3 (NP-21, E24) | P1 | **Protocoles rédigés** ; outil horodaté écrit ; E33 sur l'entraînement seulement (décision de Victor) ; en attente de validation |
+| 4 | 1 | Fuite de fuseau horaire (DEC-06, E33) et cas M3 (NP-21, E24) | P1 | **Fait** : H61 démontrée (E24) ; H70 contredite en médiane, mais meneur-suiveur +2,95 et momentum croisé −0,42 (E33) |
 | 5 | 1 | Papier P1 v2 : FAI-17, D9, travaux liés, données ; FAI-23, 25, 28, 33 ; résultats d'E35 et E36 ; endorser | P1 | En partie (FAI-13, 25, 28, 33 faits) |
 | 5a | 2 | R42 : figer la structure de 1885–1925 (Schwert) sans lire de rendement (NP-34) | P2 | Acceptée par Victor ; vérifier licence et disponibilité |
 | 6 | 2 | Datation Pagan-Sossounov (à relire en intégral) et nuls GARCH et GJR (NP-26, NP-41, E21, H57 v3) | P2 | À faire |

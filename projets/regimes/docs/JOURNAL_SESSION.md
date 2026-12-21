@@ -365,8 +365,13 @@ E35 : 0 essai, 0 test. E36 : 1 essai, 1 test (16 tests). Budget restant : 75.
 - **E33** (H70) : 5 stratégies fixées d'avance, alignement par date contre par heure, t + 1 (t + 2 en secondaire), IC appariés. Prédiction : médiane < 0,1, mais S2 (meneur-suiveur) > 0,5.
 - **Erreur à moi trouvée par le nouvel outil avant tout lancement** : les seuils de S1 et S4 d'E33 étaient des médianes sur toute la période (fuite). Remplacés par des médianes cumulées ; l'ancienne version reste dans les tests comme cas fautif. 147 tests.
 
+### Lancements E24 et E33 (21/12/2026, après validation de Victor, commit `281a4a6`)
+- **E24 : H61 démontrée** : outil par dates 0/60, horodaté 60/60 (par la troncature seule), 0 fausse alerte ; accord de 100 % sur le corpus d'E08 à une horloge.
+- **E33 : H70 contredite en médiane** (−0,02, IC [−0,04 ; +0,01]) : prédiction juste pour la médiane et pour S2 (+2,95 : Sharpe 2,16 par date contre −0,79 horodaté, négatif à cause des coûts ; brut +0,54). **Fausse pour S3** : −0,42, l'erreur fait perdre du Sharpe ; mécanisme reproduit sur simulé (contrôle après coup, signalé). À t + 2, l'erreur disparaît presque.
+- Compteur de tests : 18 ; essais inchangés (125). Papier mis à jour (FR, EN) : résumé, paragraphe « Fuseaux horaires », registre, journal.
+
 ### Prochaine session
-Victor valide E24 et E33 → lancement, résultats, papier (section outil). Puis tâche 5 (papier P1 v2). Vérifier la licence du fichier de Schwert (R42). Décision D12 avant la tâche 16.
+Tâche 5 : papier P1 v2 (FAI-17 auteur et déclaration d'IA, D9, travaux liés, disponibilité des données). Vérifier la licence du fichier de Schwert (R42). Décision D12 avant la tâche 16. Vérifier la licence du fichier de Schwert (R42). Décision D12 avant la tâche 16.
 
 ---
 

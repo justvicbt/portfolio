@@ -44,8 +44,8 @@
 | P10 | Valider le protocole E14 (`protocoles/E14_conjoint.md`, test conjoint JM × vol − vol, 1 essai) avant son lancement. **Validé et lancé le 20/12/2026 : réfutée.** |
 | P14 | ~~Valider le protocole E35~~ : validé et lancé le 21/12/2026 (10 statuts secondaires changés, aucun verdict). |
 | P15 | ~~Valider le protocole E36~~ : validé et lancé le 21/12/2026 (H72 non démontrée). |
-| P16 | Valider le protocole E24 (`protocoles/E24_fuseaux_outil.md`, outil horodaté sur un corpus simulé, 0 essai). |
-| P17 | Valider le protocole E33 (`protocoles/E33_fuseaux_sharpe.md`, 5 stratégies, entraînement 1990–2007, 0 essai). |
+| P16 | ~~Valider E24~~ : validé et lancé le 21/12/2026 (H61 démontrée). |
+| P17 | ~~Valider E33~~ : validé et lancé le 21/12/2026 (H70 contredite en médiane). |
 | P11 | Trouver un *endorser* arXiv pour le papier P1 (enseignant de l'INSEEC ou de l'ESSCA actif en q-fin) et une relecture extérieure avant tout dépôt (FAI-17, NP-24). |
 | P12 | Préenregistrement public et horodaté des tests finaux (OSF ou équivalent, ou au minimum un tag signé poussé) avant de lancer E15 et le CAC 40 (FAI-22, NP-30). |
 | P13 | Fusionner `regimes` dans `main` à chaque jalon pour que le portfolio public soit à jour (FAI-19) ; jamais sans accord. Jalon possible : E12 à E14, fiches et papier. |
