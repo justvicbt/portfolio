@@ -356,7 +356,7 @@ Source : `docs/dossier_2026-12-19.yaml` (PDF chez Victor). « Remplacée » = la
 | NP-23 | Scénarios transplantés et fiche de risque (SR 26-2) | — | outil | N1 | À faire ; P30 passe à ★★★ |
 | NP-24 | Rendre le papier publiable | — | doc | P1 | **En grande partie** (21/12/2026) : reste l'endorser et la relecture extérieure (P11) |
 | NP-25 | Retour de l'idée d'origine : régime défini par la vitesse des pertes | H63 | E26 | P2 | À faire ; tranche D8 |
-| NP-26 | Datation publiée (Pagan-Sossounov) et modèle nul | H57 v2 | E21 | P2 | Active |
+| NP-26 | Datation publiée (Pagan-Sossounov) et modèle nul | H57 v2 | E21 | P2 | Datation écrite (tableau II retrouvé) ; protocole E21 rédigé (21/12/2026) |
 | NP-27 | E22 avec variantes publiées : Wang-Yan et Bongaerts | H58 v2, H59 v2 | E22 | P2 | À faire (paramètres relevés dans les fiches) |
 | NP-28 | Pré-test d'autocorrélation (Kaminski-Lo) | — | exploratoire | P2 | **Fait** le 21/12/2026 ([NP-28](../resultats/experiences/np28_autocorrelation.md)) : aucun momentum ni retour à la moyenne sur l'entraînement |
 | NP-29 | Régime de sentiment (Barroso-Detzel) | H64 | E27 | — | ★, à faire si budget |
@@ -388,7 +388,7 @@ Source : `docs/dossier_2026-12-19.yaml` (PDF chez Victor). « Remplacée » = la
 | NP-38 | Trois statuts et bornes d'effet ; TOST dans le modèle de protocole | — | doc | P1 | **Fait** le 21/12/2026 (`_modele.md`, H9, H47, H50) |
 | NP-39 | Fuite de connaissance chez les agents : conception anonymisée et décalée | H74 | E37 | — | À faire si crédits |
 | NP-40 | Une fuite publiée : la constante d'échelle de Moreira-Muir (cas M4) | H75 | E38 | P1 | À faire (tâche 13a) |
-| NP-41 | H57 v3 : nul GJR contre GARCH symétrique, pour isoler l'effet de levier | H57 v3 | E21 | P2 | À faire (tâche 6) |
+| NP-41 | H57 v3 : nul GJR contre GARCH symétrique, pour isoler l'effet de levier | H57 v3 | E21 | P2 | Dans le protocole E21 (21/12/2026) |
 | NP-42 | P3 : comparateur multifactoriel conditionnel et réduction bayésienne | H66 v2 | E29 | P3 | À faire (tâche 14) |
 
 - R42. Réserve US quotidienne 1885–1925 (Schwert 1990) : figer la structure sans lire un rendement (comme `reserve_us.py`), après vérification de la disponibilité et de la licence du fichier ; testée une seule fois avec le CAC 40 et 1926–1984.

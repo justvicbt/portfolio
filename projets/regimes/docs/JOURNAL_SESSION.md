@@ -387,8 +387,22 @@ E35 : 0 essai, 0 test. E36 : 1 essai, 1 test (16 tests). Budget restant : 75.
 - **NP-35 mis à jour** avec le vrai nombre de jours (12 155 au lieu de l'approximation 41 × 252) : MDE de H49 étendue 9,5 pt (au lieu de 9,3), conclusions inchangées.
 - Papier (FR, EN) : trois réserves, Schwert (1990) cité.
 
+### Tâche 6 : datation et nuls (NP-26, NP-41, E21), 21/12/2026, protocole rédigé
+- **Pagan et Sossounov (2003) lus en intégral** (PDF fourni par Victor) ; fiche réécrite. Ambiguïté de la règle des 20 % (section 2 contre annexe B) déclarée ; l'annexe B est suivie.
+- **Datation** `outils/datation.py` : retrouve exactement les 6 dates du tableau II sur le S&P 500 de 1985 à 1997 ; test du test : sans l'exception des 20 %, 1987 disparaît.
+- **E21** (génératif, H57 v2 et v3) :
+  - ajustement GARCH et GJR maison (scipy, récurrence vectorisée), sans ajout de dépendance ;
+  - nuls passés par la même datation et la même stratégie.
+- **Deux défauts de mon code trouvés avant le lancement** :
+  - l'optimiseur s'arrêtait avant le maximum de vraisemblance (graine 2) ; corrigé par plusieurs départs, avec un test du maximum ;
+  - les nuls simulaient les marchés indépendamment, ce qui donnait une distribution nulle trop étroite ; corrigé par des innovations tirées aux mêmes dates.
+- **Puissance** (simulée, sans lire le test) :
+  - environ 75 épisodes ; nul GARCH : moyenne 0,24, 95e centile 0,45 ; nul GJR : moyenne 0,37 ;
+  - H57 v2 vue dans 27 % des cas seulement si le monde est GJR ; rapport 2,5 > 1,5, donc estimation.
+- Prédiction écrite : H57 v2 non démontrée, H57 v3 sans objet.
+
 ### Prochaine session
-Tâche 6 : NP-26 et NP-41 (E21, H57 v2 et v3), relire Pagan-Sossounov en entier avant de coder la datation. Décision D12 avant la tâche 16. Vérifier la licence du fichier de Schwert (R42). Décision D12 avant la tâche 16.
+Victor valide E21 → lancement, résultats. Puis tâche 7 (DEC-01, E28 : dérivation, simulation, formule figée). Décision D12 avant la tâche 16. Vérifier la licence du fichier de Schwert (R42). Décision D12 avant la tâche 16.
 
 ---
 
