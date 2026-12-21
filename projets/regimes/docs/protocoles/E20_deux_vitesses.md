@@ -2,7 +2,7 @@
 
 *Protocole préenregistré : ce fichier est rempli et commité **avant** de lancer l'expérience sur les données de test. Après le lancement, on n'y change plus que la section « Résultat » et « Écarts au protocole ».*
 
-- **Date du préenregistrement** : 21/12/2026. Origine : dossier complet v2, NP-16, tâche 12. Données déjà vues, donc confirmatoire et non découverte. **Statut : en attente de la validation finale de Victor. Rien ne sera lancé sur les données de test avant.**
+- **Date du préenregistrement** : 21/12/2026. Origine : dossier complet v2, NP-16, tâche 12. Données déjà vues, donc confirmatoire et non découverte. **Statut : validé par Victor le 21/12/2026, avant tout lancement sur les données de test** (protocole commité tel quel en `6a725e0`, seule cette ligne a changé).
 - **Hypothèse testée** : **H55 v2** ([registre](../hypotheses.md)) : *w = min(ciblage, tendance), avec une exposition de tendance de 1 au-dessus de la moyenne exponentielle de 200 jours et de 0,3 en dessous, réduit la CDaR face au ciblage seul, et le gain se concentre sur les épisodes lents.*
 - **Papier** : P2.
 
@@ -55,7 +55,14 @@
 - **IC de chemin peu fiable** (FAI-25) : l'estimation peut sortir de l'IC percentile.
 
 ## Résultat
-*(rempli après l'expérience)*
+*Lancé le 21/12/2026 après validation (`python -m experiences.e20_deux_vitesses`) ; sorties `resultats/experiences/e20_verdict.csv`, `e20_episodes.csv`.*
+
+- **Principal** : écart moyen de CDaR (deux vitesses − ciblage) **+5,1 pt**, IC percentile **[−2,9 ; +9,6]**, donc **H55 v2 non démontrée**. L'IC basique (secondaire) [+0,5 ; +13,1] exclurait zéro : la mesure de chemin n'est toujours pas centrée (FAI-25). La décision suit l'IC percentile, règle préenregistrée.
+- **Mécanisme non testable** : 29 épisodes mixtes, 1 rapide, aucun lent au sens de NP-15 (moins de 3 par classe).
+- **Coûts** : rendement **−1,0 % par an** (deux vitesses − ciblage), dans la fourchette prédite (0 à −2 %) et conforme à NP-28 (coût sous marche aléatoire). Rendement sur 120 jours après les creux : **−4,3 %** (rebond manqué).
+- **Prédiction** : juste pour le gain de CDaR (+5,1, dans la fourchette de +5 à +15), pour le mécanisme non testable et pour les coûts ; **fausse pour l'IC**, que j'attendais au-dessus de zéro. Écart-type du test 3,2 pt (MDE 8,9), proche de l'entraînement (3,8).
+- **Conséquence (écrite d'avance)** : le ciblage seul reste la référence. H55 v2 n'entre dans le préenregistrement final que comme estimation, ce qui est cohérent avec D12.
+- **Essais** : 7 (compteur 141 → 148, reste 52) ; tests : +1.
 
 ## Écarts au protocole
-*(tout changement après le lancement, avec la raison)*
+- Aucun.

@@ -499,8 +499,12 @@ E35 : 0 essai, 0 test. E36 : 1 essai, 1 test (16 tests). Budget restant : 75.
 - **Puissance** (entraînement) : +18,5 pt de CDaR, MDE 10,6, donc confirmatoire ; l'estimation sort de l'IC percentile (FAI-25), d'où l'IC basique en secondaire ; mécanisme non testable sur l'entraînement (2 épisodes lents, 2 rapides), d'où la règle des 3 épisodes par classe ; rendement +0,55 %/an sur l'entraînement (contraire de NP-28), −5,1 % sur 120 jours après les creux.
 - Protocole, code verrouillé, 4 tests (dont l'anticipation et son test du test). 7 essais prévus.
 
+### Lancement d'E20 (21/12/2026, validé par Victor, commit `6a725e0`)
+- **H55 v2 non démontrée** : +5,1 pt de CDaR, IC percentile [−2,9 ; +9,6] (le basique [+0,5 ; +13,1] exclurait zéro) ; mécanisme non testable (29 épisodes mixtes, 1 rapide, aucun lent) ; coût −1,0 %/an (conforme à NP-28), −4,3 % sur 120 jours après les creux.
+- Prédiction fausse sur l'IC, juste sur le reste. Compteur 148 (reste 52), tests 24. Papier mis à jour ; annexe C à remplir après le push.
+
 ### Prochaine session
-Victor valide E20 → lancement. Puis tâche 13 (DEC-03, E30) et tâche 13a (NP-40, E38). Tâche 10 à la fin d'E11. Relecture de la fiche de risque. Vérifier la licence du fichier de Schwert (R42). Décision D12 avant la tâche 16.
+Annexe C (E20). Tâche 13 (DEC-03, E30 : 30 à 60 actifs) et 13a (NP-40, E38 : cas M4 de Moreira-Muir). Tâche 10 à la fin d'E11. Relecture de la fiche de risque. Vérifier la licence du fichier de Schwert (R42). Décision D12 avant la tâche 16.
 
 ---
 

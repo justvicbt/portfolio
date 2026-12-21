@@ -1,0 +1,2 @@
+ecart_cdar,ic_bas,ic_haut,ic_basique_bas,ic_basique_haut,gain_lent,gain_rapide,mecanisme_testable,rendement_annuel,rendement_120j_apres_creux,verdict
+0.05063611058892738,-0.029354307129687122,0.0959816787770307,0.00529054240082405,0.13062652830754187,,0.050796481305317887,False,-0.010117237876878984,-0.04325819831952145,"H55 v2 non démontrée (IC [-2.9 ; 9.6] pt ; lent +nan, rapide +0.05)"
