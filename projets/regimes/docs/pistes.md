@@ -350,13 +350,13 @@ Source : `docs/dossier_2026-12-19.yaml` (PDF chez Victor). « Remplacée » = la
 | NP-17 | Ciblage par la seule volatilité baissière | H58 | E22 | P2 | **Remplacée par NP-27** (Wang-Yan) |
 | NP-18 | Règle de réentrée maison | H59 | E22 | P2 | **Retirée au profit de NP-27** (Bongaerts), gardée en réserve |
 | NP-19 | Diagramme de phase simulé : où chaque défense gagne | H60 | E23 | P2 | À faire |
-| NP-20 | Surveillance valide à tout instant (e-valeurs) ; F4 v2 | — | outil | N1 | À faire |
+| NP-20 | Surveillance valide à tout instant (e-valeurs) ; F4 v2 | — | outil | N1 | **Outil fait** le 21/12/2026 ([`np20_surveillance.md`](../resultats/np20_surveillance.md)) : 0 % de fausses alertes (calibré), 3 % à la frontière (borne 5 %), sous-estimation de 30 % détectée en 142 séances (médiane) ; en ombre sur E11 |
 | NP-21 | Fuseaux horaires : nouveau type de fuite pour l'outil | H61 | E24 | P1 | **Fait** le 21/12/2026 : H61 démontrée |
 | NP-22 | Placebo des stratégies publiées (méta-recherche) | H62 | E25 | — | À faire |
-| NP-23 | Scénarios transplantés et fiche de risque (SR 26-2) | — | outil | N1 | **Fait** le 22/12/2026 (E39 et fiche de risque) ; sensibilité à σ* à valider |
+| NP-23 | Scénarios transplantés et fiche de risque (SR 26-2) | — | outil | N1 | **Fait** le 21/12/2026 (E39 et fiche de risque) ; sensibilité à σ* à valider |
 | NP-24 | Rendre le papier publiable | — | doc | P1 | **En grande partie** (21/12/2026) : reste l'endorser et la relecture extérieure (P11) |
 | NP-25 | Retour de l'idée d'origine : régime défini par la vitesse des pertes | H63 | E26 | P2 | À faire ; tranche D8 |
-| NP-26 | Datation publiée (Pagan-Sossounov) et modèle nul | H57 v2 | E21 | P2 | **Fait** (E21, 22/12/2026) : H57 v2 non démontrée, au niveau du nul GARCH |
+| NP-26 | Datation publiée (Pagan-Sossounov) et modèle nul | H57 v2 | E21 | P2 | **Fait** (E21, 21/12/2026) : H57 v2 non démontrée, au niveau du nul GARCH |
 | NP-27 | E22 avec variantes publiées : Wang-Yan et Bongaerts | H58 v2, H59 v2 | E22 | P2 | À faire (paramètres relevés dans les fiches) |
 | NP-28 | Pré-test d'autocorrélation (Kaminski-Lo) | — | exploratoire | P2 | **Fait** le 21/12/2026 ([NP-28](../resultats/experiences/np28_autocorrelation.md)) : aucun momentum ni retour à la moyenne sur l'entraînement |
 | NP-29 | Régime de sentiment (Barroso-Detzel) | H64 | E27 | — | ★, à faire si budget |
@@ -392,4 +392,4 @@ Source : `docs/dossier_2026-12-19.yaml` (PDF chez Victor). « Remplacée » = la
 | NP-42 | P3 : comparateur multifactoriel conditionnel et réduction bayésienne | H66 v2 | E29 | P3 | À faire (tâche 14) |
 
 - R42. Réserve US quotidienne 1885–1925 (Schwert 1990) : figer la structure sans lire un rendement (comme `reserve_us.py`), après vérification de la disponibilité et de la licence du fichier ; testée une seule fois avec le CAC 40 et 1926–1984.
-| NP-43 | Loi de protection recalibrée en niveau (DEC-01) : la formule figée classe bien les épisodes (rang 0,72) mais surestime la protection de 0,23 (E28). Corriger le niveau (par exemple par un facteur fixé sur simulé ou par un mécanisme manquant, comme la remontée d'exposition avant de nouvelles pertes), sans régler sur les épisodes de 1990–2026, désormais vus | H65 v2 | à définir | P2 | **Reportée** (décision de Victor, 22/12/2026) : après NP-20, construite sur simulé seulement |
+| NP-43 | Loi de protection recalibrée en niveau (DEC-01) : la formule figée classe bien les épisodes (rang 0,72) mais surestime la protection de 0,23 (E28). Corriger le niveau (par exemple par un facteur fixé sur simulé ou par un mécanisme manquant, comme la remontée d'exposition avant de nouvelles pertes), sans régler sur les épisodes de 1990–2026, désormais vus | H65 v2 | à définir | P2 | **Reportée** (décision de Victor, 21/12/2026) : après NP-20, construite sur simulé seulement |

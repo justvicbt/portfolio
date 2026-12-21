@@ -401,19 +401,20 @@ E35 : 0 essai, 0 test. E36 : 1 essai, 1 test (16 tests). Budget restant : 75.
   - H57 v2 vue dans 27 % des cas seulement si le monde est GJR ; rapport 2,5 > 1,5, donc estimation.
 - Prédiction écrite : H57 v2 non démontrée, H57 v3 sans objet.
 
-### Session 10 — 22/12/2026 : lancement d'E21
+### Suite de la session 9 — 21/12/2026 (après-midi) : lancement d'E21
+*(Ces entrées étaient d'abord datées à tort du 22/12/2026 ; corrigé le 21/12.)*
 - Victor a validé E21 (commit `34ff4e0`). **H57 v2 non démontrée** : 70 épisodes en 24 grappes ; Spearman 0,285, IC par grappes [−0,12 ; +0,54] ; rang 63 % du nul GARCH (95e centile 0,433), 24 % du nul GJR. **H57 v3 sans objet.** Prédiction juste.
 - Lecture : le seul regroupement de la volatilité explique la relation observée ; avec une puissance de 27 %, la conjecture « le ciblage protège des krachs rapides » n'est ni démontrée ni réfutée. En description, la part évitée est de 0,12 pour les chocs forts et de 0,03 pour les faibles.
 - Compteur 125 → 126 ; tests 18 → 20. Papier (FR, EN) : paragraphe E12 complété, registre, journal, annexe C (commit du résultat à remplir après le push), Pagan-Sossounov cités.
 - Après le lancement : `sort=True` explicite dans `pd.concat` (avertissement de pandas, sans effet sur le résultat), noté au protocole.
 
-### Tâche 7, étape 1 : loi de protection figée sur simulé (DEC-01), 22/12/2026
+### Tâche 7, étape 1 : loi de protection figée sur simulé (DEC-01), 21/12/2026
 - Annexe C du papier : commit du résultat d'E21 (`6d6b40b`) rempli.
 - **Décision de Victor** : H65 est une loi explicative. Les entrées sont des descripteurs réalisés de l'épisode (σ0, σ1, T, perte) ; la part évitée n'est jamais utilisée pour régler la formule. Cela tranche une contradiction du dossier, qui demandait des paramètres « jamais mesurés à la fin » alors que σ1 et T le sont forcément.
 - **`outils/protection.py`** (5 tests) ; **`experiences/dec01_simulation.py`**, sur simulé seulement : la formule linéaire du dossier surestimait la protection de 0,04 à 0,09 (composition) ; la version composée est figée. R² hors échantillon simulé : 0,56 (GARCH), 0,45 (GJR). La formule seule ne fait pas culminer la protection à vitesse intermédiaire.
 - À déclarer dans E28 : j'ai vu les résumés d'E21, pas la formule appliquée aux épisodes.
 
-### Tâche 7, étape 2 : protocole E28 (22/12/2026)
+### Tâche 7, étape 2 : protocole E28 (21/12/2026)
 - Formule figée par le commit de Victor `a2f46f5`.
 - **E28** (génératif, H65), choix fixés d'avance :
   - constante = moyenne des épisodes dont le pic est en 1990–2007 ; évaluation sur 2008–2026 ;
@@ -423,7 +424,7 @@ E35 : 0 essai, 0 test. E36 : 1 essai, 1 test (16 tests). Budget restant : 75.
 - `dec01_simulation.monde_simule` garde désormais la perte et le creux de chaque épisode, pour que la puissance applique exactement les règles du protocole.
 - Prédiction : H65 non démontrée, R² positif (0,1 à 0,5).
 
-### Lancement d'E28 (22/12/2026, validé par Victor, commit `e10f28e`)
+### Lancement d'E28 (21/12/2026, validé par Victor, commit `e10f28e`)
 - **H65 non démontrée ; prédiction fausse** (j'attendais un R² positif) :
   - R² hors échantillon −0,15, IC [−0,63 ; +0,25], sur 30 épisodes ;
   - erreur absolue 0,232 pour la formule, contre 0,204 pour la constante.
@@ -434,18 +435,18 @@ E35 : 0 essai, 0 test. E36 : 1 essai, 1 test (16 tests). Budget restant : 75.
 - Piste **NP-43** proposée : recalibrer le niveau sans régler sur les épisodes déjà vus (à décider par Victor).
 - Compteur 127, tests 21. Papier (FR, EN) : phrase sur E28 dans le paragraphe E12, registre, journal ; annexe C à compléter avec le commit du résultat.
 
-### Tâche 8 : scénarios et fiche de risque (NP-23), 22/12/2026
+### Tâche 8 : scénarios et fiche de risque (NP-23), 21/12/2026
 - Annexe C : commit du résultat d'E28 (`6a4f010`).
 - Vérifié : E11 n'a journalisé qu'une séance au 21/12 parce que le 18/12/2026 est un vendredi (week-end ensuite). Ce n'est pas une panne.
 - **E39** (outil, 0 essai) : six scénarios nommés par le dossier (Nikkei 1990–1992 et 2000–2003, S&P 500 2008–2009 et 2020, FTSE 2008–2012, Hang Seng 2018–2024), remis à l'échelle de la volatilité actuelle du S&P 500 et rejoués par la stratégie d'E11, importée sans modification. Protocole, code verrouillé, 4 tests. Un protocole est nécessaire, parce que le rejeu lit des rendements de test.
 - **Fiche de risque de modèle** (premier jet) : objet, preuves du projet, limites, déclencheurs, gouvernance ; cite SR 26-2 d'après le dossier (non lu par moi).
 
-### Lancement d'E39 (22/12/2026, validé par Victor)
+### Lancement d'E39 (21/12/2026, validé par Victor)
 - L'arrêt de −9 % se déclenche dans les 6 scénarios (séances 14 à 123). La stratégie perd 2 à 4 fois moins que le buy & hold (−16 % à −49 % contre −62 % à −98 %), mais reste sous l'eau presque toute la plage, sauf en 2020.
 - **Limite apparue au rejeu** : la volatilité actuelle du S&P 500 est de 26,9 %, d'où des facteurs d'échelle de 1,3 à 3,1 et des chemins extrêmes. Une sensibilité ramenée à σ* reste à faire, après validation.
 - Fiche de risque complétée (section 4).
 
-### Décisions de Victor (22/12/2026, 14 questions)
+### Décisions de Victor (21/12/2026, 14 questions)
 - **Scénarios** : sensibilité à σ* oui (avenant E39b, rédigé et verrouillé). **NP-43** : après NP-20, sur simulé seulement. **Fiche de risque** : Victor la relira.
 - **P13** : `regimes` fusionnée dans `main` et poussée (`11b9863`), avec son accord explicite.
 - **D12** : H49 préenregistrée comme estimation ; phrase de P2 réduite. **P12** : préenregistrement final sur OSF.
@@ -453,13 +454,23 @@ E35 : 0 essai, 0 test. E36 : 1 essai, 1 test (16 tests). Budget restant : 75.
 - **P11** : plus tard. **D3 et D5** : après E11 et F4 v2. **D2 et D4** : ETF, 0 €. **D7** : à discuter avec l'école. **D6** : pas de créneau fixe.
 - **D1** close ; **P2** : hôtes gardés ; **P3** : non.
 
-### Lancement d'E39b (22/12/2026, validé par Victor, commit `7280483`)
+### Lancement d'E39b (21/12/2026, validé par Victor, commit `7280483`)
 - Scénarios ramenés à σ* : l'arrêt se déclenche toujours (séances 36 à 127). La stratégie subit de 42 % (2020) à 98 % (Nikkei 2000–2003) de la perte du buy & hold.
 - Prédiction en partie fausse : j'attendais aucun arrêt dans certaines baisses lentes.
 - Fiche de risque complétée : le ciblage réduit environ de moitié la perte des krachs rapides, presque pas celle des baisses lentes, où c'est l'arrêt qui limite la perte.
 
+### Tâche 9 : e-processus de calibration (NP-20), 21/12/2026
+- **Piège évité** : même calibré, E[z²] dépasse 1 (1,10 par l'inégalité de Jensen ; 1,27 dans la pire année d'entraînement). M0 = 1 (dossier) aurait donné de fausses alertes ; M0 = 1,3 est figé sur l'entraînement.
+- **`outils/surveillance.py`** (mélange de 5 mises, seuil 20, 5 tests) et **`experiences/np20_simulation.py`** :
+  - 0 % de fausses alertes (calibré), 3 % à la frontière (borne de 5 %) ;
+  - sous-estimation de 30 % détectée dans 100 % des cas, mais en 142 séances en médiane ;
+  - aucune alerte sous GJR ni sur le S&P 500 1990–2007.
+- **Ombre sur E11** (`np20_ombre.py`, lecture seule) : e-valeur 1,00 (aucune séance de rendement encore).
+- **Limite pour F4 v2**, notée en P7 : sur 40 séances, l'absence d'alerte est nécessaire mais pas suffisante.
+- **Erreur de datation corrigée** : les entrées de l'après-midi étaient datées du 22/12/2026 au lieu du 21/12 (protocoles E21, E28, E39, E39b, registres, journal). Erratum ajouté dans chaque protocole lancé.
+
 ### Prochaine session
-Tâche 9 (NP-20 : e-processus de calibration sur simulé, puis en ombre sur E11), puis NP-43. Relecture de la fiche de risque par Victor. Vérifier la licence du fichier de Schwert (R42). Décision D12 avant la tâche 16.
+NP-43 (loi de protection recalibrée, sur simulé seulement). Puis tâche 10 à la fin du forward E11 (mi-février 2027). Relecture de la fiche de risque par Victor. Relancer `python -m experiences.np20_ombre` de temps en temps (ou décider de l'automatiser). Vérifier la licence du fichier de Schwert (R42). Décision D12 avant la tâche 16.
 
 ---
 

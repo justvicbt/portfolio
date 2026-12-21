@@ -10,9 +10,9 @@ buy & hold, d'où la part de perte évitée
     S = 1 − (1/T)·Σ_{j=1..T} w_j,   w_j = min(1, σ*/σ_est(max(0, j − 2))).
 Limites : T ≫ τ → S → 1 − min(1, σ*/σ1) ; σ1 = σ0 → S = 1 − min(1, σ*/σ0) (simple effet d'exposition).
 
-Entrées (loi explicative, décision de Victor du 22/12/2026) : σ0 = volatilité EWM au pic ; σ1 = volatilité réalisée
+Entrées (loi explicative, décision de Victor du 21/12/2026) : σ0 = volatilité EWM au pic ; σ1 = volatilité réalisée
 de l'épisode, √(252 · moyenne des rendements au carré) ; T = nombre de jours de l'épisode ; σ* = cible d'entraînement.
-Volatilités annualisées. Version composée (ajoutée sur simulé avant le gel, 22/12/2026) : la perte du buy & hold
+Volatilités annualisées. Version composée (ajoutée sur simulé avant le gel, 21/12/2026) : la perte du buy & hold
 sur l'épisode corrige l'approximation linéaire, qui surestimait S de 0,04 à 0,09 pour des pertes de 20 à 40 %.
 Ignorés : coûts, bruit de l'estimateur (Jensen : exposition réelle un peu plus haute, S réalisée de 0,02 à 0,04 plus
 basse), dérive dans les rendements au carré, forme non régulière de la baisse.

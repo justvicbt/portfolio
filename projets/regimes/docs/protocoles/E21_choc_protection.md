@@ -85,7 +85,7 @@ Corrélation observée entre 0,25 et 0,45, au niveau des nuls : **H57 v2 non dé
 - **Placebo médian d'E12** comme seconde référence (dossier, H57 d'origine) : non repris.
 
 ## Résultat
-*Lancé le 22/12/2026 après validation (`python -m experiences.e21_choc_protection`, 1 min) ; sorties `resultats/experiences/e21_episodes.csv`, `e21_nuls.csv`, `e21_verdict.csv`.*
+*Lancé le 21/12/2026 après validation (`python -m experiences.e21_choc_protection`, 1 min) ; sorties `resultats/experiences/e21_episodes.csv`, `e21_nuls.csv`, `e21_verdict.csv`.*
 
 - **70 épisodes** (Nasdaq-100 7, S&P 500 6, DAX 10, Nikkei 11, FTSE 8, Hang Seng 10, TSX 9, SMI 9) en **24 grappes**.
 - **Spearman(choc, part évitée) = 0,285**, IC par grappes [−0,12 ; +0,54].
@@ -97,3 +97,4 @@ Corrélation observée entre 0,25 et 0,45, au niveau des nuls : **H57 v2 non dé
 
 ## Écarts au protocole
 - Aucun sur le calcul. Après le lancement, `sort=True` a été rendu explicite dans l'alignement des résidus (`pd.concat`), pour faire taire un avertissement de pandas sur un changement futur de comportement ; le tri par défaut actuel était déjà celui-là, et le résultat ne change pas.
+- **Date corrigée** : ce protocole et son résultat portaient la date du 22/12/2026 ; tout s'est passé le **21/12/2026**. Erreur de datation de ma part, corrigée le jour même ; aucun calcul n'est touché.

@@ -2,7 +2,7 @@
 
 *Protocole préenregistré : ce fichier est rempli et commité **avant** de lancer le rejeu. Après le lancement, on n'y change plus que la section « Résultat » et « Écarts au protocole ».*
 
-- **Date du préenregistrement** : 22/12/2026. Origine : dossier complet v2, NP-23 (fiche de risque P30), tâche 8. **Statut : validé par Victor le 22/12/2026, avant tout lancement** (protocole commité tel quel en `7ce3e82`, seule cette ligne a changé).
+- **Date du préenregistrement** : 21/12/2026. Origine : dossier complet v2, NP-23 (fiche de risque P30), tâche 8. **Statut : validé par Victor le 21/12/2026, avant tout lancement** (protocole commité tel quel en `7ce3e82`, seule cette ligne a changé).
 - **Hypothèse** : aucune. C'est un outil de contrôle des risques, sans performance revendiquée. Le rejeu utilise des rendements de la période de test, d'où ce protocole, conformément à la règle « aucune exécution sur les données de test sans protocole validé, y compris un simple recalcul ».
 - **Livrable** : la section « Scénarios » de [`docs/fiche_risque_modele.md`](../fiche_risque_modele.md).
 
@@ -52,7 +52,7 @@ L'arrêt se déclenche dans les krachs rapides (2008, 2020) au bout de quelques 
 - **Indices de prix**, cash à 0 % ; pas de dividendes, comme dans E11.
 
 ## Résultat
-*Lancé le 22/12/2026 après validation (`python -m experiences.e39_scenarios`) ; sortie `resultats/experiences/e39_scenarios.csv`. Volatilité EWM du S&P 500 à la dernière clôture (18/12/2026) : **26,9 %**.*
+*Lancé le 21/12/2026 après validation (`python -m experiences.e39_scenarios`) ; sortie `resultats/experiences/e39_scenarios.csv`. Volatilité EWM du S&P 500 à la dernière clôture (18/12/2026) : **26,9 %**.*
 
 | Scénario | Facteur d'échelle | Perte max. stratégie | Perte max. buy & hold | Pire semaine | Plus longue durée sous l'eau | Position moyenne | Séance de l'arrêt (−9 %) |
 |---|---|---|---|---|---|---|---|
@@ -71,3 +71,4 @@ L'arrêt se déclenche dans les krachs rapides (2008, 2020) au bout de quelques 
 
 ## Écarts au protocole
 - Aucun.
+- **Date corrigée** : ce protocole et son résultat portaient la date du 22/12/2026 ; tout s'est passé le **21/12/2026**. Erreur de datation de ma part, corrigée le jour même ; aucun calcul n'est touché.

@@ -2,7 +2,7 @@
 
 *Protocole préenregistré : ce fichier est rempli et commité **avant** de lancer le rejeu. Après le lancement, on n'y change plus que la section « Résultat » et « Écarts au protocole ».*
 
-- **Date du préenregistrement** : 22/12/2026. Décision de Victor (22/12/2026, P20) : sensibilité d'E39. **Statut : validé par Victor le 22/12/2026, avant tout lancement** (protocole commité tel quel en `7280483`, seule cette ligne a changé).
+- **Date du préenregistrement** : 21/12/2026. Décision de Victor (21/12/2026, P20) : sensibilité d'E39. **Statut : validé par Victor le 21/12/2026, avant tout lancement** (protocole commité tel quel en `7280483`, seule cette ligne a changé).
 - **Hypothèse** : aucune (outil). **0 essai**, 0 test.
 
 ## Pourquoi
@@ -17,7 +17,7 @@ Commande : `python -m experiences.e39_scenarios cible` → `resultats/experience
 Des facteurs d'échelle de 0,6 à 1,5 ; des pertes du buy & hold proches des pertes historiques ; un arrêt de −9 % encore déclenché dans les krachs (2008, 2020, FTSE), plus tard ou pas du tout dans certaines baisses lentes.
 
 ## Résultat
-*Lancé le 22/12/2026 après validation (`python -m experiences.e39_scenarios cible`) ; sortie `resultats/experiences/e39b_scenarios_cible.csv`. Échelle : σ* = 12,68 %.*
+*Lancé le 21/12/2026 après validation (`python -m experiences.e39_scenarios cible`) ; sortie `resultats/experiences/e39b_scenarios_cible.csv`. Échelle : σ* = 12,68 %.*
 
 | Scénario | Facteur d'échelle | Perte max. stratégie | Perte max. buy & hold | Perte stratégie / buy & hold | Pire semaine | Position moyenne | Séance de l'arrêt (−9 %) |
 |---|---|---|---|---|---|---|---|
@@ -35,3 +35,4 @@ Des facteurs d'échelle de 0,6 à 1,5 ; des pertes du buy & hold proches des per
 
 ## Écarts au protocole
 - Aucun.
+- **Date corrigée** : ce protocole et son résultat portaient la date du 22/12/2026 ; tout s'est passé le **21/12/2026**. Erreur de datation de ma part, corrigée le jour même ; aucun calcul n'est touché.

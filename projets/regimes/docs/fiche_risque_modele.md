@@ -1,6 +1,6 @@
 # Fiche de risque de modèle — ciblage de volatilité du forward E11 (P30, NP-23)
 
-*Premier jet du 22/12/2026, à relire par Victor avant les décisions D3/D5 (argent réel). Cadre : le guide de gestion du risque de modèle des autorités bancaires américaines **SR 26-2** (Réserve fédérale, OCC, FDIC, 17/04/2026), qui remplace SR 11-7. Selon le dossier v2, ses principes sont la remise en cause effective, le suivi continu et la gouvernance. **Je n'ai pas lu SR 26-2 moi-même** : ce résumé vient du dossier.*
+*Premier jet du 21/12/2026, à relire par Victor avant les décisions D3/D5 (argent réel). Cadre : le guide de gestion du risque de modèle des autorités bancaires américaines **SR 26-2** (Réserve fédérale, OCC, FDIC, 17/04/2026), qui remplace SR 11-7. Selon le dossier v2, ses principes sont la remise en cause effective, le suivi continu et la gouvernance. **Je n'ai pas lu SR 26-2 moi-même** : ce résumé vient du dossier.*
 
 ## 1. Objet et usage
 - **Modèle** : ciblage de volatilité sur le S&P 500. Exposition = min(1, σ*/σ̂), où σ̂ est la volatilité EWM (span 20) des rendements quotidiens et σ* = 12,68 % (médiane d'entraînement 1990–2007). Décision à la clôture de t, position appliquée à t + 2, 10 pb par changement.
@@ -23,7 +23,7 @@
 - **Krachs d'un jour** : position décidée deux jours avant ; un saut isolé n'est pas évité.
 - **Paramètre unique** σ*, figé sur 1990–2007.
 
-## 4. Scénarios transplantés (E39, 22/12/2026)
+## 4. Scénarios transplantés (E39, 21/12/2026)
 Six épisodes passés, ramenés à la volatilité du S&P 500 au 18/12/2026 (26,9 %, un niveau élevé), rejoués par la stratégie d'E11 depuis son état réel ([protocole](protocoles/E39_scenarios.md)) :
 
 | Scénario | Facteur d'échelle | Perte max. stratégie | Perte max. buy & hold | Pire semaine | Plus longue durée sous l'eau | Position moyenne | Séance de l'arrêt (−9 %) |
@@ -57,7 +57,7 @@ Six épisodes passés, ramenés à la volatilité du S&P 500 au 18/12/2026 (26,9
 ## 5. Déclencheurs d'arrêt et suivi
 - **Arrêt de sécurité** (E11) : drawdown du portefeuille papier sous −9,0 %, soit le pire cas sur vingt d'une enveloppe simulée sur l'entraînement.
 - **Arrêt technique** (E11) : plus de 4 séances rattrapées, ou un écart non expliqué entre le signal en direct et celui du backtest.
-- **Suivi continu** : à compléter par un e-processus de calibration (NP-20), puis évalué contre la règle d'arrêt (DEC-07, E34).
+- **Suivi continu** : e-processus de calibration (NP-20, `outils/surveillance.py`), en ombre sur E11 (`python -m experiences.np20_ombre`, [`np20_ombre.md`](../resultats/np20_ombre.md)). Alerte si l'e-valeur atteint 20 (au plus 5 % de fausses alertes). Il détecte une sous-estimation de 30 % de la volatilité en 142 séances en médiane : utile sur la durée, presque muet sur 40 séances. À comparer à la règle d'arrêt (DEC-07, E34).
 
 ## 6. Gouvernance
 - **Responsable** : Victor Bessaguet, qui décide seul de tout passage à l'argent réel (D3, D5).

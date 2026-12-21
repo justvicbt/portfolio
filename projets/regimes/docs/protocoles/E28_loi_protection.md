@@ -2,8 +2,8 @@
 
 *Protocole préenregistré : ce fichier est rempli et commité **avant** de lancer l'expérience sur les données de test. Après le lancement, on n'y change plus que la section « Résultat » et « Écarts au protocole ».*
 
-- **Date du préenregistrement** : 22/12/2026. Origine : dossier complet v2, DEC-01, tâche 7, étape 2. **Génératif** (FAI-34) : épisodes déjà vus. **Statut : validé par Victor le 22/12/2026, avant tout lancement sur les données de test** (protocole commité tel quel en `e10f28e`, seule cette ligne a changé).
-- **Hypothèse testée** : **H65** ([registre](../hypotheses.md)) : *la formule de DEC-01, figée avant toute lecture des épisodes, prédit la part de perte évitée par le ciblage, épisode par épisode, mieux qu'une constante.* Décision de Victor (22/12/2026) : c'est une **loi explicative**. Ses entrées sont des descripteurs réalisés de l'épisode ; la part évitée n'est jamais utilisée pour régler la formule.
+- **Date du préenregistrement** : 21/12/2026. Origine : dossier complet v2, DEC-01, tâche 7, étape 2. **Génératif** (FAI-34) : épisodes déjà vus. **Statut : validé par Victor le 21/12/2026, avant tout lancement sur les données de test** (protocole commité tel quel en `e10f28e`, seule cette ligne a changé).
+- **Hypothèse testée** : **H65** ([registre](../hypotheses.md)) : *la formule de DEC-01, figée avant toute lecture des épisodes, prédit la part de perte évitée par le ciblage, épisode par épisode, mieux qu'une constante.* Décision de Victor (21/12/2026) : c'est une **loi explicative**. Ses entrées sont des descripteurs réalisés de l'épisode ; la part évitée n'est jamais utilisée pour régler la formule.
 - **Papier** : P2.
 
 ## La formule (figée en `a2f46f5`, `outils/protection.py`)
@@ -75,7 +75,7 @@ R² hors échantillon positif, entre 0,1 et 0,5, plus bas que dans les mondes si
 - **Bruit de l'estimateur ignoré** par la formule (biais connu de 0,01 à 0,04 sur simulé).
 
 ## Résultat
-*Lancé le 22/12/2026 après validation (`python -m experiences.e28_loi_protection`, 1 s) ; sorties `resultats/experiences/e28_episodes.csv`, `e28_verdict.csv`.*
+*Lancé le 21/12/2026 après validation (`python -m experiences.e28_loi_protection`, 1 s) ; sorties `resultats/experiences/e28_episodes.csv`, `e28_verdict.csv`.*
 
 - **Principal (perte d'au moins 10 %)** : 30 épisodes évalués, constante calculée sur 33 ; **R² hors échantillon −0,15**, IC [−0,63 ; +0,25] ; erreur absolue de la formule **0,232**, contre **0,204** pour la constante.
 - **H65 non démontrée**, et pas contredite : l'IC contient zéro.
@@ -91,3 +91,4 @@ R² hors échantillon positif, entre 0,1 et 0,5, plus bas que dans les mondes si
 
 ## Écarts au protocole
 - Aucun sur le calcul. Le diagnostic (biais, corrélation de rang, plus grosses erreurs) est un contrôle fait après coup, signalé comme tel.
+- **Date corrigée** : ce protocole et son résultat portaient la date du 22/12/2026 ; tout s'est passé le **21/12/2026**. Erreur de datation de ma part, corrigée le jour même ; aucun calcul n'est touché.
