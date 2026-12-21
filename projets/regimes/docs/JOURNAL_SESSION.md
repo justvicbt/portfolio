@@ -434,8 +434,14 @@ E35 : 0 essai, 0 test. E36 : 1 essai, 1 test (16 tests). Budget restant : 75.
 - Piste **NP-43** proposée : recalibrer le niveau sans régler sur les épisodes déjà vus (à décider par Victor).
 - Compteur 127, tests 21. Papier (FR, EN) : phrase sur E28 dans le paragraphe E12, registre, journal ; annexe C à compléter avec le commit du résultat.
 
+### Tâche 8 : scénarios et fiche de risque (NP-23), 22/12/2026
+- Annexe C : commit du résultat d'E28 (`6a4f010`).
+- Vérifié : E11 n'a journalisé qu'une séance au 21/12 parce que le 18/12/2026 est un vendredi (week-end ensuite). Ce n'est pas une panne.
+- **E39** (outil, 0 essai) : six scénarios nommés par le dossier (Nikkei 1990–1992 et 2000–2003, S&P 500 2008–2009 et 2020, FTSE 2008–2012, Hang Seng 2018–2024), remis à l'échelle de la volatilité actuelle du S&P 500 et rejoués par la stratégie d'E11, importée sans modification. Protocole, code verrouillé, 4 tests. Un protocole est nécessaire, parce que le rejeu lit des rendements de test.
+- **Fiche de risque de modèle** (premier jet) : objet, preuves du projet, limites, déclencheurs, gouvernance ; cite SR 26-2 d'après le dossier (non lu par moi).
+
 ### Prochaine session
-Annexe C : commit du résultat d'E28. Décider de NP-43. Puis tâche 8 (NP-23 : scénarios transplantés et fiche de risque). Décision D12 avant la tâche 16. Vérifier la licence du fichier de Schwert (R42). Décision D12 avant la tâche 16.
+Victor valide E39 → rejeu, section « Scénarios » de la fiche. Décider de NP-43. Puis tâche 9 (NP-20, e-processus sur simulé). Décision D12 avant la tâche 16. Vérifier la licence du fichier de Schwert (R42). Décision D12 avant la tâche 16.
 
 ---
 

@@ -353,7 +353,7 @@ Source : `docs/dossier_2026-12-19.yaml` (PDF chez Victor). « Remplacée » = la
 | NP-20 | Surveillance valide à tout instant (e-valeurs) ; F4 v2 | — | outil | N1 | À faire |
 | NP-21 | Fuseaux horaires : nouveau type de fuite pour l'outil | H61 | E24 | P1 | **Fait** le 21/12/2026 : H61 démontrée |
 | NP-22 | Placebo des stratégies publiées (méta-recherche) | H62 | E25 | — | À faire |
-| NP-23 | Scénarios transplantés et fiche de risque (SR 26-2) | — | outil | N1 | À faire ; P30 passe à ★★★ |
+| NP-23 | Scénarios transplantés et fiche de risque (SR 26-2) | — | outil | N1 | Protocole E39 et fiche de risque (premier jet) rédigés le 22/12/2026 |
 | NP-24 | Rendre le papier publiable | — | doc | P1 | **En grande partie** (21/12/2026) : reste l'endorser et la relecture extérieure (P11) |
 | NP-25 | Retour de l'idée d'origine : régime défini par la vitesse des pertes | H63 | E26 | P2 | À faire ; tranche D8 |
 | NP-26 | Datation publiée (Pagan-Sossounov) et modèle nul | H57 v2 | E21 | P2 | **Fait** (E21, 22/12/2026) : H57 v2 non démontrée, au niveau du nul GARCH |

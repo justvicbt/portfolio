@@ -39,7 +39,7 @@ Le dossier complet v2 du 20/12/2026 (revues n°2 à n°4, littérature publiée,
 | 5a | 2 | R42 : figer la structure de 1885–1925 (Schwert) sans lire de rendement (NP-34) | P2 | **Fait** (21/12/2026) : usage privé sans redistribution ; structure gelée, 12 155 jours |
 | 6 | 2 | Datation Pagan-Sossounov (à relire en intégral) et nuls GARCH et GJR (NP-26, NP-41, E21, H57 v3) | P2 | **Fait** (22/12/2026) : H57 v2 non démontrée (0,29, rang 63 % du nul GARCH), H57 v3 sans objet |
 | 7 | 2 | DEC-01 : dérivation, simulation, formule figée, épisodes vus (E28) | P2 | **Fait** (22/12/2026) : H65 non démontrée (R² −0,15) ; la formule classe bien mais surestime le niveau ; recalibrage = piste NP-43 |
-| 8 | 2 | Scénarios transplantés et fiche de risque citant SR 26-2 (NP-23) | N1 | À faire |
+| 8 | 2 | Scénarios transplantés et fiche de risque citant SR 26-2 (NP-23) | N1 | **Protocole E39 rédigé** (scénarios), fiche de risque en premier jet ; en attente de validation |
 | 9 | 2 | e-processus sur simulé, puis en ombre sur E11 ; F4 v2 (NP-20) | N1 | À faire |
 | 10 | 2 | Fin du forward E11 : bilan H45 ; décisions F4, D3, D5 | — | Vers mi-février 2027 |
 | 11 | 3 | E22 avec variantes publiées : Wang-Yan et Bongaerts (NP-27) | P2 | À faire |
