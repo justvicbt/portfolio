@@ -1,11 +1,10 @@
 {
   "project": "Régimes de marché",
-  "updated": "2026-12-21T17:23:58+01:00",
+  "updated": "2026-12-21T17:30:40+01:00",
   "status": "en pause",
   "percent": 71,
-  "current": "Commit d'E40 par Victor",
+  "current": "Commit de la loi v2 par Victor",
   "done": [
-    "Datation Pagan-Sossounov écrite",
     "E21 : protection et choc de vol",
     "Loi de protection figée (simulé)",
     "E28 : loi de protection testée",
@@ -14,10 +13,11 @@
     "14 décisions tranchées, fusion",
     "Scénarios ramenés à la cible",
     "Surveillance par e-processus",
-    "E40 : le timing explique le biais"
+    "E40 : le timing explique le biais",
+    "Loi de protection v2 figée"
   ],
   "next": [
-    "Loi de protection v2 (NP-43)",
+    "Variantes publiées du ciblage (E22)",
     "Fin du forward E11 (mi-février)",
     "Tests finaux : CAC 40 et US 1926-1984"
   ]
