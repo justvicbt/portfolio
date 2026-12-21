@@ -51,6 +51,7 @@
 | P20 | ~~Valider E39~~ : validé et lancé le 21/12/2026. **Reste** : relire `docs/fiche_risque_modele.md` ; décider d'une sensibilité des scénarios ramenée à σ* (nouveau calcul sur données de test, 0 essai). **Décidé le 21/12/2026** : sensibilité des scénarios à σ* oui (avenant E39b, lancé le 21/12/2026 : protection modeste, de 42 à 98 % de la perte subie) ; fiche de risque relue par Victor plus tard. |
 | P21 | ~~Valider E40~~ : validé et lancé le 21/12/2026 (le timing domine). |
 | P22 | ~~Valider E22~~ : validé et lancé le 21/12/2026 (H58 v2 et H59 v2 non démontrées). |
+| P23 | Valider le protocole E20 (`protocoles/E20_deux_vitesses.md`, défense à deux vitesses contre le ciblage seul, 7 essais). |
 | P11 | Trouver un *endorser* arXiv pour le papier P1 (enseignant de l'INSEEC ou de l'ESSCA actif en q-fin) et une relecture extérieure avant tout dépôt (FAI-17, NP-24). **Plus tard (21/12/2026)**, à la main de Victor ; compléter aussi le prénom de Gençay (2026). |
 | P12 | Préenregistrement public et horodaté des tests finaux (OSF ou équivalent, ou au minimum un tag signé poussé) avant de lancer E15 et le CAC 40 (FAI-22, NP-30). **Décidé le 21/12/2026 : OSF** (Victor crée le compte et dépose le fichier préparé). |
 | P13 | Fusionner `regimes` dans `main` à chaque jalon pour que le portfolio public soit à jour (FAI-19) ; jamais sans accord. Jalon possible : E12 à E14, fiches et papier. **Fait le 21/12/2026** : fusion `11b9863` poussée sur main, avec l'accord de Victor. |

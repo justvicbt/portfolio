@@ -346,7 +346,7 @@ Source : `docs/dossier_2026-12-19.yaml` (PDF chez Victor). « Remplacée » = la
 | ID | Piste | Hyp. | Protocole | Papier | État |
 |---|---|---|---|---|---|
 | NP-15 | Taxonomie des épisodes : tester le mécanisme d'E12 | H57 | E21 | P2 | Seuils maison **remplacés par NP-26** |
-| NP-16 | Défense à deux vitesses : ciblage + tendance lente | H55 v2 | E20 | P2 | Maintenue ; remplace NP-11 ; prédiction à réécrire (Kim-Tse-Wald) |
+| NP-16 | Défense à deux vitesses : ciblage + tendance lente | H55 v2 | E20 | P2 | Protocole E20 rédigé le 21/12/2026, en attente de validation |
 | NP-17 | Ciblage par la seule volatilité baissière | H58 | E22 | P2 | **Remplacée par NP-27** (Wang-Yan) |
 | NP-18 | Règle de réentrée maison | H59 | E22 | P2 | **Retirée au profit de NP-27** (Bongaerts), gardée en réserve |
 | NP-19 | Diagramme de phase simulé : où chaque défense gagne | H60 | E23 | P2 | À faire |

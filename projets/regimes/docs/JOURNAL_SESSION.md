@@ -494,8 +494,13 @@ E35 : 0 essai, 0 test. E36 : 1 essai, 1 test (16 tests). Budget restant : 75.
 - Même phénomène que dans E36 : la dispersion de test (2,5 pt) dépasse celle de l'entraînement (1,5), d'où un MDE réel de 7,1 pt au lieu de 4,2.
 - Compteur 141 (reste 59), tests 23. Papier mis à jour (FR, EN) ; annexe C : commit du résultat à remplir après le push.
 
+### Tâche 12 : E20, défense à deux vitesses (21/12/2026)
+- Annexe C : commit du résultat d'E22 (`266602c`).
+- **Puissance** (entraînement) : +18,5 pt de CDaR, MDE 10,6, donc confirmatoire ; l'estimation sort de l'IC percentile (FAI-25), d'où l'IC basique en secondaire ; mécanisme non testable sur l'entraînement (2 épisodes lents, 2 rapides), d'où la règle des 3 épisodes par classe ; rendement +0,55 %/an sur l'entraînement (contraire de NP-28), −5,1 % sur 120 jours après les creux.
+- Protocole, code verrouillé, 4 tests (dont l'anticipation et son test du test). 7 essais prévus.
+
 ### Prochaine session
-Annexe C (E22). Tâche 12 (NP-16, E20 : tendance à deux vitesses, H55 v2 ; prédiction de NP-28 : coût de 1,4 à 3,1 %/an de rendement espéré). Tâche 10 à la fin d'E11. Relecture de la fiche de risque. Vérifier la licence du fichier de Schwert (R42). Décision D12 avant la tâche 16.
+Victor valide E20 → lancement. Puis tâche 13 (DEC-03, E30) et tâche 13a (NP-40, E38). Tâche 10 à la fin d'E11. Relecture de la fiche de risque. Vérifier la licence du fichier de Schwert (R42). Décision D12 avant la tâche 16.
 
 ---
 
