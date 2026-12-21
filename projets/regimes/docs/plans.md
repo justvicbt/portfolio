@@ -4,9 +4,9 @@ Plusieurs façons de mener le projet, selon le temps disponible et ce que tu veu
 
 Hypothèse de temps : 6 à 8 h par semaine en alternance (plan v2, section 14).
 
-## Plan en vigueur au 20/12/2026 : la feuille de route du « dossier complet »
+## Plan en vigueur au 21/12/2026 : la feuille de route du « dossier complet v2 »
 
-Le dossier complet pour Claude Code du 19/12/2026 (revue critique n°2, littérature publiée, pistes de découverte ; YAML dans [`dossier_2026-12-19.yaml`](dossier_2026-12-19.yaml)) **remplace la recommandation et le calendrier ci-dessous**, gardés comme historique. Les plans A à H restent le vocabulaire de référence.
+Le dossier complet v2 du 20/12/2026 (revues n°2 à n°4, littérature publiée, pistes de découverte ; YAML dans [`dossier_2026-12-20_v2.yaml`](dossier_2026-12-20_v2.yaml), qui remplace [`dossier_2026-12-19.yaml`](dossier_2026-12-19.yaml)) **remplace la recommandation et le calendrier ci-dessous**, gardés comme historique. Les plans A à H restent le vocabulaire de référence.
 
 **Où en sont les plans** :
 - **B (tuer vite)** : fait. E03, E04, E05, E09, puis E10, E12, E13, E14. Le détecteur n'apporte rien de mesurable sur 8 marchés ; le ciblage de volatilité résiste aux coûts et au rendement total, mais son timing ne bat nettement le hasard que sur le pire épisode (E12).
@@ -24,29 +24,34 @@ Le dossier complet pour Claude Code du 19/12/2026 (revue critique n°2, littéra
 | **P3** (optionnel) | Timing ou prudence ? Placebos à exposition égale sur une centaine de facteurs | DEC-02 | 1985–2026 | printemps 2027 |
 | **N1** (note courte) | Surveiller à tout instant un modèle de risque de portefeuille (e-processus) | NP-20, DEC-07, NP-23 | 8 marchés, journal d'E11 | mars 2027 |
 
-**Feuille de route** (une ligne = une ou plusieurs sessions) :
+**Feuille de route v2** (une ligne = une ou plusieurs sessions ; les tâches ajoutées par la revue n°4 ont un suffixe) :
 
-| # | Phase | Tâche | Papier | État au 20/12/2026 |
+| # | Phase | Tâche | Papier | État au 21/12/2026 |
 |---|---|---|---|---|
-| 1 | 1 | Dépendance entre marchés (FAI-14) ; E14 | P1 | **Fait** : n_eff ≈ 1,4 ; H50 réfutée |
-| 2 | 1 | 12 fiches d'antériorité ; budget d'essais (FAI-20) | Tous | **Fait** : 12 fiches (4 sur résumé seul) ; budget 200 |
-| 3 | 1 | Pré-test d'autocorrélation sur l'entraînement (NP-28), aucun essai | P2 | À faire (relire Kaminski-Lo d'abord) |
-| 4 | 1 | Fuite de fuseau horaire (DEC-06, E33) et cas M3 pour l'outil (NP-21, E24) | P1 | À faire |
-| 5 | 1 | Papier P1 v2 : FAI-13 (fait), FAI-17, D9, travaux liés, disponibilité des données ; endorser | P1 | En partie |
-| 6 | 2 | Datation Pagan-Sossounov et modèles nuls (NP-26, E21) | P2 | À faire (relire Pagan-Sossounov d'abord) |
-| 7 | 2 | DEC-01 : dérivation, simulation, formule figée, puis épisodes vus (exploratoire, E28) | P2 | À faire |
-| 8 | 2 | Scénarios transplantés et fiche de risque de modèle citant SR 26-2 (NP-23) | N1 | À faire |
+| 1 | 1 | Dépendance entre marchés (FAI-14) ; E14 | P1 | **Fait** : n_eff ≈ 1,4 ; H50 non démontrée (effet < 21 pt) |
+| 2 | 1 | 12 fiches d'antériorité ; budget d'essais (FAI-20) | Tous | **Fait** : 12 fiches (Kaminski-Lo relu en intégral le 20/12) ; budget 200, deux compteurs |
+| 2a | 1 | Correctif circulaire du bootstrap et son test (FAI-24) ; protocole E35 (recalcul des IC, 0 essai) | P1 | **Fait** : 10 statuts secondaires changés sur 336, aucun verdict |
+| 2b | 1 | Protocole E36 (placebo conjoint, H72, 1 essai) ; modèle de protocole (règle 1,5, estimand, unité d'inférence, trois statuts) | P1 | **Fait** : H72 non démontrée (p = 0,074) ; modèle mis à jour |
+| 2c | 1 | Puissance du test final à partir des dates d'épisodes publiées (NP-35), 0 essai | P2 | **Fait** ([rapport](../resultats/puissance_finale.md)) : 16 à 19 baisses en 1926–1984 ; MDE Spearman 0,56, H49 MDE 9,3 pt contre effet plausible 0,8–2 pt ; phrase de P2 à réduire (D12) |
+| 3 | 1 | Pré-test d'autocorrélation sur l'entraînement (NP-28) | P2 | **Fait** ([NP-28](../resultats/experiences/np28_autocorrelation.md)) : ρ ≈ 0 à 20–60 j ; non tranché à 120–250 j ; prédictions d'E17, E20, E22 écrites |
+| 4 | 1 | Fuite de fuseau horaire (DEC-06, E33) et cas M3 (NP-21, E24) | P1 | **Fait** : H61 démontrée (E24) ; H70 contredite en médiane, mais meneur-suiveur +2,95 et momentum croisé −0,42 (E33) |
+| 5 | 1 | Papier P1 v2 : FAI-17, D9, travaux liés, données ; FAI-23, 25, 28, 33 ; résultats d'E35 et E36 ; endorser | P1 | **Fait** sauf l'endorser (P11) et la relecture extérieure : auteur nommé, travaux liés, données et code, usage de l'IA, annexe des commits (21/12/2026) |
+| 5a | 2 | R42 : figer la structure de 1885–1925 (Schwert) sans lire de rendement (NP-34) | P2 | **Fait** (21/12/2026) : usage privé sans redistribution ; structure gelée, 12 155 jours |
+| 6 | 2 | Datation Pagan-Sossounov (à relire en intégral) et nuls GARCH et GJR (NP-26, NP-41, E21, H57 v3) | P2 | **Fait** (22/12/2026) : H57 v2 non démontrée (0,29, rang 63 % du nul GARCH), H57 v3 sans objet |
+| 7 | 2 | DEC-01 : dérivation, simulation, formule figée, épisodes vus (E28) | P2 | **Fait** (22/12/2026) : H65 non démontrée (R² −0,15) ; la formule classe bien mais surestime le niveau ; recalibrage = piste NP-43 |
+| 8 | 2 | Scénarios transplantés et fiche de risque citant SR 26-2 (NP-23) | N1 | **Fait** (22/12/2026) : arrêt déclenché dans les 6 scénarios ; fiche de risque complétée ; sensibilité à σ* à valider |
 | 9 | 2 | e-processus sur simulé, puis en ombre sur E11 ; F4 v2 (NP-20) | N1 | À faire |
-| 10 | 2 | Fin du forward E11 : bilan H45 ; décisions F4, D3, D5 avec la fiche de risque | — | Vers mi-février 2027 |
-| 11 | 3 | E22 avec variantes publiées : Wang-Yan et Bongaerts (NP-27) | P2 | À faire (paramètres relevés dans les fiches) |
+| 10 | 2 | Fin du forward E11 : bilan H45 ; décisions F4, D3, D5 | — | Vers mi-février 2027 |
+| 11 | 3 | E22 avec variantes publiées : Wang-Yan et Bongaerts (NP-27) | P2 | À faire |
 | 12 | 3 | Deux vitesses (NP-16, E20), prédiction réécrite avec Kim-Tse-Wald | P2 | À faire |
-| 13 | 3 | DEC-03 sur 30 à 60 actifs (E30), univers partagé avec NP-09 | P2 | À faire |
-| 14 | 3 | DEC-02 sur 1985–2026 (E29) | P3 | À faire |
-| 15 | 3 | DEC-07 (E34) ; puis DEC-04 et DEC-05 selon le budget | N1, P2 | À faire |
-| 16 | 4 | Préenregistrement final unique et public (NP-30) : H49, H65, H55 v2 si retenue | P2, P3 | À faire |
-| 17 | 4 | Tests finaux, une seule fois : CAC 40 et US 1926–1984 (E15) ; rédaction de P2 | P2 | À faire |
+| 13 | 3 | DEC-03 sur 30 à 60 actifs (E30) | P2 | À faire |
+| 13a | 3 | Cas M4 (fuite d'échelle de Moreira-Muir) dans le corpus de l'outil (NP-40, E38) | P1 | À faire |
+| 14 | 3 | DEC-02 sur 1985–2026 (E29), comparateur multifactoriel (NP-42, H66 v2) | P3 | À faire |
+| 15 | 3 | DEC-07 (E34) ; DEC-04, DEC-05 et NP-39 selon le budget | N1, P2 | À faire |
+| 16 | 4 | Préenregistrement final unique et public (NP-30, NP-36, NP-33) | P2, P3 | À faire |
+| 17 | 4 | Tests finaux, une seule fois : CAC 40, US 1926–1984, US 1885–1925 (R42) ; rédaction de P2 | P2 | À faire |
 
-**Règles propres à cette feuille de route** : préférer les paramètres publiés aux seuils maison (FAI-21) ; une réserve (CAC 40, US 1926–1984) ne se consomme qu'une fois, dans un préenregistrement final unique et public ; aucune donnée d'avant 1985 en exploration ; seul un test sur données jamais vues peut s'appeler découverte ; **budget : 200 essais au total avant les tests finaux** (124 consommés) ; le papier se met à jour après chaque expérience.
+**Règles propres à cette feuille de route** : préférer les paramètres publiés aux seuils maison (FAI-21) ; une réserve (CAC 40, US 1926–1984) ne se consomme qu'une fois, dans un préenregistrement final unique et public ; aucune donnée d'avant 1985 en exploration ; seul un test sur données jamais vues peut s'appeler découverte ; **budget : 200 essais au total avant les tests finaux** (125 consommés), deux compteurs (variantes, tests) ; un test confirmatoire seulement si MDE ≤ 1,5 × effet plausible ; tout recalcul sur données de test passe par un protocole ; le papier se met à jour après chaque expérience.
 
 ## Résumé comparatif
 

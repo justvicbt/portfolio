@@ -1,0 +1,50 @@
+# YAML consolidé du « dossier complet pour Claude Code (v2) » du 20/12/2026, partie H.1, copié le 21/12/2026.
+# Il remplace dossier_2026-12-19.yaml (gardé pour l'historique). PDF source chez Victor.
+# Ordre de priorité en cas de contradiction : CLAUDE.md, partie A, partie G (revue n°4), partie D, partie C, annexe F.
+dossier: complet-v2-2026-12-20
+depot: {branche: main, commit: 66cc74a, compteur: 124, budget: 200, forward_E11: "1/40"}
+priorite_des_sources: [CLAUDE.md, partie_A, partie_G, partie_D, partie_C, annexe_F]
+papiers:
+  P1: {faits: [E00, E03, E04, E05, E08, E09, E10, E12, E13, E14], a_faire: [E35, E36, DEC-06, NP-21, NP-40], reserve: non}
+  P2: {contenu: [NP-35, NP-28, NP-26, NP-41, DEC-01, DEC-03, NP-27, NP-16, NP-09],
+       tests_finaux: [CAC40, US_1926_1984, "US_1885_1925 si R42"], regles: [NP-36, NP-33]}
+  P3: {contenu: [DEC-02, NP-42], periode: "1985-2026"}
+  N1: {contenu: [NP-20, DEC-07, NP-23]}
+feuille_de_route:
+  fait: ["1 FAI-14+E14", "2 fiches+budget", "FAI-13"]
+  phase_1: ["2a correctif_bootstrap+E35", "2b E36+modele_protocole", "2c NP-35", "3 NP-28", "4 DEC-06+NP-21", "5 P1_v2"]
+  phase_2: ["5a R42 si accord", "6 NP-26+NP-41/E21", "7 DEC-01/E28", "8 NP-23", "9 NP-20", "10 fin_E11+NP-37"]
+  phase_3: ["11 NP-27/E22", "12 NP-16/E20", "13 DEC-03/E30", "13a NP-40/E38", "14 DEC-02+NP-42/E29", "15 DEC-07/E34, DEC-04, DEC-05, NP-39"]
+  phase_4: ["16 NP-30+NP-36+NP-33", "17 E15+CAC40(+R42), redaction_P2"]
+remplacements:
+  NP-11: NP-16
+  NP-15.seuils: NP-26
+  NP-17: NP-27 (Wang-Yan 2021)
+  NP-18: NP-27 (Bongaerts 2020)
+  H55: "H55 v2"
+  H57: "H57 v2, puis H57 v3 (NP-41)"
+  H58: "H58 v2"
+  H59: "H59 v2"
+  H66: "H66 v2 (NP-42)"
+statuts_hypotheses:
+  H47: "non démontrée"
+  H48: "non concluant"
+  H50: "non démontrée, effet moyen < 21 pt de CDaR"
+nouveaux_identifiants:
+  faiblesses: [FAI-23, FAI-35]
+  pistes: [NP-31, NP-42]
+  hypotheses: [H72, H73, H74, H75, "H57 v3", "H66 v2", "H49 étendue"]
+  protocoles: [E35, E36, E37, E38]
+  reserve: [R42]
+decisions_victor:                  # état au 21/12/2026
+  R42: "acceptée le 20/12/2026, sous réserve de licence et de disponibilité du fichier de Schwert"
+  NP-37: "deux compteurs (variantes, tests) ; budget de 200 conservé ; règle LORD non retenue pour l'instant"
+  regle_puissance_1.5: "inscrite dans _modele.md le 21/12/2026"
+  ouvertes: [D8, D9, F4_v2]
+interdits:
+  - modifier E11 avant la 40e séance
+  - lancer sur le test sans protocole validé (recalculs compris)
+  - lire une performance sur 1926-1984, 1885-1925 (marché ou facteurs) ou sur le CAC 40 avant le test final unique
+  - appeler découverte un résultat obtenu sur des données déjà vues
+  - inventer un seuil quand une version publiée existe (sinon le déclarer en secondaire)
+  - git push, fusion vers main sans accord, co-auteur Claude

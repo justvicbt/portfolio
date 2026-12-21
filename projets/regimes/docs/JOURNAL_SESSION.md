@@ -301,6 +301,155 @@ Relire en entier Kaminski-Lo et Pagan-Sossounov avant les protocoles qui en dép
 
 ---
 
+## Session 9 — 20 et 21/12/2026 (Mac, CLI) : dossier v2, correctif du bootstrap, protocoles E35 et E36
+
+### Objectif
+Lire le dossier complet v2 (62 pages, revue n°4) et Kaminski-Lo en texte intégral, puis la tâche 2a : corriger le bootstrap, préparer E35 et E36, mettre à jour le modèle de protocole et les registres.
+
+### Fait
+- **Kaminski-Lo** lu en intégral (version SSRN 2007 fournie par Victor) : fiche complétée (propositions 1 à 3 ; condition ρσ > π pour qu'une règle d'arrêt paie).
+- **Dossier v2 lu** ; YAML dans `docs/dossier_2026-12-20_v2.yaml`, référencé dans CLAUDE.md.
+- **FAI-24 confirmé par simulation** puis **corrigé** : `indices_bootstrap` passe en blocs circulaires (test de fréquence uniforme ; l'ancien schéma, gardé sous `indices_bootstrap_ancien`, échoue au test). E12 et E14 utilisent explicitement l'ancien schéma pour rester reproductibles ; E00 et E04 ont gardé leur copie, signalée en commentaire.
+- **E35** (recalcul des IC publiés d'E04, E09, E10, E12, E14 : blocs circulaires, centre bootstrap, IC basique, n_eff des répliques ; garde-fou : l'ancien schéma redonne le publié ; 0 essai) : protocole, code verrouillé, 4 tests.
+- **E36** (placebo conjoint d'E12, H72 : 7 marchés sans le Nasdaq-100, 2008 → 2026-12-16, mêmes permutations pour tous ; 1 essai) : puissance sur l'entraînement (écart-type 2,5 pt, MDE 6,1 pt ; effet plausible +6,4 pt tiré d'E12 publié → règle 1,5 respectée) ; protocole, code verrouillé, 5 tests dont un test du test.
+- **Décisions de Victor** : R42 (réserve 1885–1925) acceptée sous réserve de licence ; deux compteurs (variantes, tests), budget de 200 conservé.
+- **Modèle de protocole** : règle MDE / effet plausible ≤ 1,5, plus petite valeur d'effet d'intérêt (TOST), estimand et poids, unité d'inférence et blocs circulaires, placebo, trois statuts.
+- **Registres** : H9, H47 et H50 réécrites « non démontrée, effet inférieur à X » ; H49 étendue, H57 v3, H66 v2, H72 à H75 ; NP-31 à NP-42, R42 ; D10, D11, P14, P15 ; journal des essais à deux compteurs (15 tests, 124 variantes) ; `plans.md` (feuille de route v2), README.
+- **Papier** (FR et EN) : FAI-28 (plus de « réfutée » seul), FAI-25 et FAI-33 (paragraphe « Bootstrap et fenêtre »), sans nouveau chiffre avant E35 et E36. FAI-23 (décompte du résumé) attend E36.
+
+### Surprises / erreurs
+- **Erreur de ma part** : le bootstrap à blocs fixes, recopié du schéma d'E04, ne tirait jamais le dernier jour et sous-pondérait les bords (blocs de 250 jours : 180e jour à 75 %). Relevé par la revue n°4, confirmé, corrigé ; le recalcul des intervalles publiés attend la validation d'E35.
+- La fonction `test_conjoint` d'E36 était prise pour un test par pytest : renommée `placebo_conjoint`.
+- E36 n'est pas une preuve indépendante d'E12 (mêmes données) : il corrige la manière de conclure. C'est écrit dans le protocole.
+
+### Lancements (21/12/2026, après validation de Victor et commit `1adadbe`)
+- **E36 : H72 non démontrée, effet inférieur à 10,6 pt** (écart moyen de CDaR +6,4 pt, p = 0,074). **Ma prédiction (« démontrée ») était fausse** : l'effet a la taille attendue, mais la dispersion des placebos est plus forte sur le test (3,5 pt) qu'à l'entraînement (2,5 pt). Blocs de 20 j : p = 0,039 ; sans le Hang Seng : 0,046 ; secondaires, sans effet sur le verdict. Le résumé du papier ne compte plus les marchés.
+- **E35** : le garde-fou a d'abord arrêté le recalcul (4 intervalles du HMM progressif reproduits à 1,5–1,8e-12, tolérance 1e-12). Victor a relevé la tolérance à 1e-9 (écart noté au protocole). Résultat : **10 statuts changent sur 336, tous secondaires, aucun verdict d'hypothèse** ; IC basique d'un autre statut dans 34 cas ; n_eff de la statistique d'E14 ≈ 2,9 (et non 1,4). Imprécision antérieure trouvée dans le compte rendu d'E09 (« aucun écart de Sharpe significatif » ne valait que pour « mieux ») : annotée.
+
+### Essais ajoutés au journal (compteur : 124 → 125)
+E35 : 0 essai, 0 test. E36 : 1 essai, 1 test (16 tests). Budget restant : 75.
+
+### Hypothèses mises à jour
+- H9, H47, H50 : libellé « non démontrée, effet inférieur à X » (NP-38). Nouvelles : H49 étendue, H57 v3, H66 v2, H72 à H75.
+- H72 : non démontrée, effet inférieur à 10,6 pt (E36). H50 : statut inchangé par E35 (IC circulaire [−2,4 ; +21,8]).
+
+### Tâche 2c : puissance du test final (NP-35), 21/12/2026, 0 essai
+- Gonzalez et al. (2005) n'est pas en accès libre ; le dépôt QUT de Pagan-Sossounov ne répond pas. Dates prises dans Maheu, McCurdy et Song (2010, tableau 2), texte intégral, transcription contrôlée par les durées et deux phrases publiées. **Le contrôle par les durées est faible** (une erreur de colonne plausible le passe ; test du test).
+- **16 à 19 marchés baissiers en 1926–1984**, 24 à 31 avec 1885–1925. MDE de Spearman 0,45 à 0,61 : seule une loi par épisode très forte serait vue.
+- **H49 : MDE 9,3 pt de CDaR pour un effet plausible de 0,8 à 2 pt** (entraînement 1990–2007, où le ciblage ne protège presque pas) : estimation, pas test, selon la règle 1,5. H55 v2 à la limite (MDE 21 pt, effet 11 à 16 pt).
+- Recommandation (D12, ouverte) : réduire la phrase de P2. Rapport : `resultats/puissance_finale.md`. Outil : `indices_bootstrap(..., longueur=)` pour le stationnaire.
+
+### Relecture du code et des papiers (21/12/2026, demandée par Victor)
+- **Audit anti-anticipation** (`panneau` d'E36, `positions` de NP-35, E35) : aucune faille ; tests de troncature et de bruit après T ajoutés pour `panneau`, tests du test pour les deux.
+- **Revue de code** (correction et simplicité), corrigé :
+  - le mode « puissance » d'E12 ne redonnait plus son MDE publié depuis le passage aux blocs circulaires (`mde_bootstrap(ancien=True)`, 8 MDE vérifiés égaux au protocole) ;
+  - garde-fous d'E35 et de NP-35 écrits en `assert`, que `python -O` supprimerait ;
+  - `longueur=` ignorée pour les blocs fixes ;
+  - `Q_p` faux sous le tableau ; `simuler` rendait plus de n histoires ; `corr` non défini possible dans E35 ; constante `RAPPORT` inutile ;
+  - règle 4 de CLAUDE.md qui renvoyait à l'ancien bootstrap ; ❌ restant sur H72.
+- **Papiers (humanizer + relecture de fond)** :
+  - deux fautes : compteur « 124 » au lieu de 125 (Méthode) ; paragraphe E12 et conclusion qui gardaient le décompte « avantage sur le pire épisode » contredit par E36 ;
+  - borne de H50 donnée avec sa version circulaire (21–22 pt) ;
+  - style : gras décoratif, superlatif, « spectaculaire », réserves empilées retirés. 122 tests.
+
+### Tâche 3 : pré-test d'autocorrélation (NP-28), 21/12/2026, 0 essai, entraînement seulement
+- **Erreur de lecture corrigée** : ma fiche Kaminski-Lo disait que la condition ρσ > π est nécessaire (« seulement si ») ; la proposition 2 donne une borne inférieure, donc une condition suffisante. Fiche et rapport NP-35 corrigés.
+- **Erreur dans mon code, trouvée à la première sortie** : la lecture ne traitait pas une prime négative (Nikkei 1990–2007, où Kaminski-Lo prédisent un gain de toute règle d'arrêt). Corrigée, avec un test.
+- Résultat : aucun ratio de variance significatif, aucune autocorrélation significative ; ρ ≈ 0 à 20–60 j (condition suffisante exclue sur 5 marchés) ; ρ ≈ +0,1 à 120–250 j mais non tranché (17 à 37 observations).
+- Prédictions écrites : E17 coûte du rendement espéré ; E20 coûte 1,4 à 3,1 %/an sous marche aléatoire ; E22 hors du champ de Kaminski-Lo. Rapport : `resultats/experiences/np28_autocorrelation.md`.
+
+### Tâche 4 : fuseaux horaires (NP-21, DEC-06), 21/12/2026, protocoles rédigés
+- **Décisions de Victor** : E33 sur l'entraînement 1990–2007 seulement (0 essai) ; E24, bien que simulé, attend la validation comme E08.
+- **Outil horodaté** `verifier_horodate` (instants de clôture UTC, heure d'été comprise) : 4 tests ; il voit sur une graine la fuite M3 que la version par dates manque (je connais donc déjà en partie le résultat d'E24 : c'est écrit dans le protocole).
+- **E24** (H61) : 6 cas (3 fuites M3, 3 propres) × 20 graines × 2 outils, plus le corpus d'E08 à une horloge.
+- **E33** (H70) : 5 stratégies fixées d'avance, alignement par date contre par heure, t + 1 (t + 2 en secondaire), IC appariés. Prédiction : médiane < 0,1, mais S2 (meneur-suiveur) > 0,5.
+- **Erreur à moi trouvée par le nouvel outil avant tout lancement** : les seuils de S1 et S4 d'E33 étaient des médianes sur toute la période (fuite). Remplacés par des médianes cumulées ; l'ancienne version reste dans les tests comme cas fautif. 147 tests.
+
+### Lancements E24 et E33 (21/12/2026, après validation de Victor, commit `281a4a6`)
+- **E24 : H61 démontrée** : outil par dates 0/60, horodaté 60/60 (par la troncature seule), 0 fausse alerte ; accord de 100 % sur le corpus d'E08 à une horloge.
+- **E33 : H70 contredite en médiane** (−0,02, IC [−0,04 ; +0,01]) : prédiction juste pour la médiane et pour S2 (+2,95 : Sharpe 2,16 par date contre −0,79 horodaté, négatif à cause des coûts ; brut +0,54). **Fausse pour S3** : −0,42, l'erreur fait perdre du Sharpe ; mécanisme reproduit sur simulé (contrôle après coup, signalé). À t + 2, l'erreur disparaît presque.
+- Compteur de tests : 18 ; essais inchangés (125). Papier mis à jour (FR, EN) : résumé, paragraphe « Fuseaux horaires », registre, journal.
+
+### Tâche 5 : papier P1 v2 (FAI-17, NP-24), 21/12/2026
+- **Décisions de Victor (D9)** : « Victor Bessaguet, chercheur indépendant » ; lien vers le dépôt public.
+- **Ajouté (FR et EN)** :
+  - section « Travaux liés » (détecteurs, ciblage de volatilité, fuites), seulement à partir des fiches ;
+  - sections « Disponibilité des données et du code » et « Usage d'outils d'IA » ;
+  - annexe C des commits (protocole puis résultat, pour 15 expériences ; E00 signalée comme non préenregistrée) ;
+  - 5 références : Bongaerts, Gençay, Harvey, Liu-Tang-Zhou, Wang-Yan.
+- **Empreintes** : SHA-256 complets des 9 fichiers de marché (identiques à ceux notés le 19/12) et du fichier Nasdaq-100 d'E00, publiés dans `resultats/donnees/empreintes.md` ; jusqu'ici, ils n'étaient que dans `data/SOURCES.md`, non versionné.
+- **Reste pour Victor** : endorser arXiv et relecture extérieure (P11) ; prénom de l'auteur de Gençay (2026) à compléter.
+
+### Tâche 5a : réserve 1885–1925 (R42, NP-34), 21/12/2026
+- Fichier trouvé : STKDATD.ZIP sur la page de Schwert (billschwert.com/dstock.htm). Composite Dow Jones de 1885 à 1928, puis composite S&P jusqu'en 1962 ; 22 474 jours. Je n'ai lu que les liens et le texte de la page, en filtrant toute ligne de chiffres.
+- **Licence** : un simple copyright, sans conditions d'utilisation. **Décision de Victor** : usage privé pour la recherche, sans redistribution, Schwert (1990) cité.
+- **Structure gelée sans lecture** (`reserve_schwert.py`, 2 tests) : 12 155 jours du 17/02/1885 au 31/12/1925, 1 989 samedis, aucun doublon ni champ vide ; un seul trou, la fermeture de New York du 30/07 au 12/12/1914. SHA-256 du zip dans `resultats/donnees/reserve_schwert.md`. Les jours de 1926 à 1962 (qui chevauchent l'autre réserve) ne sont ni lus ni utilisés.
+- **NP-35 mis à jour** avec le vrai nombre de jours (12 155 au lieu de l'approximation 41 × 252) : MDE de H49 étendue 9,5 pt (au lieu de 9,3), conclusions inchangées.
+- Papier (FR, EN) : trois réserves, Schwert (1990) cité.
+
+### Tâche 6 : datation et nuls (NP-26, NP-41, E21), 21/12/2026, protocole rédigé
+- **Pagan et Sossounov (2003) lus en intégral** (PDF fourni par Victor) ; fiche réécrite. Ambiguïté de la règle des 20 % (section 2 contre annexe B) déclarée ; l'annexe B est suivie.
+- **Datation** `outils/datation.py` : retrouve exactement les 6 dates du tableau II sur le S&P 500 de 1985 à 1997 ; test du test : sans l'exception des 20 %, 1987 disparaît.
+- **E21** (génératif, H57 v2 et v3) :
+  - ajustement GARCH et GJR maison (scipy, récurrence vectorisée), sans ajout de dépendance ;
+  - nuls passés par la même datation et la même stratégie.
+- **Deux défauts de mon code trouvés avant le lancement** :
+  - l'optimiseur s'arrêtait avant le maximum de vraisemblance (graine 2) ; corrigé par plusieurs départs, avec un test du maximum ;
+  - les nuls simulaient les marchés indépendamment, ce qui donnait une distribution nulle trop étroite ; corrigé par des innovations tirées aux mêmes dates.
+- **Puissance** (simulée, sans lire le test) :
+  - environ 75 épisodes ; nul GARCH : moyenne 0,24, 95e centile 0,45 ; nul GJR : moyenne 0,37 ;
+  - H57 v2 vue dans 27 % des cas seulement si le monde est GJR ; rapport 2,5 > 1,5, donc estimation.
+- Prédiction écrite : H57 v2 non démontrée, H57 v3 sans objet.
+
+### Session 10 — 22/12/2026 : lancement d'E21
+- Victor a validé E21 (commit `34ff4e0`). **H57 v2 non démontrée** : 70 épisodes en 24 grappes ; Spearman 0,285, IC par grappes [−0,12 ; +0,54] ; rang 63 % du nul GARCH (95e centile 0,433), 24 % du nul GJR. **H57 v3 sans objet.** Prédiction juste.
+- Lecture : le seul regroupement de la volatilité explique la relation observée ; avec une puissance de 27 %, la conjecture « le ciblage protège des krachs rapides » n'est ni démontrée ni réfutée. En description, la part évitée est de 0,12 pour les chocs forts et de 0,03 pour les faibles.
+- Compteur 125 → 126 ; tests 18 → 20. Papier (FR, EN) : paragraphe E12 complété, registre, journal, annexe C (commit du résultat à remplir après le push), Pagan-Sossounov cités.
+- Après le lancement : `sort=True` explicite dans `pd.concat` (avertissement de pandas, sans effet sur le résultat), noté au protocole.
+
+### Tâche 7, étape 1 : loi de protection figée sur simulé (DEC-01), 22/12/2026
+- Annexe C du papier : commit du résultat d'E21 (`6d6b40b`) rempli.
+- **Décision de Victor** : H65 est une loi explicative. Les entrées sont des descripteurs réalisés de l'épisode (σ0, σ1, T, perte) ; la part évitée n'est jamais utilisée pour régler la formule. Cela tranche une contradiction du dossier, qui demandait des paramètres « jamais mesurés à la fin » alors que σ1 et T le sont forcément.
+- **`outils/protection.py`** (5 tests) ; **`experiences/dec01_simulation.py`**, sur simulé seulement : la formule linéaire du dossier surestimait la protection de 0,04 à 0,09 (composition) ; la version composée est figée. R² hors échantillon simulé : 0,56 (GARCH), 0,45 (GJR). La formule seule ne fait pas culminer la protection à vitesse intermédiaire.
+- À déclarer dans E28 : j'ai vu les résumés d'E21, pas la formule appliquée aux épisodes.
+
+### Tâche 7, étape 2 : protocole E28 (22/12/2026)
+- Formule figée par le commit de Victor `a2f46f5`.
+- **E28** (génératif, H65), choix fixés d'avance :
+  - constante = moyenne des épisodes dont le pic est en 1990–2007 ; évaluation sur 2008–2026 ;
+  - principal sur les épisodes à perte du buy & hold d'au moins 10 % ;
+  - R² hors échantillon avec IC par grappes, et erreur absolue en co-principale.
+- **Puissance** (simulée) : 80 % (monde GARCH), 44 % (GJR) ; règle 1,5 à la limite ; génératif.
+- `dec01_simulation.monde_simule` garde désormais la perte et le creux de chaque épisode, pour que la puissance applique exactement les règles du protocole.
+- Prédiction : H65 non démontrée, R² positif (0,1 à 0,5).
+
+### Lancement d'E28 (22/12/2026, validé par Victor, commit `e10f28e`)
+- **H65 non démontrée ; prédiction fausse** (j'attendais un R² positif) :
+  - R² hors échantillon −0,15, IC [−0,63 ; +0,25], sur 30 épisodes ;
+  - erreur absolue 0,232 pour la formule, contre 0,204 pour la constante.
+- **Diagnostic après coup** (signalé) :
+  - la formule classe bien les épisodes (rang 0,72) mais surestime la protection de 0,23 en moyenne (prédite 0,28, réalisée 0,05) ;
+  - les plus grosses erreurs sont des baisses lentes où le ciblage perd plus que le buy & hold (Nikkei 2024–2025, TSX 2014–2016) ;
+  - sur simulé, le biais n'était que de 0,01 à 0,04 : les mondes GARCH et GJR ne contiennent pas ce mécanisme.
+- Piste **NP-43** proposée : recalibrer le niveau sans régler sur les épisodes déjà vus (à décider par Victor).
+- Compteur 127, tests 21. Papier (FR, EN) : phrase sur E28 dans le paragraphe E12, registre, journal ; annexe C à compléter avec le commit du résultat.
+
+### Tâche 8 : scénarios et fiche de risque (NP-23), 22/12/2026
+- Annexe C : commit du résultat d'E28 (`6a4f010`).
+- Vérifié : E11 n'a journalisé qu'une séance au 21/12 parce que le 18/12/2026 est un vendredi (week-end ensuite). Ce n'est pas une panne.
+- **E39** (outil, 0 essai) : six scénarios nommés par le dossier (Nikkei 1990–1992 et 2000–2003, S&P 500 2008–2009 et 2020, FTSE 2008–2012, Hang Seng 2018–2024), remis à l'échelle de la volatilité actuelle du S&P 500 et rejoués par la stratégie d'E11, importée sans modification. Protocole, code verrouillé, 4 tests. Un protocole est nécessaire, parce que le rejeu lit des rendements de test.
+- **Fiche de risque de modèle** (premier jet) : objet, preuves du projet, limites, déclencheurs, gouvernance ; cite SR 26-2 d'après le dossier (non lu par moi).
+
+### Lancement d'E39 (22/12/2026, validé par Victor)
+- L'arrêt de −9 % se déclenche dans les 6 scénarios (séances 14 à 123). La stratégie perd 2 à 4 fois moins que le buy & hold (−16 % à −49 % contre −62 % à −98 %), mais reste sous l'eau presque toute la plage, sauf en 2020.
+- **Limite apparue au rejeu** : la volatilité actuelle du S&P 500 est de 26,9 %, d'où des facteurs d'échelle de 1,3 à 3,1 et des chemins extrêmes. Une sensibilité ramenée à σ* reste à faire, après validation.
+- Fiche de risque complétée (section 4).
+
+### Prochaine session
+Décider : sensibilité des scénarios à σ* ; NP-43. Puis tâche 9 (NP-20, e-processus sur simulé). Décision D12 avant la tâche 16. Vérifier la licence du fichier de Schwert (R42). Décision D12 avant la tâche 16.
+
+---
+
 ## Modèle pour les sessions suivantes
 
 ```

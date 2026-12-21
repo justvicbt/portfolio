@@ -21,7 +21,7 @@ from experiences.e00_anticipation import COUT, DEBUT_TEST, DEBUT_TRAIN, FIN_TEST
 from experiences.e03_placebo import metriques, rendements
 from experiences.e04_reference import appliquer, charger_prix, cible_entrainement, poids_vol
 from experiences.e09_replication import FIN_E09, VOL, charger_marche
-from outils.puissance import indices_bootstrap, mde_bootstrap
+from outils.puissance import indices_bootstrap_ancien as indices_bootstrap, mde_bootstrap   # schéma publié (FAI-24 : recalcul circulaire dans E35)
 from outils.risque import cdar, duree_sous_eau, ulcer
 
 PROTOCOLE = Path(__file__).resolve().parents[1] / "docs" / "protocoles" / "E12_placebo_vol.md"
@@ -132,7 +132,7 @@ def puissance_entrainement() -> pd.DataFrame:
         ret = r.values
         vrai = rendements_nets(pos, ret)[0]
         const = rendements_nets(np.full(len(ret), pos.mean()), ret)[0]
-        m = mde_bootstrap(vrai, const, lambda x: cdar(x, ALPHA), bloc=BLOC_CDAR, n=500, graine=GRAINE)
+        m = mde_bootstrap(vrai, const, lambda x: cdar(x, ALPHA), bloc=BLOC_CDAR, n=500, graine=GRAINE, ancien=True)
         dist = cdar(rendements_nets(placebos(pos, 500, BLOC_PLACEBO, np.random.default_rng(GRAINE)), ret), ALPHA)
         lignes.append({"marche": code, "jours": len(ret), "mde_cdar_pt": 100 * m["mde"],
                        "placebo_cdar_ecart_type_pt": 100 * float(np.std(dist)),

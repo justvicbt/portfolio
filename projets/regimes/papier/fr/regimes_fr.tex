@@ -15,14 +15,14 @@
 \newcommand{\pt}{\,pt}
 
 \title{Biais d'anticipation dans la détection de régimes de marché\\et limites du ciblage de volatilité :\\une étude préenregistrée sur huit marchés actions}
-\author{Auteur anonyme\thanks{Version de travail, mise à jour après chaque expérience. Code, données de résultats, protocoles préenregistrés et journal des essais : dépôt du projet \og Régimes de marché\fg{}. Version du \today.}}
+\author{Victor Bessaguet\\ \small Chercheur indépendant\thanks{Version de travail, mise à jour après chaque expérience. Code, protocoles préenregistrés, journal des essais et résultats : \url{https://github.com/justvicbt/portfolio} (dossier \texttt{projets/regimes}). Version du \today.}}
 \date{}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Les détecteurs de régimes de marché (modèles de Markov cachés, \emph{jump models}) sont souvent présentés comme des outils qui réduisent fortement les pertes. Nous testons cette promesse avec une démarche réfutable : chaque expérience est préenregistrée avec son critère de décision, chaque variante évaluée sur des données de test est comptée (124 essais à ce jour, sur un budget fixé à 200 avant les tests finaux), et chaque comparaison est un écart apparié avec un intervalle de confiance par bootstrap par blocs. Trois résultats ressortent. (1) Décoder les régimes d'un bloc sur la période de test, même après un entraînement propre, gonfle le ratio de Sharpe d'un \emph{jump model} de +0{,}39 à +0{,}86 selon le marché, avec des intervalles loin de zéro sur les cinq marchés étudiés. Un outil qui exécute le calcul en tronquant et en perturbant le futur retrouve 200 fuites sur 200 dans un corpus contrôlé, là où une troncature naïve en rate 64. (2) Une fois l'inférence faite en ligne, le détecteur ne fait mieux de façon mesurable qu'un simple ciblage de volatilité sur aucun des huit marchés, y compris trois marchés jamais regardés auparavant ; mais l'effet minimal détectable de ces comparaisons est de 14 à 46 points de drawdown, et ces réfutations sont des absences de preuve. (3) Le ciblage de volatilité résiste à des coûts de crise et au passage en rendement total, mais un placebo qui garde ses positions et détruit leur timing ne lui donne un avantage net que sur le pire épisode : il bat 95~\% de ses placebos sur le drawdown maximal dans six marchés sur huit, mais sur une mesure qui moyenne plusieurs épisodes (CDaR) dans trois seulement. Qu'il protège des krachs rapides et pas des baisses lentes reste une conjecture, à tester épisode par épisode. Un test en conditions réelles est en cours.
+Les détecteurs de régimes de marché (modèles de Markov cachés, \emph{jump models}) sont souvent présentés comme des outils qui réduisent fortement les pertes. Nous testons cette promesse avec une démarche réfutable : chaque expérience est préenregistrée avec son critère de décision, chaque variante évaluée sur des données de test est comptée (127 essais à ce jour, sur un budget fixé à 200 avant les tests finaux), et chaque comparaison est un écart apparié avec un intervalle de confiance par bootstrap par blocs. Trois résultats ressortent. (1) Décoder les régimes d'un bloc sur la période de test, même après un entraînement propre, gonfle le ratio de Sharpe d'un \emph{jump model} de +0{,}39 à +0{,}86 selon le marché, avec des intervalles loin de zéro sur les cinq marchés étudiés. Un outil qui exécute le calcul en tronquant et en perturbant le futur retrouve 200 fuites sur 200 dans un corpus contrôlé, là où une troncature naïve en rate 64. Une version horodatée voit aussi les fuites de fuseau horaire, invisibles pour la version par dates (60 sur 60 contre 0 sur 60) ; sur 1990--2007, elles fabriquent +2{,}9 de Sharpe pour une stratégie meneur-suiveur, mais presque rien pour des stratégies fondées sur la volatilité. (2) Une fois l'inférence faite en ligne, le détecteur ne fait mieux de façon mesurable qu'un simple ciblage de volatilité sur aucun des huit marchés, y compris trois marchés jamais regardés auparavant ; mais l'effet minimal détectable de ces comparaisons est de 14 à 46 points de drawdown, ces résultats sont donc des absences de preuve, et seuls des effets inférieurs aux bornes hautes des intervalles restent compatibles avec les données. (3) Le ciblage de volatilité résiste à des coûts de crise et au passage en rendement total, mais son timing n'est pas démontré : face à des placebos qui gardent ses positions et détruisent leur timing, avec les mêmes permutations sur sept marchés, son avantage moyen de CDaR est de +6{,}4 points ($p = 0{,}074$), soit un effet inférieur à 10{,}6 points. Qu'il protège des krachs rapides et pas des baisses lentes reste une conjecture, à tester épisode par épisode. Un test en conditions réelles est en cours.
 \end{abstract}
 
 \section{Introduction}
@@ -31,16 +31,24 @@ L'idée d'adapter une stratégie au \og régime\fg{} du marché (calme haussier,
 
 Ce travail répond à ces deux questions avec des règles fixées avant de regarder les données de test : protocole écrit et validé avant tout lancement, critère de décision chiffré, journal de tous les essais (nécessaire au Deflated Sharpe Ratio \cite{bailey2014}), écarts appariés avec intervalles de confiance, coûts toujours inclus. Les contributions sont les suivantes :
 \begin{enumerate}
-  \item une mesure du \textbf{biais d'anticipation} du décodage d'un bloc, répliquée sur cinq marchés (section~\ref{sec:biais}) ;
-  \item un \textbf{outil anti-anticipation} qui exécute le calcul, validé sur un corpus de fuites connues et appliqué à toute la chaîne du projet (section~\ref{sec:outil}) ;
-  \item une \textbf{comparaison préenregistrée} du détecteur avec un ciblage de volatilité sur huit marchés, avec analyse de puissance (section~\ref{sec:detecteur}) ;
-  \item une \textbf{mise à l'épreuve de la référence} elle-même : coûts de crise, rendement total, et placebo de son timing (section~\ref{sec:reference}).
+  \item une mesure du biais d'anticipation du décodage d'un bloc, répliquée sur cinq marchés (section~\ref{sec:biais}) ;
+  \item un outil anti-anticipation qui exécute le calcul, validé sur un corpus de fuites connues et appliqué à toute la chaîne du projet (section~\ref{sec:outil}) ;
+  \item une comparaison préenregistrée du détecteur avec un ciblage de volatilité sur huit marchés, avec analyse de puissance (section~\ref{sec:detecteur}) ;
+  \item une mise à l'épreuve de la référence elle-même : coûts de crise, rendement total, et placebo de son timing (section~\ref{sec:reference}).
 \end{enumerate}
 Les résultats négatifs sont rapportés au même niveau que les positifs.
 
+\section{Travaux liés}\label{sec:travaux}
+
+\paragraph{Détecteurs de régimes.} Les modèles à changement de régime remontent à Hamilton \cite{hamilton1989} ; Ang et Bekaert \cite{ang2002} en tirent une allocation internationale, et les \emph{statistical jump models} \cite{nystrup2017,shu2024} donnent des régimes plus stables. Shu, Yu et Mulvey \cite{shu2024} évaluent le leur en ligne, avec coûts et délai, sur trois marchés : sur le S\&P~500, son Sharpe est de 0{,}68 contre 0{,}48 pour le buy \& hold, et son drawdown maximal de $-26{,}6~\%$ contre $-55{,}2~\%$. Ils ne donnent ni intervalle de confiance, ni comparaison avec une référence simple comme le ciblage de volatilité : c'est ce que nous ajoutons.
+
+\paragraph{Ciblage de volatilité.} Moreira et Muir \cite{moreira2017} réduisent l'exposition quand la volatilité monte. Harvey et al. \cite{harvey2018} trouvent que ce ciblage améliore le Sharpe des actifs risqués (actions, crédit) et réduit partout les queues gauches. Sur 103 stratégies, Cederburg et al. \cite{cederburg2020} trouvent que la version gérée ne fait mieux hors échantillon qu'à peu près une fois sur deux (53 cas sur 103). Liu, Tang et Zhou \cite{liu2019} signalent un biais d'anticipation dans la mise à l'échelle de Moreira et Muir et, une fois corrigé, des drawdowns de 68 à 93~\%. Wang et Yan \cite{wang2021} proposent de cibler la volatilité baissière ; Bongaerts, Kang et van Dijk \cite{bongaerts2020}, de n'ajuster l'exposition que dans les extrêmes de volatilité, et trouvent que le ciblage classique aggrave le drawdown au Royaume-Uni et au Canada. Ces travaux jugent surtout le Sharpe et l'alpha ; nous jugeons le drawdown et la CDaR, contre des placebos à exposition égale.
+
+\paragraph{Fuites et évaluation honnête.} Bailey et López de Prado \cite{bailey2014} corrigent le Sharpe du nombre d'essais. Gençay \cite{gencay2026} montre qu'une fuite volontaire obtient pourtant un Deflated Sharpe Ratio de 1{,}00 : la correction statistique ne voit pas l'anticipation. Fonseca \cite{fonseca2026} formalise l'absence d'anticipation comme une non-interférence temporelle, et Zhang et al. \cite{zhang2026} mesurent l'inflation de Sharpe produite par chaque violation, dominée par les fenêtres centrées et l'exécution à l'ouverture du jour même. Notre veille (arrêtée en décembre 2026) n'a pas trouvé de mesure de l'erreur d'alignement entre fuseaux horaires (section~\ref{sec:outil}).
+
 \section{Données et méthode}\label{sec:methode}
 
-\paragraph{Marchés.} Nasdaq-100 (fichier d'origine de la bibliothèque \texttt{jumpmodels}), S\&P~500, DAX (indice de rendement total), Nikkei~225, FTSE~100, puis Hang Seng, S\&P/TSX et SMI, jamais regardés avant l'expérience E10. Clôtures journalières, Yahoo Finance. Entraînement 1990--2007, test du 1\textsuperscript{er} janvier 2008 au 27 septembre 2024 (Nasdaq-100) ou au 16 décembre 2026 (les autres). Deux réserves ne sont pas encore touchées et serviront une seule fois, au test final : le CAC~40, et le marché américain 1926--1984 (facteurs quotidiens de Kenneth French), figé par empreinte SHA-256 sans qu'aucun rendement ait été lu.
+\paragraph{Marchés.} Nasdaq-100 (fichier d'origine de la bibliothèque \texttt{jumpmodels}), S\&P~500, DAX (indice de rendement total), Nikkei~225, FTSE~100, puis Hang Seng, S\&P/TSX et SMI, jamais regardés avant l'expérience E10. Clôtures journalières, Yahoo Finance. Entraînement 1990--2007, test du 1\textsuperscript{er} janvier 2008 au 27 septembre 2024 (Nasdaq-100) ou au 16 décembre 2026 (les autres). Trois réserves ne sont pas encore touchées et serviront une seule fois, au test final : le CAC~40, le marché américain 1926--1984 (facteurs quotidiens de Kenneth French) et le marché américain 1885--1925 (rendements quotidiens de Schwert \cite{schwert1990}) ; les deux dernières sont figées par empreinte SHA-256 et par leur structure (dates, nombre de jours), sans qu'aucun rendement ait été lu.
 
 \paragraph{Détecteurs.} Un HMM gaussien à deux états (\texttt{hmmlearn}) et un \emph{jump model} statistique (pénalité de saut 50, \texttt{jumpmodels}) \cite{shu2024}, ajustés sur l'entraînement. Trois façons de lire les régimes sur le test : (A) ajustement et décodage sur toute la série ; (B) ajustement sur l'entraînement mais décodage d'un bloc sur le test (Viterbi, \texttt{predict()}) ; (C) inférence en ligne (filtre avant, \texttt{predict\_online}). La référence honnête retenue décide à la clôture de $t$ et applique la position au rendement de $t+2$ (\og D+1\fg{}).
 
@@ -48,11 +56,11 @@ Les résultats négatifs sont rapportés au même niveau que les positifs.
 
 \paragraph{Coûts et statistiques.} 10~pb par unité de changement de position, stress à 20 et 30~pb. Toute comparaison est un écart apparié avec un intervalle de confiance à 95~\% par bootstrap par blocs : blocs de 20, 60 et 120 jours pour le Sharpe, de 250 jours pour le drawdown (indicatif). Depuis la revue critique de décembre 2026, chaque protocole doit donner l'effet minimal détectable (MDE) de sa métrique principale, calculé sur l'entraînement ou sur simulé (bootstrap à blocs fixes ou stationnaire \cite{politis1994}), et utiliser en secondaire des mesures qui moyennent plusieurs épisodes : CDaR à 95~\% \cite{chekhlov2005}, CED \cite{goldberg2016}, durée sous l'eau.
 
-\paragraph{Préenregistrement et journal.} Chaque expérience E\textit{xx} a un protocole (hypothèse, données, variantes exactes, métrique principale unique, critère \og réfutée / non réfutée / non concluant\fg{}, prédiction) commité avant tout lancement sur le test, et un garde-fou qui vérifie que la chaîne redonne à $10^{-9}$ près les chiffres déjà publiés. Le journal compte toutes les variantes évaluées sur le test, échecs compris : 124 à ce jour, sur un budget de 200 fixé avant les tests finaux. Aucun ratio de Sharpe n'est présenté comme une découverte.
+\paragraph{Préenregistrement et journal.} Chaque expérience E\textit{xx} a un protocole (hypothèse, données, variantes exactes, métrique principale unique, critère \og réfutée / non réfutée / non concluant\fg{}, prédiction) commité avant tout lancement sur le test (sauf E00, l'expérience de départ, antérieure à cette règle ; annexe~\ref{sec:commits}), et un garde-fou qui vérifie que la chaîne redonne à $10^{-9}$ près les chiffres déjà publiés. Le journal compte toutes les variantes évaluées sur le test, échecs compris : 127 à ce jour, sur un budget de 200 fixé avant les tests finaux. Aucun ratio de Sharpe n'est présenté comme une découverte.
 
 \section{Le biais d'anticipation}\label{sec:biais}
 
-Sur le Nasdaq-100 (E00), le \emph{jump model} ajusté et décodé sur toute la série a un Sharpe de 1{,}34 ; ajusté sur l'entraînement mais décodé d'un bloc sur le test, 1{,}17 ; lu en ligne, 0{,}78, pour un buy \& hold à 0{,}70. Le décodage d'un bloc après un entraînement propre ajoute +0{,}39 de Sharpe (IC à 95~\% : [+0{,}18~; +0{,}58]). C'est le piège le plus discret : la séparation entraînement/test est respectée, mais l'algorithme de Viterbi ou \texttt{predict()} lit toute la période de test pour décider de chaque date. Ajouter un à cinq jours de délai à la version en ligne ne change rien de mesurable.
+Sur le Nasdaq-100 (E00), le \emph{jump model} ajusté et décodé sur toute la série a un Sharpe de 1{,}34 ; ajusté sur l'entraînement mais décodé d'un bloc sur le test, 1{,}17 ; lu en ligne, 0{,}78, pour un buy \& hold à 0{,}70. Le décodage d'un bloc après un entraînement propre ajoute +0{,}39 de Sharpe (IC à 95~\% : [+0{,}18~; +0{,}58]). Le piège est discret : la séparation entraînement/test est respectée, mais l'algorithme de Viterbi ou \texttt{predict()} lit toute la période de test pour décider de chaque date. Ajouter un à cinq jours de délai à la version en ligne ne change rien de mesurable.
 
 La réplication sur quatre autres marchés (E09, figure~\ref{fig:biais}) donne des biais de +0{,}55 à +0{,}86, tous significatifs. Sur le DAX, le biais fait passer le Sharpe du JM de 0{,}07 à 0{,}93. C'est le résultat le plus robuste du projet.
 
@@ -68,6 +76,8 @@ Une relecture du code ne suffit pas : un audit statique par expressions réguli�
 
 Sur un corpus préenregistré de 15 cas (10 fuites, 5 cas propres) $\times$ 20 graines, l'outil trouve les 200 fuites sans aucune fausse alerte sur les 100 cas propres (figure~\ref{fig:outil}). Une troncature naïve sur 30 dates tirées au hasard en rate 64, dont le décodage de Viterbi 16 fois sur 20 : l'état ne change qu'autour des bascules de régime, donc quelques dates tirées au hasard ne le voient presque jamais. Appliqué à toute la chaîne du projet sur un marché simulé (604 dates, 18 colonnes, des prix au rendement net), l'outil ne signale que les deux variantes qui fuient par construction. Le corpus a été construit par l'auteur de l'outil : ces chiffres montrent que ces fuites existent et qu'il les voit, pas qu'il verrait toutes les fuites possibles.
 
+\paragraph{Fuseaux horaires (E24, E33).} Dans un tableau aligné par date, la clôture de New York du jour $T$ est sur la même ligne qu'une décision prise à Tokyo ce jour-là, environ 15 heures plus tôt : tronquer ou perturber les lignes postérieures à $T$ ne la touche pas. Une version horodatée de l'outil définit le futur par les instants de clôture (UTC, heure d'été comprise). Sur un corpus simulé de trois marchés (20 graines, trois fuites de ce type et trois lectures légitimes du même jour), la version par dates voit 0 fuite sur 60 et la version horodatée 60 sur 60, sans fausse alerte ; à une seule horloge, les deux rendent les mêmes verdicts sur le corpus d'E08. Avant tout lancement, cette version a aussi trouvé une fuite dans notre propre code (des seuils calculés sur toute la période). Pour chiffrer l'erreur, cinq stratégies multi-marchés fixées d'avance ont été calculées sur l'entraînement 1990--2007, alignées par date puis par heure de clôture, avec exécution le lendemain. L'écart de Sharpe médian est de $-0{,}02$ (IC [$-0{,}04$~; +0{,}01]) : l'erreur est négligeable pour les trois stratégies fondées sur des volatilités lissées. Mais une stratégie meneur-suiveur (investie en Asie et en Europe si le S\&P~500 a monté) passe d'un Sharpe de $-0{,}79$ à 2{,}16 ($+2{,}95$), et un momentum croisé perd 0{,}42 : la médiane des marchés lue à Tokyo contient alors le rendement américain du jour, qui annonce celui de Tokyo le lendemain, et le signal se retourne (mécanisme reproduit sur données simulées). L'erreur peut donc fausser un backtest dans les deux sens. Avec un jour de délai d'exécution, comme dans ce projet, elle disparaît presque (écart médian +0{,}01).
+
 \begin{figure}[h]
 \centering\includegraphics[width=0.72\linewidth]{outil.pdf}
 \caption{Fuites connues trouvées sur 20 graines par l'outil durci (toutes les dates, quatre perturbations) et par une troncature sur 30 dates au hasard (E08).}
@@ -76,9 +86,9 @@ Sur un corpus préenregistré de 15 cas (10 fuites, 5 cas propres) $\times$ 20 g
 
 \section{Le détecteur contre le ciblage de volatilité}\label{sec:detecteur}
 
-Une fois l'inférence faite en ligne, le détecteur garde un intérêt apparent : sur le Nasdaq-100, le drawdown maximal du JM D+1 est de $-31{,}9~\%$ contre $-49{,}6~\%$ pour le buy \& hold. Mais le ciblage de volatilité fait aussi bien ($-32{,}1~\%$, Sharpe 0{,}84 contre 0{,}79). L'hypothèse H9 (\og le détecteur apporte plus que la volatilité\fg{}) est réfutée selon la règle préenregistrée sur le Nasdaq-100 (E04 : écart de drawdown +0{,}2\pt, IC [$-8{,}2$~; +12{,}7]), puis sur quatre autres marchés (E09) et sur trois marchés jamais regardés (E10). Multiplier la position du ciblage par le signal du JM n'apporte rien de mesurable non plus (H47, E10).
+Une fois l'inférence faite en ligne, le détecteur garde un intérêt apparent : sur le Nasdaq-100, le drawdown maximal du JM D+1 est de $-31{,}9~\%$ contre $-49{,}6~\%$ pour le buy \& hold. Mais le ciblage de volatilité fait aussi bien ($-32{,}1~\%$, Sharpe 0{,}84 contre 0{,}79). L'hypothèse H9 (\og le détecteur apporte plus que la volatilité\fg{}) n'est pas démontrée selon la règle préenregistrée sur le Nasdaq-100 (E04 : écart de drawdown +0{,}2\pt, IC [$-8{,}2$~; +12{,}7]), puis sur quatre autres marchés (E09) et sur trois marchés jamais regardés (E10). Multiplier la position du ciblage par le signal du JM n'apporte rien de mesurable non plus (H47, E10).
 
-La figure~\ref{fig:ecarts} montre la limite de ces conclusions. Les estimations ponctuelles sont légèrement favorables au détecteur sur les huit marchés, mais les intervalles font 19 à 64 points de large. L'effet minimal détectable à 80~\% de puissance va de 15 à 30 points pour JM $-$ ciblage et de 14 à 46 points pour JM $\times$ ciblage $-$ ciblage. Ces \og réfutées\fg{} signifient : aucune preuve d'un avantage, pas la preuve qu'il n'existe pas. Le même signe sur huit marchés ne vaut pas huit preuves : mesurée en hebdomadaire pour neutraliser les heures de clôture différentes, la corrélation moyenne des rendements entre marchés est de 0{,}66 sur 2008--2026 (0{,}47 si l'on compare les mêmes dates, ce qui la sous-estime pour l'Asie), soit environ 1{,}4 marché indépendant sur 8 ; et 2008 domine partout. Le placebo du timing du détecteur (E03 : régimes aléatoires de mêmes durées) est battu sur le Nasdaq-100 et le S\&P~500, mais pas sur le DAX, le Nikkei ni le FTSE. Enfin, un test conjoint préenregistré (E14), qui rééchantillonne les huit marchés sur les mêmes dates, donne un écart moyen de CDaR de +6{,}7 points en faveur du JM $\times$ ciblage, avec un IC à 95~\% de [$-3{,}3$~; +21{,}0] : le \og huit sur huit\fg{} ponctuel ne survit pas à la prise en compte de la dépendance entre marchés, et le Hang Seng porte à lui seul la moitié de cet écart.
+La figure~\ref{fig:ecarts} montre la limite de ces conclusions. Les estimations ponctuelles sont légèrement favorables au détecteur sur les huit marchés, mais les intervalles font 19 à 64 points de large. L'effet minimal détectable à 80~\% de puissance va de 15 à 30 points pour JM $-$ ciblage et de 14 à 46 points pour JM $\times$ ciblage $-$ ciblage. Ces verdicts signifient : aucune preuve d'un avantage, pas la preuve qu'il n'existe pas ; les bornes hautes des intervalles disent quel effet reste possible. Le même signe sur huit marchés ne vaut pas huit preuves : mesurée en hebdomadaire pour neutraliser les heures de clôture différentes, la corrélation moyenne des rendements entre marchés est de 0{,}66 sur 2008--2026 (0{,}47 si l'on compare les mêmes dates, ce qui la sous-estime pour l'Asie), soit environ 1{,}4 marché indépendant sur 8 ; et 2008 domine partout. Pour la statistique testée elle-même (écart de CDaR entre deux stratégies), la corrélation des répliques bootstrap entre marchés n'est que de 0{,}26, soit environ 2{,}9 marchés indépendants (E35). Le placebo du timing du détecteur (E03 : régimes aléatoires de mêmes durées) est battu sur le Nasdaq-100 et le S\&P~500, mais pas sur le DAX, le Nikkei ni le FTSE. Enfin, un test conjoint préenregistré (E14), qui rééchantillonne les huit marchés sur les mêmes dates, donne un écart moyen de CDaR de +6{,}7 points en faveur du JM $\times$ ciblage, avec un IC à 95~\% de [$-3{,}3$~; +21{,}0] ([$-2{,}4$~; +21{,}8] avec des blocs circulaires, E35) : le \og huit sur huit\fg{} ponctuel ne survit pas à la prise en compte de la dépendance entre marchés, et le Hang Seng porte à lui seul la moitié de cet écart.
 
 \begin{figure}[h]
 \centering\includegraphics[width=0.72\linewidth]{ecarts.pdf}
@@ -106,7 +116,9 @@ Le ciblage de volatilité est devenu la référence du projet et la stratégie d
 \label{fig:courbes}
 \end{figure}
 
-\paragraph{Placebo du timing (E12).} Le ciblage réduit-il le risque parce qu'il réduit l'exposition au bon moment, ou parce qu'il est moins investi en moyenne (82 à 91~\%) ? Ses positions sont coupées en blocs de 60 jours remis dans un ordre aléatoire (1\,000 placebos par marché) : même exposition, timing détruit. Sur la métrique préenregistrée (CDaR à 95~\%), le vrai ciblage bat 95~\% de ses placebos sur trois marchés sur huit seulement ; le verdict est \og non concluant\fg{}, comme prédit après avoir vu l'entraînement. Sur le drawdown maximal, il les bat sur six marchés (figure~\ref{fig:placebo}). Son timing n'apporte donc un avantage net que sur le pire épisode, pas sur le risque de drawdown en général. Une explication possible, que nous n'avons pas encore testée et que nous donnons comme une conjecture, est qu'il protège des krachs rapides accompagnés d'un pic de volatilité (2008, 2020) mais pas des baisses lentes : sur le Hang Seng, pendant la baisse lente de 2018--2024, il fait pire que 95~\% de ses placebos. Un test par épisode est prévu.
+\paragraph{Placebo du timing (E12).} Le ciblage réduit-il le risque parce qu'il réduit l'exposition au bon moment, ou parce qu'il est moins investi en moyenne (82 à 91~\%) ? Ses positions sont coupées en blocs de 60 jours remis dans un ordre aléatoire (1\,000 placebos par marché) : même exposition, timing détruit. Sur la métrique préenregistrée (CDaR à 95~\%), le vrai ciblage bat 95~\% de ses placebos sur trois marchés sur huit seulement ; le verdict est \og non concluant\fg{}, comme prédit après avoir vu l'entraînement. Sur le drawdown maximal, il les bat sur six marchés (figure~\ref{fig:placebo}). Marché par marché, son timing semblait donc aider surtout sur le pire épisode. Nous en tirons une conjecture, non testée : il protégerait des krachs rapides accompagnés d'un pic de volatilité (2008, 2020), pas des baisses lentes. Sur le Hang Seng, pendant la baisse lente de 2018--2024, il fait pire que 95~\% de ses placebos. Un premier test par épisode (E21, exploratoire) date 70 marchés baissiers sur les huit marchés avec l'algorithme de Pagan et Sossounov \cite{pagan2003} : la corrélation de rang entre le choc de volatilité et la part de la baisse évitée vaut 0{,}29 (IC par grappes [$-0{,}12$~; +0{,}54]), au rang 63~\% de ce que produit un modèle GARCH sans aucune prévisibilité des rendements, passé par la même datation. Le seul regroupement de la volatilité suffit donc à expliquer cette relation ; la conjecture n'est ni démontrée ni réfutée (puissance d'environ 27~\%). Une loi simple de la protection, fondée sur le retard de l'estimateur de volatilité et figée sur données simulées avant toute lecture des épisodes (E28), fait moins bien qu'une constante sur les épisodes de 2008--2026 (R² hors échantillon $-0{,}15$, IC [$-0{,}63$~; +0{,}25]) : elle classe correctement les épisodes (corrélation de rang 0{,}72, contrôle fait après coup), mais surestime la protection de 0{,}23 en moyenne. Sur ces épisodes, le ciblage n'évite en moyenne que 5~\% de la baisse.
+
+Compter les marchés ne prouve rien quand ils sont liés (E14). Un test conjoint préenregistré (E36) applique donc les mêmes permutations aux sept marchés (Nasdaq-100 retiré, doublon du S\&P~500), sur une fenêtre prolongée jusqu'au 16 décembre 2026. L'écart moyen de CDaR face aux placebos est de +6{,}4 points, $p = 0{,}074$ : le timing n'est pas démontré en moyenne, effet inférieur à 10{,}6 points. Nous avions prédit le contraire : l'effet a la taille attendue, mais la dispersion des placebos est plus forte sur le test (écart-type 3{,}5 points) que sur l'entraînement (2{,}5), ce qui rendait le test moins puissant que prévu. Avec des blocs de 20 jours, $p = 0{,}039$ ; de 120 jours, $p = 0{,}090$ : ces sensibilités, déclarées d'avance, ne changent pas le verdict.
 
 \begin{figure}[h]
 \centering\includegraphics[width=0.66\linewidth]{placebo.pdf}
@@ -122,7 +134,9 @@ Depuis le 19 décembre 2026, le ciblage de volatilité tourne en direct sur le S
 
 \paragraph{Puissance.} Le drawdown maximal repose sur un ou deux épisodes, et les intervalles sont larges. Les conclusions négatives sur le détecteur sont des absences de preuve. Les métriques sur plusieurs épisodes et le calcul préalable du MDE ont été ajoutés tardivement, après une revue critique : les expériences antérieures ne les utilisaient pas.
 
-\paragraph{Données déjà vues et marchés corrélés.} Les périodes de test de cinq marchés ont servi plusieurs fois ; les expériences E05, E12 et E13 sont confirmatoires. Les huit marchés partagent leurs crises. Les deux réserves (CAC~40, États-Unis 1926--1984) n'ont pas été touchées.
+\paragraph{Données déjà vues et marchés corrélés.} Les périodes de test de cinq marchés ont servi plusieurs fois ; les expériences E05, E12 et E13 sont confirmatoires. Les huit marchés partagent leurs crises. Les trois réserves (CAC~40, États-Unis 1926--1984 et 1885--1925) n'ont pas été touchées.
+
+\paragraph{Bootstrap et fenêtre.} Le drawdown et la CDaR dépendent de l'ordre des jours : recoller des blocs fabrique des chemins que le marché n'a pas suivis, et la distribution bootstrap n'est pas centrée sur l'estimation (dans E14, le milieu de l'intervalle n'est pas l'estimation). Ces intervalles sont donc indicatifs. Le bootstrap à blocs fixes utilisé jusqu'ici sous-pondère aussi les bords de la période ; il est corrigé (blocs circulaires). Un recalcul préenregistré des 336 intervalles publiés (E35) change le statut de 10 d'entre eux, tous proches de zéro et secondaires (HMM, règles simples, comparaisons au buy \& hold) ; aucun verdict d'hypothèse ne change. L'intervalle \og basique\fg{} (symétrisé autour de l'estimation) donne un autre statut que l'intervalle percentile dans 34 cas : un intervalle de chemin qui frôle zéro ne doit pas porter un argument. Enfin, la fenêtre commune d'E14 s'arrête au 27 septembre 2024 et exclut le krach rapide d'avril 2025.
 
 \paragraph{Réalisme.} Indices et non ETF ; dividendes et cash rémunéré vérifiés sur les seuls États-Unis ; coûts proportionnels sans impact de marché ; barème de coûts de crise hypothétique.
 
@@ -130,7 +144,13 @@ Depuis le 19 décembre 2026, le ciblage de volatilité tourne en direct sur le S
 
 \section{Conclusion}
 
-Sur huit marchés actions et avec une inférence honnête, un détecteur de régime ne fait pas mieux de façon mesurable qu'un ciblage de volatilité, et le gain spectaculaire souvent rapporté vient en grande partie d'un décodage qui lit la période de test. Le ciblage de volatilité, lui, résiste aux coûts et au rendement total, mais son timing ne se distingue nettement du hasard que sur le pire épisode ; l'idée qu'il protège des krachs rapides et non des baisses lentes reste à tester. La leçon de méthode est double : une référence simple doit être écrite avant le modèle et passer les mêmes épreuves que lui, et une anticipation se voit en exécutant le calcul, à toutes les dates, plutôt qu'en lisant le code.
+Sur huit marchés actions et avec une inférence honnête, un détecteur de régime ne fait pas mieux de façon mesurable qu'un ciblage de volatilité. Le gain souvent rapporté vient en grande partie d'un décodage qui lit la période de test. Le ciblage de volatilité résiste aux coûts et au rendement total, mais son timing n'est pas démontré : testé conjointement sur sept marchés contre des placebos de même exposition, son avantage moyen de CDaR n'est pas significatif ($p = 0{,}074$). L'idée qu'il protège des krachs rapides et non des baisses lentes reste à tester. Deux leçons de méthode en ressortent : une référence simple doit être écrite avant le modèle et passer les mêmes épreuves que lui ; une anticipation se voit en exécutant le calcul à toutes les dates, plutôt qu'en lisant le code.
+
+\section*{Disponibilité des données et du code}
+Le code, les protocoles préenregistrés, le journal des essais et les résultats (fichiers CSV) sont publics : \url{https://github.com/justvicbt/portfolio} (dossier \texttt{projets/regimes}). L'annexe~\ref{sec:commits} donne, pour chaque expérience, le commit du protocole et celui de son résultat ; l'historique d'un dépôt Git n'est pas un horodatage par un tiers, et le préenregistrement des tests finaux sur les réserves sera déposé publiquement. Les données de marché ne sont pas redistribuées : clôtures journalières de Yahoo Finance (huit indices, et le CAC~40 réservé), fichier Nasdaq-100 de la bibliothèque \texttt{jumpmodels}, facteurs quotidiens de Kenneth French et rendements quotidiens de Schwert pour les réserves américaines (ce dernier fichier, sans conditions d'utilisation publiées, est utilisé pour la recherche sans être redistribué). Les scripts du dépôt les téléchargent, et les empreintes SHA-256 des fichiers utilisés sont publiées (\texttt{resultats/donnees/empreintes.md}). Yahoo Finance peut réviser ses historiques : un nouveau téléchargement peut différer. Les figures sont produites à partir des CSV du dépôt, et les chiffres du texte en sont repris.
+
+\section*{Usage d'outils d'intelligence artificielle}
+Le code, les calculs et la rédaction de ce papier ont été réalisés avec un assistant d'IA générative (Claude, d'Anthropic), utilisé comme outil de programmation et de rédaction. L'auteur a posé les questions, validé chaque protocole avant son lancement, pris les décisions de méthode et relu les résultats ; il est responsable de l'ensemble du contenu. Les erreurs trouvées dans le code produit avec l'assistant, et leur correction, sont consignées dans le journal du projet.
 
 \appendix
 \section{Registre des hypothèses tranchées}
@@ -142,12 +162,17 @@ Hyp. & Énoncé (abrégé) & Expériences & Statut \\
 \midrule
 H5, H12 & Le décodage d'un bloc gonfle le Sharpe & E00, E09 & non réfutée (5/5) \\
 H8 & Le timing du détecteur bat des régimes aléatoires & E03, E09 & non concluant \\
-H9 & Le détecteur apporte plus que la volatilité & E04, E09, E10 & réfutée (8/8) \\
+H9 & Le détecteur apporte plus que la volatilité & E04, E09, E10 & non démontrée (8/8) \\
 H10 & L'avantage survit aux coûts de crise & E05 & non réfutée (5/5) \\
 H46 & L'outil durci trouve toutes les fuites du corpus & E08 & non réfutée \\
-H47 & JM $\times$ ciblage bat le ciblage seul & E10 & réfutée (3/3) \\
-H50 & JM $\times$ ciblage bat le ciblage, en moyenne & E14 & réfutée (IC $\ni 0$) \\
+H47 & JM $\times$ ciblage bat le ciblage seul & E10 & non démontrée (3/3) \\
+H50 & JM $\times$ ciblage bat le ciblage, en moyenne & E14 & non démontrée (effet $< 21$--22 pt) \\
 H48 & Le timing du ciblage bat ses placebos & E12 & non concluant (3/8) \\
+H72 & Idem, test conjoint sur sept marchés & E36 & non démontrée (effet $< 10{,}6$ pt) \\
+H61 & L'outil horodaté voit la fuite de fuseau, pas celui par dates & E24 & démontrée (60/60, 0/60) \\
+H70 & L'alignement par date gonfle le Sharpe de plus de 0{,}1 en médiane & E33 & contredite ($-0{,}02$) \\
+H57 v2 & La protection croît avec le choc, au-delà d'un nul GARCH & E21 & non démontrée (rang 63~\%) \\
+H65 & Une loi figée prédit la protection mieux qu'une constante & E28 & non démontrée (R² $-0{,}15$) \\
 H56 & Le rendement total ne change aucune conclusion & E13 & non réfutée (0/18) \\
 H45 & Signal en direct identique au backtest & E11 & en cours \\
 \bottomrule
@@ -170,8 +195,42 @@ E10 & 9 & JM $\times$ ciblage, trois marchés nouveaux \\
 E12 & 16 & placebo du ciblage \\
 E13 & 8 & rendement total et cash \\
 E14 & 1 & test conjoint sur huit marchés \\
+E35 & 0 & recalcul des intervalles publiés \\
+E36 & 1 & placebo conjoint du ciblage \\
+E24 & 0 & outil horodaté (données simulées) \\
+E33 & 0 & fuseaux horaires (entraînement) \\
+E21 & 1 & choc de volatilité par épisode \\
+E28 & 1 & loi de protection figée \\
 \midrule
-Total & 124 & \\
+Total & 127 & \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Protocoles et commits}\label{sec:commits}
+Commits du dépôt public où chaque protocole a été enregistré, puis où son résultat a été ajouté (le protocole précède toujours le résultat).
+\begin{center}\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Expérience & Hypothèses & Protocole & Résultat \\
+\midrule
+E00 & H5 & non préenregistrée & \texttt{1b4b1e8} \\
+E03 & H8 & \texttt{1b4b1e8} & \texttt{2df18a3} \\
+E04 & H9, H17 & \texttt{2df18a3} & \texttt{44fbe31} \\
+E09 & H9, H12, H17 & \texttt{44fbe31} & \texttt{2f593fd} \\
+E08 & H46 & \texttt{2f593fd} & \texttt{82e0486} \\
+E05 & H10 & \texttt{c7b6503} & \texttt{5b9ad0f} \\
+E10 & H47 & \texttt{d2058f4} & \texttt{7e06726} \\
+E11 & H45 & \texttt{b4c34b0} & en cours \\
+E12 & H48 & \texttt{c8d598b} & \texttt{f412df6} \\
+E13 & H56 & \texttt{6896970} & \texttt{658c232} \\
+E14 & H50 & \texttt{915e540} & \texttt{4cecdd3} \\
+E35 & --- & \texttt{1adadbe} & \texttt{089c609} \\
+E36 & H72 & \texttt{1adadbe} & \texttt{089c609} \\
+E24 & H61 & \texttt{281a4a6} & \texttt{24a9b4a} \\
+E33 & H70 & \texttt{281a4a6} & \texttt{24a9b4a} \\
+E21 & H57 v2, v3 & \texttt{34ff4e0} & \texttt{6d6b40b} \\
+E28 & H65 & \texttt{e10f28e} & \texttt{6a4f010} \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -180,13 +239,20 @@ Total & 124 & \\
 \bibitem{ang2002} A.~Ang et G.~Bekaert (2002). International asset allocation with regime shifts. \emph{Review of Financial Studies}, 15(4).
 \bibitem{bailey2014} D.~H.~Bailey et M.~López de Prado (2014). The Deflated Sharpe Ratio: correcting for selection bias, backtest overfitting, and non-normality. \emph{Journal of Portfolio Management}, 40(5).
 \bibitem{cederburg2020} S.~Cederburg, M.~S.~O'Doherty, F.~Wang et X.~S.~Yan (2020). On the performance of volatility-managed portfolios. \emph{Journal of Financial Economics}, 138(1).
+\bibitem{bongaerts2020} D.~Bongaerts, X.~Kang et M.~van Dijk (2020). Conditional volatility targeting. \emph{Financial Analysts Journal}, 76(4), 54--71.
+\bibitem{gencay2026} Gençay (2026). What survives honest evaluation? arXiv:2608.27734.
+\bibitem{harvey2018} C.~R.~Harvey, E.~Hoyle, R.~Korgaonkar, S.~Rattray, M.~Sargaison et O.~Van Hemert (2018). The impact of volatility targeting. \emph{Journal of Portfolio Management}, 45(1), 14--33.
+\bibitem{liu2019} F.~Liu, X.~Tang et G.~Zhou (2019). Volatility-managed portfolio: does it really work? \emph{Journal of Portfolio Management}, 46(1), 38--51.
+\bibitem{wang2021} F.~Wang et X.~S.~Yan (2021). Downside risk and the performance of volatility-managed portfolios. \emph{Journal of Banking and Finance}, 131, 106198.
 \bibitem{chekhlov2005} A.~Chekhlov, S.~Uryasev et M.~Zabarankin (2005). Drawdown measure in portfolio optimization. \emph{International Journal of Theoretical and Applied Finance}, 8(1).
 \bibitem{fonseca2026} X.~Fonseca (2026). Look-ahead-freedom as temporal non-interference: a verifiable correctness property for backtesting and agentic trading pipelines. arXiv:2607.04958.
 \bibitem{goldberg2016} L.~R.~Goldberg et O.~Mahmoud (2016). Drawdown: from practice to theory and back again. arXiv:1404.7493.
 \bibitem{hamilton1989} J.~D.~Hamilton (1989). A new approach to the economic analysis of nonstationary time series and the business cycle. \emph{Econometrica}, 57(2).
 \bibitem{moreira2017} A.~Moreira et T.~Muir (2017). Volatility-managed portfolios. \emph{Journal of Finance}, 72(4).
 \bibitem{nystrup2017} P.~Nystrup, H.~Madsen et E.~Lindström (2017). Dynamic portfolio optimization across hidden market regimes. \emph{Quantitative Finance}.
+\bibitem{pagan2003} A.~R.~Pagan et K.~A.~Sossounov (2003). A simple framework for analysing bull and bear markets. \emph{Journal of Applied Econometrics}, 18(1), 23--46.
 \bibitem{politis1994} D.~N.~Politis et J.~P.~Romano (1994). The stationary bootstrap. \emph{Journal of the American Statistical Association}, 89(428).
+\bibitem{schwert1990} G.~W.~Schwert (1990). Indexes of United States stock prices from 1802 to 1987. \emph{Journal of Business}, 63(3), 399--426.
 \bibitem{shu2024} Y.~Shu, C.~Yu et J.~M.~Mulvey (2024). Downside risk reduction using regime-switching signals: a statistical jump model approach. \emph{Journal of Asset Management}. arXiv:2402.05272.
 \bibitem{zhang2026} F.~Zhang, Z.~Li, S.~Peng et Y.~Chen (2026). When alpha disappears: a one-switch benchmark for decision-time leakage in financial backtests. arXiv:2605.23959.
 \end{thebibliography}

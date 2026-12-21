@@ -92,3 +92,16 @@ print(verifier_anticipation(signal_fautif, donnees))
 - **4 dépôts GitHub de détecteurs de régime** : les 4 jugés comme prévu, dont 1 fuite confirmée (étiquettes HMM décodées sur tout l'historique).
 - **La chaîne complète de ce projet** ([audit](../resultats/audit/audit_signaux.md)), 604 dates simulées : seules les 2 variantes qui fuient par construction sont signalées.
 - Tests : [`tests/test_outil_anticipation.py`](../tests/test_outil_anticipation.py). Ils vérifient notamment qu'un `shift(-1)` est signalé et qu'un `shift(1)` passe.
+
+## Plusieurs marchés, plusieurs fuseaux : `verifier_horodate`
+
+Avec plusieurs marchés rangés par date, la clôture de New York du jour T est sur la même ligne qu'une décision prise à Tokyo ce jour-là, environ 15 heures plus tôt. `verifier_anticipation` ne la voit pas (cas M3, protocole E24). `verifier_horodate` raisonne en instants de clôture :
+
+```python
+from outils.anticipation import verifier_horodate
+fermetures = {"ret_jp": ("Asia/Tokyo", "15:00"), "ret_us": ("America/New_York", "16:00")}
+rapport = verifier_horodate(calcul, donnees, fermetures, decision=("Asia/Tokyo", "15:00"))
+```
+
+Une cellule est future si son marché clôture après la clôture du marché de décision le jour T (UTC, heure d'été comprise ; une clôture au même instant est supposée connue). Avec une seule horloge, l'outil revient à la version par dates.
+
