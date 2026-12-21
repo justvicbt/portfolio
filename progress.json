@@ -1,11 +1,10 @@
 {
   "project": "Régimes de marché",
-  "updated": "2026-12-21T16:41:04+01:00",
+  "updated": "2026-12-21T16:53:24+01:00",
   "status": "en pause",
   "percent": 71,
-  "current": "Commit d'E39 par Victor",
+  "current": "Validation de l'avenant E39b",
   "done": [
-    "Outil horodaté (fuseaux horaires)",
     "E24 et E33 : fuites de fuseau",
     "Papier P1 v2 (auteur, données, IA)",
     "Réserve 1885-1925 gelée (R42)",
@@ -14,7 +13,8 @@
     "Loi de protection figée (simulé)",
     "E28 : loi de protection testée",
     "Fiche de risque (premier jet)",
-    "Scénarios de crise rejoués (E39)"
+    "Scénarios de crise rejoués (E39)",
+    "14 décisions tranchées, fusion"
   ],
   "next": [
     "Surveillance par e-processus (NP-20)",
