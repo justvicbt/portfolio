@@ -333,8 +333,14 @@ E35 : 0 essai, 0 test. E36 : 1 essai, 1 test (16 tests). Budget restant : 75.
 - H9, H47, H50 : libellé « non démontrée, effet inférieur à X » (NP-38). Nouvelles : H49 étendue, H57 v3, H66 v2, H72 à H75.
 - H72 : non démontrée, effet inférieur à 10,6 pt (E36). H50 : statut inchangé par E35 (IC circulaire [−2,4 ; +21,8]).
 
+### Tâche 2c : puissance du test final (NP-35), 21/12/2026, 0 essai
+- Gonzalez et al. (2005) n'est pas en accès libre ; le dépôt QUT de Pagan-Sossounov ne répond pas. Dates prises dans Maheu, McCurdy et Song (2010, tableau 2), texte intégral, transcription contrôlée par les durées et deux phrases publiées. **Le contrôle par les durées est faible** (une erreur de colonne plausible le passe ; test du test).
+- **16 à 19 marchés baissiers en 1926–1984**, 24 à 31 avec 1885–1925. MDE de Spearman 0,45 à 0,61 : seule une loi par épisode très forte serait vue.
+- **H49 : MDE 9,3 pt de CDaR pour un effet plausible de 0,8 à 2 pt** (entraînement 1990–2007, où le ciblage ne protège presque pas) : estimation, pas test, selon la règle 1,5. H55 v2 à la limite (MDE 21 pt, effet 11 à 16 pt).
+- Recommandation (D12, ouverte) : réduire la phrase de P2. Rapport : `resultats/puissance_finale.md`. Outil : `indices_bootstrap(..., longueur=)` pour le stationnaire.
+
 ### Prochaine session
-Tâche 2c (puissance du test final), tâche 3 (NP-28). Vérifier la licence du fichier de Schwert (R42).
+Tâche 3 (NP-28, pré-test d'autocorrélation de Kaminski-Lo sur l'entraînement, qui dira aussi si H55 v2 est plausible). Vérifier la licence du fichier de Schwert (R42). Décision D12 (phrase de P2) avant la tâche 16.
 
 ---
 

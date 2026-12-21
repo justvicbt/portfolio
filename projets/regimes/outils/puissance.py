@@ -28,17 +28,19 @@ def mde_depuis_ic(largeur: float, puissance: float = 0.80, niveau: float = 0.95)
 
 
 def indices_bootstrap(T: int, bloc: int, n: int, rng: np.random.Generator,
-                      stationnaire: bool = False) -> np.ndarray:
+                      stationnaire: bool = False, longueur: int | None = None) -> np.ndarray:
     """Matrice (n, T) d'indices de jours. Blocs fixes : débuts tirés uniformément, blocs recollés.
-    Stationnaire : à chaque jour, nouveau bloc avec probabilité 1 / bloc, sinon jour suivant (circulaire)."""
+    Stationnaire : à chaque jour, nouveau bloc avec probabilité 1 / bloc, sinon jour suivant (circulaire) ;
+    `longueur` (stationnaire seulement) fabrique des séries plus longues ou plus courtes que la source."""
     if not stationnaire:                  # blocs circulaires : aucun jour n'est désavantagé
         debuts = rng.integers(0, T, size=(n, -(-T // bloc)))
         return ((debuts[:, :, None] + np.arange(bloc)) % T).reshape(n, -1)[:, :T]
-    idx = np.empty((n, T), dtype=int)
+    L = T if longueur is None else longueur
+    idx = np.empty((n, L), dtype=int)
     idx[:, 0] = rng.integers(0, T, size=n)
-    nouveau = rng.random((n, T)) < 1 / bloc
-    sauts = rng.integers(0, T, size=(n, T))
-    for t in range(1, T):
+    nouveau = rng.random((n, L)) < 1 / bloc
+    sauts = rng.integers(0, T, size=(n, L))
+    for t in range(1, L):
         idx[:, t] = np.where(nouveau[:, t], sauts[:, t], (idx[:, t - 1] + 1) % T)
     return idx
 

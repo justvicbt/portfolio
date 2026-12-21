@@ -20,7 +20,6 @@ Cinq au plus en même temps. Les autres attendent, pour ne pas lancer une piste 
 | Ordre | Piste | Pourquoi maintenant |
 |---|---|---|
 | 1 | NP-32 / NP-31 — Recalcul des IC (E35) et placebo conjoint (E36) | Tâches 2a et 2b ; protocoles rédigés le 21/12/2026, en attente de validation |
-| 2 | NP-35 — Puissance du test final à partir des dates d'épisodes publiées | Tâche 2c ; 0 essai ; conditionne la phrase de P2 |
 | 3 | NP-28 — Pré-test d'autocorrélation (Kaminski-Lo, lu en intégral) | Tâche 3 ; exploratoire sur l'entraînement |
 | 4 | DEC-06 / NP-21 — Fuite de fuseau horaire | Tâche 4 |
 | 5 | Forward E11 | En cours jusqu'à mi-février 2027 |
@@ -385,7 +384,7 @@ Source : `docs/dossier_2026-12-19.yaml` (PDF chez Victor). « Remplacée » = la
 | NP-32 | Recalcul des IC : blocs circulaires, centre bootstrap, IC basique, n_eff de la statistique | — | E35 | P1 | **Fait** le 21/12/2026 : 10 statuts secondaires changés sur 336, aucun verdict ; n_eff de la statistique ≈ 2,9 |
 | NP-33 | Prédire le CAC 40 avant de le lire (intervalle de prédiction préenregistré) | H73 | test final | P2 | À faire (phase 4) |
 | NP-34 | Agrandir la réserve : quotidien américain 1885–1925 (Schwert), figé sans lecture | H49 étendue | R42 | P2 | **Acceptée par Victor** (20/12/2026), sous réserve de licence |
-| NP-35 | Puissance du test final calculée maintenant, à partir des dates d'épisodes publiées | — | outil | P2 | Active |
+| NP-35 | Puissance du test final calculée maintenant, à partir des dates d'épisodes publiées | — | outil | P2 | **Fait** le 21/12/2026 ([rapport](../resultats/puissance_finale.md)) |
 | NP-36 | Ordre fixe des hypothèses du test final (gatekeeping) | — | doc | P2 | À faire (phase 4) |
 | NP-37 | Deux compteurs, nombre effectif de variantes, budget d'erreur en ligne | — | doc + code | — | **Décidé** : deux compteurs, budget de 200 conservé, règle LORD non retenue |
 | NP-38 | Trois statuts et bornes d'effet ; TOST dans le modèle de protocole | — | doc | P1 | **Fait** le 21/12/2026 (`_modele.md`, H9, H47, H50) |

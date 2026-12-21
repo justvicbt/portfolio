@@ -38,6 +38,8 @@ Accès au texte indiqué en tête de chaque fiche : **intégral** (lu dans le PD
 | [Chen 2026](fiches/2026_chen_reprises.md), contractions et reprises (arXiv) | agent (partiel) | FAI-15, NP-23 |
 | [Kaminski & Lo 2014](fiches/2014_kaminski_stop-loss.md), règles d'arrêt (JFM) | intégral (version SSRN 2007) | NP-28, NP-03 |
 | [Pagan & Sossounov 2003](fiches/2003_pagan_marches-baissiers.md), marchés haussiers et baissiers (JAE) | résumé | NP-26 |
+| Maheu, McCurdy & Song 2010, *Components of bull and bear markets* (document de travail Toronto n°402 ; JBES 2012) : tableau 2, pics et creux US 1885–2010 (Bry-Boschan et Lunde-Timmermann) | intégral (version de travail) | NP-35 |
+| Magdon-Ismail, Atiya, Pratap & Abu-Mostafa 2004, *On the maximum drawdown of a Brownian motion* (J. Appl. Prob.) : E[MDD] = (2σ²/μ) Q_p(μ²T/2σ²) | intégral (version de travail 2003) | NP-35 |
 | [Liu, Tang & Zhou 2019](fiches/2019_liu_vol-timing.md), le ciblage marche-t-il vraiment ? (JPM) | résumé | référence de production |
 | [Kim, Tse & Wald 2016](fiches/2016_kim_tsmom-vol.md), momentum et mise à l'échelle (JFM) | résumé | NP-16 |
 
