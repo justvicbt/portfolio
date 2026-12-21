@@ -42,7 +42,7 @@ Le dossier complet v2 du 20/12/2026 (revues n°2 à n°4, littérature publiée,
 | 8 | 2 | Scénarios transplantés et fiche de risque citant SR 26-2 (NP-23) | N1 | **Fait** (21/12/2026) : arrêt déclenché dans les 6 scénarios ; fiche de risque complétée ; sensibilité à σ* à valider |
 | 9 | 2 | e-processus sur simulé, puis en ombre sur E11 ; F4 v2 (NP-20) | N1 | **Fait** (21/12/2026) : e-processus figé (M0 = 1,3), contrôlé sur simulé, en ombre sur E11 ; détection lente (≈ 142 séances pour une sous-estimation de 30 %) |
 | 10 | 2 | Fin du forward E11 : bilan H45 ; décisions F4, D3, D5 | — | Vers mi-février 2027 |
-| 11 | 3 | E22 avec variantes publiées : Wang-Yan et Bongaerts (NP-27) | P2 | À faire |
+| 11 | 3 | E22 avec variantes publiées : Wang-Yan et Bongaerts (NP-27) | P2 | **Fait** (21/12/2026) : H58 v2 et H59 v2 non démontrées ; compteur 141 |
 | 12 | 3 | Deux vitesses (NP-16, E20), prédiction réécrite avec Kim-Tse-Wald | P2 | À faire |
 | 13 | 3 | DEC-03 sur 30 à 60 actifs (E30) | P2 | À faire |
 | 13a | 3 | Cas M4 (fuite d'échelle de Moreira-Muir) dans le corpus de l'outil (NP-40, E38) | P1 | À faire |

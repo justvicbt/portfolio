@@ -2,7 +2,7 @@
 
 *Protocole préenregistré : ce fichier est rempli et commité **avant** de lancer l'expérience sur les données de test. Après le lancement, on n'y change plus que la section « Résultat » et « Écarts au protocole ».*
 
-- **Date du préenregistrement** : 21/12/2026. Origine : dossier complet v2, NP-27, tâche 11. Données déjà vues, donc confirmatoire et non découverte. **Statut : en attente de la validation finale de Victor. Rien ne sera lancé sur les données de test avant.**
+- **Date du préenregistrement** : 21/12/2026. Origine : dossier complet v2, NP-27, tâche 11. Données déjà vues, donc confirmatoire et non découverte. **Statut : validé par Victor le 21/12/2026, avant tout lancement sur les données de test** (protocole commité tel quel en `e2432bc`, seule cette ligne a changé).
 - **Hypothèses** ([registre](../hypotheses.md)) :
   - **H58 v2** : *le ciblage par la volatilité baissière (Wang et Yan 2021) a une meilleure CDaR que le ciblage standard* ;
   - **H59 v2** : *le ciblage conditionnel aux extrêmes (Bongaerts, Kang et van Dijk 2020) a une meilleure CDaR et moins de rotation que le ciblage standard*.
@@ -67,7 +67,19 @@ Les deux règles rééquilibrent **chaque mois** à partir des rendements quotid
 - **Bongaerts sans levier** : la moitié de sa règle, l'état bas avec levier, est retirée.
 
 ## Résultat
-*(rempli après l'expérience)*
+*Lancé le 21/12/2026 après validation (`python -m experiences.e22_variantes`) ; sortie `resultats/experiences/e22_variantes.csv`.*
+
+| Variante | Écart moyen de CDaR (variante − standard) | IC à 95 % | Rotation / an (standard 4,24) | Exposition moyenne (standard 0,83) | Écart de durée sous l'eau |
+|---|---|---|---|---|---|
+| Wang-Yan | **+2,4 pt** | [−1,3 ; +8,6] | 1,80 | 0,80 | −401 jours |
+| Bongaerts | **−1,9 pt** | [−7,9 ; +5,0] | 0,74 | 0,90 | −438 jours |
+
+- **H58 v2 non démontrée, effet inférieur à 8,6 pt.** L'avantage est positif mais deux fois plus petit que sur l'entraînement (+4,8 pt).
+- **H59 v2 non démontrée, effet inférieur à 5,0 pt**, mais rotation 5,7 fois plus basse. Le critère de rotation est atteint, pas celui de CDaR.
+- **Prédictions justes** : Wang-Yan entre +1 et +3 pt avec un IC à cheval sur zéro ; Bongaerts proche de zéro ou négatif, rotation bien plus basse.
+- **Puissance** : l'écart-type du test (2,5 pt pour Wang-Yan) dépasse celui de l'entraînement (1,5 pt), d'où un MDE réel de 7,1 pt au lieu de 4,2. Même phénomène que dans E36 : la dispersion d'entraînement sous-estime celle d'une période qui contient 2008 et 2020.
+- **Descriptif** : les deux variantes passent environ 400 jours de moins sous l'eau que le standard, en moyenne par marché. Bongaerts, plus exposée, se rétablit plus vite.
+- **Essais** : 14 (compteur 127 → 141, reste 59) ; tests : +2.
 
 ## Écarts au protocole
-*(tout changement après le lancement, avec la raison)*
+- Aucun.

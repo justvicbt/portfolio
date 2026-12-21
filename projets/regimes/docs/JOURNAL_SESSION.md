@@ -489,8 +489,13 @@ E35 : 0 essai, 0 test. E36 : 1 essai, 1 test (16 tests). Budget restant : 75.
 - **Puissance** (entraînement) : Wang-Yan +4,8 pt de CDaR, MDE 4,2, donc confirmatoire ; Bongaerts −1,1 pt, donc estimation. Expositions moyennes : Wang-Yan 0,80, Bongaerts 0,90, standard 0,82.
 - Protocole, code verrouillé, 7 tests (dont l'anticipation des positions mensuelles et son test du test). 14 essais prévus.
 
+### Lancement d'E22 (21/12/2026, validé par Victor, commit `e2432bc`)
+- **H58 v2 non démontrée** : Wang-Yan +2,4 pt, IC [−1,3 ; +8,6]. **H59 v2 non démontrée** : Bongaerts −1,9 pt, rotation 0,74 contre 4,24. Prédictions justes.
+- Même phénomène que dans E36 : la dispersion de test (2,5 pt) dépasse celle de l'entraînement (1,5), d'où un MDE réel de 7,1 pt au lieu de 4,2.
+- Compteur 141 (reste 59), tests 23. Papier mis à jour (FR, EN) ; annexe C : commit du résultat à remplir après le push.
+
 ### Prochaine session
-Victor valide E22 → lancement. Puis tâche 12 (NP-16, E20 : tendance à deux vitesses, H55 v2). Tâche 10 à la fin d'E11. Relecture de la fiche de risque. Vérifier la licence du fichier de Schwert (R42). Décision D12 avant la tâche 16.
+Annexe C (E22). Tâche 12 (NP-16, E20 : tendance à deux vitesses, H55 v2 ; prédiction de NP-28 : coût de 1,4 à 3,1 %/an de rendement espéré). Tâche 10 à la fin d'E11. Relecture de la fiche de risque. Vérifier la licence du fichier de Schwert (R42). Décision D12 avant la tâche 16.
 
 ---
 

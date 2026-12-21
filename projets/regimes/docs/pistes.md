@@ -357,7 +357,7 @@ Source : `docs/dossier_2026-12-19.yaml` (PDF chez Victor). « Remplacée » = la
 | NP-24 | Rendre le papier publiable | — | doc | P1 | **En grande partie** (21/12/2026) : reste l'endorser et la relecture extérieure (P11) |
 | NP-25 | Retour de l'idée d'origine : régime défini par la vitesse des pertes | H63 | E26 | P2 | À faire ; tranche D8 |
 | NP-26 | Datation publiée (Pagan-Sossounov) et modèle nul | H57 v2 | E21 | P2 | **Fait** (E21, 21/12/2026) : H57 v2 non démontrée, au niveau du nul GARCH |
-| NP-27 | E22 avec variantes publiées : Wang-Yan et Bongaerts | H58 v2, H59 v2 | E22 | P2 | Protocole E22 rédigé le 21/12/2026 (règles des articles, sans levier), en attente de validation |
+| NP-27 | E22 avec variantes publiées : Wang-Yan et Bongaerts | H58 v2, H59 v2 | E22 | P2 | **Fait** (E22, 21/12/2026) : ni Wang-Yan ni Bongaerts ne battent le standard de façon démontrée ; Bongaerts tourne 5,7 fois moins |
 | NP-28 | Pré-test d'autocorrélation (Kaminski-Lo) | — | exploratoire | P2 | **Fait** le 21/12/2026 ([NP-28](../resultats/experiences/np28_autocorrelation.md)) : aucun momentum ni retour à la moyenne sur l'entraînement |
 | NP-29 | Régime de sentiment (Barroso-Detzel) | H64 | E27 | — | ★, à faire si budget |
 | NP-30 | Préenregistrement public et horodaté des tests finaux | — | doc | P2, P3 | À faire avant E15 |
