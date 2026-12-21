@@ -11,6 +11,7 @@ CDaR(ciblage) − CDaR(placebo). 7 marchés (Nasdaq-100 retiré, doublon du S&P 
     python -m experiences.e36_placebo_conjoint             # lancement (après validation)
 """
 import sys
+import time
 from pathlib import Path
 
 import numpy as np
@@ -65,7 +66,8 @@ def cdar_par_marche(x: np.ndarray) -> np.ndarray:
     return np.stack([cdar(x[:, :, k], ALPHA) for k in range(x.shape[2])], axis=1)
 
 
-def placebo_conjoint(P: np.ndarray, R: np.ndarray, n: int = N_PLACEBOS, graine: int = GRAINE, bloc: int = BLOC) -> dict:
+def placebo_conjoint(P: np.ndarray, R: np.ndarray, n: int = N_PLACEBOS, graine: int = GRAINE, bloc: int = BLOC, bavard: bool = False) -> dict:
+    t0 = time.time()
     vrai = cdar_par_marche(nets(P, R))
     rng = np.random.default_rng(graine)
     ecarts = np.empty((n, P.shape[1]))
@@ -73,6 +75,8 @@ def placebo_conjoint(P: np.ndarray, R: np.ndarray, n: int = N_PLACEBOS, graine: 
         idx = permutations(len(P), min(PAQUET, n - a), bloc, rng)
         plac = cdar_par_marche(nets(P[idx], R[None, :, :]))
         ecarts[a:a + len(idx)] = vrai[None, :] - plac
+        if bavard:
+            print(f"  blocs de {bloc} j : {a + len(idx)}/{n} placebos ({time.time() - t0:.0f} s, reste ~{(time.time() - t0) * (n - a - len(idx)) / (a + len(idx)):.0f} s)", flush=True)
     moyenne = ecarts.mean(axis=1)
     return {"vrai": vrai, "ecarts": ecarts, "ecart_moyen_median": float(np.median(moyenne)),
             "p": float((moyenne <= 0).mean()), "ecart_type_moyenne": float(np.std(moyenne, ddof=1)),
@@ -107,9 +111,9 @@ def main() -> None:
     if not protocole_valide(PROTOCOLE.read_text()):
         sys.exit("Protocole E36 non validé : lancement refusé (voir docs/protocoles/E36_placebo_conjoint.md).")
     P, R, dates = panneau(DEBUT_TEST, FIN_E09)
-    t = placebo_conjoint(P, R)
+    t = placebo_conjoint(P, R, bavard=True)
     v = verdict(t["p"], t["borne_95"])
-    secondaires = {b: placebo_conjoint(P, R, bloc=b)["p"] for b in BLOCS_SECONDAIRES}
+    secondaires = {b: placebo_conjoint(P, R, bloc=b, bavard=True)["p"] for b in BLOCS_SECONDAIRES}
     par_marche = pd.DataFrame({"marche": MARCHES, "cdar_vrai": t["vrai"], "ecart_median_placebo": np.median(t["ecarts"], axis=0)})
     par_marche.to_csv(SORTIE / "e36_par_marche.csv", index=False)
     pd.DataFrame([{"jours": len(P), "ecart_moyen_median": t["ecart_moyen_median"], "p": t["p"], "verdict": v,

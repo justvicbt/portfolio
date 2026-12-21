@@ -51,6 +51,8 @@ Avec des blocs de 60 et 120 jours, les IC de Sharpe des comparaisons qui décide
 
 **Contre le buy & hold** (secondaire) : seuls le ciblage de volatilité (+17,5 pt, IC [+3,3 ; +23,1]), le JM (+17,6 pt, IC [+0,5 ; +28,4]) et le JM × volatilité (+20,7 pt, IC [+2,6 ; +31,1]) réduisent le drawdown avec un IC qui exclut zéro. Aucune variante n'a un écart de Sharpe significatif avec des blocs de 20 jours.
 
+> **Note E35 (21/12/2026)** : avec un bootstrap à blocs circulaires ([E35](e35_recalcul.md)), l'IC du JM contre le buy & hold devient [−1,1 ; +28,0] et contient zéro ; celui du Sharpe ciblage − buy & hold à blocs de 120 jours aussi ([−0,010 ; +0,295]). Secondaires, sans effet sur les verdicts.
+
 ## Ce qu'on en retient
 
 1. **Le jump model ne fait pas mieux qu'un ciblage de volatilité de 3 lignes.** Le drawdown est le même à 0,2 point près, et le Sharpe du ciblage est un peu meilleur, sans écart significatif. Ma prédiction est confirmée : sur ce marché et cette période, le détecteur se comporte comme un prévisionniste de volatilité. Selon la règle d'arrêt du registre (H9 en échec), **on n'ajoute ni régimes ni paramètres** : la référence simple (Plan F) devient le candidat par défaut pour la production. Il faut le confirmer sur d'autres marchés (H12).

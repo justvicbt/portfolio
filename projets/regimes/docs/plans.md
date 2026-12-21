@@ -30,8 +30,8 @@ Le dossier complet v2 du 20/12/2026 (revues n°2 à n°4, littérature publiée,
 |---|---|---|---|---|
 | 1 | 1 | Dépendance entre marchés (FAI-14) ; E14 | P1 | **Fait** : n_eff ≈ 1,4 ; H50 non démontrée (effet < 21 pt) |
 | 2 | 1 | 12 fiches d'antériorité ; budget d'essais (FAI-20) | Tous | **Fait** : 12 fiches (Kaminski-Lo relu en intégral le 20/12) ; budget 200, deux compteurs |
-| 2a | 1 | Correctif circulaire du bootstrap et son test (FAI-24) ; protocole E35 (recalcul des IC, 0 essai) | P1 | **Correctif fait** ; E35 rédigé, en attente de validation |
-| 2b | 1 | Protocole E36 (placebo conjoint, H72, 1 essai) ; modèle de protocole (règle 1,5, estimand, unité d'inférence, trois statuts) | P1 | **E36 rédigé**, en attente de validation ; modèle mis à jour |
+| 2a | 1 | Correctif circulaire du bootstrap et son test (FAI-24) ; protocole E35 (recalcul des IC, 0 essai) | P1 | **Fait** : 10 statuts secondaires changés sur 336, aucun verdict |
+| 2b | 1 | Protocole E36 (placebo conjoint, H72, 1 essai) ; modèle de protocole (règle 1,5, estimand, unité d'inférence, trois statuts) | P1 | **Fait** : H72 non démontrée (p = 0,074) ; modèle mis à jour |
 | 2c | 1 | Puissance du test final à partir des dates d'épisodes publiées (NP-35), 0 essai | P2 | À faire |
 | 3 | 1 | Pré-test d'autocorrélation sur l'entraînement (NP-28) | P2 | À faire (Kaminski-Lo lu) |
 | 4 | 1 | Fuite de fuseau horaire (DEC-06, E33) et cas M3 (NP-21, E24) | P1 | À faire |
@@ -51,7 +51,7 @@ Le dossier complet v2 du 20/12/2026 (revues n°2 à n°4, littérature publiée,
 | 16 | 4 | Préenregistrement final unique et public (NP-30, NP-36, NP-33) | P2, P3 | À faire |
 | 17 | 4 | Tests finaux, une seule fois : CAC 40, US 1926–1984, 1885–1925 si R42 ; rédaction de P2 | P2 | À faire |
 
-**Règles propres à cette feuille de route** : préférer les paramètres publiés aux seuils maison (FAI-21) ; une réserve (CAC 40, US 1926–1984) ne se consomme qu'une fois, dans un préenregistrement final unique et public ; aucune donnée d'avant 1985 en exploration ; seul un test sur données jamais vues peut s'appeler découverte ; **budget : 200 essais au total avant les tests finaux** (124 consommés), deux compteurs (variantes, tests) ; un test confirmatoire seulement si MDE ≤ 1,5 × effet plausible ; tout recalcul sur données de test passe par un protocole ; le papier se met à jour après chaque expérience.
+**Règles propres à cette feuille de route** : préférer les paramètres publiés aux seuils maison (FAI-21) ; une réserve (CAC 40, US 1926–1984) ne se consomme qu'une fois, dans un préenregistrement final unique et public ; aucune donnée d'avant 1985 en exploration ; seul un test sur données jamais vues peut s'appeler découverte ; **budget : 200 essais au total avant les tests finaux** (125 consommés), deux compteurs (variantes, tests) ; un test confirmatoire seulement si MDE ≤ 1,5 × effet plausible ; tout recalcul sur données de test passe par un protocole ; le papier se met à jour après chaque expérience.
 
 ## Résumé comparatif
 

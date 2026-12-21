@@ -322,14 +322,19 @@ Lire le dossier complet v2 (62 pages, revue n°4) et Kaminski-Lo en texte intég
 - La fonction `test_conjoint` d'E36 était prise pour un test par pytest : renommée `placebo_conjoint`.
 - E36 n'est pas une preuve indépendante d'E12 (mêmes données) : il corrige la manière de conclure. C'est écrit dans le protocole.
 
-### Essais ajoutés au journal (compteur : 124 → 124)
-Aucun lancement. Budget restant : 76.
+### Lancements (21/12/2026, après validation de Victor et commit `1adadbe`)
+- **E36 : H72 non démontrée, effet inférieur à 10,6 pt** (écart moyen de CDaR +6,4 pt, p = 0,074). **Ma prédiction (« démontrée ») était fausse** : l'effet a la taille attendue, mais la dispersion des placebos est plus forte sur le test (3,5 pt) qu'à l'entraînement (2,5 pt). Blocs de 20 j : p = 0,039 ; sans le Hang Seng : 0,046 ; secondaires, sans effet sur le verdict. Le résumé du papier ne compte plus les marchés.
+- **E35** : le garde-fou a d'abord arrêté le recalcul (4 intervalles du HMM progressif reproduits à 1,5–1,8e-12, tolérance 1e-12). Victor a relevé la tolérance à 1e-9 (écart noté au protocole). Résultat : **10 statuts changent sur 336, tous secondaires, aucun verdict d'hypothèse** ; IC basique d'un autre statut dans 34 cas ; n_eff de la statistique d'E14 ≈ 2,9 (et non 1,4). Imprécision antérieure trouvée dans le compte rendu d'E09 (« aucun écart de Sharpe significatif » ne valait que pour « mieux ») : annotée.
+
+### Essais ajoutés au journal (compteur : 124 → 125)
+E35 : 0 essai, 0 test. E36 : 1 essai, 1 test (16 tests). Budget restant : 75.
 
 ### Hypothèses mises à jour
 - H9, H47, H50 : libellé « non démontrée, effet inférieur à X » (NP-38). Nouvelles : H49 étendue, H57 v3, H66 v2, H72 à H75.
+- H72 : non démontrée, effet inférieur à 10,6 pt (E36). H50 : statut inchangé par E35 (IC circulaire [−2,4 ; +21,8]).
 
 ### Prochaine session
-Victor valide E35 et E36 (après commit) → lancement, résultats, papier (FAI-23 avec E36). Puis tâche 2c (puissance du test final), tâche 3 (NP-28). Vérifier la licence du fichier de Schwert (R42).
+Tâche 2c (puissance du test final), tâche 3 (NP-28). Vérifier la licence du fichier de Schwert (R42).
 
 ---
 

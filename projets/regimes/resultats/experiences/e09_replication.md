@@ -52,7 +52,9 @@ E00, E03 et E04 n'ont porté que sur le Nasdaq-100 de 2008 à 2024. Leurs conclu
 
 Le biais du HMM (Viterbi d'un bloc − filtre) est aussi significatif sur les 4 marchés (Sharpe +0,12 à +0,46).
 
-**Contre le buy & hold** : aucune variante n'a un écart de Sharpe significatif sur aucun des 4 marchés. Sur le drawdown, seul le ciblage de volatilité sur le S&P 500 a un IC qui exclut zéro. Les autres baisses de drawdown, souvent fortes en estimation ponctuelle, ne sont pas significatives avec des blocs de 250 jours.
+**Contre le buy & hold** : aucune variante n'a un écart de Sharpe significatif sur aucun des 4 marchés.
+
+> **Note E35 (21/12/2026)** : cette phrase ne vaut que pour « significativement **mieux** ». Dans les intervalles publiés, le HMM D+1 et le HMM progressif sur le DAX, et la règle 200 jours (avec ou sans volatilité) sur le FTSE, font significativement moins bien que le buy & hold en Sharpe. Avec un bootstrap circulaire ([E35](e35_recalcul.md)), 8 intervalles d'E09 changent de statut près de zéro (HMM et règle 200 jours + volatilité sur le FTSE ; HMM D+1 − ciblage et HMM Viterbi − HMM D+1 sur le S&P 500), sans effet sur les verdicts. Sur le drawdown, seul le ciblage de volatilité sur le S&P 500 a un IC qui exclut zéro. Les autres baisses de drawdown, souvent fortes en estimation ponctuelle, ne sont pas significatives avec des blocs de 250 jours.
 
 ## Ce qu'on en retient
 

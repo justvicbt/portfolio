@@ -2,7 +2,7 @@
 
 *Protocole préenregistré : ce fichier est rempli et commité **avant** de lancer l'expérience sur les données de test. Après le lancement, on n'y change plus que la section « Résultat » et « Écarts au protocole ».*
 
-- **Date du préenregistrement** : 21/12/2026. Origine : dossier complet v2, revue n°4 (FAI-23, NP-31), tâche 2a, acceptée dans son principe par Victor le 20/12/2026. **Statut : en attente de la validation finale de Victor. Rien ne sera lancé sur les données de test avant.**
+- **Date du préenregistrement** : 21/12/2026. Origine : dossier complet v2, revue n°4 (FAI-23, NP-31), tâche 2a, acceptée dans son principe par Victor le 20/12/2026. **Statut : validé par Victor le 21/12/2026, avant tout lancement sur les données de test** (protocole commité tel quel en `1adadbe`, seule cette ligne a changé).
 - **Hypothèse testée** : **H72** ([registre](../hypotheses.md)) : *en moyenne sur les marchés, le ciblage de volatilité a une CDaR à 95 % meilleure que ses placebos à exposition égale, quand les mêmes permutations de blocs sont appliquées à tous les marchés.*
 - **Papier** : P1 (corrige la phrase du résumé qui compte les marchés pour E12).
 
@@ -62,7 +62,15 @@ Une seule famille de placebos conjoints sur des positions déjà comptées : **1
 - **Poids égaux** : l'estimand dépend du choix des 7 marchés ; le calcul « sans chaque marché » le montre.
 
 ## Résultat
-*(rempli après l'expérience)*
+*Lancé le 21/12/2026 après validation (`python -m experiences.e36_placebo_conjoint`, sorties `resultats/experiences/e36_verdict.csv` et `e36_par_marche.csv`). 4 933 jours du calendrier commun, 2008-01-02 → 2026-12-16.*
+
+- **Principal : H72 non démontrée, effet inférieur à 10,6 points.** Écart moyen médian (ciblage − placebo, CDaR 95 %) **+6,4 points**, **p = 0,074** (seuil 0,05). La prédiction (« démontrée ») est **fausse**.
+- **Pourquoi** : l'écart moyen est celui attendu (+6,4 points), mais la dispersion des placebos conjoints est plus forte en test qu'à l'entraînement (écart-type 3,5 points contre 2,5). Le MDE réel vaut donc environ 2,49 × 3,5 ≈ 8,7 points, au-dessus de l'effet. La règle 1,5 était respectée sur l'estimation d'entraînement, pas sur la réalité du test. *Leçon notée : sur des mesures de chemin, la dispersion d'entraînement (1990–2007) peut sous-estimer celle d'une période qui contient 2008 et 2020.*
+- **Par marché** (écart médian face aux placebos) : S&P 500 +15,8 ; TSX +12,9 ; SMI +7,6 ; FTSE +6,6 ; DAX +5,6 ; Nikkei +3,2 ; Hang Seng −6,3 points.
+- **Secondaires (sans effet sur le verdict)** : blocs de 20 jours p = 0,039 ; blocs de 120 jours p = 0,090 ; « sans chaque marché » : p de 0,046 (sans le Hang Seng) à 0,103 (sans le S&P 500). Un seul des 7 retraits et une seule des 2 autres tailles de blocs passent sous 0,05 : rien de cela ne change le verdict, et le mettre en avant serait choisir après coup.
+- **Contredite ?** Non : 92,6 % des placebos sont battus en moyenne (p > 0,95 aurait été requis dans l'autre sens).
+- **Conséquence (écrite d'avance)** : le résumé du papier ne compte plus les marchés ; il écrit que le timing du ciblage n'est pas démontré en moyenne, effet inférieur à 10,6 points de CDaR.
+- **Essais** : 1 (compteur 124 → 125) ; tests : 15 → 16.
 
 ## Écarts au protocole
-*(tout changement après le lancement, avec la raison)*
+- Aucun sur le calcul. Après la validation, un affichage de l'avancement (k/N, temps restant) a été ajouté à `placebo_conjoint` ; il ne touche aucun calcul (mêmes graines, même ordre de tirage ; les 5 tests passent).

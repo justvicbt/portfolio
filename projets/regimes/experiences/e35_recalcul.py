@@ -5,7 +5,7 @@ porte « en attente de la validation ». 0 nouvelle configuration : mêmes séri
 de blocs et nombres de tirages ; seuls changent le schéma de blocs (circulaire) et les résumés rapportés.
 
 Pour chaque IC décisionnel publié (10 pb) d'E04, E09, E10, E12 et E14 :
-  1. garde-fou : l'ancien schéma redonne l'IC publié (à 1e-12 près) ;
+  1. garde-fou : l'ancien schéma redonne l'IC publié (à 1e-9 près ; 1e-12 au préenregistrement) ;
   2. IC percentile avec blocs circulaires, centre bootstrap (moyenne, médiane), IC basique (2θ̂ − quantiles) ;
   3. statut avant / après (« > 0 », « < 0 », « contient 0 ») ; tout changement est signalé, jamais corrigé en silence.
 Pour E14 : corrélation des répliques bootstrap par marché et n_eff de la statistique testée.
@@ -32,7 +32,7 @@ from outils.risque import cdar
 
 PROTOCOLE = Path(__file__).resolve().parents[1] / "docs" / "protocoles" / "E35_recalcul.md"
 BH = "0 · Buy & hold"
-TOLERANCE = 1e-12
+TOLERANCE = 1e-9   # 1e-12 au préenregistrement ; relevée par Victor le 21/12/2026 (bruit du HMM progressif, voir Écarts)
 
 
 def protocole_valide(texte: str) -> bool:

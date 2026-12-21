@@ -2,7 +2,7 @@
 
 *Protocole préenregistré : ce fichier est rempli et commité **avant** de lancer le recalcul sur les données de test. Après le lancement, on n'y change plus que la section « Résultat » et « Écarts au protocole ».*
 
-- **Date du préenregistrement** : 21/12/2026. Origine : dossier complet v2, revue n°4 (FAI-24, FAI-25, FAI-32, NP-32), tâche 2a, acceptée dans son principe par Victor le 20/12/2026. **Statut : en attente de la validation finale de Victor. Rien ne sera lancé sur les données de test avant.**
+- **Date du préenregistrement** : 21/12/2026. Origine : dossier complet v2, revue n°4 (FAI-24, FAI-25, FAI-32, NP-32), tâche 2a, acceptée dans son principe par Victor le 20/12/2026. **Statut : validé par Victor le 21/12/2026, avant tout lancement sur les données de test** (protocole commité tel quel en `1adadbe`, seule cette ligne a changé).
 - **Hypothèse** : aucune nouvelle. Il s'agit de vérifier que les verdicts publiés ne dépendent pas d'un défaut de l'outil statistique.
 - **Papier** : P1.
 
@@ -54,7 +54,14 @@ Aucun changement de statut pour les verdicts principaux (H9, H47, H48 par march�
 - L'IC d'une mesure de chemin reste indicatif même avec des blocs circulaires (FAI-25, FAI-26) ; E35 ne règle pas ce point, il le chiffre.
 
 ## Résultat
-*(rempli après le recalcul)*
+*Lancé le 21/12/2026 après validation ; détail dans [`resultats/experiences/e35_recalcul.md`](../../resultats/experiences/e35_recalcul.md).*
+
+- **Principal : 10 statuts changent sur 336** (E04 : 2 ; E09 : 8 ; E10, E12, E14 : 0). Aucun ne porte une décision préenregistrée (H9, H17, H12 sont jugées sur le JM D+1 ; les changements touchent le HMM, les règles simples et la comparaison au buy & hold). **Aucun verdict d'hypothèse ne change.** Les intervalles décisionnels d'E10 (H47), E12 et E14 (H50) gardent leur statut ; E14 passe de [−3,3 ; +21,0] à [−2,4 ; +21,8].
+- **Prédiction** : juste sur les verdicts ; fausse sur le nombre (« un ou deux » prévus, 10 observés, dans les deux sens).
+- **Secondaires** : centre bootstrap décalé de l'estimation de 3,2 pt (drawdown) et 2,9 pt (CDaR) en médiane, 0,006 pour le Sharpe ; IC basique d'un autre statut dans 34 cas sur 336 ; n_eff de la statistique d'E14 ≈ 2,9 (corrélation des répliques 0,26), contre 1,4 pour les indices.
+- **Imprécision antérieure trouvée** : la phrase d'E09 « aucune variante n'a un écart de Sharpe significatif contre le buy & hold » ne valait que pour « mieux » (le HMM sur le DAX et les règles 200 jours sur le FTSE font significativement moins bien dans les intervalles publiés). Annotée, comme la phrase d'E04 sur le JM contre le buy & hold.
+- **Conséquence** (règle « au moins un statut change ») : changements signalés dans ce résultat, le registre, les comptes rendus d'E04 et E09 et le papier ; le schéma circulaire devient la référence.
+- **Essais** : 0 (compteur 125 inchangé) ; tests : 0.
 
 ## Écarts au protocole
-*(tout changement après le lancement, avec la raison)*
+- **Tolérance du garde-fou relevée de 1e-12 à 1e-9**, avec l'accord de Victor le 21/12/2026, avant tout calcul d'intervalle circulaire. Au premier lancement, le garde-fou a arrêté le recalcul : l'ancien schéma redonnait les 336 intervalles publiés à 1,84e-12 près au pire ; 4 dépassaient 1e-12, tous du HMM progressif (E04 Nasdaq-100 et E09 S&P 500), dont la réestimation fait varier les derniers chiffres ; aucun ne dépassait 1e-9. Aucun intervalle corrigé n'avait été calculé ni lu.

@@ -1,0 +1,2 @@
+jours,ecart_moyen_median,p,verdict,p_blocs_20,p_blocs_120,p_sans_SPX,p_sans_DAX,p_sans_N225,p_sans_FTSE,p_sans_HSI,p_sans_TSX,p_sans_SMI
+4933,0.06366260957596624,0.074,"non démontrée, effet inférieur à 10.6 pt",0.039,0.09,0.103,0.073,0.059,0.075,0.046,0.094,0.082

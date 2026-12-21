@@ -41,8 +41,8 @@
 | P8 | Valider le protocole E12 (`protocoles/E12_placebo_vol.md`, placebo du ciblage de volatilité) avant son lancement. **Validé et lancé le 19/12/2026 : non concluant.** |
 | P9 | Valider le protocole E13 (`protocoles/E13_rendement_total.md`, rendement total et cash, États-Unis) avant son lancement. **Validé et lancé le 19/12/2026 : non réfutée.** |
 | P10 | Valider le protocole E14 (`protocoles/E14_conjoint.md`, test conjoint JM × vol − vol, 1 essai) avant son lancement. **Validé et lancé le 20/12/2026 : réfutée.** |
-| P14 | Valider le protocole E35 (`protocoles/E35_recalcul.md`, recalcul des IC publiés avec blocs circulaires, 0 essai). |
-| P15 | Valider le protocole E36 (`protocoles/E36_placebo_conjoint.md`, placebo conjoint sur 7 marchés, 1 essai). |
+| P14 | ~~Valider le protocole E35~~ : validé et lancé le 21/12/2026 (10 statuts secondaires changés, aucun verdict). |
+| P15 | ~~Valider le protocole E36~~ : validé et lancé le 21/12/2026 (H72 non démontrée). |
 | P11 | Trouver un *endorser* arXiv pour le papier P1 (enseignant de l'INSEEC ou de l'ESSCA actif en q-fin) et une relecture extérieure avant tout dépôt (FAI-17, NP-24). |
 | P12 | Préenregistrement public et horodaté des tests finaux (OSF ou équivalent, ou au minimum un tag signé poussé) avant de lancer E15 et le CAC 40 (FAI-22, NP-30). |
 | P13 | Fusionner `regimes` dans `main` à chaque jalon pour que le portfolio public soit à jour (FAI-19) ; jamais sans accord. Jalon possible : E12 à E14, fiches et papier. |
