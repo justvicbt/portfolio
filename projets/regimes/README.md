@@ -184,7 +184,7 @@ Sur macOS avec Python 3.14, `hmmlearn` n'a pas de wheel et doit être compilé :
 
 ## Statut
 
-En cours (19/12/2026 ; forward test E11 en marche).
+En cours (21/12/2026 ; forward test E11 en marche, fin vers mi-février 2027).
 - **Fait** : veille, audit, E00, puis le Plan B (« tuer vite ») : E03, E04, la réplication E09 et E05 (coûts de crise), puis E10 (JM × vol). Conclusion : sur 8 marchés, le détecteur ne montre aucun avantage mesurable sur un ciblage de volatilité, alors que le biais d'anticipation se réplique partout.
 - **Décision D1, prise le 18/12/2026** : Plan F, avec le ciblage de volatilité comme référence de toute expérience future, et Plan D, avec l'outil anti-anticipation, validé par E08 et appliqué à la chaîne du projet.
 - **E05 fait le 19/12/2026** : le ciblage de volatilité résiste aux coûts de crise sur les 5 marchés (H10 non réfutée).
@@ -195,6 +195,12 @@ En cours (19/12/2026 ; forward test E11 en marche).
 - **Décisions du 21/12/2026** : l'idée d'origine (une stratégie par régime, H2 et H3) est **reportée**, pas abandonnée (NP-25 tranchera) ; le test final sur les réserves sera une **estimation** (D12), préenregistrée publiquement sur OSF ; passage à l'argent réel seulement après le forward E11 et le critère F4 v2.
 - **Revue n°4 (dossier v2, 20/12/2026)** : défaut corrigé dans le bootstrap à blocs fixes (bords sous-pondérés) ; recalcul des 336 intervalles publiés ([E35](resultats/experiences/e35_recalcul.md) : 10 statuts secondaires changent près de zéro, aucun verdict) ; **placebo conjoint d'E12 (E36) : le timing du ciblage n'est pas démontré en moyenne sur 7 marchés** (+6,4 pt de CDaR, p = 0,074, effet inférieur à 10,6 pt ; j'avais prédit le contraire) ; les résultats sans puissance s'écrivent désormais « non démontrée, effet inférieur à X ».
 - **Feuille de route (dossier complet v2, [`docs/plans.md`](docs/plans.md))** : quatre papiers (P1 existant, P2 « quand le ciblage protège-t-il ? », P3 optionnel, note N1) et 17 tâches en 4 phases. Faites : dépendance entre marchés et E14, 12 fiches d'antériorité. Ensuite : pré-test d'autocorrélation, fuite de fuseau horaire, papier P1 v2, datation des épisodes ; fin du forward vers mi-février 2027 ; préenregistrement final unique, puis tests sur le CAC 40 et les États-Unis 1926–1984. Budget : 200 essais (124 consommés).
-- **Garde-fous** : le CAC 40 est réservé au test final. Le journal compte 124 essais, sur un budget de 200 avant les tests finaux.
+- **Session du 21/12/2026** (phase 1 à 3 du dossier v2) :
+  - **le timing du ciblage n'est démontré nulle part** : ni en moyenne contre des placebos (E36), ni par épisode au-delà d'un nul GARCH (E21) ; une loi simple de la protection surestime celle-ci (E28), surtout parce que le ciblage réduit sa position pendant les rebonds (E40) ;
+  - **les variantes publiées** (Wang-Yan, Bongaerts : E22) et la **défense à deux vitesses** (E20) ne battent pas le ciblage standard de façon démontrée ;
+  - **outil anti-anticipation enrichi** : version horodatée contre les fuites de fuseau horaire (E24, E33 : jusqu'à +2,9 de Sharpe illusoire pour une stratégie meneur-suiveur) et gravité d'une fuite par métrique (E38) ;
+  - **risque** : scénarios de crise rejoués (E39, E39b : l'arrêt de −9 % se déclenche toujours ; la protection est modeste dans les baisses lentes), fiche de risque de modèle, surveillance par e-processus (NP-20) ;
+  - **réserves** : US 1885–1925 (Schwert) gelée sans lecture ; puissance du test final calculée (NP-35) : le test final sera une estimation (D12).
+- **Garde-fous** : CAC 40, US 1926–1984 et US 1885–1925 réservés au test final unique. Le journal compte **148 essais**, sur un budget de 200, et 25 tests d'hypothèses.
 
 Voir [`docs/plans.md`](docs/plans.md) et [`docs/JOURNAL_SESSION.md`](docs/JOURNAL_SESSION.md).

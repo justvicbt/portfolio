@@ -515,8 +515,26 @@ E35 : 0 essai, 0 test. E36 : 1 essai, 1 test (16 tests). Budget restant : 75.
 - Sur le S&P 500 d'entraînement, la fuite flatte la stratégie (Sharpe 0,80 contre 0,70 ; alpha 6,5 % contre 4,0 %).
 - Tests 25 ; essais inchangés (148). Papier : paragraphe « Une fuite publiée (E38) », registre, journal, annexe C à remplir.
 
+### Clôture de la session (21/12/2026, soir)
+- **Fait aujourd'hui** :
+  - tâches 2a à 9 de la feuille de route v2 : E35, E36, NP-35, NP-28, E24, E33, P1 v2, R42, E21, E28, E39, E39b, NP-20, NP-43 (E40 et loi v2) ;
+  - phase 3 : E22, E20, E38 ;
+  - 14 décisions de Victor ; fusion dans main (`11b9863`).
+- **Compteurs** : 148 essais sur 200 (reste 52) ; 25 tests d'hypothèses.
+- **Prédictions fausses, à garder en mémoire** : E36 (dispersion de test sous-estimée), E28 (R² négatif), E38 (gravité), seuils d'E40, IC d'E20, pas d'arrêt attendu dans E39b.
+- **Erreurs de ma part, corrigées** :
+  - dates « 22/12 » au lieu du 21/12 ;
+  - seuils sur toute la période dans E33 ;
+  - optimiseur GJR et nul indépendant dans E21 ;
+  - formule linéaire de DEC-01 ;
+  - lecture de Kaminski-Lo (condition suffisante) et cas « prime négative » de NP-28 ;
+  - table du papier trop large, et contrôle des débordements absent.
+- Annexe C du papier : commit du résultat d'E38 (`7be7aa0`) rempli.
+
 ### Prochaine session
-Annexe C (E38). Tâche 13 (DEC-03, E30 : levier et valeur du timing, 30 à 60 actifs ; données à trouver). Tâche 10 à la fin d'E11. Relecture de la fiche de risque. Vérifier la licence du fichier de Schwert (R42). Décision D12 avant la tâche 16.
+1. **DEC-03 (E30)** : trouver des données gratuites pour 30 à 60 actifs (ETF, indices sectoriels, autres classes), vérifier leur licence, puis le protocole.
+2. **Fiche de risque** : relecture par Victor (P20) ; relancer `python -m experiences.np20_ombre` à mesure que le forward avance.
+3. **Mi-février 2027** : tâche 10, fin d'E11 (bilan H45, décisions D3 et D5 selon F4 v2). Vérifier la licence du fichier de Schwert (R42). Décision D12 avant la tâche 16.
 
 ---
 
