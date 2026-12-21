@@ -440,8 +440,13 @@ E35 : 0 essai, 0 test. E36 : 1 essai, 1 test (16 tests). Budget restant : 75.
 - **E39** (outil, 0 essai) : six scénarios nommés par le dossier (Nikkei 1990–1992 et 2000–2003, S&P 500 2008–2009 et 2020, FTSE 2008–2012, Hang Seng 2018–2024), remis à l'échelle de la volatilité actuelle du S&P 500 et rejoués par la stratégie d'E11, importée sans modification. Protocole, code verrouillé, 4 tests. Un protocole est nécessaire, parce que le rejeu lit des rendements de test.
 - **Fiche de risque de modèle** (premier jet) : objet, preuves du projet, limites, déclencheurs, gouvernance ; cite SR 26-2 d'après le dossier (non lu par moi).
 
+### Lancement d'E39 (22/12/2026, validé par Victor)
+- L'arrêt de −9 % se déclenche dans les 6 scénarios (séances 14 à 123). La stratégie perd 2 à 4 fois moins que le buy & hold (−16 % à −49 % contre −62 % à −98 %), mais reste sous l'eau presque toute la plage, sauf en 2020.
+- **Limite apparue au rejeu** : la volatilité actuelle du S&P 500 est de 26,9 %, d'où des facteurs d'échelle de 1,3 à 3,1 et des chemins extrêmes. Une sensibilité ramenée à σ* reste à faire, après validation.
+- Fiche de risque complétée (section 4).
+
 ### Prochaine session
-Victor valide E39 → rejeu, section « Scénarios » de la fiche. Décider de NP-43. Puis tâche 9 (NP-20, e-processus sur simulé). Décision D12 avant la tâche 16. Vérifier la licence du fichier de Schwert (R42). Décision D12 avant la tâche 16.
+Décider : sensibilité des scénarios à σ* ; NP-43. Puis tâche 9 (NP-20, e-processus sur simulé). Décision D12 avant la tâche 16. Vérifier la licence du fichier de Schwert (R42). Décision D12 avant la tâche 16.
 
 ---
 

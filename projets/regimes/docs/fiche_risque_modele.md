@@ -23,8 +23,21 @@
 - **Krachs d'un jour** : position décidée deux jours avant ; un saut isolé n'est pas évité.
 - **Paramètre unique** σ*, figé sur 1990–2007.
 
-## 4. Scénarios transplantés (E39)
-*À remplir après le rejeu validé (protocole [`E39_scenarios.md`](protocoles/E39_scenarios.md)).*
+## 4. Scénarios transplantés (E39, 22/12/2026)
+Six épisodes passés, ramenés à la volatilité du S&P 500 au 18/12/2026 (26,9 %, un niveau élevé), rejoués par la stratégie d'E11 depuis son état réel ([protocole](protocoles/E39_scenarios.md)) :
+
+| Scénario | Facteur d'échelle | Perte max. stratégie | Perte max. buy & hold | Pire semaine | Plus longue durée sous l'eau | Position moyenne | Séance de l'arrêt (−9 %) |
+|---|---|---|---|---|---|---|---|
+| Nikkei 1990–1992 | 3,07 | −49 % | −98 % | −9,3 % | 738 / 739 séances | 0,19 | 33 |
+| Nikkei 2000–2003 | 1,31 | −48 % | −74 % | −6,2 % | 916 / 985 | 0,42 | 87 |
+| S&P 500 2008–2009 | 1,68 | −25 % | −76 % | −4,5 % | 504 / 505 | 0,32 | 123 |
+| FTSE 2008–2012 | 1,54 | −28 % | −64 % | −9,9 % | 1 260 / 1 262 | 0,47 | 14 |
+| S&P 500 2020 | 2,15 | −16 % | −62 % | −10,8 % | 133 / 253 | 0,31 | 38 |
+| Hang Seng 2018–2024 | 2,38 | −46 % | −91 % | −7,7 % | 1 703 / 1 722 | 0,27 | 29 |
+
+- **L'arrêt de sécurité (−9 %) se déclenche dans tous les scénarios**, entre la 3e et la 25e semaine. Il est donc un vrai garde-fou, et non une hypothèse lointaine.
+- **La stratégie divise la perte par 2 à 4 face au buy & hold**, mais reste sous l'eau pendant presque toute la durée des baisses lentes. Sans arrêt, elle perdrait près de la moitié du capital dans les scénarios Nikkei et Hang Seng.
+- **Réserve** : la remise à l'échelle à la volatilité actuelle, élevée, grossit les épisodes (facteurs de 1,3 à 3,1). Une version ramenée à σ* reste à faire, après validation.
 
 ## 5. Déclencheurs d'arrêt et suivi
 - **Arrêt de sécurité** (E11) : drawdown du portefeuille papier sous −9,0 %, soit le pire cas sur vingt d'une enveloppe simulée sur l'entraînement.

@@ -2,7 +2,7 @@
 
 *Protocole préenregistré : ce fichier est rempli et commité **avant** de lancer le rejeu. Après le lancement, on n'y change plus que la section « Résultat » et « Écarts au protocole ».*
 
-- **Date du préenregistrement** : 22/12/2026. Origine : dossier complet v2, NP-23 (fiche de risque P30), tâche 8. **Statut : en attente de la validation finale de Victor. Rien ne sera lancé avant.**
+- **Date du préenregistrement** : 22/12/2026. Origine : dossier complet v2, NP-23 (fiche de risque P30), tâche 8. **Statut : validé par Victor le 22/12/2026, avant tout lancement** (protocole commité tel quel en `7ce3e82`, seule cette ligne a changé).
 - **Hypothèse** : aucune. C'est un outil de contrôle des risques, sans performance revendiquée. Le rejeu utilise des rendements de la période de test, d'où ce protocole, conformément à la règle « aucune exécution sur les données de test sans protocole validé, y compris un simple recalcul ».
 - **Livrable** : la section « Scénarios » de [`docs/fiche_risque_modele.md`](../fiche_risque_modele.md).
 
@@ -52,7 +52,22 @@ L'arrêt se déclenche dans les krachs rapides (2008, 2020) au bout de quelques 
 - **Indices de prix**, cash à 0 % ; pas de dividendes, comme dans E11.
 
 ## Résultat
-*(rempli après le rejeu)*
+*Lancé le 22/12/2026 après validation (`python -m experiences.e39_scenarios`) ; sortie `resultats/experiences/e39_scenarios.csv`. Volatilité EWM du S&P 500 à la dernière clôture (18/12/2026) : **26,9 %**.*
+
+| Scénario | Facteur d'échelle | Perte max. stratégie | Perte max. buy & hold | Pire semaine | Plus longue durée sous l'eau | Position moyenne | Séance de l'arrêt (−9 %) |
+|---|---|---|---|---|---|---|---|
+| Nikkei 1990–1992 | 3,07 | −49 % | −98 % | −9,3 % | 738 / 739 séances | 0,19 | 33 |
+| Nikkei 2000–2003 | 1,31 | −48 % | −74 % | −6,2 % | 916 / 985 | 0,42 | 87 |
+| S&P 500 2008–2009 | 1,68 | −25 % | −76 % | −4,5 % | 504 / 505 | 0,32 | 123 |
+| FTSE 2008–2012 | 1,54 | −28 % | −64 % | −9,9 % | 1 260 / 1 262 | 0,47 | 14 |
+| S&P 500 2020 | 2,15 | −16 % | −62 % | −10,8 % | 133 / 253 | 0,31 | 38 |
+| Hang Seng 2018–2024 | 2,38 | −46 % | −91 % | −7,7 % | 1 703 / 1 722 | 0,27 | 29 |
+
+- **L'arrêt de sécurité se déclenche dans les six scénarios**, entre la 14e séance (FTSE) et la 123e (S&P 500 2008, où l'exposition avait déjà baissé).
+- **La stratégie perd 2 à 4 fois moins que le buy & hold**, mais reste sous l'eau presque toute la plage, sauf en 2020. Les baisses lentes (Nikkei, Hang Seng) coûtent le plus : −46 % à −49 %.
+- **Prédiction** : juste pour les baisses lentes et pour le déclenchement de l'arrêt. Pour 2008, l'arrêt arrive plus tard que prévu (123e séance), parce que la position était déjà réduite.
+- **Limite importante, apparue au rejeu** : la méthode fixée ramène chaque scénario à la volatilité *actuelle* du S&P 500, aujourd'hui élevée (26,9 %, plus du double de σ* = 12,7 %). Les rendements sont donc multipliés par 1,3 à 3,1, et certains chemins deviennent extrêmes (buy & hold −98 % pour le Nikkei 1990–1992). Ces chiffres décrivent un « épisode qui partirait d'un marché déjà agité », pas un épisode type. Une sensibilité ramenée à σ* serait un nouveau calcul sur données de test : à valider par Victor avant tout lancement.
+- **Essais** : 0 ; tests : 0.
 
 ## Écarts au protocole
-*(tout changement après le lancement, avec la raison)*
+- Aucun.
