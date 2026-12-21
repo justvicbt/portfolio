@@ -7,6 +7,7 @@
 \usepackage[margin=2.5cm]{geometry}
 \usepackage{amsmath,amssymb}
 \usepackage{booktabs}
+\usepackage{tabularx}
 \usepackage{graphicx}
 \usepackage{caption}
 \usepackage{xcolor}
@@ -116,7 +117,7 @@ Le ciblage de volatilité est devenu la référence du projet et la stratégie d
 \label{fig:courbes}
 \end{figure}
 
-\paragraph{Placebo du timing (E12).} Le ciblage réduit-il le risque parce qu'il réduit l'exposition au bon moment, ou parce qu'il est moins investi en moyenne (82 à 91~\%) ? Ses positions sont coupées en blocs de 60 jours remis dans un ordre aléatoire (1\,000 placebos par marché) : même exposition, timing détruit. Sur la métrique préenregistrée (CDaR à 95~\%), le vrai ciblage bat 95~\% de ses placebos sur trois marchés sur huit seulement ; le verdict est \og non concluant\fg{}, comme prédit après avoir vu l'entraînement. Sur le drawdown maximal, il les bat sur six marchés (figure~\ref{fig:placebo}). Marché par marché, son timing semblait donc aider surtout sur le pire épisode. Nous en tirons une conjecture, non testée : il protégerait des krachs rapides accompagnés d'un pic de volatilité (2008, 2020), pas des baisses lentes. Sur le Hang Seng, pendant la baisse lente de 2018--2024, il fait pire que 95~\% de ses placebos. Un premier test par épisode (E21, exploratoire) date 70 marchés baissiers sur les huit marchés avec l'algorithme de Pagan et Sossounov \cite{pagan2003} : la corrélation de rang entre le choc de volatilité et la part de la baisse évitée vaut 0{,}29 (IC par grappes [$-0{,}12$~; +0{,}54]), au rang 63~\% de ce que produit un modèle GARCH sans aucune prévisibilité des rendements, passé par la même datation. Le seul regroupement de la volatilité suffit donc à expliquer cette relation ; la conjecture n'est ni démontrée ni réfutée (puissance d'environ 27~\%). Une loi simple de la protection, fondée sur le retard de l'estimateur de volatilité et figée sur données simulées avant toute lecture des épisodes (E28), fait moins bien qu'une constante sur les épisodes de 2008--2026 (R² hors échantillon $-0{,}15$, IC [$-0{,}63$~; +0{,}25]) : elle classe correctement les épisodes (corrélation de rang 0{,}72, contrôle fait après coup), mais surestime la protection de 0{,}23 en moyenne. Sur ces épisodes, le ciblage n'évite en moyenne que 5~\% de la baisse.
+\paragraph{Placebo du timing (E12).} Le ciblage réduit-il le risque parce qu'il réduit l'exposition au bon moment, ou parce qu'il est moins investi en moyenne (82 à 91~\%) ? Ses positions sont coupées en blocs de 60 jours remis dans un ordre aléatoire (1\,000 placebos par marché) : même exposition, timing détruit. Sur la métrique préenregistrée (CDaR à 95~\%), le vrai ciblage bat 95~\% de ses placebos sur trois marchés sur huit seulement ; le verdict est \og non concluant\fg{}, comme prédit après avoir vu l'entraînement. Sur le drawdown maximal, il les bat sur six marchés (figure~\ref{fig:placebo}). Marché par marché, son timing semblait donc aider surtout sur le pire épisode. Nous en tirons une conjecture, non testée : il protégerait des krachs rapides accompagnés d'un pic de volatilité (2008, 2020), pas des baisses lentes. Sur le Hang Seng, pendant la baisse lente de 2018--2024, il fait pire que 95~\% de ses placebos. Un premier test par épisode (E21, exploratoire) date 70 marchés baissiers sur les huit marchés avec l'algorithme de Pagan et Sossounov \cite{pagan2003} : la corrélation de rang entre le choc de volatilité et la part de la baisse évitée vaut 0{,}29 (IC par grappes [$-0{,}12$~; +0{,}54]), au rang 63~\% de ce que produit un modèle GARCH sans aucune prévisibilité des rendements, passé par la même datation. Le seul regroupement de la volatilité suffit donc à expliquer cette relation ; la conjecture n'est ni démontrée ni réfutée (puissance d'environ 27~\%). Une loi simple de la protection, fondée sur le retard de l'estimateur de volatilité et figée sur données simulées avant toute lecture des épisodes (E28), fait moins bien qu'une constante sur les épisodes de 2008--2026 (R² hors échantillon $-0{,}15$, IC [$-0{,}63$~; +0{,}25]) : elle classe correctement les épisodes (corrélation de rang 0{,}72, contrôle fait après coup), mais surestime la protection de 0{,}23 en moyenne. Sur ces épisodes, le ciblage n'évite en moyenne que 5~\% de la baisse. Une décomposition exploratoire (E40) attribue environ deux tiers de cet écart au timing : le ciblage réalise 61~\% des hausses de l'épisode les jours où il est peu exposé, car il réduit sa position après les chutes, pendant les rebonds.
 
 Compter les marchés ne prouve rien quand ils sont liés (E14). Un test conjoint préenregistré (E36) applique donc les mêmes permutations aux sept marchés (Nasdaq-100 retiré, doublon du S\&P~500), sur une fenêtre prolongée jusqu'au 16 décembre 2026. L'écart moyen de CDaR face aux placebos est de +6{,}4 points, $p = 0{,}074$ : le timing n'est pas démontré en moyenne, effet inférieur à 10{,}6 points. Nous avions prédit le contraire : l'effet a la taille attendue, mais la dispersion des placebos est plus forte sur le test (écart-type 3{,}5 points) que sur l'entraînement (2{,}5), ce qui rendait le test moins puissant que prévu. Avec des blocs de 20 jours, $p = 0{,}039$ ; de 120 jours, $p = 0{,}090$ : ces sensibilités, déclarées d'avance, ne changent pas le verdict.
 
@@ -156,7 +157,7 @@ Le code, les calculs et la rédaction de ce papier ont été réalisés avec un 
 \section{Registre des hypothèses tranchées}
 
 \begin{center}\small
-\begin{tabular}{@{}llll@{}}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}Xl>{\raggedright\arraybackslash}p{3.8cm}@{}}
 \toprule
 Hyp. & Énoncé (abrégé) & Expériences & Statut \\
 \midrule
@@ -176,7 +177,7 @@ H65 & Une loi figée prédit la protection mieux qu'une constante & E28 & non d�
 H56 & Le rendement total ne change aucune conclusion & E13 & non réfutée (0/18) \\
 H45 & Signal en direct identique au backtest & E11 & en cours \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{center}
 
 \section{Journal des essais}
@@ -201,6 +202,7 @@ E24 & 0 & outil horodaté (données simulées) \\
 E33 & 0 & fuseaux horaires (entraînement) \\
 E21 & 1 & choc de volatilité par épisode \\
 E28 & 1 & loi de protection figée \\
+E40 & 0 & décomposition exposition / timing \\
 \midrule
 Total & 127 & \\
 \bottomrule

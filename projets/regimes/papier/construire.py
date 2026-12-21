@@ -25,7 +25,13 @@ def main() -> None:
     for k, tex in enumerate(SOURCES, 1):
         r = subprocess.run(["tectonic", "--keep-logs", tex.name], cwd=tex.parent, capture_output=True, text=True)
         erreurs = [l for l in (r.stdout + r.stderr).splitlines() if "error" in l.lower()]
-        tex.with_suffix(".log").unlink(missing_ok=True)
+        log = tex.with_suffix(".log")
+        texte_log = log.read_text(errors="ignore") if log.exists() else ""
+        debords = [l.strip() for l in texte_log.splitlines()                    # tables ou lignes hors de la page
+                   if l.startswith("Overfull \\hbox") and float(l.split("(")[1].split("pt")[0]) > 1.0]
+        log.unlink(missing_ok=True)
+        for d in debords:
+            print(f"  ATTENTION {tex.name} : {d}", flush=True)
         if r.returncode or erreurs:
             sys.exit(f"Échec de compilation de {tex.name} :\n" + "\n".join(erreurs))
         print(f"{k}/{len(SOURCES)} {tex.with_suffix('.pdf').relative_to(DOSSIER)} compilé", flush=True)

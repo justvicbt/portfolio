@@ -7,6 +7,7 @@
 \usepackage[margin=2.5cm]{geometry}
 \usepackage{amsmath,amssymb}
 \usepackage{booktabs}
+\usepackage{tabularx}
 \usepackage{graphicx}
 \usepackage{caption}
 \usepackage{xcolor}
@@ -116,7 +117,7 @@ Volatility targeting became the project's benchmark and the strategy of a live t
 \label{fig:courbes}
 \end{figure}
 
-\paragraph{Placebo of the timing (E12).} Does targeting reduce risk because it cuts exposure at the right time, or because it is less invested on average (82 to 91\%)? Its positions are cut into 60-day blocks put back in random order (1,000 placebos per market): same exposure, timing destroyed. On the pre-registered metric (95\% CDaR), true targeting beats 95\% of its placebos in only three markets out of eight; the verdict is ``inconclusive'', as predicted after seeing the training data. On maximum drawdown, it beats them in six markets (Figure~\ref{fig:placebo}). Market by market, its timing thus seemed to help mostly on the worst episode. We draw an untested conjecture from this: it would protect against fast crashes with a volatility spike (2008, 2020), not against slow declines. On the Hang Seng, during the slow decline of 2018--2024, it does worse than 95\% of its placebos. A first episode-level test (E21, exploratory) dates 70 bear markets across the eight markets with the Pagan-Sossounov algorithm \cite{pagan2003}: the rank correlation between the volatility shock and the share of the decline avoided is 0.29 (cluster CI [$-0.12$, +0.54]), at the 63rd percentile of what a GARCH model with no return predictability produces when passed through the same dating. Volatility clustering alone is thus enough to explain this relation; the conjecture is neither demonstrated nor refuted (power about 27\%). A simple law of protection, based on the lag of the volatility estimator and frozen on simulated data before any look at the episodes (E28), does worse than a constant on the 2008--2026 episodes (out-of-sample R² $-0.15$, CI [$-0.63$, +0.25]): it ranks the episodes correctly (rank correlation 0.72, post hoc check) but overstates protection by 0.23 on average. On these episodes, targeting avoids only 5\% of the decline on average.
+\paragraph{Placebo of the timing (E12).} Does targeting reduce risk because it cuts exposure at the right time, or because it is less invested on average (82 to 91\%)? Its positions are cut into 60-day blocks put back in random order (1,000 placebos per market): same exposure, timing destroyed. On the pre-registered metric (95\% CDaR), true targeting beats 95\% of its placebos in only three markets out of eight; the verdict is ``inconclusive'', as predicted after seeing the training data. On maximum drawdown, it beats them in six markets (Figure~\ref{fig:placebo}). Market by market, its timing thus seemed to help mostly on the worst episode. We draw an untested conjecture from this: it would protect against fast crashes with a volatility spike (2008, 2020), not against slow declines. On the Hang Seng, during the slow decline of 2018--2024, it does worse than 95\% of its placebos. A first episode-level test (E21, exploratory) dates 70 bear markets across the eight markets with the Pagan-Sossounov algorithm \cite{pagan2003}: the rank correlation between the volatility shock and the share of the decline avoided is 0.29 (cluster CI [$-0.12$, +0.54]), at the 63rd percentile of what a GARCH model with no return predictability produces when passed through the same dating. Volatility clustering alone is thus enough to explain this relation; the conjecture is neither demonstrated nor refuted (power about 27\%). A simple law of protection, based on the lag of the volatility estimator and frozen on simulated data before any look at the episodes (E28), does worse than a constant on the 2008--2026 episodes (out-of-sample R² $-0.15$, CI [$-0.63$, +0.25]): it ranks the episodes correctly (rank correlation 0.72, post hoc check) but overstates protection by 0.23 on average. On these episodes, targeting avoids only 5\% of the decline on average. An exploratory decomposition (E40) attributes about two thirds of this gap to timing: targeting earns 61\% of the episode's gains on days when it is lightly exposed, because it cuts its position after the falls, during the rebounds.
 
 Counting markets proves nothing when they are linked (E14). A pre-registered joint test (E36) therefore applies the same permutations to seven markets (Nasdaq-100 removed as a duplicate of the S\&P~500), over a window extended to 16 December 2026. The average CDaR difference against the placebos is +6.4 points, $p = 0.074$: the timing is not demonstrated on average, effect below 10.6 points. We predicted the opposite: the effect has the expected size, but the placebos are more dispersed on the test period (standard deviation 3.5 points) than on training (2.5), which made the test less powerful than planned. With 20-day blocks, $p = 0.039$; with 120-day blocks, $p = 0.090$: these sensitivities, declared in advance, do not change the verdict.
 
@@ -156,7 +157,7 @@ The code, computations and writing of this paper were produced with a generative
 \section{Register of settled hypotheses}
 
 \begin{center}\small
-\begin{tabular}{@{}llll@{}}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}Xl>{\raggedright\arraybackslash}p{3.8cm}@{}}
 \toprule
 Hyp. & Statement (short) & Experiments & Status \\
 \midrule
@@ -176,7 +177,7 @@ H65 & A frozen law predicts protection better than a constant & E28 & not demons
 H56 & Total return changes no conclusion & E13 & not refuted (0/18) \\
 H45 & Live signal identical to backtest & E11 & ongoing \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{center}
 
 \section{Trial log}
@@ -201,6 +202,7 @@ E24 & 0 & timestamped tool (simulated data) \\
 E33 & 0 & time zones (training data) \\
 E21 & 1 & volatility shock by episode \\
 E28 & 1 & frozen protection law \\
+E40 & 0 & exposure / timing decomposition \\
 \midrule
 Total & 127 & \\
 \bottomrule

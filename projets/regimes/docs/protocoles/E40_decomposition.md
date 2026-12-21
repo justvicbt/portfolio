@@ -2,7 +2,7 @@
 
 *Protocole préenregistré : ce fichier est rempli et commité **avant** de lancer l'expérience sur les données de test. Après le lancement, on n'y change plus que la section « Résultat » et « Écarts au protocole ».*
 
-- **Date du préenregistrement** : 21/12/2026. Origine : NP-43. Décision de Victor (21/12/2026) : chercher le mécanisme par une exploration **générative** sur les épisodes déjà vus (FAI-34). Une loi v2 qui en sortirait serait figée, puis testée **une seule fois, sur la réserve 1885–1984**. **Statut : en attente de la validation finale de Victor. Rien ne sera lancé sur les données de test avant.**
+- **Date du préenregistrement** : 21/12/2026. Origine : NP-43. Décision de Victor (21/12/2026) : chercher le mécanisme par une exploration **générative** sur les épisodes déjà vus (FAI-34). Une loi v2 qui en sortirait serait figée, puis testée **une seule fois, sur la réserve 1885–1984**. **Statut : validé par Victor le 21/12/2026, avant tout lancement sur les données de test** (protocole commité tel quel en `e5a5453`, seule cette ligne a changé).
 - **Hypothèse** : aucune hypothèse confirmatoire ; c'est une décomposition descriptive.
 - **Papier** : P2.
 
@@ -55,7 +55,20 @@ Autrement dit : le ciblage tient à peu près l'exposition moyenne que prédit l
 - **Le timing inclut les coûts** (10 pb), faibles sur un épisode.
 
 ## Résultat
-*(rempli après l'expérience)*
+*Lancé le 21/12/2026 après validation (`python -m experiences.e40_decomposition`) ; sorties `resultats/experiences/e40_decomposition.csv`, `e40_resume.csv`.*
+
+| | Principal : pics 2008–2026 (30 épisodes) | Secondaire : 1990–2026 (63 épisodes) |
+|---|---|---|
+| Erreur de timing | **0,145** [0,071 ; 0,231] | 0,093 [0,048 ; 0,149] |
+| Erreur de niveau | **0,086** [0,049 ; 0,127] | 0,076 [0,044 ; 0,102] |
+| Corrélation exposition-rendement du jour | −0,073 [−0,107 ; −0,038] | −0,052 [−0,075 ; −0,031] |
+| Part des hausses réalisées en exposition basse | 0,61 [0,56 ; 0,65] | 0,60 [0,55 ; 0,63] |
+
+- **Le timing pèse environ deux tiers du biais** (0,145 sur 0,231) : le ciblage réalise 61 % des hausses de l'épisode quand il est peu exposé. Il réduit sa position après les chutes, pendant les rebonds de marché baissier. La corrélation entre exposition et rendement du jour est négative.
+- **L'erreur de niveau compte aussi** (environ un tiers) : la formule prévoit une exposition moyenne trop basse. Elle n'est pas nulle comme sur simulé.
+- **Prédiction** : juste sur le fond (le timing domine, la corrélation est négative, plus de la moitié des hausses en exposition basse), **fausse de peu sur les seuils écrits** (timing 0,145 au lieu d'au moins 0,15, niveau 0,086 au lieu de moins de 0,08).
+- **Suite (écrite d'avance)** : le timing domine, donc la loi v2 ajoutera un terme de timing, construit sur simulé à partir de ce mécanisme (rebonds en forte volatilité), puis figée et testée **seulement sur la réserve**. L'erreur de niveau sera examinée en même temps.
+- **Essais** : 0 ; tests : 0.
 
 ## Écarts au protocole
-*(tout changement après le lancement, avec la raison)*
+- Aucun.

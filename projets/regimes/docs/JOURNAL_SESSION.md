@@ -474,8 +474,13 @@ E35 : 0 essai, 0 test. E36 : 1 essai, 1 test (16 tests). Budget restant : 75.
 - **Décision de Victor** : chercher le mécanisme par une exploration générative sur les épisodes vus.
 - **Protocole E40 rédigé** (décomposition exposition / timing, 0 essai), code verrouillé, 3 tests. Prédiction : le timing domine.
 
+### Lancement d'E40 (21/12/2026, validé par Victor, commit `e5a5453`)
+- **Le timing pèse environ deux tiers du biais** de la loi (0,145 sur 0,231) : 61 % des hausses de l'épisode sont réalisées en exposition basse ; la corrélation exposition-rendement est négative. L'erreur de niveau (0,086) compte pour un tiers.
+- Prédiction juste sur le fond, fausse de peu sur les seuils écrits.
+- **Papier** : table des hypothèses trop large (signalé par Victor) passée en `tabularx` à la largeur de la page. Le script de construction signale maintenant tout débordement de plus d'un point ; ce contrôle a été vérifié sur une table volontairement trop large. Phrase sur E40 ajoutée.
+
 ### Prochaine session
-Victor valide E40 → lancement. Selon le résultat, loi v2 construite sur simulé, figée, testée seulement sur la réserve. Tâche 10 à la fin d'E11. Relecture de la fiche de risque. `np20_ombre` à relancer de temps en temps. Vérifier la licence du fichier de Schwert (R42). Décision D12 avant la tâche 16.
+NP-43 étape suivante : loi v2 avec un terme de timing, construite sur simulé (mécanisme : rebonds en forte volatilité), figée, testée seulement sur la réserve. Tâche 10 à la fin d'E11. Relecture de la fiche de risque. `np20_ombre` à relancer de temps en temps. Vérifier la licence du fichier de Schwert (R42). Décision D12 avant la tâche 16.
 
 ---
 
