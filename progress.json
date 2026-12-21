@@ -1,11 +1,10 @@
 {
   "project": "Régimes de marché",
-  "updated": "2026-12-21T17:40:45+01:00",
+  "updated": "2026-12-21T17:46:07+01:00",
   "status": "en pause",
   "percent": 71,
-  "current": "Validation d'E22 par Victor",
+  "current": "Commit d'E22 par Victor",
   "done": [
-    "E21 : protection et choc de vol",
     "Loi de protection figée (simulé)",
     "E28 : loi de protection testée",
     "Fiche de risque (premier jet)",
@@ -14,9 +13,11 @@
     "Scénarios ramenés à la cible",
     "Surveillance par e-processus",
     "E40 : le timing explique le biais",
-    "Loi de protection v2 figée"
+    "Loi de protection v2 figée",
+    "E22 : variantes publiées testées"
   ],
   "next": [
+    "Tendance à deux vitesses (E20)",
     "Fin du forward E11 (mi-février)",
     "Tests finaux : CAC 40 et US 1926-1984"
   ]
