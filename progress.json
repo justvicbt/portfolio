@@ -1,11 +1,10 @@
 {
   "project": "Régimes de marché",
-  "updated": "2026-12-21T18:10:49+01:00",
+  "updated": "2026-12-21T18:27:25+01:00",
   "status": "en pause",
   "percent": 77,
-  "current": "Validation d'E38 par Victor",
+  "current": "Commit d'E38 par Victor",
   "done": [
-    "E28 : loi de protection testée",
     "Fiche de risque (premier jet)",
     "Scénarios de crise rejoués (E39)",
     "14 décisions tranchées, fusion",
@@ -14,7 +13,8 @@
     "E40 : le timing explique le biais",
     "Loi de protection v2 figée",
     "E22 : variantes publiées testées",
-    "E20 : défense à deux vitesses"
+    "E20 : défense à deux vitesses",
+    "E38 : fuite publiée M4"
   ],
   "next": [
     "Fin du forward E11 (mi-février)",
