@@ -413,8 +413,18 @@ E35 : 0 essai, 0 test. E36 : 1 essai, 1 test (16 tests). Budget restant : 75.
 - **`outils/protection.py`** (5 tests) ; **`experiences/dec01_simulation.py`**, sur simulé seulement : la formule linéaire du dossier surestimait la protection de 0,04 à 0,09 (composition) ; la version composée est figée. R² hors échantillon simulé : 0,56 (GARCH), 0,45 (GJR). La formule seule ne fait pas culminer la protection à vitesse intermédiaire.
 - À déclarer dans E28 : j'ai vu les résumés d'E21, pas la formule appliquée aux épisodes.
 
+### Tâche 7, étape 2 : protocole E28 (22/12/2026)
+- Formule figée par le commit de Victor `a2f46f5`.
+- **E28** (génératif, H65), choix fixés d'avance :
+  - constante = moyenne des épisodes dont le pic est en 1990–2007 ; évaluation sur 2008–2026 ;
+  - principal sur les épisodes à perte du buy & hold d'au moins 10 % ;
+  - R² hors échantillon avec IC par grappes, et erreur absolue en co-principale.
+- **Puissance** (simulée) : 80 % (monde GARCH), 44 % (GJR) ; règle 1,5 à la limite ; génératif.
+- `dec01_simulation.monde_simule` garde désormais la perte et le creux de chaque épisode, pour que la puissance applique exactement les règles du protocole.
+- Prédiction : H65 non démontrée, R² positif (0,1 à 0,5).
+
 ### Prochaine session
-Après le commit de la formule par Victor : protocole E28 (génératif, H65), avec la règle pour les épisodes à petite perte du buy & hold fixée d'avance. Décision D12 avant la tâche 16. Vérifier la licence du fichier de Schwert (R42). Décision D12 avant la tâche 16.
+Victor valide E28 → lancement, résultats. Puis tâche 8 (NP-23, scénarios transplantés et fiche de risque). Décision D12 avant la tâche 16. Vérifier la licence du fichier de Schwert (R42). Décision D12 avant la tâche 16.
 
 ---
 

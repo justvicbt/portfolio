@@ -83,7 +83,8 @@ def monde_simule(gjr: bool, n: int = 100) -> pd.DataFrame:
             for _, e in e21.episodes(ret, cible).iterrows():
                 f = (ret.index > e.pic) & (ret.index <= e.creux)
                 s0, s1 = float(vol.loc[:e.pic].iloc[-1]), float(np.sqrt(252 * np.mean(ret[f] ** 2)))
-                lignes.append({"histoire": k, "marche": m, "pic": e.pic, "T": int(f.sum()), "sigma0": s0, "sigma1": s1,
+                lignes.append({"histoire": k, "marche": m, "pic": e.pic, "creux": e.creux, "perte_bh": e.perte_bh,
+                               "T": int(f.sum()), "sigma0": s0, "sigma1": s1,
                                "realisee": e.part_evitee, "predite_lineaire": part_evitee_predite(s0, s1, int(f.sum()), cible),
                                "predite": part_evitee_predite(s0, s1, int(f.sum()), cible, e.perte_bh)})
         if (k + 1) % 25 == 0:

@@ -47,6 +47,7 @@
 | P16 | ~~Valider E24~~ : validé et lancé le 21/12/2026 (H61 démontrée). |
 | P17 | ~~Valider E33~~ : validé et lancé le 21/12/2026 (H70 contredite en médiane). |
 | P18 | ~~Valider E21~~ : validé et lancé le 22/12/2026 (H57 v2 non démontrée). |
+| P19 | Valider le protocole E28 (`protocoles/E28_loi_protection.md`, génératif : loi de protection figée contre une constante, 1 essai). |
 | P11 | Trouver un *endorser* arXiv pour le papier P1 (enseignant de l'INSEEC ou de l'ESSCA actif en q-fin) et une relecture extérieure avant tout dépôt (FAI-17, NP-24). |
 | P12 | Préenregistrement public et horodaté des tests finaux (OSF ou équivalent, ou au minimum un tag signé poussé) avant de lancer E15 et le CAC 40 (FAI-22, NP-30). |
 | P13 | Fusionner `regimes` dans `main` à chaque jalon pour que le portfolio public soit à jour (FAI-19) ; jamais sans accord. Jalon possible : E12 à E14, fiches et papier. |
