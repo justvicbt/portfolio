@@ -1,11 +1,10 @@
 {
   "project": "Régimes de marché",
-  "updated": "2026-12-21T16:38:43+01:00",
+  "updated": "2026-12-21T16:41:04+01:00",
   "status": "en pause",
   "percent": 71,
-  "current": "Validation d'E39 par Victor",
+  "current": "Commit d'E39 par Victor",
   "done": [
-    "Pré-test d'autocorrélation (NP-28)",
     "Outil horodaté (fuseaux horaires)",
     "E24 et E33 : fuites de fuseau",
     "Papier P1 v2 (auteur, données, IA)",
@@ -14,10 +13,11 @@
     "E21 : protection et choc de vol",
     "Loi de protection figée (simulé)",
     "E28 : loi de protection testée",
-    "Fiche de risque (premier jet)"
+    "Fiche de risque (premier jet)",
+    "Scénarios de crise rejoués (E39)"
   ],
   "next": [
-    "Rejouer les scénarios (E39)",
+    "Surveillance par e-processus (NP-20)",
     "Fin du forward E11 (mi-février)",
     "Tests finaux : CAC 40 et US 1926-1984"
   ]
