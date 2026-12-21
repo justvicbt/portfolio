@@ -1,11 +1,10 @@
 {
   "project": "Régimes de marché",
-  "updated": "2026-12-21T16:55:28+01:00",
+  "updated": "2026-12-21T17:04:34+01:00",
   "status": "en pause",
   "percent": 71,
-  "current": "Commit d'E39b par Victor",
+  "current": "Commit de NP-20 par Victor",
   "done": [
-    "Papier P1 v2 (auteur, données, IA)",
     "Réserve 1885-1925 gelée (R42)",
     "Datation Pagan-Sossounov écrite",
     "E21 : protection et choc de vol",
@@ -14,10 +13,11 @@
     "Fiche de risque (premier jet)",
     "Scénarios de crise rejoués (E39)",
     "14 décisions tranchées, fusion",
-    "Scénarios ramenés à la cible"
+    "Scénarios ramenés à la cible",
+    "Surveillance par e-processus"
   ],
   "next": [
-    "Surveillance par e-processus (NP-20)",
+    "Loi de protection v2 (NP-43)",
     "Fin du forward E11 (mi-février)",
     "Tests finaux : CAC 40 et US 1926-1984"
   ]
