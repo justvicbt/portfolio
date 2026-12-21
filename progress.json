@@ -1,11 +1,10 @@
 {
   "project": "Régimes de marché",
-  "updated": "2026-12-21T14:34:55+01:00",
-  "status": "en cours",
+  "updated": "2026-12-21T14:41:51+01:00",
+  "status": "en pause",
   "percent": 71,
-  "current": "Datation des épisodes (NP-26, E21)",
+  "current": "Validation d'E21 par Victor",
   "done": [
-    "Bootstrap corrigé (blocs circulaires)",
     "E35 : IC recalculés, verdicts tenus",
     "E36 : timing du ciblage non démontré",
     "Puissance du test final calculée",
@@ -14,9 +13,11 @@
     "Outil horodaté (fuseaux horaires)",
     "E24 et E33 : fuites de fuseau",
     "Papier P1 v2 (auteur, données, IA)",
-    "Réserve 1885-1925 gelée (R42)"
+    "Réserve 1885-1925 gelée (R42)",
+    "Datation Pagan-Sossounov écrite"
   ],
   "next": [
+    "Lancer E21 (choc et protection)",
     "Fin du forward E11 (mi-février)",
     "Tests finaux : CAC 40 et US 1926-1984"
   ]
