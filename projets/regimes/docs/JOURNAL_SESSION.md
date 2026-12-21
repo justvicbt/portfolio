@@ -469,8 +469,13 @@ E35 : 0 essai, 0 test. E36 : 1 essai, 1 test (16 tests). Budget restant : 75.
 - **Limite pour F4 v2**, notée en P7 : sur 40 séances, l'absence d'alerte est nécessaire mais pas suffisante.
 - **Erreur de datation corrigée** : les entrées de l'après-midi étaient datées du 22/12/2026 au lieu du 21/12 (protocoles E21, E28, E39, E39b, registres, journal). Erratum ajouté dans chaque protocole lancé.
 
+### NP-43 (21/12/2026)
+- **Premier mécanisme réfuté sur simulé** : l'effet de Jensen à l'intérieur de l'épisode (volatilité stochastique) fait *sous-estimer* la protection quand la volatilité de la volatilité monte, au lieu de la surestimer ([`np43_mecanisme.md`](../resultats/np43_mecanisme.md)).
+- **Décision de Victor** : chercher le mécanisme par une exploration générative sur les épisodes vus.
+- **Protocole E40 rédigé** (décomposition exposition / timing, 0 essai), code verrouillé, 3 tests. Prédiction : le timing domine.
+
 ### Prochaine session
-NP-43 (loi de protection recalibrée, sur simulé seulement). Puis tâche 10 à la fin du forward E11 (mi-février 2027). Relecture de la fiche de risque par Victor. Relancer `python -m experiences.np20_ombre` de temps en temps (ou décider de l'automatiser). Vérifier la licence du fichier de Schwert (R42). Décision D12 avant la tâche 16.
+Victor valide E40 → lancement. Selon le résultat, loi v2 construite sur simulé, figée, testée seulement sur la réserve. Tâche 10 à la fin d'E11. Relecture de la fiche de risque. `np20_ombre` à relancer de temps en temps. Vérifier la licence du fichier de Schwert (R42). Décision D12 avant la tâche 16.
 
 ---
 
