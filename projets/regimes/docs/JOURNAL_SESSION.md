@@ -358,8 +358,15 @@ E35 : 0 essai, 0 test. E36 : 1 essai, 1 test (16 tests). Budget restant : 75.
 - Résultat : aucun ratio de variance significatif, aucune autocorrélation significative ; ρ ≈ 0 à 20–60 j (condition suffisante exclue sur 5 marchés) ; ρ ≈ +0,1 à 120–250 j mais non tranché (17 à 37 observations).
 - Prédictions écrites : E17 coûte du rendement espéré ; E20 coûte 1,4 à 3,1 %/an sous marche aléatoire ; E22 hors du champ de Kaminski-Lo. Rapport : `resultats/experiences/np28_autocorrelation.md`.
 
+### Tâche 4 : fuseaux horaires (NP-21, DEC-06), 21/12/2026, protocoles rédigés
+- **Décisions de Victor** : E33 sur l'entraînement 1990–2007 seulement (0 essai) ; E24, bien que simulé, attend la validation comme E08.
+- **Outil horodaté** `verifier_horodate` (instants de clôture UTC, heure d'été comprise) : 4 tests ; il voit sur une graine la fuite M3 que la version par dates manque (je connais donc déjà en partie le résultat d'E24 : c'est écrit dans le protocole).
+- **E24** (H61) : 6 cas (3 fuites M3, 3 propres) × 20 graines × 2 outils, plus le corpus d'E08 à une horloge.
+- **E33** (H70) : 5 stratégies fixées d'avance, alignement par date contre par heure, t + 1 (t + 2 en secondaire), IC appariés. Prédiction : médiane < 0,1, mais S2 (meneur-suiveur) > 0,5.
+- **Erreur à moi trouvée par le nouvel outil avant tout lancement** : les seuils de S1 et S4 d'E33 étaient des médianes sur toute la période (fuite). Remplacés par des médianes cumulées ; l'ancienne version reste dans les tests comme cas fautif. 147 tests.
+
 ### Prochaine session
-Tâche 4 : DEC-06 (fuite de fuseau horaire, E33) et cas M3 pour l'outil (NP-21, E24). Vérifier la licence du fichier de Schwert (R42). Décision D12 (phrase de P2) avant la tâche 16.
+Victor valide E24 et E33 → lancement, résultats, papier (section outil). Puis tâche 5 (papier P1 v2). Vérifier la licence du fichier de Schwert (R42). Décision D12 avant la tâche 16.
 
 ---
 

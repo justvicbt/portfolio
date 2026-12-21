@@ -20,7 +20,7 @@ Cinq au plus en même temps. Les autres attendent, pour ne pas lancer une piste 
 | Ordre | Piste | Pourquoi maintenant |
 |---|---|---|
 | 1 | NP-32 / NP-31 — Recalcul des IC (E35) et placebo conjoint (E36) | Tâches 2a et 2b ; protocoles rédigés le 21/12/2026, en attente de validation |
-| 4 | DEC-06 / NP-21 — Fuite de fuseau horaire | Tâche 4 |
+| 4 | DEC-06 / NP-21 — Fuite de fuseau horaire | Tâche 4 ; protocoles E24 et E33 rédigés, en attente de validation |
 | 5 | Forward E11 | En cours jusqu'à mi-février 2027 |
 
 **Faites** : NP-04 (outils), NP-07 (E12, non concluant), NP-14 (E13, non réfutée), NP-05 (E14, H50 non démontrée, R34 fermée), tâches 1 et 2 du dossier (dépendance, 12 fiches). **Correctif du bootstrap (FAI-24)** fait le 20/12/2026 ; recalcul E35 à valider.
@@ -352,7 +352,7 @@ Source : `docs/dossier_2026-12-19.yaml` (PDF chez Victor). « Remplacée » = la
 | NP-18 | Règle de réentrée maison | H59 | E22 | P2 | **Retirée au profit de NP-27** (Bongaerts), gardée en réserve |
 | NP-19 | Diagramme de phase simulé : où chaque défense gagne | H60 | E23 | P2 | À faire |
 | NP-20 | Surveillance valide à tout instant (e-valeurs) ; F4 v2 | — | outil | N1 | À faire |
-| NP-21 | Fuseaux horaires : nouveau type de fuite pour l'outil | H61 | E24 | P1 | Active |
+| NP-21 | Fuseaux horaires : nouveau type de fuite pour l'outil | H61 | E24 | P1 | Protocole rédigé (21/12/2026), outil horodaté écrit |
 | NP-22 | Placebo des stratégies publiées (méta-recherche) | H62 | E25 | — | À faire |
 | NP-23 | Scénarios transplantés et fiche de risque (SR 26-2) | — | outil | N1 | À faire ; P30 passe à ★★★ |
 | NP-24 | Rendre le papier publiable | — | doc | P1 | Active |
@@ -367,7 +367,7 @@ Source : `docs/dossier_2026-12-19.yaml` (PDF chez Victor). « Remplacée » = la
 | DEC-03 | L'effet de levier prédit-il où le ciblage protège ? | H67 | E30 | P2 | À faire |
 | DEC-04 | Empreinte endogène / exogène d'un choc pour réinvestir | H68 | E31 | P2 | ★★, selon budget |
 | DEC-05 | La foule des fonds à volatilité cible | H69 | E32 | P2 | ★★, selon budget |
-| DEC-06 | Le prix d'une erreur de fuseau horaire | H70 | E33 | P1 | Active |
+| DEC-06 | Le prix d'une erreur de fuseau horaire | H70 | E33 | P1 | Protocole rédigé (21/12/2026), entraînement seulement |
 | DEC-07 | Détecter plus tôt la panne d'un modèle de risque | H71 | E34 | N1 | À faire |
 
 **Réserve ajoutée** :

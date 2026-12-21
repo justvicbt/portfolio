@@ -149,3 +149,82 @@ def verifier_minimal(calcul, donnees: pd.DataFrame, *, dates=None, chauffe: int 
     tirees = dates[np.sort(rng.choice(len(dates), size=min(n_dates, len(dates)), replace=False))]
     return verifier_anticipation(calcul, donnees, dates=tirees, max_dates=len(tirees), perturbations=(),
                                  graine=graine, tolerance=tolerance, arret_premiere_fuite=arret_premiere_fuite)
+
+
+# ---------- Version horodatée : plusieurs marchés, plusieurs fuseaux (NP-21, protocole E24) ----------
+
+def instants_cloture(index: pd.Index, fuseau: str, heure: str) -> np.ndarray:
+    """Instant UTC (datetime64[ns]) de la clôture de chaque date de `index`, heure locale `heure` (« HH:MM »)
+    dans `fuseau` (zoneinfo, heure d'été comprise)."""
+    h, m = (int(x) for x in heure.split(":"))
+    locales = pd.DatetimeIndex(pd.to_datetime(index).normalize()) + pd.Timedelta(hours=h, minutes=m)
+    return locales.tz_localize(fuseau).tz_convert("UTC").tz_localize(None).to_numpy()
+
+
+def _horloge(donnees: pd.DataFrame, fermetures: dict, decision: tuple) -> np.ndarray:
+    """Matrice (lignes, colonnes) des instants UTC où chaque cellule devient connue."""
+    cols = [instants_cloture(donnees.index, *fermetures.get(c, decision)) for c in donnees.columns]
+    return np.column_stack(cols)
+
+
+def verifier_horodate(calcul, donnees: pd.DataFrame, fermetures: dict, decision: tuple, *, dates=None,
+                      chauffe: int | None = None, max_dates: int = 500, perturbations=PERTURBATIONS, graine: int = 0,
+                      tolerance: float = 1e-9, arret_premiere_fuite: bool = False) -> Rapport:
+    """Comme `verifier_anticipation`, mais le futur se définit en HEURES, pas en dates.
+
+    `fermetures` : {colonne: (fuseau, "HH:MM")} ; une colonne absente appartient au marché de décision.
+    `decision` : (fuseau, "HH:MM") de la clôture où le signal est décidé.
+    Pour une date T, l'instant de décision est la clôture du marché de décision en T ; une cellule est future si
+    son marché clôture APRÈS cet instant (une clôture au même instant est supposée connue). Troncature : cellules
+    futures mises à NaN, lignes après T retirées. Perturbations : cellules futures remplacées par un tirage des
+    valeurs connues de la même colonne (signe inversé, ×5) ou par la dernière valeur connue (« prix_constant »).
+    Avec une seule horloge, le futur est exactement « les lignes après T », comme la version par dates.
+    """
+    if dates is None:
+        chauffe = len(donnees) // 10 if chauffe is None else chauffe
+        dates = donnees.index[chauffe:]
+    dates = choisir_dates(pd.Index(dates), max_dates)
+    rng = np.random.default_rng(graine)
+    horloge = _horloge(donnees, fermetures, decision)
+    instant = pd.Series(instants_cloture(donnees.index, *decision), index=donnees.index)
+    complet = calcul(donnees)
+    colonnes = complet.columns if isinstance(complet, pd.DataFrame) else None
+    rapport = Rapport(fuite=False, dates_testees=len(dates))
+    valeurs = donnees.to_numpy(dtype=float)
+    for T in dates:
+        futur = horloge > instant.loc[T].to_datetime64()
+        ref = _valeur(complet, T)
+        tronque = donnees.mask(pd.DataFrame(futur, index=donnees.index, columns=donnees.columns)).loc[:T]
+        essais = [("troncature", lambda: calcul(tronque))]
+        for mode in perturbations:
+            def perturbe(mode=mode):
+                v = valeurs.copy()
+                for j in range(v.shape[1]):
+                    f = futur[:, j]
+                    connus = v[~f, j][~np.isnan(v[~f, j])]
+                    if not f.any() or not len(connus):
+                        continue
+                    tirage = rng.choice(connus, size=int(f.sum()))
+                    v[f, j] = {"reechantillonnage": tirage, "signe_inverse": -tirage, "amplitude_x5": 5 * tirage,
+                               "prix_constant": np.full(int(f.sum()), connus[-1])}[mode]
+                return calcul(pd.DataFrame(v, index=donnees.index, columns=donnees.columns))
+            essais.append((mode, perturbe))
+        for mode, faire in essais:
+            try:
+                resultat = faire()
+            except Exception as exc:
+                rapport.erreurs.append((T, mode, type(exc).__name__))
+                continue
+            ecarts = _ecarts(_valeur(resultat, T), ref)
+            e = float(ecarts.max())
+            if e > tolerance:
+                if colonnes is not None:
+                    rapport.colonnes_fautives |= set(colonnes[ecarts > tolerance])
+                if not rapport.dates_fautives or rapport.dates_fautives[-1] != T:
+                    rapport.dates_fautives.append(T)
+                rapport.modes.append(mode)
+                rapport.ecart_max = max(rapport.ecart_max, e)
+                rapport.fuite = True
+                if arret_premiere_fuite:
+                    return rapport
+    return rapport
