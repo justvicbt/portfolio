@@ -1,11 +1,10 @@
 {
   "project": "Régimes de marché",
-  "updated": "2026-12-21T11:56:28+01:00",
-  "status": "en cours",
-  "percent": 59,
-  "current": "Puissance du test final (NP-35)",
+  "updated": "2026-12-21T12:09:41+01:00",
+  "status": "en pause",
+  "percent": 62,
+  "current": "Commit de NP-35 par Victor",
   "done": [
-    "E05 et E13 : la référence tient",
     "E12 : placebo du ciblage, non concluant",
     "E14 : test conjoint, H50 réfutée",
     "Dépendance mesurée : n_eff 1,4 sur 8",
@@ -14,7 +13,8 @@
     "Feuille de route en 17 tâches",
     "Bootstrap corrigé (blocs circulaires)",
     "E35 : IC recalculés, verdicts tenus",
-    "E36 : timing du ciblage non démontré"
+    "E36 : timing du ciblage non démontré",
+    "Puissance du test final calculée"
   ],
   "next": [
     "Pré-test d'autocorrélation",
