@@ -401,8 +401,14 @@ E35 : 0 essai, 0 test. E36 : 1 essai, 1 test (16 tests). Budget restant : 75.
   - H57 v2 vue dans 27 % des cas seulement si le monde est GJR ; rapport 2,5 > 1,5, donc estimation.
 - Prédiction écrite : H57 v2 non démontrée, H57 v3 sans objet.
 
+### Session 10 — 22/12/2026 : lancement d'E21
+- Victor a validé E21 (commit `34ff4e0`). **H57 v2 non démontrée** : 70 épisodes en 24 grappes ; Spearman 0,285, IC par grappes [−0,12 ; +0,54] ; rang 63 % du nul GARCH (95e centile 0,433), 24 % du nul GJR. **H57 v3 sans objet.** Prédiction juste.
+- Lecture : le seul regroupement de la volatilité explique la relation observée ; avec une puissance de 27 %, la conjecture « le ciblage protège des krachs rapides » n'est ni démontrée ni réfutée. En description, la part évitée est de 0,12 pour les chocs forts et de 0,03 pour les faibles.
+- Compteur 125 → 126 ; tests 18 → 20. Papier (FR, EN) : paragraphe E12 complété, registre, journal, annexe C (commit du résultat à remplir après le push), Pagan-Sossounov cités.
+- Après le lancement : `sort=True` explicite dans `pd.concat` (avertissement de pandas, sans effet sur le résultat), noté au protocole.
+
 ### Prochaine session
-Victor valide E21 → lancement, résultats. Puis tâche 7 (DEC-01, E28 : dérivation, simulation, formule figée). Décision D12 avant la tâche 16. Vérifier la licence du fichier de Schwert (R42). Décision D12 avant la tâche 16.
+Remplir l'annexe C du papier avec le commit du résultat d'E21. Puis tâche 7 (DEC-01, E28 : dérivation, simulation, formule figée avant les épisodes vus). Décision D12 avant la tâche 16. Vérifier la licence du fichier de Schwert (R42). Décision D12 avant la tâche 16.
 
 ---
 

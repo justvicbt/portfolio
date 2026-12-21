@@ -154,7 +154,7 @@ def nul(series: dict, gjr: bool, n: int, graine: int, index: pd.DatetimeIndex | 
     rng = np.random.default_rng(graine + int(gjr))
     pars = {m: ajuster(r.loc[:FIN_TRAIN].to_numpy(), gjr) for m, (r, _) in series.items()}
     residus = pd.concat({m: pd.Series(pars[m]["residus"], index=r.loc[:FIN_TRAIN].index)
-                         for m, (r, _) in series.items()}, axis=1).dropna()
+                         for m, (r, _) in series.items()}, axis=1, sort=True).dropna()
     sims, t0 = {}, time.time()
     longueur = {m: len(index) if index is not None else len(r) for m, (r, _) in series.items()}
     tirage = rng.integers(0, len(residus), size=(n, max(longueur.values())))

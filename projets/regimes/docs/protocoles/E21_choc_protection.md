@@ -2,7 +2,7 @@
 
 *Protocole préenregistré : ce fichier est rempli et commité **avant** de lancer l'expérience sur les données de test. Après le lancement, on n'y change plus que la section « Résultat » et « Écarts au protocole ».*
 
-- **Date du préenregistrement** : 21/12/2026. Origine : dossier complet v2, NP-26 et NP-41, tâche 6. **Génératif** (FAI-34) : données déjà vues, aucun résultat ne sera présenté comme une découverte. **Statut : en attente de la validation finale de Victor. Rien ne sera lancé sur les données de test avant.**
+- **Date du préenregistrement** : 21/12/2026. Origine : dossier complet v2, NP-26 et NP-41, tâche 6. **Génératif** (FAI-34) : données déjà vues, aucun résultat ne sera présenté comme une découverte. **Statut : validé par Victor, avant tout lancement sur les données de test** (protocole commité tel quel en `34ff4e0`, seule cette ligne a changé).
 - **Hypothèses** ([registre](../hypotheses.md)) :
   - **H57 v2** : *sur les marchés baissiers datés par Pagan et Sossounov, la part du drawdown évitée par le ciblage croît avec le choc de volatilité plus que sous un nul GARCH* ;
   - **H57 v3** : *la relation dépasse le 95e centile d'un nul GARCH symétrique, mais pas celui d'un nul GJR (asymétrique) : l'effet de levier suffit à l'expliquer*.
@@ -85,7 +85,15 @@ Corrélation observée entre 0,25 et 0,45, au niveau des nuls : **H57 v2 non dé
 - **Placebo médian d'E12** comme seconde référence (dossier, H57 d'origine) : non repris.
 
 ## Résultat
-*(rempli après l'expérience)*
+*Lancé le 22/12/2026 après validation (`python -m experiences.e21_choc_protection`, 1 min) ; sorties `resultats/experiences/e21_episodes.csv`, `e21_nuls.csv`, `e21_verdict.csv`.*
+
+- **70 épisodes** (Nasdaq-100 7, S&P 500 6, DAX 10, Nikkei 11, FTSE 8, Hang Seng 10, TSX 9, SMI 9) en **24 grappes**.
+- **Spearman(choc, part évitée) = 0,285**, IC par grappes [−0,12 ; +0,54].
+- Nul GARCH : moyenne 0,24, 95e centile 0,433 ; la valeur observée est **au rang 63 %**. Nul GJR : moyenne 0,36, 95e centile 0,547 ; rang 24 %.
+- **H57 v2 non démontrée ; H57 v3 sans objet.** Prédiction juste (corrélation entre 0,25 et 0,45). Avec une puissance de 27 %, cela veut dire : la relation observée ne se distingue pas de celle que produit le seul regroupement de la volatilité, sans prévisibilité des rendements ; elle n'est pas pour autant réfutée.
+- Descriptif (secondaire) : part évitée médiane de 0,12 pour les épisodes à choc fort (au-dessus de 2,85), contre 0,03 pour les chocs faibles. Plus forts chocs : mars 2020 (TSX 15, DAX 8) et 2008 (Nikkei, SMI). Plus faibles : baisses lentes de 1992–1994 et 2004, où le ciblage n'évite presque rien.
+- **Conséquence (écrite d'avance)** : la phrase de P2 « la protection dépend du choc de volatilité » ne peut pas s'appuyer sur E21 ; elle reste une conjecture (D12).
+- **Essais** : 1 (compteur 125 → 126) ; tests : +2 (H57 v2, H57 v3).
 
 ## Écarts au protocole
-*(tout changement après le lancement, avec la raison)*
+- Aucun sur le calcul. Après le lancement, `sort=True` a été rendu explicite dans l'alignement des résidus (`pd.concat`), pour faire taire un avertissement de pandas sur un changement futur de comportement ; le tri par défaut actuel était déjà celui-là, et le résultat ne change pas.

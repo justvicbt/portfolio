@@ -37,7 +37,7 @@ Le dossier complet v2 du 20/12/2026 (revues n°2 à n°4, littérature publiée,
 | 4 | 1 | Fuite de fuseau horaire (DEC-06, E33) et cas M3 (NP-21, E24) | P1 | **Fait** : H61 démontrée (E24) ; H70 contredite en médiane, mais meneur-suiveur +2,95 et momentum croisé −0,42 (E33) |
 | 5 | 1 | Papier P1 v2 : FAI-17, D9, travaux liés, données ; FAI-23, 25, 28, 33 ; résultats d'E35 et E36 ; endorser | P1 | **Fait** sauf l'endorser (P11) et la relecture extérieure : auteur nommé, travaux liés, données et code, usage de l'IA, annexe des commits (21/12/2026) |
 | 5a | 2 | R42 : figer la structure de 1885–1925 (Schwert) sans lire de rendement (NP-34) | P2 | **Fait** (21/12/2026) : usage privé sans redistribution ; structure gelée, 12 155 jours |
-| 6 | 2 | Datation Pagan-Sossounov (à relire en intégral) et nuls GARCH et GJR (NP-26, NP-41, E21, H57 v3) | P2 | **Protocole E21 rédigé** : Pagan-Sossounov lu en intégral, datation écrite et contrôlée ; puissance faible, donc estimation ; en attente de validation |
+| 6 | 2 | Datation Pagan-Sossounov (à relire en intégral) et nuls GARCH et GJR (NP-26, NP-41, E21, H57 v3) | P2 | **Fait** (22/12/2026) : H57 v2 non démontrée (0,29, rang 63 % du nul GARCH), H57 v3 sans objet |
 | 7 | 2 | DEC-01 : dérivation, simulation, formule figée, épisodes vus (E28) | P2 | À faire |
 | 8 | 2 | Scénarios transplantés et fiche de risque citant SR 26-2 (NP-23) | N1 | À faire |
 | 9 | 2 | e-processus sur simulé, puis en ombre sur E11 ; F4 v2 (NP-20) | N1 | À faire |

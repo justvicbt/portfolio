@@ -22,7 +22,7 @@
 \maketitle
 
 \begin{abstract}
-Market regime detectors (hidden Markov models, jump models) are often presented as tools that sharply reduce losses. We test this claim with a falsifiable approach: every experiment is pre-registered with its decision rule, every variant evaluated on test data is counted (125 trials to date, within a budget of 200 set before the final tests), and every comparison is a paired difference with a block-bootstrap confidence interval. Three findings stand out. (1) Decoding regimes in one block over the test period, even after clean training, inflates the Sharpe ratio of a jump model by +0.39 to +0.86 depending on the market, with intervals far from zero in all five markets studied. A tool that runs the computation while truncating and perturbing the future finds 200 out of 200 leaks in a controlled corpus, where a naive truncation misses 64. A timestamped version also sees time-zone leaks, invisible to the date-based version (60 out of 60 against 0 out of 60); over 1990--2007 they create +2.9 of Sharpe ratio for a leader-follower strategy, but almost nothing for volatility-based strategies. (2) Once inference is online, the detector does not measurably beat a simple volatility-targeting rule in any of eight markets, including three markets never looked at before; but the minimum detectable effect of these comparisons is 14 to 46 drawdown points, so these results are absences of evidence, and only effects below the upper bounds of the intervals remain consistent with the data. (3) Volatility targeting survives crisis-level costs and total-return data, but its timing is not demonstrated: against placebos that keep its positions and destroy their timing, with the same permutations across seven markets, its average CDaR advantage is +6.4 points ($p = 0.074$), i.e.\ an effect below 10.6 points. That it protects against fast crashes but not slow declines remains a conjecture, to be tested episode by episode. A live test is under way.
+Market regime detectors (hidden Markov models, jump models) are often presented as tools that sharply reduce losses. We test this claim with a falsifiable approach: every experiment is pre-registered with its decision rule, every variant evaluated on test data is counted (126 trials to date, within a budget of 200 set before the final tests), and every comparison is a paired difference with a block-bootstrap confidence interval. Three findings stand out. (1) Decoding regimes in one block over the test period, even after clean training, inflates the Sharpe ratio of a jump model by +0.39 to +0.86 depending on the market, with intervals far from zero in all five markets studied. A tool that runs the computation while truncating and perturbing the future finds 200 out of 200 leaks in a controlled corpus, where a naive truncation misses 64. A timestamped version also sees time-zone leaks, invisible to the date-based version (60 out of 60 against 0 out of 60); over 1990--2007 they create +2.9 of Sharpe ratio for a leader-follower strategy, but almost nothing for volatility-based strategies. (2) Once inference is online, the detector does not measurably beat a simple volatility-targeting rule in any of eight markets, including three markets never looked at before; but the minimum detectable effect of these comparisons is 14 to 46 drawdown points, so these results are absences of evidence, and only effects below the upper bounds of the intervals remain consistent with the data. (3) Volatility targeting survives crisis-level costs and total-return data, but its timing is not demonstrated: against placebos that keep its positions and destroy their timing, with the same permutations across seven markets, its average CDaR advantage is +6.4 points ($p = 0.074$), i.e.\ an effect below 10.6 points. That it protects against fast crashes but not slow declines remains a conjecture, to be tested episode by episode. A live test is under way.
 \end{abstract}
 
 \section{Introduction}
@@ -56,7 +56,7 @@ Negative results are reported on the same footing as positive ones.
 
 \paragraph{Costs and statistics.} 10~bp per unit of position change, stressed at 20 and 30~bp. Every comparison is a paired difference with a 95\% block-bootstrap confidence interval: blocks of 20, 60 and 120 days for the Sharpe ratio, 250 days for drawdown (indicative). Since the critical review of December 2026, every protocol must state the minimum detectable effect (MDE) of its primary metric, computed on training or simulated data (fixed-block or stationary bootstrap \cite{politis1994}), and report secondary measures that average several episodes: 95\% CDaR \cite{chekhlov2005}, CED \cite{goldberg2016}, time under water.
 
-\paragraph{Pre-registration and trial log.} Each experiment E\textit{xx} has a protocol (hypothesis, data, exact variants, a single primary metric, a ``refuted / not refuted / inconclusive'' rule, a prediction) committed before any run on test data (except E00, the starting experiment, which predates this rule; Appendix~\ref{sec:commits}), and a safeguard checking that the pipeline reproduces already published figures to within $10^{-9}$. The log counts every variant evaluated on test data, failures included: 125 to date, within a budget of 200 set before the final tests. No Sharpe ratio is presented as a discovery.
+\paragraph{Pre-registration and trial log.} Each experiment E\textit{xx} has a protocol (hypothesis, data, exact variants, a single primary metric, a ``refuted / not refuted / inconclusive'' rule, a prediction) committed before any run on test data (except E00, the starting experiment, which predates this rule; Appendix~\ref{sec:commits}), and a safeguard checking that the pipeline reproduces already published figures to within $10^{-9}$. The log counts every variant evaluated on test data, failures included: 126 to date, within a budget of 200 set before the final tests. No Sharpe ratio is presented as a discovery.
 
 \section{Look-ahead bias}\label{sec:biais}
 
@@ -116,7 +116,7 @@ Volatility targeting became the project's benchmark and the strategy of a live t
 \label{fig:courbes}
 \end{figure}
 
-\paragraph{Placebo of the timing (E12).} Does targeting reduce risk because it cuts exposure at the right time, or because it is less invested on average (82 to 91\%)? Its positions are cut into 60-day blocks put back in random order (1,000 placebos per market): same exposure, timing destroyed. On the pre-registered metric (95\% CDaR), true targeting beats 95\% of its placebos in only three markets out of eight; the verdict is ``inconclusive'', as predicted after seeing the training data. On maximum drawdown, it beats them in six markets (Figure~\ref{fig:placebo}). Market by market, its timing thus seemed to help mostly on the worst episode. We draw an untested conjecture from this: it would protect against fast crashes with a volatility spike (2008, 2020), not against slow declines. On the Hang Seng, during the slow decline of 2018--2024, it does worse than 95\% of its placebos. An episode-level test is planned.
+\paragraph{Placebo of the timing (E12).} Does targeting reduce risk because it cuts exposure at the right time, or because it is less invested on average (82 to 91\%)? Its positions are cut into 60-day blocks put back in random order (1,000 placebos per market): same exposure, timing destroyed. On the pre-registered metric (95\% CDaR), true targeting beats 95\% of its placebos in only three markets out of eight; the verdict is ``inconclusive'', as predicted after seeing the training data. On maximum drawdown, it beats them in six markets (Figure~\ref{fig:placebo}). Market by market, its timing thus seemed to help mostly on the worst episode. We draw an untested conjecture from this: it would protect against fast crashes with a volatility spike (2008, 2020), not against slow declines. On the Hang Seng, during the slow decline of 2018--2024, it does worse than 95\% of its placebos. A first episode-level test (E21, exploratory) dates 70 bear markets across the eight markets with the Pagan-Sossounov algorithm \cite{pagan2003}: the rank correlation between the volatility shock and the share of the decline avoided is 0.29 (cluster CI [$-0.12$, +0.54]), at the 63rd percentile of what a GARCH model with no return predictability produces when passed through the same dating. Volatility clustering alone is thus enough to explain this relation; the conjecture is neither demonstrated nor refuted (power about 27\%).
 
 Counting markets proves nothing when they are linked (E14). A pre-registered joint test (E36) therefore applies the same permutations to seven markets (Nasdaq-100 removed as a duplicate of the S\&P~500), over a window extended to 16 December 2026. The average CDaR difference against the placebos is +6.4 points, $p = 0.074$: the timing is not demonstrated on average, effect below 10.6 points. We predicted the opposite: the effect has the expected size, but the placebos are more dispersed on the test period (standard deviation 3.5 points) than on training (2.5), which made the test less powerful than planned. With 20-day blocks, $p = 0.039$; with 120-day blocks, $p = 0.090$: these sensitivities, declared in advance, do not change the verdict.
 
@@ -171,6 +171,7 @@ H48 & The timing of targeting beats its placebos & E12 & inconclusive (3/8) \\
 H72 & Same, joint test across seven markets & E36 & not demonstrated (effect $< 10.6$ pt) \\
 H61 & The timestamped tool sees the time-zone leak, the date-based one does not & E24 & demonstrated (60/60, 0/60) \\
 H70 & Date alignment inflates the median Sharpe ratio by more than 0.1 & E33 & contradicted ($-0.02$) \\
+H57 v2 & Protection rises with the shock, beyond a GARCH null & E21 & not demonstrated (63rd pct.) \\
 H56 & Total return changes no conclusion & E13 & not refuted (0/18) \\
 H45 & Live signal identical to backtest & E11 & ongoing \\
 \bottomrule
@@ -197,8 +198,9 @@ E35 & 0 & recomputation of published intervals \\
 E36 & 1 & joint placebo of targeting \\
 E24 & 0 & timestamped tool (simulated data) \\
 E33 & 0 & time zones (training data) \\
+E21 & 1 & volatility shock by episode \\
 \midrule
-Total & 125 & \\
+Total & 126 & \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -225,6 +227,7 @@ E35 & --- & \texttt{1adadbe} & \texttt{089c609} \\
 E36 & H72 & \texttt{1adadbe} & \texttt{089c609} \\
 E24 & H61 & \texttt{281a4a6} & \texttt{24a9b4a} \\
 E33 & H70 & \texttt{281a4a6} & \texttt{24a9b4a} \\
+E21 & H57 v2, v3 & \texttt{34ff4e0} & to come \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -244,6 +247,7 @@ E33 & H70 & \texttt{281a4a6} & \texttt{24a9b4a} \\
 \bibitem{hamilton1989} J.~D.~Hamilton (1989). A new approach to the economic analysis of nonstationary time series and the business cycle. \emph{Econometrica}, 57(2).
 \bibitem{moreira2017} A.~Moreira and T.~Muir (2017). Volatility-managed portfolios. \emph{Journal of Finance}, 72(4).
 \bibitem{nystrup2017} P.~Nystrup, H.~Madsen and E.~Lindström (2017). Dynamic portfolio optimization across hidden market regimes. \emph{Quantitative Finance}.
+\bibitem{pagan2003} A.~R.~Pagan and K.~A.~Sossounov (2003). A simple framework for analysing bull and bear markets. \emph{Journal of Applied Econometrics}, 18(1), 23--46.
 \bibitem{politis1994} D.~N.~Politis and J.~P.~Romano (1994). The stationary bootstrap. \emph{Journal of the American Statistical Association}, 89(428).
 \bibitem{schwert1990} G.~W.~Schwert (1990). Indexes of United States stock prices from 1802 to 1987. \emph{Journal of Business}, 63(3), 399--426.
 \bibitem{shu2024} Y.~Shu, C.~Yu and J.~M.~Mulvey (2024). Downside risk reduction using regime-switching signals: a statistical jump model approach. \emph{Journal of Asset Management}. arXiv:2402.05272.

@@ -1,0 +1,2 @@
+episodes,grappes,spearman,ic_bas,ic_haut,q95_garch,q95_gjr,verdict_v2,verdict_v3
+70,24,0.28517190097104367,-0.1200756410469962,0.5362364713034408,0.4333221453465914,0.5472897556390083,H57 v2 non démontrée,H57 v3 sans objet (le nul GARCH suffit)
