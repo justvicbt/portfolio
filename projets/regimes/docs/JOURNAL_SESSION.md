@@ -380,8 +380,15 @@ E35 : 0 essai, 0 test. E36 : 1 essai, 1 test (16 tests). Budget restant : 75.
 - **Empreintes** : SHA-256 complets des 9 fichiers de marché (identiques à ceux notés le 19/12) et du fichier Nasdaq-100 d'E00, publiés dans `resultats/donnees/empreintes.md` ; jusqu'ici, ils n'étaient que dans `data/SOURCES.md`, non versionné.
 - **Reste pour Victor** : endorser arXiv et relecture extérieure (P11) ; prénom de l'auteur de Gençay (2026) à compléter.
 
+### Tâche 5a : réserve 1885–1925 (R42, NP-34), 21/12/2026
+- Fichier trouvé : STKDATD.ZIP sur la page de Schwert (billschwert.com/dstock.htm). Composite Dow Jones de 1885 à 1928, puis composite S&P jusqu'en 1962 ; 22 474 jours. Je n'ai lu que les liens et le texte de la page, en filtrant toute ligne de chiffres.
+- **Licence** : un simple copyright, sans conditions d'utilisation. **Décision de Victor** : usage privé pour la recherche, sans redistribution, Schwert (1990) cité.
+- **Structure gelée sans lecture** (`reserve_schwert.py`, 2 tests) : 12 155 jours du 17/02/1885 au 31/12/1925, 1 989 samedis, aucun doublon ni champ vide ; un seul trou, la fermeture de New York du 30/07 au 12/12/1914. SHA-256 du zip dans `resultats/donnees/reserve_schwert.md`. Les jours de 1926 à 1962 (qui chevauchent l'autre réserve) ne sont ni lus ni utilisés.
+- **NP-35 mis à jour** avec le vrai nombre de jours (12 155 au lieu de l'approximation 41 × 252) : MDE de H49 étendue 9,5 pt (au lieu de 9,3), conclusions inchangées.
+- Papier (FR, EN) : trois réserves, Schwert (1990) cité.
+
 ### Prochaine session
-Tâche 5a : R42, vérifier la licence et la disponibilité du fichier quotidien de Schwert (1885–1925), puis figer sa structure sans lire de rendement. Puis tâche 6 (NP-26 et NP-41, relire Pagan-Sossounov en entier). Décision D12 avant la tâche 16. Vérifier la licence du fichier de Schwert (R42). Décision D12 avant la tâche 16.
+Tâche 6 : NP-26 et NP-41 (E21, H57 v2 et v3), relire Pagan-Sossounov en entier avant de coder la datation. Décision D12 avant la tâche 16. Vérifier la licence du fichier de Schwert (R42). Décision D12 avant la tâche 16.
 
 ---
 

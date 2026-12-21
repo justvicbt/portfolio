@@ -32,7 +32,7 @@ from outils.risque import cdar
 GRAINE = 20261221
 N_HISTOIRES, PAQUET, BLOC_MOYEN = 400, 50, 250
 JOURS_1926_1984 = 15821          # structure gelée par reserve_us.py (dates seulement)
-JOURS_1885_1925 = 41 * 252       # approximation : le fichier de Schwert n'est pas encore téléchargé (R42)
+JOURS_1885_1925 = 12155          # structure gelée par reserve_schwert.py (21/12/2026, samedis compris)
 TENDANCE_BAS = 0.3               # H55 v2 : exposition sous la moyenne exponentielle de 200 jours
 
 # ---------- 1. Dates publiées (Maheu, McCurdy et Song 2010, tableau 2), année-mois ----------

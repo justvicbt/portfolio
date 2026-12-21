@@ -36,7 +36,7 @@ Le dossier complet v2 du 20/12/2026 (revues n°2 à n°4, littérature publiée,
 | 3 | 1 | Pré-test d'autocorrélation sur l'entraînement (NP-28) | P2 | **Fait** ([NP-28](../resultats/experiences/np28_autocorrelation.md)) : ρ ≈ 0 à 20–60 j ; non tranché à 120–250 j ; prédictions d'E17, E20, E22 écrites |
 | 4 | 1 | Fuite de fuseau horaire (DEC-06, E33) et cas M3 (NP-21, E24) | P1 | **Fait** : H61 démontrée (E24) ; H70 contredite en médiane, mais meneur-suiveur +2,95 et momentum croisé −0,42 (E33) |
 | 5 | 1 | Papier P1 v2 : FAI-17, D9, travaux liés, données ; FAI-23, 25, 28, 33 ; résultats d'E35 et E36 ; endorser | P1 | **Fait** sauf l'endorser (P11) et la relecture extérieure : auteur nommé, travaux liés, données et code, usage de l'IA, annexe des commits (21/12/2026) |
-| 5a | 2 | R42 : figer la structure de 1885–1925 (Schwert) sans lire de rendement (NP-34) | P2 | Acceptée par Victor ; vérifier licence et disponibilité |
+| 5a | 2 | R42 : figer la structure de 1885–1925 (Schwert) sans lire de rendement (NP-34) | P2 | **Fait** (21/12/2026) : usage privé sans redistribution ; structure gelée, 12 155 jours |
 | 6 | 2 | Datation Pagan-Sossounov (à relire en intégral) et nuls GARCH et GJR (NP-26, NP-41, E21, H57 v3) | P2 | À faire |
 | 7 | 2 | DEC-01 : dérivation, simulation, formule figée, épisodes vus (E28) | P2 | À faire |
 | 8 | 2 | Scénarios transplantés et fiche de risque citant SR 26-2 (NP-23) | N1 | À faire |
@@ -49,7 +49,7 @@ Le dossier complet v2 du 20/12/2026 (revues n°2 à n°4, littérature publiée,
 | 14 | 3 | DEC-02 sur 1985–2026 (E29), comparateur multifactoriel (NP-42, H66 v2) | P3 | À faire |
 | 15 | 3 | DEC-07 (E34) ; DEC-04, DEC-05 et NP-39 selon le budget | N1, P2 | À faire |
 | 16 | 4 | Préenregistrement final unique et public (NP-30, NP-36, NP-33) | P2, P3 | À faire |
-| 17 | 4 | Tests finaux, une seule fois : CAC 40, US 1926–1984, 1885–1925 si R42 ; rédaction de P2 | P2 | À faire |
+| 17 | 4 | Tests finaux, une seule fois : CAC 40, US 1926–1984, US 1885–1925 (R42) ; rédaction de P2 | P2 | À faire |
 
 **Règles propres à cette feuille de route** : préférer les paramètres publiés aux seuils maison (FAI-21) ; une réserve (CAC 40, US 1926–1984) ne se consomme qu'une fois, dans un préenregistrement final unique et public ; aucune donnée d'avant 1985 en exploration ; seul un test sur données jamais vues peut s'appeler découverte ; **budget : 200 essais au total avant les tests finaux** (125 consommés), deux compteurs (variantes, tests) ; un test confirmatoire seulement si MDE ≤ 1,5 × effet plausible ; tout recalcul sur données de test passe par un protocole ; le papier se met à jour après chaque expérience.
 

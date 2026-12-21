@@ -2,9 +2,9 @@
 
 *21/12/2026 · `python -m experiences.puissance_finale` (8 s) · chiffres dans `resultats/experiences/puissance_finale.csv` · tests : `tests/test_puissance_finale.py` · **0 essai**.*
 
-**Aucune donnée de la réserve n'a été lue** : ni les rendements 1926–1984 (Fama-French), ni 1885–1925 (Schwert, pas encore téléchargé), ni le CAC 40. Trois entrées seulement :
+**Aucune donnée de la réserve n'a été lue** : ni les rendements 1926–1984 (Fama-French), ni 1885–1925 (Schwert, téléchargé le 21/12/2026 mais seule sa structure est lue), ni le CAC 40. Trois entrées seulement :
 - les **dates d'épisodes publiées** par Maheu, McCurdy et Song (2010, document de travail n°402 de l'université de Toronto, tableau 2, texte intégral lu le 21/12/2026). Ce sont les pics et creux mensuels du marché américain 1885–2010 selon deux algorithmes : Bry-Boschan avec les paramètres de Pagan et Sossounov (2003), et Lunde-Timmermann (2004) au seuil de 20 %. Gonzalez et al. (2005), cité par le dossier, n'est pas en accès libre (dépôt de l'ANU fermé jusqu'en 2037) ; le dépôt QUT de Pagan et Sossounov ne répond pas ;
-- les **rendements du S&P 500 d'entraînement** (1990–2007), rééchantillonnés par bootstrap stationnaire (blocs de 250 jours en moyenne, 400 histoires) à la longueur de la réserve (15 821 jours pour 1926–1984, structure gelée par `reserve_us.py` ; environ 10 300 pour 1885–1925, approximation) ;
+- les **rendements du S&P 500 d'entraînement** (1990–2007), rééchantillonnés par bootstrap stationnaire (blocs de 250 jours en moyenne, 400 histoires) à la longueur de la réserve (15 821 jours pour 1926–1984, structure gelée par `reserve_us.py` ; 12 155 pour 1885–1925, structure gelée par `reserve_schwert.py` le 21/12/2026) ;
 - la **loi du drawdown maximal d'un brownien** (Magdon-Ismail, Atiya, Pratap et Abu-Mostafa 2004, éq. 6 et annexe B, texte intégral lu le 21/12/2026), pour contrôler le simulateur.
 
 ## 1. Combien d'épisodes dans la réserve ?
@@ -45,9 +45,9 @@ CDaR à 95 %, nette de 10 pb ; MDE = 2,8 écarts-types entre histoires simulées
 | Hypothèse | Fenêtre | Écart-type | MDE | Effet plausible (entraînement rééchantillonné) | Effet sur l'entraînement réel | Règle 1,5 |
 |---|---|---|---|---|---|---|
 | H49 : ciblage − buy & hold | 1926–1984 | 3,3 pt | **9,3 pt** | +0,8 pt | +2,0 pt | **non** : estimation |
-| H49 étendue | 1885–1925 | 3,3 pt | 9,3 pt | +1,2 pt | +2,0 pt | **non** : estimation |
+| H49 étendue | 1885–1925 | 3,4 pt | 9,5 pt | +0,7 pt | +2,0 pt | **non** : estimation |
 | H55 v2 : min(ciblage, tendance) − ciblage | 1926–1984 | 7,7 pt | **21,4 pt** | +11,4 pt | +15,7 pt | **limite** : non avec +11,4 ; oui avec +15,7 |
-| H55 v2 | 1885–1925 | 7,5 pt | 21,1 pt | +9,3 pt | +15,7 pt | limite |
+| H55 v2 | 1885–1925 | 7,4 pt | 20,6 pt | +10,4 pt | +15,7 pt | limite |
 
 - **H49** : sur l'entraînement 1990–2007, le ciblage n'améliore presque pas la CDaR (−40,0 % contre −42,0 % pour le buy & hold), car la baisse lente de 2000–2002 domine. Sur les marchés déjà vus (2008–2026, krachs rapides), l'effet publié sur le drawdown maximal est de +11 à +28 points ([E04, E09](experiences/e35_recalcul.csv)), mais c'est une autre mesure et une autre période. **L'effet dépend du type de crise** ; la nature des baisses de la réserve (rapides ou lentes) n'a pas été regardée et ne doit pas l'être avant le test final.
 - **H55 v2** : le filtre de tendance gagne beaucoup dans ce monde simulé, parce que les longues baisses y sont faites de blocs à dérive négative. Kaminski et Lo (2014, proposition 2) donnent une condition suffisante pour qu'une telle règle paie en rendement espéré (ρ ≥ Sharpe à la même fréquence). [NP-28](experiences/np28_autocorrelation.md) ne la trouve vérifiée sur aucun marché de l'entraînement, et ne peut pas trancher à 120 et 250 jours. Le gain de CDaR serait donc payé en rendement espéré, d'environ 1,4 à 3,1 % par an sous marche aléatoire.
@@ -64,4 +64,4 @@ CDaR à 95 %, nette de 10 pb ; MDE = 2,8 écarts-types entre histoires simulées
 - **Dates mensuelles** d'une version de travail (2010) ; la version publiée (JBES 2012) n'a pas été lue. La version de 2009 du même texte, qui donne des dates proches à un mois près, n'a pas été transcrite.
 - **Monde simulé** construit sur 18 ans d'un seul marché ; aucune crise de type 1929.
 - **MDE par écart-type entre histoires** : le test final utilisera un IC bootstrap sur une seule histoire, dont la largeur réelle peut différer (E35 : ces IC de chemin sont fragiles).
-- **Longueur de 1885–1925 approximative** (41 × 252 jours) : le fichier de Schwert compte aussi les samedis.
+- **Longueur de 1885–1925** : 12 155 jours, dont 1 989 samedis (séances courtes) ; le simulateur les traite comme des séances complètes de l'entraînement. Première version du 21/12/2026 : 41 × 252 jours, approximation remplacée après le gel de la structure ; les conclusions n'ont pas changé.
