@@ -12,7 +12,8 @@ Entrées :
   3. contrôle du simulateur par la loi du drawdown maximal d'un brownien (Magdon-Ismail, Atiya, Pratap et
      Abu-Mostafa 2004, éq. 6 et tableau de l'annexe B ; texte intégral lu le 21/12/2026).
 
-Sorties : resultats/puissance_finale.md (critère d'acceptation de FAI-27) et resultats/experiences/puissance_finale.csv.
+Sortie : resultats/experiences/puissance_finale.csv. Le rapport resultats/puissance_finale.md (critère de FAI-27) est rédigé
+à partir de ce CSV : à mettre à jour à la main après toute relance.
 
     python -m experiences.puissance_finale
 """
@@ -27,9 +28,7 @@ from experiences.e09_replication import charger_marche
 from experiences.e12_placebo_vol import rendements_nets
 from outils.puissance import facteur_mde, indices_bootstrap
 from outils.risque import cdar
-from veille.config import RACINE
 
-RAPPORT = RACINE / "resultats" / "puissance_finale.md"
 GRAINE = 20261221
 N_HISTOIRES, PAQUET, BLOC_MOYEN = 400, 50, 250
 JOURS_1926_1984 = 15821          # structure gelée par reserve_us.py (dates seulement)
@@ -65,7 +64,8 @@ QP_Y = np.array([0.019690, 0.027694, 0.060721, 0.084693, 0.179015, 0.243050, 0.3
 def sequence(creux: list[str], pics: list[str]) -> list[tuple[str, str]]:
     """Tournants triés [(date, 'C' ou 'P')] ; lève une erreur si creux et pics n'alternent pas."""
     s = sorted([(d, "C") for d in creux] + [(d, "P") for d in pics])
-    assert all(a[1] != b[1] for a, b in zip(s, s[1:])), "creux et pics n'alternent pas"
+    if any(a[1] == b[1] for a, b in zip(s, s[1:])):
+        raise ValueError("creux et pics n'alternent pas")
     return s
 
 
@@ -147,13 +147,13 @@ def simuler(ret_train: np.ndarray, cible: float, T: int, n: int = N_HISTOIRES, g
     rng = np.random.default_rng(graine)
     lignes, t0 = [], time.time()
     for a in range(0, n, PAQUET):
-        r = ret_train[indices_bootstrap(len(ret_train), BLOC_MOYEN, PAQUET, rng, stationnaire=True, longueur=T)]
+        r = ret_train[indices_bootstrap(len(ret_train), BLOC_MOYEN, min(PAQUET, n - a), rng, stationnaire=True, longueur=T)]
         pos = positions(r, cible)
         c_bh = cdar(r)
         c_vol = cdar(rendements_nets(pos["ciblage"], r))
         c_vt = cdar(rendements_nets(pos["ciblage_tendance"], r))
         lignes.append(pd.DataFrame({"h49": c_vol - c_bh, "h55v2": c_vt - c_vol, "cdar_bh": c_bh}))
-        k = a + PAQUET
+        k = a + len(r)
         print(f"  T = {T} : {k}/{n} histoires ({time.time() - t0:.0f} s, reste ~{(time.time() - t0) * (n - k) / k:.0f} s)",
               flush=True)
     return pd.concat(lignes, ignore_index=True)
@@ -162,7 +162,12 @@ def simuler(ret_train: np.ndarray, cible: float, T: int, n: int = N_HISTOIRES, g
 def mdd_brownien(mu: float, sigma: float, T: int) -> float:
     """E[drawdown maximal] du log-prix d'un brownien de dérive mu > 0 (Magdon-Ismail et al. 2004, éq. 6)."""
     x = mu ** 2 * T / (2 * sigma ** 2)
-    qp = 0.25 * np.log(x) + 0.49088 if x > QP_X[-1] else np.interp(np.log(x), np.log(QP_X), QP_Y)
+    if x < QP_X[0]:
+        qp = np.sqrt(np.pi / 8) * np.sqrt(2 * x)                     # limite x → 0+ (éq. 8)
+    elif x > QP_X[-1]:
+        qp = 0.25 * np.log(x) + 0.49088
+    else:
+        qp = np.interp(np.log(x), np.log(QP_X), QP_Y)
     return float(2 * sigma ** 2 / mu * qp)
 
 

@@ -132,7 +132,7 @@ def puissance_entrainement() -> pd.DataFrame:
         ret = r.values
         vrai = rendements_nets(pos, ret)[0]
         const = rendements_nets(np.full(len(ret), pos.mean()), ret)[0]
-        m = mde_bootstrap(vrai, const, lambda x: cdar(x, ALPHA), bloc=BLOC_CDAR, n=500, graine=GRAINE)
+        m = mde_bootstrap(vrai, const, lambda x: cdar(x, ALPHA), bloc=BLOC_CDAR, n=500, graine=GRAINE, ancien=True)
         dist = cdar(rendements_nets(placebos(pos, 500, BLOC_PLACEBO, np.random.default_rng(GRAINE)), ret), ALPHA)
         lignes.append({"marche": code, "jours": len(ret), "mde_cdar_pt": 100 * m["mde"],
                        "placebo_cdar_ecart_type_pt": 100 * float(np.std(dist)),

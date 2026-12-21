@@ -32,7 +32,7 @@ def test_statuts_et_garde_fou():
                "basique_bas": 0.01, "basique_haut": 0.09}
     l = ligne("EXX", "M", "a − b", "Sharpe", 20, (-0.02, 0.10), (-0.02, 0.10), nouveau)
     assert l["statut_avant"] == "contient 0" and l["statut_apres"] == "> 0" and l["change"]
-    with pytest.raises(AssertionError):                                        # l'ancien schéma doit redonner le publié
+    with pytest.raises(RuntimeError):                                          # l'ancien schéma doit redonner le publié
         ligne("EXX", "M", "a − b", "Sharpe", 20, (-0.02, 0.10), (-0.03, 0.10), nouveau)
 
 

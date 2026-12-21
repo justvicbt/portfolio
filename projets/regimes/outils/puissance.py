@@ -30,12 +30,12 @@ def mde_depuis_ic(largeur: float, puissance: float = 0.80, niveau: float = 0.95)
 def indices_bootstrap(T: int, bloc: int, n: int, rng: np.random.Generator,
                       stationnaire: bool = False, longueur: int | None = None) -> np.ndarray:
     """Matrice (n, T) d'indices de jours. Blocs fixes : débuts tirés uniformément, blocs recollés.
-    Stationnaire : à chaque jour, nouveau bloc avec probabilité 1 / bloc, sinon jour suivant (circulaire) ;
-    `longueur` (stationnaire seulement) fabrique des séries plus longues ou plus courtes que la source."""
-    if not stationnaire:                  # blocs circulaires : aucun jour n'est désavantagé
-        debuts = rng.integers(0, T, size=(n, -(-T // bloc)))
-        return ((debuts[:, :, None] + np.arange(bloc)) % T).reshape(n, -1)[:, :T]
+    Stationnaire : à chaque jour, nouveau bloc avec probabilité 1 / bloc, sinon jour suivant (circulaire).
+    `longueur` (les deux modes) fabrique des séries plus longues ou plus courtes que la source (défaut : T)."""
     L = T if longueur is None else longueur
+    if not stationnaire:                  # blocs circulaires : aucun jour n'est désavantagé
+        debuts = rng.integers(0, T, size=(n, -(-L // bloc)))
+        return ((debuts[:, :, None] + np.arange(bloc)) % T).reshape(n, -1)[:, :L]
     idx = np.empty((n, L), dtype=int)
     idx[:, 0] = rng.integers(0, T, size=n)
     nouveau = rng.random((n, L)) < 1 / bloc
@@ -56,10 +56,12 @@ def indices_bootstrap_ancien(T: int, bloc: int, n: int, rng: np.random.Generator
 
 
 def mde_bootstrap(r1, r2, metrique, bloc: int = 250, n: int = 1000, graine: int = 20261219,
-                  stationnaire: bool = False, puissance: float = 0.80) -> dict:
-    """`metrique` prend une matrice (n, T) de rendements et rend un vecteur (n,)."""
+                  stationnaire: bool = False, puissance: float = 0.80, ancien: bool = False) -> dict:
+    """`metrique` prend une matrice (n, T) de rendements et rend un vecteur (n,).
+    `ancien=True` : schéma non circulaire, seulement pour reproduire un MDE publié (E12)."""
     r1, r2 = np.asarray(r1, dtype=float), np.asarray(r2, dtype=float)
-    idx = indices_bootstrap(len(r1), bloc, n, np.random.default_rng(graine), stationnaire)
+    tirage = indices_bootstrap_ancien if ancien else indices_bootstrap
+    idx = tirage(len(r1), bloc, n, np.random.default_rng(graine), stationnaire)
     ecarts = metrique(r1[idx]) - metrique(r2[idx])
     erreur_type = float(np.std(ecarts, ddof=1))
     return {"ecart": float(metrique(r1[None, :])[0] - metrique(r2[None, :])[0]),

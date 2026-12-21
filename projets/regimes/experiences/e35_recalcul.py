@@ -60,8 +60,8 @@ def statut(bas: float, haut: float) -> str:
 
 
 def ligne(exp, marche, comp, mesure, bloc, publie: tuple, ancien: tuple, nouveau: dict) -> dict:
-    assert abs(ancien[0] - publie[0]) < TOLERANCE and abs(ancien[1] - publie[1]) < TOLERANCE, \
-        f"garde-fou {exp} {marche} {comp} {mesure} : l'ancien schéma ne redonne pas l'IC publié"
+    if not (abs(ancien[0] - publie[0]) < TOLERANCE and abs(ancien[1] - publie[1]) < TOLERANCE):   # pas d'assert : python -O l'ôterait
+        raise RuntimeError(f"garde-fou {exp} {marche} {comp} {mesure} : l'ancien schéma ne redonne pas l'IC publié")
     avant, apres = statut(*publie), statut(nouveau["bas"], nouveau["haut"])
     return {"experience": exp, "marche": marche, "comparaison": comp, "mesure": mesure, "bloc": bloc,
             "publie_bas": publie[0], "publie_haut": publie[1], **nouveau, "statut_avant": avant, "statut_apres": apres,
@@ -136,7 +136,7 @@ def recalcul_e14() -> tuple[list[dict], pd.DataFrame]:
     vol, jv = p[e14.VOL].values, p[e14.JMVOL].values
     publies = pd.read_csv(SORTIE / "e14_ic.csv")
     point = e14.ecart_moyen(vol, jv)
-    lignes = []
+    lignes, corr = [], None
     for q in publies.query("stationnaire == False").itertuples():
         ancien = e14.bootstrap_conjoint(vol, jv, bloc=q.bloc)
         idx = indices_bootstrap(len(vol), q.bloc, e14.N_BOOT, np.random.default_rng(e14.GRAINE))
@@ -149,6 +149,8 @@ def recalcul_e14() -> tuple[list[dict], pd.DataFrame]:
                             (float(np.quantile(ancien, 0.025)), float(np.quantile(ancien, 0.975))), nouveau))
         if q.bloc == e14.BLOC:
             corr = pd.DataFrame(rep, columns=e14.MARCHES).corr()
+    if corr is None:
+        raise RuntimeError(f"e14_ic.csv n'a pas de ligne à blocs fixes de {e14.BLOC} jours : n_eff des répliques non calculé")
     return lignes, corr
 
 

@@ -91,3 +91,24 @@ def test_du_test_l_ancienne_version_sous_pondere_les_bords():
     T, n = 1000, 4000
     f = np.bincount(indices_bootstrap_ancien(T, 250, n, np.random.default_rng(1)).ravel(), minlength=T)
     assert f[-1] == 0 and f[0] < 0.05 * f[T // 2]
+
+
+def test_longueur_dans_les_deux_modes():
+    from outils.puissance import indices_bootstrap
+    for stat in (False, True):
+        idx = indices_bootstrap(100, 30, 4, np.random.default_rng(0), stationnaire=stat, longueur=250)
+        assert idx.shape == (4, 250) and idx.min() >= 0 and idx.max() < 100
+    # défaut inchangé : mêmes indices qu'avant l'option (même graine)
+    a = indices_bootstrap(100, 30, 4, np.random.default_rng(1))
+    b = indices_bootstrap(100, 30, 4, np.random.default_rng(1), longueur=100)
+    np.testing.assert_array_equal(a, b)
+
+
+def test_mde_bootstrap_ancien_reproduit_le_schema_publie():
+    """E12 (mode « puissance ») doit redonner son MDE publié : même tirage que l'ancien schéma."""
+    rng = np.random.default_rng(4)
+    r1, r2 = rng.normal(0.0004, 0.01, 1500), rng.normal(0.0003, 0.012, 1500)
+    m = mde_bootstrap(r1, r2, cdar, bloc=250, n=300, graine=7, ancien=True)
+    idx = indices_bootstrap_ancien(1500, 250, 300, np.random.default_rng(7))
+    assert m["erreur_type"] == float(np.std(cdar(r1[idx]) - cdar(r2[idx]), ddof=1))
+    assert mde_bootstrap(r1, r2, cdar, bloc=250, n=300, graine=7)["erreur_type"] != m["erreur_type"]

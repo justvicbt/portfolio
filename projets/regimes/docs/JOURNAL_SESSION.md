@@ -339,6 +339,19 @@ E35 : 0 essai, 0 test. E36 : 1 essai, 1 test (16 tests). Budget restant : 75.
 - **H49 : MDE 9,3 pt de CDaR pour un effet plausible de 0,8 à 2 pt** (entraînement 1990–2007, où le ciblage ne protège presque pas) : estimation, pas test, selon la règle 1,5. H55 v2 à la limite (MDE 21 pt, effet 11 à 16 pt).
 - Recommandation (D12, ouverte) : réduire la phrase de P2. Rapport : `resultats/puissance_finale.md`. Outil : `indices_bootstrap(..., longueur=)` pour le stationnaire.
 
+### Relecture du code et des papiers (21/12/2026, demandée par Victor)
+- **Audit anti-anticipation** (`panneau` d'E36, `positions` de NP-35, E35) : aucune faille ; tests de troncature et de bruit après T ajoutés pour `panneau`, tests du test pour les deux.
+- **Revue de code** (correction et simplicité), corrigé :
+  - le mode « puissance » d'E12 ne redonnait plus son MDE publié depuis le passage aux blocs circulaires (`mde_bootstrap(ancien=True)`, 8 MDE vérifiés égaux au protocole) ;
+  - garde-fous d'E35 et de NP-35 écrits en `assert`, que `python -O` supprimerait ;
+  - `longueur=` ignorée pour les blocs fixes ;
+  - `Q_p` faux sous le tableau ; `simuler` rendait plus de n histoires ; `corr` non défini possible dans E35 ; constante `RAPPORT` inutile ;
+  - règle 4 de CLAUDE.md qui renvoyait à l'ancien bootstrap ; ❌ restant sur H72.
+- **Papiers (humanizer + relecture de fond)** :
+  - deux fautes : compteur « 124 » au lieu de 125 (Méthode) ; paragraphe E12 et conclusion qui gardaient le décompte « avantage sur le pire épisode » contredit par E36 ;
+  - borne de H50 donnée avec sa version circulaire (21–22 pt) ;
+  - style : gras décoratif, superlatif, « spectaculaire », réserves empilées retirés. 122 tests.
+
 ### Prochaine session
 Tâche 3 (NP-28, pré-test d'autocorrélation de Kaminski-Lo sur l'entraînement, qui dira aussi si H55 v2 est plausible). Vérifier la licence du fichier de Schwert (R42). Décision D12 (phrase de P2) avant la tâche 16.
 

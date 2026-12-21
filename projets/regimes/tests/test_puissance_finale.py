@@ -40,7 +40,7 @@ def test_du_test_une_colonne_mal_lue_est_detectee():
     # Une erreur grossière (colonnes BB et LT inversées) est vue par les durées.
     b, h = durees(pf.LT_CREUX, pf.LT_PICS)
     assert h != pytest.approx(PUBLIE["Bry-Boschan (Pagan-Sossounov)"][1], rel=0.06)
-    with pytest.raises(AssertionError):                                    # deux pics de suite
+    with pytest.raises(ValueError):                                        # deux pics de suite
         pf.sequence(pf.LT_CREUX, pf.LT_PICS + ["1931-01"])
 
 
@@ -74,10 +74,20 @@ def test_positions_decalees_et_sans_levier():
     for p in pos.values():
         assert (p[:, :2] == 0).all() and (p <= 1).all() and (p >= 0).all()
     assert (pos["ciblage_tendance"] <= pos["ciblage"] + 1e-12).all()
-    # anticipation : changer le futur ne change pas les positions passées
-    r2 = r.copy(); r2[:, 300:] *= 5
-    for k in pos:
-        np.testing.assert_array_equal(pf.positions(r2, 0.15)[k][:, :301], pos[k][:, :301])
+    assert not fuit(pf.positions)
+
+
+def fuit(fonction) -> bool:
+    """Vrai si changer les rendements à partir du jour 300 change une position appliquée jusqu'au jour 301."""
+    r = np.random.default_rng(1).normal(0, 0.01, (3, 400))
+    r2 = r.copy(); r2[:, 300:] = np.random.default_rng(2).normal(0, 0.05, (3, 100))
+    a, b = fonction(r, 0.15), fonction(r2, 0.15)
+    return any(not np.array_equal(a[k][:, :302], b[k][:, :302]) for k in a)
+
+
+def test_du_test_positions_fautives_detectees():
+    fautive = lambda r, c: {k: np.roll(v, -3, axis=1) for k, v in pf.positions(r, c).items()}   # lues 3 jours trop tôt
+    assert fuit(fautive)
 
 
 def test_aucune_lecture_de_la_reserve():
@@ -86,3 +96,16 @@ def test_aucune_lecture_de_la_reserve():
     assert set(re.findall(r'charger_marche\("(\w+)"\)', src)) == {"SPX"}            # seul marché chargé
     assert "import reserve_us" not in src and "from experiences.reserve_us" not in src and "data/reserve" not in src
     assert '.loc[:FIN_TRAIN]' in src                                                     # coupé à l'entraînement
+
+
+def test_mdd_brownien_continu_aux_bords_du_tableau():
+    sigma, T = 0.01, 1000
+    for x in (pf.QP_X[0], pf.QP_X[-1]):
+        mu = sigma * np.sqrt(2 * x / T)
+        bas, haut = pf.mdd_brownien(mu * 0.999, sigma, T), pf.mdd_brownien(mu * 1.001, sigma, T)
+        assert bas == pytest.approx(haut, rel=0.02)
+
+
+def test_simuler_rend_exactement_n_histoires():
+    r = np.random.default_rng(3).normal(0.0003, 0.01, 2000)
+    assert len(pf.simuler(r, 0.15, T=600, n=120)) == 120

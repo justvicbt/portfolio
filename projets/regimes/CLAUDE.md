@@ -12,7 +12,7 @@ Lire dans cet ordre : `docs/JOURNAL_SESSION.md` (ce qui a été fait et pourquoi
 1. **Pas d'anticipation.** Toute variable, tout signal et toute normalisation n'utilisent que des données ≤ T. Les régimes se lisent en ligne (`predict_online`, filtre avant), jamais avec `predict()` d'un jump model, le Viterbi sur toute la série ou `smoothed_marginal_probabilities`, sauf pour décrire le passé. Chaque nouveau calcul de signal reçoit un test de troncature dans `tests/`.
 2. **Préenregistrer avant de tester.** Une expérience sur données de test commence par un protocole dans `docs/protocoles/` (modèle : `_modele.md`), avec le critère de décision écrit. Pas de lancement sur le test tant que le protocole n'est pas rempli.
 3. **Journal des essais.** Chaque variante évaluée sur des données de test ajoute une ligne à `docs/journal_essais.md` et met à jour le compteur (nécessaire au Deflated Sharpe Ratio). Les échecs se notent aussi.
-4. **Statistiques honnêtes.** Les comparaisons de stratégies se font par écarts appariés avec IC à 95 % (bootstrap par blocs, voir `experiences/e00_anticipation.py::ic_ecart_sharpe`). Ne jamais présenter un Sharpe seul comme une découverte.
+4. **Statistiques honnêtes.** Les comparaisons de stratégies se font par écarts appariés avec IC à 95 % (bootstrap par blocs circulaires : `outils/puissance.indices_bootstrap` ; `e00_anticipation.py::ic_ecart_sharpe` garde l'ancien schéma, aux bords sous-pondérés, pour reproduire E00 à E14 seulement). Ne jamais présenter un Sharpe seul comme une découverte.
 5. **Coûts toujours inclus** (10 pb par changement de position par défaut, stress à ×2 et ×3).
 6. **Mettre à jour le registre** `docs/hypotheses.md` après chaque expérience (statut + lien vers le résultat).
 

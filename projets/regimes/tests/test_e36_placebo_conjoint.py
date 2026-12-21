@@ -49,3 +49,45 @@ def test_verdicts_et_verrou():
     assert verdict(0.3, 0.021) == "non démontrée, effet inférieur à 2.1 pt"
     assert not protocole_valide("**Statut : en attente de la validation finale de Victor.")
     assert PROTOCOLE.exists()
+
+
+# ---------- Anticipation : calendrier commun (audit du 21/12/2026) ----------
+
+def marches_a_trous(monkeypatch, bruit_apres=None):
+    """3 marchés simulés aux calendriers différents (jours fermés), branchés à la place de charger_marche."""
+    import experiences.e36_placebo_conjoint as e36
+    donnees = {}
+    for k, m in enumerate("ABC"):
+        d = marche_simule(graine=10 + k, n=5300)
+        d = d.drop(d.index[np.random.default_rng(k).random(len(d)) < 0.04])          # ~4 % de jours fermés
+        if bruit_apres is not None:
+            apres = d.index > bruit_apres
+            d.loc[apres, "ret"] = np.random.default_rng(99 + k).normal(0, 0.05, apres.sum())
+        donnees[m] = d
+    monkeypatch.setattr(e36, "charger_marche", lambda m: donnees[m])
+    return e36
+
+
+T_COUPE = "2009-06-30"
+
+
+def test_panneau_troncature_et_bruit_apres_T(monkeypatch):
+    e36 = marches_a_trous(monkeypatch)
+    P, R, d = e36.panneau("2008-01-01", "2010-04-30", marches="ABC")
+    Pc, Rc, dc = e36.panneau("2008-01-01", T_COUPE, marches="ABC")
+    n = len(dc)
+    assert (d[:n] == dc).all()
+    np.testing.assert_array_equal(P[:n], Pc)                                  # coupé en T : même passé
+    e36b = marches_a_trous(monkeypatch, bruit_apres=T_COUPE)
+    Pb, _, db = e36b.panneau("2008-01-01", "2010-04-30", marches="ABC")
+    np.testing.assert_array_equal(Pb[:n], P[:n])                              # futur remplacé par du bruit
+
+
+def test_du_test_panneau_fautif_detecte(monkeypatch):
+    e36 = marches_a_trous(monkeypatch)
+    P, _, d = e36.panneau("2008-01-01", "2010-04-30", marches="ABC")
+    e36b = marches_a_trous(monkeypatch, bruit_apres=T_COUPE)
+    Pb, _, _ = e36b.panneau("2008-01-01", "2010-04-30", marches="ABC")
+    n = int((d <= T_COUPE).sum())
+    fautif = lambda X: np.roll(X, -5, axis=0)                                 # positions lues 5 jours trop tôt
+    assert not np.array_equal(fautif(Pb)[:n], fautif(P)[:n])
