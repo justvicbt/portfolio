@@ -1,9 +1,9 @@
 {
   "project": "Régimes de marché",
-  "updated": "2026-12-22T01:46:54+01:00",
+  "updated": "2026-12-22T09:51:29+01:00",
   "status": "en pause",
-  "percent": 64,
-  "current": "Commit des résultats E46 et E44",
+  "percent": 65,
+  "current": "Validation d'E45 par Victor",
   "done": [
     "Scénarios ramenés à la cible",
     "Surveillance par e-processus",
