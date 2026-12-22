@@ -2,7 +2,7 @@
 
 *Protocole préenregistré : ce fichier est rempli et commité **avant** le lancement. Après, on n'y change plus que les sections « Résultat » et « Écarts au protocole ».*
 
-- **Date du préenregistrement** : 22/12/2026. Origine : NP-58 (revue critique n°5), critère réécrit à la demande de Victor. **Génératif** (FAI-34) : données et épisodes déjà vus. E47 ne peut pas « démontrer » H85 v2 ; il décide si l'étape 2 a lieu. **Statut : en attente de la validation finale de Victor.**
+- **Date du préenregistrement** : 22/12/2026. Origine : NP-58 (revue critique n°5), critère réécrit à la demande de Victor. **Génératif** (FAI-34) : données et épisodes déjà vus. E47 ne peut pas « démontrer » H85 v2 ; il décide si l'étape 2 a lieu. **Statut : validé par Victor le 22/12/2026.**
 - **Hypothèse** : **H85 v2** ([registre](../hypotheses.md)) : *pendant les baisses datées, le timing du ciblage coûte plus par jour en état de rebond que dans les autres états, au-delà de nuls GARCH et GJR.*
 - **Remplace H85** (« plus de la moitié du coût tombe en rebond ») : ce critère est instable selon la revue n°5, sur simulé. Je n'ai pas refait cette simulation.
 - **Maillon du fil rouge** : 4 (où le timing coûte-t-il ?). **Papier** : P2.
