@@ -44,7 +44,9 @@ def decomposer(ep: pd.DataFrame, series: dict) -> pd.DataFrame:
             lignes.append({**e.to_dict(), "w_moyen": float(w.mean()), "s_exposition": s_exp,
                            "erreur_niveau": e.predite - s_exp, "erreur_timing": s_exp - e.part_evitee,
                            "corr_exposition_rendement": float(np.corrcoef(w, r)[0, 1]) if w.std() > 0 else np.nan,
-                           "part_hausses_exposition_basse": float(r[(r > 0) & (w < w.median())].sum() / r[r > 0].sum())})
+                           "part_hausses_exposition_basse": float(r[(r > 0) & (w < w.median())].sum() / r[r > 0].sum()),
+                           # ajoutée le 22/12/2026 pour E46 (FAI-50) ; absente du CSV publié d'E40
+                           "part_baisses_exposition_basse": float(r[(r < 0) & (w < w.median())].sum() / r[r < 0].sum())})
     return pd.DataFrame(lignes)
 
 

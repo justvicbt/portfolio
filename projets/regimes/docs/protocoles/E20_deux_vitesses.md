@@ -66,3 +66,6 @@
 
 ## Écarts au protocole
 - Aucun.
+- **Limite ajoutée le 22/12/2026 (FAI-49)** : la position à deux vitesses est toujours inférieure ou égale à celle du ciblage. Une partie des +5,1 points vient donc d'une simple baisse d'exposition, et l'exposition moyenne n'a pas été publiée. À ne pas citer comme un gain de timing avant [E44](E44_exposition_egale.md) (comparaison à exposition égale).
+- **Classes d'épisodes (FAI-53)** : le contrôle du mécanisme utilisait les seuils de NP-15, que le registre disait pourtant remplacés par NP-26. L'entraînement montrait déjà des classes presque vides.
+- **Crise de 2008 (FAI-47)** : parmi les épisodes par pic de 2008–2026, un seul correspond à cette crise (S&P/TSX). La CDaR, elle, porte sur toute la fenêtre et la contient.

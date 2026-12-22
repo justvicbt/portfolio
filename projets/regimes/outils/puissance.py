@@ -4,6 +4,7 @@
 
 - `mde_depuis_ic(largeur)` : ordre de grandeur à partir de la largeur d'un IC à 95 % déjà publié
   (erreur type ≈ largeur / 3,92 ; MDE = (z_{1−α/2} + z_puissance) × erreur type ≈ 2,8 erreurs types).
+- `puissance_prudente(effet, erreur_type)` : règle v2 des protocoles (au moins 80 % avec effet / 2 et dispersion × 1,5).
 - `indices_bootstrap(T, bloc, n, rng, stationnaire)` : blocs fixes **circulaires** (Politis et Romano 1992 :
   débuts tirés dans [0, T), indices modulo T, chaque jour tiré aussi souvent) ou bootstrap stationnaire de
   Politis et Romano (1994), blocs de longueur géométrique de moyenne `bloc`.
@@ -25,6 +26,14 @@ def facteur_mde(puissance: float = 0.80, niveau: float = 0.95) -> float:
 def mde_depuis_ic(largeur: float, puissance: float = 0.80, niveau: float = 0.95) -> float:
     erreur_type = largeur / (2 * NormalDist().inv_cdf(1 - (1 - niveau) / 2))
     return facteur_mde(puissance, niveau) * erreur_type
+
+
+def puissance_prudente(effet: float, erreur_type: float, facteur_effet: float = 0.5, facteur_dispersion: float = 1.5,
+                       niveau: float = 0.95) -> float:
+    """Puissance d'un test bilatéral (côté de l'effet) après prudence : effet × 0,5, dispersion × 1,5 (règle v2,
+    FAI-38 ; facteurs suivis dans docs/facteurs_prudence.md). Facteurs à 1 : puissance sans prudence."""
+    n = NormalDist()
+    return n.cdf(abs(effet) * facteur_effet / (erreur_type * facteur_dispersion) - n.inv_cdf(1 - (1 - niveau) / 2))
 
 
 def indices_bootstrap(T: int, bloc: int, n: int, rng: np.random.Generator,

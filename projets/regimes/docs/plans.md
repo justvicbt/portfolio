@@ -15,6 +15,19 @@ Le dossier complet v2 du 20/12/2026 (revues n°2 à n°4, littérature publiée,
 - **C, E, G** : non commencés ; C et E possibles plus tard (papier P3, méta-recherche NP-22).
 - **H (mémoire)** : le papier P2 en est la base possible (D7).
 
+**Fil rouge (revue n°5, 21/12/2026)** : une règle de timing en temps réel protège-t-elle mieux qu'une simple baisse d'exposition ? Chaque nouvelle piste doit servir un de ces maillons ; sinon, elle va en réserve.
+
+| # | Question | Réponse au 22/12/2026 |
+|---|---|---|
+| 1 | Les gains publiés des détecteurs de régime sont-ils réels ? | En bonne part non (E00, E08, E09) |
+| 2 | Un détecteur honnête bat-il le ciblage de volatilité ? | Non démontré (E04, E09, E10, E14) |
+| 3 | Le ciblage bat-il une exposition plus basse, à prudence égale ? | Non démontré en moyenne (E12, E36) |
+| 4 | Où le timing aide-t-il, où coûte-t-il ? | Exploratoire (E21, E40, puis E46) |
+| 5 | Peut-on faire mieux que la règle simple ? | Non démontré (E20, E22, puis E44, E43) |
+| 6 | Est-ce vrai sur des données jamais vues ? | Test final unique, en estimation (D12) |
+
+**Budget restant proposé** (52 essais) : E44 2, E43 1, E30 2, E47 étape 2 7, NP-25 7, E31 et E32 14 ; marge de 19 avant le test final.
+
 **Quatre papiers** (un papier = une affirmation résumable en une phrase) :
 
 | Papier | En une phrase | Contenu | Données | Échéance indicative |
@@ -44,7 +57,11 @@ Le dossier complet v2 du 20/12/2026 (revues n°2 à n°4, littérature publiée,
 | 10 | 2 | Fin du forward E11 : bilan H45 ; décisions F4, D3, D5 | — | Vers mi-février 2027 |
 | 11 | 3 | E22 avec variantes publiées : Wang-Yan et Bongaerts (NP-27) | P2 | **Fait** (21/12/2026) : H58 v2 et H59 v2 non démontrées ; compteur 141 |
 | 12 | 3 | Deux vitesses (NP-16, E20), prédiction réécrite avec Kim-Tse-Wald | P2 | **Fait** (21/12/2026) : H55 v2 non démontrée (+5,1 pt) ; compteur 148 |
-| 13 | 3 | DEC-03 sur 30 à 60 actifs (E30) | P2 | À faire |
+| 13 | 3 | E30 repensé : 49 secteurs de K. French, une seule statistique (NP-56, H67 v2 ; remplace DEC-03) | P2 | À faire, après 12b |
+| 12a | 3 | Revue n°5 : errata sur 2008, modèle de protocole v3, D13 à D16 (session A) | Tous | **Fait** (22/12/2026) |
+| 12b | 3 | Timing et vitesse de la baisse (NP-57, E46) | P2 | Protocole écrit, en attente de validation |
+| 12c | 3 | Variantes à exposition égale (NP-52, E44) ; intervalle du test final sur simulé (NP-54, E45) | P2 | E44 écrit, en attente de validation ; E45 à faire |
+| 12d | 3 | Comparaison conjointe et horizon de détectabilité (NP-51, E43) ; e-détecteur (NP-55, E34) | P2, N1 | À faire |
 | 13a | 3 | Cas M4 (fuite d'échelle de Moreira-Muir) dans le corpus de l'outil (NP-40, E38) | P1 | **Fait** (21/12/2026) : M4 vue 20/20 ; H75 non démontrée (gravité dispersée) |
 | 14 | 3 | DEC-02 sur 1985–2026 (E29), comparateur multifactoriel (NP-42, H66 v2) | P3 | À faire |
 | 15 | 3 | DEC-07 (E34) ; DEC-04, DEC-05 et NP-39 selon le budget | N1, P2 | À faire |

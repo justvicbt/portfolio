@@ -538,6 +538,40 @@ E35 : 0 essai, 0 test. E36 : 1 essai, 1 test (16 tests). Budget restant : 75.
 
 ---
 
+## Session 10 — 22/12/2026 (Mac, CLI) : revue n°5, errata sur 2008, protocoles E46 et E44
+
+### Objectif
+Session A de la revue critique n°5 (édition développée) : corriger, durcir le modèle de protocole, écrire E46 et E44. **Aucun lancement sur données de test.**
+
+### Fait
+- **Décisions de Victor** : D13 à D16 (push avant lancement, comptage par statistique conjointe, H84 en tête du test final si E46 la soutient, e-processus en surveillance continue).
+- **FAI-47 vérifiée** : 7 épisodes ont leur pic en 2007 et leur creux au 28/02/2009. Seul le S&P/TSX a son pic en 2008. Errata dans E28, E40, NP-43, la fiche de risque et le papier (FR et EN). La phrase d'E28 selon laquelle l'évaluation contenait 2008 était fausse. Ni δ ni aucun verdict ne change.
+- **Autres limites signalées** : E20 (exposition moyenne absente, classes vides), E40 (« 61 % » sans nul).
+- **Modèle de protocole v3** : puissance de 80 % après prudence, contrôle à exposition égale, période fixée par le creux, pas de classe vide, choix après coup, tolérances, probabilités. [`facteurs_prudence.md`](facteurs_prudence.md) et `puissance_prudente`.
+- **E46** (H84, 0 essai) et **E44** (H82, 2 essais) : protocoles, codes verrouillés, tests.
+- **Code** : simulateur d'E21 extrait dans `e21.mondes` (résultat identique, vérifié) ; une colonne ajoutée à `e40.decomposer` (part des baisses en exposition basse).
+
+### Ce que j'ai changé par rapport à la revue
+- **E46** : le seuil compte le choix parmi quatre descripteurs. Sur simulé, la corrélation requise passe de 0,39 à 0,49 sous le nul GJR, contre 0,51 observé par la revue : H84 est bien plus fragile qu'annoncé. Le Nasdaq-100 est retiré des deux côtés.
+- **E44** : pas de placebo de l'état de tendance.
+- **Puissance « réelle »** (16 % et 36 %) non reprise : elle utilise l'effet observé.
+
+### Surprise
+Sur l'entraînement, la défense à deux vitesses garde +12,1 points de CDaR à exposition égale, sur +18,5 bruts : la prudence n'explique qu'un tiers du gain, moins que la simulation de la revue ne le laissait penser.
+
+### Non fait
+- Simulations de la revue non refaites (e-processus après un calme, couverture des intervalles) : NP-55 et E45.
+- Ses 24 références n'ont pas été vérifiées ; `lectures.md` n'est pas mis à jour.
+- Papier : le « 61 % » et l'IC basique attendent E46 et E45.
+
+### Essais ajoutés au journal
+0 (compteur 148, reste 52) ; tests : 25.
+
+### Prochaine session
+Victor pousse, relit et valide E46 puis E44. Ensuite : lancements, puis E45 sur simulé.
+
+---
+
 ## Modèle pour les sessions suivantes
 
 ```

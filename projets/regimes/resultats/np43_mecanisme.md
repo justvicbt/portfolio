@@ -43,6 +43,7 @@ Le signe est celui du mécanisme, mais la pente n'est pas significative.
 ## Décision et loi v2 figée (21/12/2026)
 Décision de Victor : la v2 garde le classement de la v1 (corrélation de rang 0,72 dans E28) et corrige seulement son niveau.
 - **v2 = v1 − δ**, δ = **0,1121** : erreur moyenne (prédite − réalisée) de la v1 sur les **33 épisodes de l'entraînement** (pics de 1990–2007, perte du buy & hold d'au moins 10 %, 8 marchés ; médiane 0,101, écart-type 0,094). Ces données sont autorisées pour fixer un paramètre.
+  - **Erratum du 22/12/2026 (FAI-47)** : ce n'est pas exact pour 7 de ces 33 épisodes. Leur pic est en 2007, mais leur creux est au 28/02/2009 : ce sont ceux de la crise de 2008, et leurs rendements sont surtout en période de test. Sans eux, δ vaudrait 0,1006 (revue n°5 ; recalcul déclaré dans [E46](../docs/protocoles/E46_timing_vitesse.md)). **δ reste figé à 0,1121** ; 0,1006 sert de sensibilité. La réserve n'est pas touchée.
 - Figée dans `outils/protection.py` (`part_evitee_predite_v2`, `DELTA_V2`).
 - **Évaluée une seule fois, sur la réserve** (préenregistrement final), contre la même constante qu'E28 (part réalisée moyenne des épisodes de l'entraînement). **Jamais sur 2008–2026.**
 - **Limite connue d'avance** : le biais observé dans E28 sur 2008–2026 (0,23) est le double de δ (0,11). Le niveau des épisodes de la réserve peut différer encore ; la v2 ne corrige qu'un biais moyen d'entraînement.

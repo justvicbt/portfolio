@@ -3,7 +3,7 @@ import numpy as np
 import pytest
 
 from experiences.e04_reference import GRAINE, N_BOOT, drawdown_max, ic_ecart_drawdown
-from outils.puissance import indices_bootstrap, indices_bootstrap_ancien, mde_bootstrap, mde_depuis_ic
+from outils.puissance import indices_bootstrap, indices_bootstrap_ancien, mde_bootstrap, mde_depuis_ic, puissance_prudente
 from outils.risque import cdar, ced, cvar, drawdowns, duree_sous_eau, ulcer
 
 R = np.array([0.10, -0.50, 1.00, -0.10, 0.05])     # valeurs 1,1 ; 0,55 ; 1,1 ; 0,99 ; 1,0395
@@ -112,3 +112,12 @@ def test_mde_bootstrap_ancien_reproduit_le_schema_publie():
     idx = indices_bootstrap_ancien(1500, 250, 300, np.random.default_rng(7))
     assert m["erreur_type"] == float(np.std(cdar(r1[idx]) - cdar(r2[idx]), ddof=1))
     assert mde_bootstrap(r1, r2, cdar, bloc=250, n=300, graine=7)["erreur_type"] != m["erreur_type"]
+
+
+def test_puissance_prudente():
+    """Un effet égal au MDE a 80 % de puissance ; la règle 1,5 n'en garantissait que 46 % (FAI-38) ; E22 et E20."""
+    from outils.puissance import facteur_mde
+    assert puissance_prudente(facteur_mde(), 1.0, 1, 1) == pytest.approx(0.80)
+    assert puissance_prudente(facteur_mde() / 1.5, 1.0, 1, 1) == pytest.approx(0.46, abs=0.005)
+    assert puissance_prudente(4.8, 1.5) == pytest.approx(0.19, abs=0.005)
+    assert puissance_prudente(-18.5, 3.8) == pytest.approx(0.37, abs=0.005)

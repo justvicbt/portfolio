@@ -147,21 +147,26 @@ def donnees(fin: str) -> dict[str, tuple[pd.Series, float]]:
     return out
 
 
-def nul(series: dict, gjr: bool, n: int, graine: int, index: pd.DatetimeIndex | None = None) -> np.ndarray:
-    """Spearman des n histoires simulées (8 marchés réunis par histoire). Les innovations des 8 marchés sont tirées
-    aux MÊMES dates de l'entraînement (résidus alignés sur leurs jours communs) : les chocs communs, donc les
-    grappes d'épisodes, sont conservés. `index` : calendrier simulé commun (par défaut, celui de chaque marché)."""
+def mondes(series: dict, gjr: bool, n: int, graine: int, index: pd.DatetimeIndex | None = None) -> dict:
+    """{marché: (rendements simulés (n, T), calendrier, cible)}. Les innovations des marchés sont tirées aux MÊMES
+    dates de l'entraînement (résidus alignés sur leurs jours communs) : les chocs communs, donc les grappes
+    d'épisodes, sont conservés. `index` : calendrier simulé commun (par défaut, celui de chaque marché)."""
     rng = np.random.default_rng(graine + int(gjr))
     pars = {m: ajuster(r.loc[:FIN_TRAIN].to_numpy(), gjr) for m, (r, _) in series.items()}
     residus = pd.concat({m: pd.Series(pars[m]["residus"], index=r.loc[:FIN_TRAIN].index)
                          for m, (r, _) in series.items()}, axis=1, sort=True).dropna()
-    sims, t0 = {}, time.time()
+    sims = {}
     longueur = {m: len(index) if index is not None else len(r) for m, (r, _) in series.items()}
     tirage = rng.integers(0, len(residus), size=(n, max(longueur.values())))
     for m, (ret, cible) in series.items():
         z = residus[m].to_numpy()[tirage[:, :longueur[m]]]
         sims[m] = (simuler(pars[m], longueur[m], n, rng, z), index if index is not None else ret.index, cible)
-    out = np.empty(n)
+    return sims
+
+
+def nul(series: dict, gjr: bool, n: int, graine: int, index: pd.DatetimeIndex | None = None) -> np.ndarray:
+    """Spearman des n histoires simulées (tous les marchés réunis par histoire)."""
+    sims, out, t0 = mondes(series, gjr, n, graine, index), np.empty(n), time.time()
     for k in range(n):
         ep = pd.concat([episodes(pd.Series(s[k], index=idx), c) for s, idx, c in sims.values()], ignore_index=True)
         out[k] = spearman(ep)

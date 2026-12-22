@@ -91,4 +91,8 @@ R² hors échantillon positif, entre 0,1 et 0,5, plus bas que dans les mondes si
 
 ## Écarts au protocole
 - Aucun sur le calcul. Le diagnostic (biais, corrélation de rang, plus grosses erreurs) est un contrôle fait après coup, signalé comme tel.
+- **Erratum du 22/12/2026 (FAI-47) : où est la crise de 2008.** Les épisodes sont classés par la date de leur **pic**. Celui de la crise de 2008 tombe en 2007 sur 7 marchés sur 8 (mai à décembre 2007, creux au 28/02/2009). Ces 7 épisodes sont donc dans les 33 qui fixent la constante, pas dans les 30 évalués, qui ne contiennent la crise que pour le S&P/TSX (pic en mai 2008).
+  - La phrase « l'évaluation de 2008–2026 (dont 2008, 2020, 2022) », dans « Risques et biais connus », est **fausse** pour 2008.
+  - La part évitée moyenne de 0,05 ne contient pas la plus grande crise de la période : 0,31 sur les 7 épisodes de 2008, 0,10 sur les 37 réunis. Chiffres de la revue n°5, non recalculés ici ; le recalcul est déclaré dans [E46](E46_timing_vitesse.md).
+  - Règle et verdict préenregistrés inchangés.
 - **Date corrigée** : ce protocole et son résultat portaient la date du 22/12/2026 ; tout s'est passé le **21/12/2026**. Erreur de datation de ma part, corrigée le jour même ; aucun calcul n'est touché.

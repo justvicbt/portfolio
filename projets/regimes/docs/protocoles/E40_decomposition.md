@@ -72,3 +72,5 @@ Autrement dit : le ciblage tient à peu près l'exposition moyenne que prédit l
 
 ## Écarts au protocole
 - Aucun.
+- **Erratum du 22/12/2026 (FAI-47)** : l'échantillon principal, « pics 2008–2026 », ne contient la crise de 2008 que pour le S&P/TSX ; sur les 7 autres marchés, le pic tombe en 2007. Elle n'est complète que dans l'échantillon secondaire (63 épisodes). Aucun chiffre ne change.
+- **Lecture à corriger (FAI-50)** : le « 61 % des hausses en exposition basse » a été donné sans sa valeur de référence. Sans aucun effet de timing, des mondes simulés donnent déjà 52 % (GARCH) à 57 % (GJR). La conclusion s'appuie sur l'erreur de timing (0,145), pas sur ce chiffre. Comparaison complète déclarée dans [E46](E46_timing_vitesse.md).

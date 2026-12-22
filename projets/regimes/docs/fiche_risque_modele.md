@@ -14,7 +14,8 @@
 | Survit au rendement total et au cash rémunéré (aucun statut ne change) | E13 | non réfuté, États-Unis |
 | Le timing ne bat pas, en moyenne, ses placebos à exposition égale (+6,4 pt de CDaR, p = 0,074) | E36 | non démontré |
 | La protection par épisode ne dépasse pas ce que produit le seul regroupement de la volatilité | E21 | non démontré, puissance 27 % |
-| Une loi simple surestime la protection de 0,23 ; sur 2008–2026, la part de baisse évitée n'est que de 5 % en moyenne | E28 | non démontré |
+| Une loi simple surestime la protection de 0,23 sur les 30 épisodes dont le pic est en 2008–2026 | E28 | non démontré |
+| Part de baisse évitée en moyenne : **31 % dans la crise de 2008** (7 marchés, pic en 2007), **5 %** sur les 30 épisodes suivants, 10 % sur les 37 réunis. Une première version de cette fiche donnait 5 % « sur 2008–2026 » sans dire que 2008 n'y était presque pas | E28, relu par la revue n°5 ; recalcul déclaré dans E46 | descriptif |
 | Aucun momentum sur l'entraînement : une sortie après perte coûte du rendement espéré | NP-28 | exploratoire |
 
 ## 3. Limites connues (écrites avant les scénarios)
@@ -57,7 +58,7 @@ Six épisodes passés, ramenés à la volatilité du S&P 500 au 18/12/2026 (26,9
 ## 5. Déclencheurs d'arrêt et suivi
 - **Arrêt de sécurité** (E11) : drawdown du portefeuille papier sous −9,0 %, soit le pire cas sur vingt d'une enveloppe simulée sur l'entraînement.
 - **Arrêt technique** (E11) : plus de 4 séances rattrapées, ou un écart non expliqué entre le signal en direct et celui du backtest.
-- **Suivi continu** : e-processus de calibration (NP-20, `outils/surveillance.py`), en ombre sur E11 (`python -m experiences.np20_ombre`, [`np20_ombre.md`](../resultats/np20_ombre.md)). Alerte si l'e-valeur atteint 20 (au plus 5 % de fausses alertes). Il détecte une sous-estimation de 30 % de la volatilité en 142 séances en médiane : utile sur la durée, presque muet sur 40 séances. À comparer à la règle d'arrêt (DEC-07, E34).
+- **Suivi continu** : e-processus de calibration (NP-20, `outils/surveillance.py`), en ombre sur E11 (`python -m experiences.np20_ombre`, [`np20_ombre.md`](../resultats/np20_ombre.md)). Alerte si l'e-valeur atteint 20 (au plus 5 % de fausses alertes). Il détecte une sous-estimation de 30 % de la volatilité en 142 séances en médiane : utile sur la durée, presque muet sur 40 séances. **Limite signalée par la revue n°5 (FAI-51, simulée par elle, non refaite ici)** : après deux ans calmes, la même panne n'est vue qu'en 1 198 séances ; après cinq ans, 64 % des pannes ne sont pas vues en dix ans. Remède prévu : un e-détecteur (NP-55). À comparer à la règle d'arrêt (DEC-07, E34).
 
 ## 6. Gouvernance
 - **Responsable** : Victor Bessaguet, qui décide seul de tout passage à l'argent réel (D3, D5).

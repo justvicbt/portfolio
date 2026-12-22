@@ -39,4 +39,6 @@ Règle : une ligne par configuration distincte évaluée sur des données de tes
 | 21/12/2026 | E20 — défense à deux vitesses (H55 v2) | 7 (1 variante × 7 marchés) | 1 | 7 marchés, 2008 → 2026-12-16 | **H55 v2 non démontrée** (+5,1 pt, IC [−2,9 ; +9,6]) ; mécanisme non testable ; −1,0 %/an | [protocole](protocoles/E20_deux_vitesses.md) |
 | 21/12/2026 | E38 — cas M4 (fuite d'échelle de Moreira-Muir) et gravité par métrique (H75) | **0** (simulé, entraînement) | 1 (H75) | 20 marchés simulés ; S&P 500 1990–2007 | **H75 non démontrée** : M4 vue 20/20, 0 fausse alerte, mais gravité dispersée dans les deux sens | [protocole](protocoles/E38_m4.md) |
 
+**Règle de comptage D14 (22/12/2026, à partir d'E44)** : 1 essai par statistique conjointe sur un univers fixé d'avance ; 1 essai par actif seulement si l'on choisit ensuite un actif ou une variante. Les lignes ci-dessus ne sont pas recomptées.
+
 **Compteur de tests d'hypothèses : 25.** **Compteur cumulé d'essais (variantes) sur données de test : 148** (budget 200, reste 52 ; 141 avant E20, 127 avant E22, 126 avant E28, 125 avant E21, 124 avant E36, 123 avant E14, 115 avant E13, 99 avant E12, 90 avant E10, 70 avant E05, inchangé par E08 ; 26 avant E09, 19 avant E04, 15 avant E03). E00 est une mesure de biais, pas une recherche de stratégie. On le compte quand même, par prudence.

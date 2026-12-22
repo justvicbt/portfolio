@@ -1,0 +1,39 @@
+# Annexe YAML de la revue critique n°5, édition développée (PDF de 25 pages chez Victor, reçu le 22/12/2026).
+# Réserves de la session du 22/12/2026 : voir docs/protocoles/E46_timing_vitesse.md (choix parmi quatre, marchés des nuls).
+revue: 5
+edition: 2                      # remplace l'edition 1 (FAI-36 y etait fausse)
+date: 2026-12-21
+depot: {branche: regimes, commit: e59a287, main: 3962684, essais: 148, budget: 200, tests: 25}
+fil_rouge: "une regle de timing protege-t-elle mieux qu'une baisse d'exposition ?"
+faiblesses:
+  priorite_1: [FAI-47, FAI-49, FAI-52, FAI-48, FAI-38]
+  priorite_2: [FAI-51, FAI-50, FAI-53, FAI-55, FAI-39, FAI-40, FAI-37]
+  priorite_3: [FAI-41, FAI-42, FAI-43, FAI-45, FAI-46]
+  priorite_4: [FAI-36, FAI-44, FAI-54]
+pistes:
+  NP-57: {hyp: H84, protocole: E46, essais: 0, maillon: 4, statut: exploratoire}
+  NP-52: {hyp: H82, protocole: E44, essais: 2, maillon: 5}
+  NP-53: {type: erratum, essais: 0}
+  NP-54: {protocole: E45, donnees: simule, avant: depot_OSF}
+  NP-45: {fichier: _modele.md, effet: "/2", dispersion: "x1.5", puissance: 0.80}
+  NP-51: {hyp: H81, protocole: E43, essais: 1, maillon: 5}
+  NP-56: {hyp: [H67_v2, H84], protocole: E30, essais: 2, donnees: French_49, coupe: 1990}
+  NP-58: {hyp: H85, protocole: E47, essais: [0, 7], depend: NP-57}
+  NP-55: {hyp: H83, protocole: E34, essais: 0}
+  NP-60: {hyp: H78, absorbe: [NP-47, NP-36], modele: van_den_Akker_2021}
+  NP-48: {hyp: H49_etendue_v2, reserve: R42}
+  NP-59: {papier: P1}
+  NP-49: {hyp: H79, protocole: E41}
+  NP-50: {hyp: H80, protocole: E42}
+  NP-44: {type: procedure}
+  NP-46: {hyp: H77, type: doc}
+ordre_test_final_propose: [H84, H49, H78, H73, H65_v2]
+decisions_victor: [D13, D14, D15, D16]
+figes_a_ne_pas_refaire: [delta_v2, verdict_E20, verdict_E22, verdict_E28, verdict_E36]
+interdits:
+  - push ou fusion sans accord
+  - coauteur_Claude
+  - toucher_E11
+  - lire_reserves
+  - lancer_sans_protocole_valide
+  - citer H84 comme un resultat
