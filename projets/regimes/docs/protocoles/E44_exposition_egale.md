@@ -2,7 +2,7 @@
 
 *Protocole préenregistré : ce fichier est rempli et commité **avant** de lancer l'expérience sur les données de test. Après le lancement, on n'y change plus que la section « Résultat » et « Écarts au protocole ».*
 
-- **Date du préenregistrement** : 22/12/2026. Origine : revue critique n°5 (21/12/2026), NP-52 et FAI-49. Données déjà vues ; complète E20 et E22 **sans changer leurs verdicts**. **Statut : en attente de la validation finale de Victor.**
+- **Date du préenregistrement** : 22/12/2026. Origine : revue critique n°5 (21/12/2026), NP-52 et FAI-49. Données déjà vues ; complète E20 et E22 **sans changer leurs verdicts**. **Statut : validé par Victor le 22/12/2026 (protocole commité tel quel en `78d9953`, poussé avant le lancement).**
 - **Hypothèse** : **H82** ([registre](../hypotheses.md)) : *à exposition moyenne égale, la défense à deux vitesses a une meilleure CDaR que le ciblage multiplié par une constante.*
 - **Maillon du fil rouge** : 5 (peut-on faire mieux que la règle simple ?). **Papier** : P2.
 
@@ -59,7 +59,21 @@ Deux statistiques conjointes sur un univers fixé : **2 essais** selon D14 (comp
 - **Wang-Yan** est mensuelle, le ciblage quotidien : la comparaison mélange la règle et la fréquence (limite d'E22).
 
 ## Résultat
-*(rempli après l'expérience)*
+*Lancé le 22/12/2026 après validation (`python -m experiences.e44_exposition_egale`, 8 s) ; sortie `resultats/experiences/e44_exposition_egale.csv`. Garde-fou passé : les écarts bruts d'E20 et d'E22 sont retrouvés.*
+
+| Variante | Exposition (ciblage 0,83) | Écart brut | Dû à la prudence seule | **Écart à exposition égale** | IC à 95 % | Rendement annuel contre le contrôle |
+|---|---|---|---|---|---|---|
+| Deux vitesses (principal) | 0,70 | +5,1 pt | +4,9 pt | **+0,1 pt** | [−8,2 ; +4,1] | −0,5 % |
+| Wang-Yan (secondaire) | 0,80 | +2,4 pt | +0,7 pt | **+1,6 pt** | [−2,1 ; +7,7] | +1,1 % |
+
+- **H82 non démontrée, effet inférieur à 4,1 points.** Puissance insuffisante, comme annoncé : ce n'est pas la preuve d'un effet nul.
+- **La prudence explique 97 % du gain d'E20.** Réduire simplement le ciblage à 70 % d'exposition moyenne donne en moyenne la même CDaR que le filtre de tendance de 200 jours.
+- **Conséquence écrite d'avance** : l'écart estimé est positif, donc H55 v2 **reste** au test final comme estimation, à exposition égale. Il ne l'est que de 0,13 point, pour une erreur type de 3,0 points : la règle est appliquée à la lettre, mais elle s'est jouée au hasard.
+- **Wang-Yan** : environ 70 % de son gain brut reste à exposition égale, avec un IC qui contient zéro. Sans verdict (secondaire).
+- **k** : de 0,73 à 0,94 selon le marché (deux vitesses), de 0,96 à 0,98 (Wang-Yan).
+- **Prédictions** : écarts dans les fourchettes annoncées (−3 à +4 ; 0 à +3) ; « plus de la moitié due à la prudence » juste, et même sous-estimé. La fourchette de la revue (−4 à +3) contient aussi le résultat.
+- **Transfert depuis l'entraînement** : +12,1 points prévus, +0,1 observé. Comme pour E20, l'entraînement (baisse lente de 2000–2002) flattait la tendance.
+- **Essais** : 2 (compteur 148 → 150) ; tests : +1.
 
 ## Écarts au protocole
-*(tout changement après le lancement, avec la raison)*
+Aucun.

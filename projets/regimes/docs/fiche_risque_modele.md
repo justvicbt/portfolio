@@ -15,7 +15,7 @@
 | Le timing ne bat pas, en moyenne, ses placebos à exposition égale (+6,4 pt de CDaR, p = 0,074) | E36 | non démontré |
 | La protection par épisode ne dépasse pas ce que produit le seul regroupement de la volatilité | E21 | non démontré, puissance 27 % |
 | Une loi simple surestime la protection de 0,23 sur les 30 épisodes dont le pic est en 2008–2026 | E28 | non démontré |
-| Part de baisse évitée en moyenne : **31 % dans la crise de 2008** (7 marchés, pic en 2007), **5 %** sur les 30 épisodes suivants, 10 % sur les 37 réunis. Une première version de cette fiche donnait 5 % « sur 2008–2026 » sans dire que 2008 n'y était presque pas | E28, relu par la revue n°5 ; recalcul déclaré dans E46 | descriptif |
+| Part de baisse évitée en moyenne : **31 % dans la crise de 2008** (7 marchés, pic en 2007), **5 %** sur les 30 épisodes suivants, 10 % sur les 37 réunis. Une première version de cette fiche donnait 5 % « sur 2008–2026 » sans dire que 2008 n'y était presque pas | E28, relu par la revue n°5, recalculé et confirmé dans E46 | descriptif |
 | Aucun momentum sur l'entraînement : une sortie après perte coûte du rendement espéré | NP-28 | exploratoire |
 
 ## 3. Limites connues (écrites avant les scénarios)

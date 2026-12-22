@@ -1,0 +1,2 @@
+episodes,grappes,rho_vitesse,ic_bas,ic_haut,p_ajuste_garch,p_ajuste_gjr,p_brut_garch,p_brut_gjr,decision
+56,21,0.5336295283663705,0.29549043889222143,0.7157692409424968,0.0007998400319936012,0.021595680863827234,0.0001999600079984003,0.0021995600879824036,"H84 à porter au test final (dépasse les deux nuls, choix parmi quatre compris)"

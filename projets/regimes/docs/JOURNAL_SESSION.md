@@ -562,18 +562,23 @@ Sur l'entraînement, la défense à deux vitesses garde +12,1 points de CDaR à 
 ### Non fait
 - Simulations de la revue non refaites (e-processus après un calme, couverture des intervalles) : NP-55 et E45.
 - Ses 24 références n'ont pas été vérifiées ; `lectures.md` n'est pas mis à jour.
-- Papier : le « 61 % » et l'IC basique attendent E46 et E45.
+- Papier : l'IC basique attend E45.
 
 ### Essais ajoutés au journal
-0 (compteur 148, reste 52) ; tests : 25.
+2 (E44 ; compteur 148 → 150, reste 50) ; tests : 25 → 27.
 
 ### Relecture des protocoles par la revue n°5 (22/12/2026, après le push `383cc6a`, avant tout lancement)
 - **E46** : 5 000 histoires par nul au lieu de 1 000, par lots de 500 ; phrase sur les innovations corrigée (même rang de séance, pas même date) ; contrôle fait, sans effet mesurable (corrélation requise 0,49 contre 0,48, ±0,005).
 - **Prédictions** : celles de la revue ajoutées à E46 et E44 ; mes probabilités d'E46 révisées (abandon 15 % → 5 %), la première version restant écrite.
 - **E44** : méthode inchangée.
 
+### Résultats (validés par Victor, protocoles poussés en `78d9953` avant le lancement)
+- **E46** : H84 à porter au test final (0,53, IC [0,30 ; 0,72] ; p ajusté 0,001 et 0,022). L'essentiel du « 61 % » d'E40 est mécanique : 57 % sous GJR. Recalcul sur 2008 : chiffres de la revue confirmés.
+- **E44** : H82 non démontrée (+0,1 pt, IC [−8,2 ; +4,1]) ; la prudence explique 97 % du gain d'E20. H55 v2 reste au test final pour 0,13 point.
+- **Compteurs** : 148 → 150 essais, 25 → 27 tests. Papier FR et EN à jour.
+
 ### Prochaine session
-Victor pousse, relit et valide E46 puis E44. Ensuite : lancements, puis E45 sur simulé.
+E45 (intervalle du test final, sur simulé), puis E30 (49 secteurs) ou E47 (états en temps réel, soutenu par E46).
 
 ---
 

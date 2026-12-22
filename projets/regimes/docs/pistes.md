@@ -400,18 +400,18 @@ Source : PDF chez Victor, annexe dans [`revue_2026-12-21_n5.yaml`](revue_2026-12
 
 | ID | Piste | Maillon | Hyp. | Protocole | Essais (D14) | État |
 |---|---|---|---|---|---|---|
-| NP-57 | Le coût du timing suit-il la vitesse de la baisse ? | 4, 6 | H84 | E46 | 0 | **Protocole écrit** le 22/12/2026, en attente de validation |
-| NP-52 | Deux vitesses et Wang-Yan à exposition égale | 5 | H82 | E44 | 2 | **Protocole écrit** le 22/12/2026, en attente de validation |
-| NP-53 | Reclasser la crise de 2008 | 4 | — | erratum, E46 | 0 | **Errata faits** le 22/12/2026 (E28, E40, NP-43, fiche de risque, papier) ; recalcul déclaré dans E46 |
+| NP-57 | Le coût du timing suit-il la vitesse de la baisse ? | 4, 6 | H84 | E46 | 0 | **Fait** (22/12/2026) : corrélation 0,53, dépasse les deux nuls ; H84 en tête du test final |
+| NP-52 | Deux vitesses et Wang-Yan à exposition égale | 5 | H82 | E44 | 2 | **Fait** (22/12/2026) : H82 non démontrée (+0,1 pt à exposition égale) |
+| NP-53 | Reclasser la crise de 2008 | 4 | — | erratum, E46 | 0 | **Errata faits** le 22/12/2026 (E28, E40, NP-43, fiche de risque, papier) ; recalcul fait dans E46, chiffres de la revue confirmés |
 | NP-45 | Règle de puissance v2 et facteurs de prudence | tous | — | modèle v3 | 0 | **Fait** le 22/12/2026 ([`facteurs_prudence.md`](facteurs_prudence.md)) |
 | NP-54 | Calibrer l'intervalle du test final sur simulé | 6 | — | E45 | 0 | À faire, avant le dépôt OSF |
-| NP-51 | La règle simple est-elle difficile à battre, et en combien d'années le saurait-on ? | 5 | H81 | E43 | 1 | À faire, après E44 et E45 |
-| NP-56 | E30 repensé : 49 secteurs, une seule statistique | 4 | H67 v2, H84 | E30 | 2 | À faire, après E46 ; remplace DEC-03 |
+| NP-51 | La règle simple est-elle difficile à battre, et en combien d'années le saurait-on ? | 5 | H81 | E43 | 1 | À faire, après E45 (E44 fait) |
+| NP-56 | E30 repensé : 49 secteurs, une seule statistique | 4 | H67 v2, H84 | E30 | 2 | À faire (E46 fait) ; remplace DEC-03 |
 | NP-55 | Un détecteur de panne qui ne s'endort pas | risque | H83 | E34 | 0 | À faire ; ne pas toucher à l'ombre sur E11 |
 | NP-60 | Préenregistrement OSF pour données existantes, avec a priori | 6 | H78 | test final | 0 | À faire (phase 4) ; absorbe NP-36 et NP-47 |
 | NP-48 | Garde-fous de la réserve 1885–1925 (t + 2, cash, 1914) | 6 | H49 étendue v2 | R42 | 0 | À faire avant le préenregistrement final |
 | NP-44 | Preuve d'antériorité par l'activité GitHub | tous | — | procédure | 0 | À faire par Victor (export de l'activité) ; push avant lancement décidé (D13) |
-| NP-58 | États en temps réel : le rebond explique-t-il le coût ? | 4 | H85 | E47 | 0 puis 7 | À faire, si E46 le soutient |
+| NP-58 | États en temps réel : le rebond explique-t-il le coût ? | 4 | H85 | E47 | 0 puis 7 | À faire : E46 le soutient (22/12/2026) |
 | NP-59 | Fiche de contrôle des fuites pour backtests de régimes | 1 | — | P1 | 0 | À faire |
 | NP-49 | Base mécanique pour la loi de protection | 4 | H79 | E41 | 0 | À faire |
 | NP-50 | Scénarios choisis par règle, face à une exposition constante | risque | H80 | E42 | 0 | À faire |

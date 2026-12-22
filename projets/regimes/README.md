@@ -201,7 +201,9 @@ En cours (21/12/2026 ; forward test E11 en marche, fin vers mi-février 2027).
   - **outil anti-anticipation enrichi** : version horodatée contre les fuites de fuseau horaire (E24, E33 : jusqu'à +2,9 de Sharpe illusoire pour une stratégie meneur-suiveur) et gravité d'une fuite par métrique (E38) ;
   - **risque** : scénarios de crise rejoués (E39, E39b : l'arrêt de −9 % se déclenche toujours ; la protection est modeste dans les baisses lentes), fiche de risque de modèle, surveillance par e-processus (NP-20) ;
   - **réserves** : US 1885–1925 (Schwert) gelée sans lecture ; puissance du test final calculée (NP-35) : le test final sera une estimation (D12).
-- **Revue critique n°5 (22/12/2026)** : errata sur la crise de 2008 (classée par son pic, en 2007, elle manquait dans les épisodes dits « 2008–2026 »), modèle de protocole v3, et deux protocoles en attente : [E46](docs/protocoles/E46_timing_vitesse.md) (le coût du timing suit-il la vitesse de la baisse ?) et [E44](docs/protocoles/E44_exposition_egale.md) (variantes à exposition égale).
-- **Garde-fous** : CAC 40, US 1926–1984 et US 1885–1925 réservés au test final unique. Le journal compte **148 essais**, sur un budget de 200, et 25 tests d'hypothèses.
+- **Revue critique n°5 (22/12/2026)** : errata sur la crise de 2008 (classée par son pic, en 2007, elle manquait dans les épisodes dits « 2008–2026 »), modèle de protocole v3, et deux expériences :
+  - **le timing du ciblage coûte surtout dans les baisses lentes** ([E46](docs/protocoles/E46_timing_vitesse.md), exploratoire : corrélation 0,53, au-delà de nuls GARCH et GJR). À confirmer au test final, où cette hypothèse passe en tête ;
+  - **à exposition égale, le filtre de tendance n'apporte rien de mesurable** ([E44](docs/protocoles/E44_exposition_egale.md) : +0,1 pt de CDaR, IC [−8,2 ; +4,1]). La prudence explique 97 % du gain vu dans E20.
+- **Garde-fous** : CAC 40, US 1926–1984 et US 1885–1925 réservés au test final unique. Le journal compte **150 essais**, sur un budget de 200, et 27 tests d'hypothèses.
 
 Voir [`docs/plans.md`](docs/plans.md) et [`docs/JOURNAL_SESSION.md`](docs/JOURNAL_SESSION.md).

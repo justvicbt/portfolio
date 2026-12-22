@@ -2,7 +2,7 @@
 
 *Protocole préenregistré : ce fichier est rempli et commité **avant** de lancer l'expérience sur les données de test. Après le lancement, on n'y change plus que la section « Résultat » et « Écarts au protocole ».*
 
-- **Date du préenregistrement** : 22/12/2026. Origine : revue critique n°5 (21/12/2026), NP-57 et NP-53. **Génératif** (FAI-34) : données déjà vues et relation déjà regardée. E46 ne peut pas « démontrer » H84 ; il décide si elle mérite le test final. **Statut : en attente de la validation finale de Victor.**
+- **Date du préenregistrement** : 22/12/2026. Origine : revue critique n°5 (21/12/2026), NP-57 et NP-53. **Génératif** (FAI-34) : données déjà vues et relation déjà regardée. E46 ne peut pas « démontrer » H84 ; il décide si elle mérite le test final. **Statut : validé par Victor le 22/12/2026 (protocole commité tel quel en `78d9953`, poussé avant le lancement).**
 - **Hypothèse** : **H84** ([registre](../hypotheses.md)) : *dans les marchés baissiers datés (perte d'au moins 10 %), l'effet du timing du ciblage croît avec la vitesse de la baisse, au-delà de ce que produisent des nuls GARCH et GJR.*
 - **Maillon du fil rouge** : 4 (où le timing aide-t-il, où coûte-t-il ?). **Papier** : P2.
 
@@ -91,7 +91,42 @@ Dans cet ordre :
 - **Épisodes groupés** (2000–2002, 2008, 2020, 2022) : une vingtaine de grappes.
 
 ## Résultat
-*(rempli après l'expérience)*
+*Lancé le 22/12/2026 après validation (`python -m experiences.e46_timing_vitesse`, 8 min) ; sorties `resultats/experiences/e46_verdict.csv`, `e46_nuls.csv`, `e46_robustesse.csv`, `e46_episodes.csv`, `e46_reclassement_2008.csv`. Garde-fou passé : l'erreur de timing d'E40 est retrouvée.*
+
+**H84 est à porter au test final.** Sur 56 épisodes (21 grappes, 7 marchés), Spearman(vitesse, effet du timing) = **0,53**, IC par grappes [0,30 ; 0,72].
+
+| Nul (5 000 histoires) | Corrélation moyenne | 95e centile | p brut | **p ajusté** (choix parmi quatre) |
+|---|---|---|---|---|
+| GARCH | 0,04 | 0,26 | 0,0002 | **0,001** |
+| GJR | 0,18 | 0,38 | 0,002 | **0,022** |
+
+- **Ce que cela veut dire** : le timing du ciblage coûte surtout dans les baisses lentes, plus que ne le produisent le regroupement de la volatilité et l'effet de levier seuls.
+- **Ce que cela ne veut pas dire** : la relation n'est **pas démontrée**. Les épisodes et la relation étaient déjà vus. Et le timing n'aide pas pour autant dans les baisses rapides : son effet n'est positif que dans 10 épisodes sur 56.
+
+**Secondaires**
+- **Autres descripteurs** : choc (0,20) et perte (0,32) ne se distinguent pas des nuls. Durée : −0,20, alors que les nuls donnent +0,20 et +0,10 (p ajusté 0,003 et 0,059) ; c'est cohérent avec la vitesse, qui contient la durée.
+- **8 marchés** : 0,51, p ajusté 0,001 et 0,024.
+- **Robustesse** : entre 0,47 (sans le TSX) et 0,62 (sans le FTSE) en retirant un marché ; 0,49 sans la crise de 2008 ; 0,51 sans l'épisode le plus coûteux ; **0,39 pour les creux jusqu'à fin 2007 (22 épisodes) et 0,65 depuis 2008 (34)**. La relation vient donc davantage de la période récente. Ces sous-échantillons n'ont pas leurs propres nuls.
+- **Nul du « 61 % » d'E40** : le ciblage réalise **62 %** des hausses en exposition basse sur ces 56 épisodes, contre 52 % (GARCH) et 57 % (GJR) en moyenne sous les nuls, et 55 % et 60 % à leurs 95es centiles. **L'essentiel du « 61 % » est donc mécanique** ; l'excédent, de 5 à 10 points, dépasse les deux nuls. Pour les baisses, rien de particulier : 54 % contre 52 et 54 %.
+- **Effet moyen du timing** : **−0,10**, contre +0,03 et 0,00 sous les nuls. Le centile bas des nuls n'a pas été exporté : pas de p.
+
+**Recalcul déclaré sur la crise de 2008 (NP-53)** : les chiffres de la revue sont confirmés.
+
+| Épisodes | Nombre | Part évitée | Erreur de la loi v1 |
+|---|---|---|---|
+| Pic ≤ 2007 (publié : fixe δ) | 33 | 0,166 | **0,1121** |
+| Creux ≤ 2007 | 26 | 0,127 | 0,1006 (sensibilité) |
+| Crise de 2008 (à cheval) | 7 | 0,309 | 0,155 |
+| Pic ≥ 2008 (publié : évaluation) | 30 | 0,051 | 0,231 |
+| Creux ≥ 2008 | 37 | 0,100 | 0,217 |
+
+δ reste figé à 0,1121 et aucun verdict ne change.
+
+**Prédictions** : corrélation (0,42 à 0,55) juste ; issue « à porter » donnée à 50 % par moi et 60 % par la revue ; p ajusté GJR dans la fourchette de la revue (0,01 à 0,12) ; effet moyen annoncé par la revue (−0,09) juste. « Moins de 10 points au-dessus des nuls » : juste pour GJR (5), limite pour GARCH (10,2).
+
+**Suite** : H84 passe en tête du test final, en estimation (D15). L'effet minimal détectable y est de 0,45 à 0,61 (NP-35) et l'effet vrai est sans doute plus faible que 0,53 : une réserve non concluante est probable (la revue estime à 25 % les chances de confirmation).
+
+**Essais** : 0 (compteur inchangé par E46) ; tests : +1.
 
 ## Écarts au protocole
-*(tout changement après le lancement, avec la raison)*
+Aucun sur le calcul. Durée : 8 minutes, contre environ 6 annoncées.
