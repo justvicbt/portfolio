@@ -1,9 +1,9 @@
 {
   "project": "Régimes de marché",
-  "updated": "2026-12-22T13:47:34+01:00",
+  "updated": "2026-12-22T13:58:58+01:00",
   "status": "en pause",
   "percent": 68,
-  "current": "Décision de Victor sur E30 (secteurs)",
+  "current": "Validation d'E47 par Victor",
   "done": [
     "E40 : le timing explique le biais",
     "Loi de protection v2 figée",
@@ -17,9 +17,9 @@
     "E30 : levier des secteurs écarté"
   ],
   "next": [
-    "Levier et timing, 49 secteurs (E30)",
-    "États en temps réel (E47)",
+    "Coût du timing en rebond (E47)",
     "Fin du forward E11 (mi-février)",
-    "Tests finaux : CAC 40 et US 1926-1984"
+    "Tests finaux : CAC 40 et US 1926-1984",
+    "H84 sur 49 secteurs (en attente)"
   ]
 }
