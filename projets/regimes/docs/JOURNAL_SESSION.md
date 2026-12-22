@@ -586,8 +586,12 @@ Code verrouillé et 8 tests. Changements par rapport à la revue : H55 v2 à exp
 - **Surprise** : l'écart-type de H49 entre histoires est de 11 à 14 points sous GARCH et GJR, contre 3,3 dans NP-35. Le test final de H49 sera peu informatif ; pour H84, la puissance face au nul GJR est d'environ 25 %.
 - Prédiction fausse pour H55 v2 (×1,25 sur 1885–1925).
 
+### E30, préparation (0 essai)
+- Chargeur gardé des 49 secteurs de French (rien avant 1990, rien après 2007 sans protocole validé), 10 tests ; conditions du site lues : aucune redistribution.
+- Deux filtres sur 1990–2007, seuils écrits avant : **H67 v2 abandonnée** (stabilité du levier 0,49 < 0,5 ; lien avec la valeur du timing −0,05).
+
 ### Prochaine session
-E30 (49 secteurs) ou E47 (états en temps réel, soutenu par E46).
+À décider par Victor : E30 réduite à H84 (secteurs) ou E47 (états en temps réel, soutenu par E46).
 
 ---
 
