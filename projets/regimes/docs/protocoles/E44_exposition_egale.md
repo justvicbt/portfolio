@@ -46,6 +46,7 @@ Deux statistiques conjointes sur un univers fixé : **2 essais** selon D14 (comp
 - **Deux vitesses** : écart entre −3 et +4 points, IC contenant zéro. La prudence expliquerait plus de la moitié des +5,1 points d'E20.
 - **Wang-Yan** : écart entre 0 et +3 points, IC contenant zéro.
 - **Probabilités** : H82 démontrée 5 % ; non démontrée 90 % ; contredite 5 %. Écart estimé négatif ou nul : 40 %.
+- **Prédiction de la revue n°5** (transmise par Victor le 22/12/2026) : écart proche de zéro, entre −4 et +3 points ; démontrée 3 %, non démontrée 89 %, contredite 8 % ; écart négatif ou nul : 50 %.
 
 ## Tests écrits avant le lancement (données simulées, `tests/test_e44_exposition_egale.py`)
 - **Test du test** : une variante qui ne fait que réduire le ciblage gagne en CDaR brute, mais exactement zéro à exposition égale ; une variante qui évite vraiment des jours de baisse gagne encore.
@@ -54,7 +55,7 @@ Deux statistiques conjointes sur un univers fixé : **2 essais** selon D14 (comp
 
 ## Risques et biais connus
 - **Données déjà vues**, et résultat d'E20 connu.
-- **k fixé sur toute la fenêtre** : avantage au contrôle, qui connaît l'exposition moyenne à venir. L'incertitude sur k n'est pas dans l'IC.
+- **k fixé sur toute la fenêtre** : avantage au contrôle, qui connaît l'exposition moyenne à venir. L'incertitude sur k n'est pas dans l'IC. Selon la revue n°5, recalculer k à chaque tirage change peu l'erreur type (3,2 points contre 3,1) ; contrôle non refait ici.
 - **Wang-Yan** est mensuelle, le ciblage quotidien : la comparaison mélange la règle et la fréquence (limite d'E22).
 
 ## Résultat

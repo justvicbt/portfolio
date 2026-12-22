@@ -73,6 +73,13 @@ def test_correlation_requise_correspond_au_seuil():
     assert e46.p_max({"vitesse": r + 0.01}, sim)[0] < 0.05 < e46.p_max({"vitesse": r - 0.02}, sim)[0]
 
 
+def test_lots_couvrent_n_sans_partager_de_graine():
+    l = e46.lots(5000)
+    assert sum(m for _, m in l) == 5000 and sum(m for _, m in e46.lots(750)) == 750
+    graines = [g + gjr for g, _ in l for gjr in (0, 1)]
+    assert len(set(graines)) == len(graines) == 20
+
+
 def test_decisions():
     assert e46.decision((0.01, 0.04), 0.01).startswith("H84 à porter")
     assert e46.decision((0.01, 0.08), 0.02).startswith("H84 en réserve")

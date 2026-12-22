@@ -567,6 +567,11 @@ Sur l'entraînement, la défense à deux vitesses garde +12,1 points de CDaR à 
 ### Essais ajoutés au journal
 0 (compteur 148, reste 52) ; tests : 25.
 
+### Relecture des protocoles par la revue n°5 (22/12/2026, après le push `383cc6a`, avant tout lancement)
+- **E46** : 5 000 histoires par nul au lieu de 1 000, par lots de 500 ; phrase sur les innovations corrigée (même rang de séance, pas même date) ; contrôle fait, sans effet mesurable (corrélation requise 0,49 contre 0,48, ±0,005).
+- **Prédictions** : celles de la revue ajoutées à E46 et E44 ; mes probabilités d'E46 révisées (abandon 15 % → 5 %), la première version restant écrite.
+- **E44** : méthode inchangée.
+
 ### Prochaine session
 Victor pousse, relit et valide E46 puis E44. Ensuite : lancements, puis E45 sur simulé.
 

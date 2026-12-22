@@ -31,7 +31,9 @@ Le coût du timing dépend-il de la vitesse de la baisse, au-delà de ce que pro
 
 ## Méthode
 - **Statistique principale, unique** : Spearman(vitesse, effet du timing) sur tous les épisodes des 7 marchés.
-- **Nuls** : GARCH(1,1) et GJR-GARCH(1,1) d'E21, ajustés sur l'entraînement 1990–2007, innovations tirées aux mêmes dates pour tous les marchés, même datation, même stratégie, même filtre de 10 %. 1 000 histoires par nul ; graine 20261230.
+- **Nuls** : GARCH(1,1) et GJR-GARCH(1,1) d'E21, ajustés sur l'entraînement 1990–2007, innovations communes à tous les marchés, même datation, même stratégie, même filtre de 10 %. **5 000 histoires par nul**, en 10 lots de 500 (graines 20261230 et suivantes).
+  - **Pourquoi 5 000** (revue n°5) : le hasard du tirage déplace la corrélation requise de 0,007 à 0,009 avec 1 000 histoires, de 0,004 avec 5 000 (mesuré sur simulé), alors que la marge attendue est de 0,01 à 0,02.
+  - **Au même rang, pas à la même date** : un choc commun tombe au même rang de séance dans chaque marché, et les calendriers se décalent peu à peu (9 066 à 9 353 séances). Contrôle sous le nul GJR (3 000 histoires, vrais calendriers, aucun rendement d'après 2007) : corrélation requise de 0,49 au même rang et de 0,48 au même jour (±0,005). Le simulateur d'E21 reste donc inchangé.
 - **p ajusté** : chaque corrélation est standardisée par la moyenne et l'écart-type de son nul ; p = part des histoires dont le plus grand |z| des quatre descripteurs atteint celui de la vitesse observée.
 - **p brut** : part des histoires où la corrélation avec la vitesse atteint l'observé.
 - **IC à 95 %** par bootstrap sur grappes d'épisodes (creux à moins de 90 jours, enchaînés ; 2 000 tirages).
@@ -67,7 +69,9 @@ Dans cet ordre :
 
 ## Prédiction
 - **Corrélation** entre 0,42 et 0,55 sur 7 marchés.
-- **Probabilités** : à porter 45 % ; en réserve 40 % ; abandonnée 15 %. (La revue donnait 65 % de chances de dépasser les deux nuls, sans compter le choix parmi quatre.)
+- **Probabilités, première version** : à porter 45 % ; en réserve 40 % ; abandonnée 15 %. (La revue donnait 65 % de chances de dépasser les deux nuls, sans compter le choix parmi quatre.)
+- **Probabilités révisées avant le lancement** (22/12/2026) : **à porter 50 % ; en réserve 45 % ; abandonnée 5 %**. La revue a relevé une incohérence : 15 % d'abandon suppose une corrélation sous 0,39, alors que ma fourchette commence à 0,42.
+- **Prédiction de la revue n°5** (transmise par Victor le 22/12/2026) : corrélation de 0,50 (80 % de chances entre 0,45 et 0,55) ; p ajusté sous GJR entre 0,01 et 0,12 ; à porter 60 %, en réserve 37 %, abandonnée 3 % ; effet moyen du timing de −0,09 ; environ 25 % de chances que la réserve confirme ensuite H84. **Non indépendante** : son auteur a déjà vu 0,51 sur 8 marchés ; la valeur sur 7 marchés n'a pas été calculée.
 - **61 % d'E40** : au-dessus des nuls (52 et 57 % sur simulé), mais de moins de 10 points.
 - **Effet moyen du timing** : négatif, et plus bas que sous les nuls (+0,03 et 0,00 sur simulé).
 - **Prédiction de Victor** (demandée par la revue, FAI-37) : *à écrire par Victor avant le lancement, s'il le souhaite.*
@@ -76,12 +80,13 @@ Dans cet ordre :
 - **Test du test** : un monde construit pour que le timing coûte plus dans les baisses lentes (chocs suivis de rebonds) donne une corrélation supérieure à 0,5 ; des baisses lentes sans rebond ne coûtent presque rien.
 - **Seuil** : en choisissant après coup le meilleur des quatre descripteurs sous le nul, le p ajusté se trompe 5 % du temps ; le p non ajusté, plus de 12 %.
 - Mesures cohérentes entre elles ; corrélation requise ; décisions, dont un effet du mauvais signe ; reclassement de 2008 ; verrou.
-- Le simulateur d'E21 a été extrait dans une fonction (`e21.mondes`) sans changer son résultat ; les quatre nuls tournent en parallèle et donnent le même résultat qu'en série (contrôles faits).
+- Le simulateur d'E21 a été extrait dans une fonction (`e21.mondes`) sans changer son résultat ; les nuls tournent par lots parallèles, chacun avec sa graine (test dédié).
 
 ## Risques et biais connus
 - **Données et relation déjà vues** : l'effet est probablement surestimé (malédiction du vainqueur). Seule la réserve pourra trancher.
 - **Vitesse connue après coup** : c'est une explication, pas une règle de trading.
 - **Lien mécanique possible** : la perte entre dans la vitesse et dans la part évitée. Les nuls passent par le même calcul, donc ce lien est compris dans le seuil.
+- **Portée d'un succès** : il dirait surtout que la relation résiste à un seuil plus sévère ; il ne la confirmerait pas.
 - **Nuls sans crises extrêmes** : innovations tirées dans 1990–2007 (limite d'E21).
 - **Épisodes groupés** (2000–2002, 2008, 2020, 2022) : une vingtaine de grappes.
 

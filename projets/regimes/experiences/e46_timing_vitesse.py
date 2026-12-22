@@ -14,7 +14,7 @@ Nuls : GARCH et GJR d'E21 (e21.mondes), mêmes marchés que l'observé, même da
 """
 import sys
 import time
-from concurrent.futures import ProcessPoolExecutor
+from concurrent.futures import ProcessPoolExecutor, as_completed
 from pathlib import Path
 
 import numpy as np
@@ -26,7 +26,8 @@ from experiences.e00_anticipation import FIN_TRAIN, SORTIE
 from experiences.e40_decomposition import PERTE_MIN, decomposer
 
 PROTOCOLE = Path(__file__).resolve().parents[1] / "docs" / "protocoles" / "E46_timing_vitesse.md"
-FIN, N_SIMULATIONS, N_BOOT, GRAINE, SEUIL = "2026-12-16", 1000, 2000, 20261230, 0.05
+FIN, N_SIMULATIONS, N_BOOT, GRAINE, SEUIL = "2026-12-16", 5000, 2000, 20261230, 0.05
+LOT = 500                                              # histoires simulées à la fois par processus (mémoire)
 DOUBLON = "NDX"                                        # Nasdaq-100 : doublon du S&P 500 (FAI-33), secondaire
 DESCRIPTEURS = ("vitesse", "duree", "choc", "perte")
 MOYENNES = ("effet_timing", "part_hausses_exposition_basse", "part_baisses_exposition_basse")
@@ -53,23 +54,30 @@ def resume(ep: pd.DataFrame) -> dict:
             **{f"moyenne_{c}": float(ep[c].mean()) for c in MOYENNES}, "episodes": len(ep)}
 
 
-def nul(series: dict, gjr: bool, n: int, index: pd.DatetimeIndex | None = None) -> pd.DataFrame:
-    sims, lignes, t0 = e21.mondes(series, gjr, n, GRAINE, index), [], time.time()
-    for k in range(n):
-        lignes.append(resume(pd.concat([episodes(pd.Series(s[k], index=idx), c, m) for m, (s, idx, c) in sims.items()],
-                                       ignore_index=True)))
-        if (k + 1) % 100 == 0:
-            print(f"  nul {'GJR' if gjr else 'GARCH'}, {len(series)} marchés : {k + 1}/{n} ({time.time() - t0:.0f} s, "
-                  f"reste ~{(time.time() - t0) / (k + 1) * (n - k - 1):.0f} s)", flush=True)
-    return pd.DataFrame(lignes)
+def nul(series: dict, gjr: bool, n: int, graine: int, index: pd.DatetimeIndex | None = None) -> pd.DataFrame:
+    sims = e21.mondes(series, gjr, n, graine, index)
+    return pd.DataFrame([resume(pd.concat([episodes(pd.Series(s[k], index=idx), c, m) for m, (s, idx, c) in sims.items()],
+                                          ignore_index=True)) for k in range(n)])
+
+
+def lots(n: int) -> list[tuple[int, int]]:
+    """(graine, taille) de chaque lot. Pas de 2 : `mondes` ajoute 1 à la graine pour le GJR."""
+    return [(GRAINE + 2 * i, min(LOT, n - LOT * i)) for i in range(-(-n // LOT))]
 
 
 def nuls(univers: list[dict], n: int, index: pd.DatetimeIndex | None = None) -> list[dict]:
-    """Nuls GARCH et GJR de chaque univers de marchés, un processus par nul (chacun a sa graine : même résultat
+    """Nuls GARCH et GJR de chaque univers de marchés, par lots parallèles (chaque lot a sa graine : même résultat
     qu'en série)."""
+    t0 = time.time()
     with ProcessPoolExecutor(max_workers=4) as ex:
-        f = [{k: ex.submit(nul, u, gjr, n, index) for k, gjr in (("garch", False), ("gjr", True))} for u in univers]
-        return [{k: x.result() for k, x in d.items()} for d in f]
+        f = [{k: [ex.submit(nul, u, gjr, m, g, index) for g, m in lots(n)] for k, gjr in (("garch", False), ("gjr", True))}
+             for u in univers]
+        tous = [x for d in f for v in d.values() for x in v]
+        for i, x in enumerate(as_completed(tous), 1):
+            x.result()                                 # une erreur dans un lot arrête tout de suite
+            print(f"  nuls : lot {i}/{len(tous)} ({time.time() - t0:.0f} s, reste ~{(time.time() - t0) / i * (len(tous) - i):.0f} s)",
+                  flush=True)
+        return [{k: pd.concat([x.result() for x in v], ignore_index=True) for k, v in d.items()} for d in f]
 
 
 def p_max(obs: dict, sim: pd.DataFrame, descripteur: str = "vitesse") -> tuple[float, float]:
