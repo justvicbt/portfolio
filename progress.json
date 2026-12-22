@@ -1,11 +1,10 @@
 {
   "project": "Régimes de marché",
-  "updated": "2026-12-22T12:31:36+01:00",
+  "updated": "2026-12-22T13:47:34+01:00",
   "status": "en pause",
-  "percent": 67,
-  "current": "Commit des résultats d'E45",
+  "percent": 68,
+  "current": "Décision de Victor sur E30 (secteurs)",
   "done": [
-    "Surveillance par e-processus",
     "E40 : le timing explique le biais",
     "Loi de protection v2 figée",
     "E22 : variantes publiées testées",
@@ -14,7 +13,8 @@
     "Revue n°5 : errata et modèle v3",
     "E46 : timing coûteux si baisse lente",
     "E44 : le gain venait de la prudence",
-    "E45 : intervalles du test final"
+    "E45 : intervalles du test final",
+    "E30 : levier des secteurs écarté"
   ],
   "next": [
     "Levier et timing, 49 secteurs (E30)",
