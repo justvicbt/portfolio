@@ -590,8 +590,12 @@ Code verrouillé et 8 tests. Changements par rapport à la revue : H55 v2 à exp
 - Chargeur gardé des 49 secteurs de French (rien avant 1990, rien après 2007 sans protocole validé), 10 tests ; conditions du site lues : aucune redistribution.
 - Deux filtres sur 1990–2007, seuils écrits avant : **H67 v2 abandonnée** (stabilité du levier 0,49 < 0,5 ; lien avec la valeur du timing −0,05).
 
+### E47, étape 1, protocole (0 essai, 1 test)
+- H84 sur les secteurs mise en attente par Victor, chargeur verrouillé après 2007. H85 remplacée par H85 v2 avant tout calcul.
+- Protocole, code verrouillé et 9 tests. Sur simulé : seuils de 2,5 (GARCH) et 2,0 (GJR) × 10⁻⁴ par jour ; un jour de rebond doit coûter environ 1,6 fois le coût moyen pour passer. **En attente de validation (P29).**
+
 ### Prochaine session
-À décider par Victor : E30 réduite à H84 (secteurs) ou E47 (états en temps réel, soutenu par E46).
+Lancer E47 après validation. Ensuite : étape 2 si H85 v2 est retenue, sinon réexaminer E30, puis E43.
 
 ---
 

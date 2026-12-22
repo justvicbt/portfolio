@@ -26,7 +26,7 @@ Le dossier complet v2 du 20/12/2026 (revues n°2 à n°4, littérature publiée,
 | 5 | Peut-on faire mieux que la règle simple ? | Non démontré (E20, E22) ; à exposition égale, le filtre de tendance n'apporte rien de mesurable (E44) ; puis E43 |
 | 6 | Est-ce vrai sur des données jamais vues ? | Test final unique, en estimation (D12) |
 
-**Budget restant proposé** (50 essais) : E43 1, E30 2, E47 étape 2 7, NP-25 7, E31 et E32 14 ; marge de 19 avant le test final.
+**Budget restant proposé** (50 essais) : E43 1, E30 1 (en attente), E47 étape 2 7 (si l'étape 1 est retenue), NP-25 7, E31 et E32 14 ; marge de 20 avant le test final.
 
 **Quatre papiers** (un papier = une affirmation résumable en une phrase) :
 
@@ -57,7 +57,8 @@ Le dossier complet v2 du 20/12/2026 (revues n°2 à n°4, littérature publiée,
 | 10 | 2 | Fin du forward E11 : bilan H45 ; décisions F4, D3, D5 | — | Vers mi-février 2027 |
 | 11 | 3 | E22 avec variantes publiées : Wang-Yan et Bongaerts (NP-27) | P2 | **Fait** (21/12/2026) : H58 v2 et H59 v2 non démontrées ; compteur 141 |
 | 12 | 3 | Deux vitesses (NP-16, E20), prédiction réécrite avec Kim-Tse-Wald | P2 | **Fait** (21/12/2026) : H55 v2 non démontrée (+5,1 pt) ; compteur 148 |
-| 13 | 3 | E30 repensé : 49 secteurs de K. French, une seule statistique (NP-56, H67 v2 ; remplace DEC-03) | P2 | À faire (12b fait) |
+| 13 | 3 | E30 repensé : 49 secteurs de K. French (NP-56 ; remplace DEC-03) | P2 | **H67 v2 abandonnée sans essai** (22/12/2026, [préparation](e30_preparation.md)) ; **H84 sur les secteurs en attente**, chargeur verrouillé après 2007, à réexaminer après E47 |
+| 13b | 3 | États en temps réel : le timing coûte-t-il plus en rebond ? (NP-58, H85 v2, E47) | P2 | Protocole de l'étape 1 écrit, en attente de validation ; étape 2 (7 essais) seulement si elle est retenue |
 | 12a | 3 | Revue n°5 : errata sur 2008, modèle de protocole v3, D13 à D16 (session A) | Tous | **Fait** (22/12/2026) |
 | 12b | 3 | Timing et vitesse de la baisse (NP-57, E46) | P2 | **Fait** (22/12/2026) : H84 à porter au test final (0,53 ; p ajusté 0,022 sous GJR) |
 | 12c | 3 | Variantes à exposition égale (NP-52, E44) ; intervalle du test final sur simulé (NP-54, E45) | P2 | **E44 fait** (22/12/2026) : H82 non démontrée ; compteur 150 ; **E45 fait** (22/12/2026, [protocole](protocoles/E45_intervalle_final.md)) : sept intervalles retenus |
