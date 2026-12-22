@@ -577,8 +577,11 @@ Sur l'entraînement, la défense à deux vitesses garde +12,1 points de CDaR à 
 - **E44** : H82 non démontrée (+0,1 pt, IC [−8,2 ; +4,1]) ; la prudence explique 97 % du gain d'E20. H55 v2 reste au test final pour 0,13 point.
 - **Compteurs** : 148 → 150 essais, 25 → 27 tests. Papier FR et EN à jour.
 
+### E45, protocole (simulé, 0 essai)
+Code verrouillé et 8 tests. Changements par rapport à la revue : H55 v2 à exposition égale, H84 rééchantillonnée par épisodes, facteur d'élargissement pris dans une grille. **En attente de la validation de Victor (P28).**
+
 ### Prochaine session
-E45 (intervalle du test final, sur simulé), puis E30 (49 secteurs) ou E47 (états en temps réel, soutenu par E46).
+Lancer E45 après validation, puis E30 (49 secteurs) ou E47 (états en temps réel, soutenu par E46).
 
 ---
 

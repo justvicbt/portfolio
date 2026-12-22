@@ -60,7 +60,7 @@ Le dossier complet v2 du 20/12/2026 (revues n°2 à n°4, littérature publiée,
 | 13 | 3 | E30 repensé : 49 secteurs de K. French, une seule statistique (NP-56, H67 v2 ; remplace DEC-03) | P2 | À faire (12b fait) |
 | 12a | 3 | Revue n°5 : errata sur 2008, modèle de protocole v3, D13 à D16 (session A) | Tous | **Fait** (22/12/2026) |
 | 12b | 3 | Timing et vitesse de la baisse (NP-57, E46) | P2 | **Fait** (22/12/2026) : H84 à porter au test final (0,53 ; p ajusté 0,022 sous GJR) |
-| 12c | 3 | Variantes à exposition égale (NP-52, E44) ; intervalle du test final sur simulé (NP-54, E45) | P2 | **E44 fait** (22/12/2026) : H82 non démontrée ; compteur 150 ; E45 à faire |
+| 12c | 3 | Variantes à exposition égale (NP-52, E44) ; intervalle du test final sur simulé (NP-54, E45) | P2 | **E44 fait** (22/12/2026) : H82 non démontrée ; compteur 150 ; [E45](protocoles/E45_intervalle_final.md) écrit, en attente de validation |
 | 12d | 3 | Comparaison conjointe et horizon de détectabilité (NP-51, E43) ; e-détecteur (NP-55, E34) | P2, N1 | À faire |
 | 13a | 3 | Cas M4 (fuite d'échelle de Moreira-Muir) dans le corpus de l'outil (NP-40, E38) | P1 | **Fait** (21/12/2026) : M4 vue 20/20 ; H75 non démontrée (gravité dispersée) |
 | 14 | 3 | DEC-02 sur 1985–2026 (E29), comparateur multifactoriel (NP-42, H66 v2) | P3 | À faire |
