@@ -12,6 +12,8 @@ Quel intervalle « à 95 % » contient vraiment la bonne valeur au moins 9 fois 
 ## Ce qui a déjà été vu (à déclarer)
 La revue n°5 a simulé 800 mondes de 7 marchés. Pour le ciblage contre le buy & hold, l'intervalle percentile ne couvre que 77 à 90 %, car le bootstrap sous-estime la dispersion d'un facteur 1,5 environ. L'intervalle basique ne couvre que 67 à 79 %. Son code n'est pas dans le dépôt.
 
+**Répétition d'E45 par la revue, avant validation** (transmise par Victor le 22/12/2026) : la revue a rejoué le protocole sur un entraînement lui-même simulé, avec 300 histoires par cellule. **Le choix par hypothèse et par fenêtre vient de cette répétition.** Elle a donc influencé la règle de choix et les prédictions, mais n'a lu aucun rendement réel. Ses chiffres de couverture ne m'ont pas été transmis et je ne les ai pas refaits.
+
 ## Données : simulées seulement
 - **Paramètres** : entraînement 1990–2007 du S&P 500 (réserves américaines) et du DAX (à la place du CAC 40, jamais lu).
 - **Trois mondes** : GARCH, GJR (ajustements d'E21) et bootstrap stationnaire de l'entraînement (blocs de 250 jours en moyenne, comme NP-35).
@@ -46,10 +48,10 @@ Chacun est essayé avec un élargissement de 1 ; 1,25 ; 1,5 ; 1,75 ; 2 ; 2,5 ou 
 
 ## Critère de décision (fixé à l'avance)
 - Les 1 000 histoires sont coupées en deux moitiés : **choix** et **contrôle**.
-- **Retenu** : l'intervalle le plus court en moyenne parmi ceux qui couvrent **au moins 90 % dans toutes les cellules** de la moitié « choix ». Un choix pour les mesures de chemin (18 cellules), un pour la corrélation (4 cellules).
-- **Contrôle** : sur l'autre moitié, sa pire cellule doit couvrir au moins 87,3 % (90 % moins deux erreurs types). Sinon, échec : avenant écrit, pas de second choix improvisé.
-- **Si aucun ne convient** : avenant écrit.
-- **Conséquence** : le préenregistrement final cite l'intervalle retenu et le tableau de couverture. Il s'écrit « IC à 95 %, élargi ×c ». Aucun verdict déjà publié ne change.
+- **Retenu** : l'intervalle le plus court en moyenne parmi ceux qui couvrent **au moins 90 % dans tous les mondes** concernés, sur la moitié « choix ». **Sept choix séparés** : un par hypothèse et par fenêtre pour H49 et H55 v2 (2 × 3 fenêtres, 3 mondes chacun), un pour H84 (4 mondes). *Première version, avant la répétition de la revue : un seul choix pour toutes les mesures de chemin ; la pire cellule aurait alors élargi tous les intervalles.*
+- **Contrôle** : sur l'autre moitié, sa pire cellule doit couvrir au moins 87,3 % (90 % moins deux erreurs types). Sinon, échec **pour cette mesure** : avenant écrit, pas de second choix improvisé.
+- **Si aucun ne convient** pour une mesure : avenant écrit.
+- **Conséquence** : le préenregistrement final cite les sept intervalles retenus et le tableau de couverture. Nom à employer : **« intervalle à couverture simulée d'au moins 90 % (percentile ×c) »**, avec la famille et le facteur retenus. Il ne s'appelle pas « IC à 95 % ». Aucun verdict déjà publié ne change.
 
 ## Contrôles déclarés (n'entrent pas dans le choix)
 - **Monde agité** : GJR avec une volatilité multipliée par 1,5 et σ* inchangé, sur 1926–1984. La réserve contient 1929–1932, plus violent que tout l'entraînement.
@@ -60,15 +62,25 @@ Chacun est essayé avec un élargissement de 1 ; 1,25 ; 1,5 ; 1,75 ; 2 ; 2,5 ou 
 **0 essai** (simulé ; compteur inchangé, 150, reste 50). **0 test** d'hypothèse.
 
 ## Prédiction
-- **Percentile sans élargissement** : pire cellule entre 70 et 88 %, donc écarté (90 %).
-- **Mesures de chemin** : facteur retenu de 1,5 ou moins 35 % ; 1,75 ou 2 : 40 % ; 2,5 ou 3 : 15 % ; aucun ou échec du contrôle 10 %.
-- **Corrélation** : Fisher ×1 ou ×1,25 retenu, 75 %.
-- **Basique** sur 7 marchés : entre 60 et 82 % de couverture, donc la revue est confirmée (85 %).
+*Réécrite le 22/12/2026, après avoir lu celle de la revue : **les deux ne sont pas indépendantes**.*
+
+| Issue | Moi | Revue n°5 |
+|---|---|---|
+| H49, fenêtres américaines : facteur 1 ou 1,25 | 65 % | 75 % |
+| H49, CAC 40 : facteur de 1,25 à 1,75 | 65 % | 70 % |
+| H55 v2 : facteur 1 | 70 % | 85 % |
+| H84 : Fisher ×1 | 75 % | 80 % |
+| Basique sous 82 % de couverture | 90 % | 90 % |
+| Échec du contrôle ou aucun intervalle, pour au moins une des sept mesures | 15 % | — |
+
+- **Pourquoi je suis un peu moins sûr** : le choix porte sur la pire des trois ou quatre cellules, avec 500 histoires (erreur type de 1,3 point). Un intervalle qui couvre vraiment 91 % peut donc être écarté par hasard.
+- **Ma première prédiction** (22/12/2026, choix unique) : percentile simple écarté 90 % ; facteur de 1,75 ou plus 55 %. Elle ne s'applique plus, la règle a changé.
 
 ## Tests écrits avant le lancement (`tests/test_e45_intervalle_final.py`)
 - **Test du test** : un intervalle correct couvre 95 % ; un bootstrap 1,5 fois trop étroit tombe à 81 % et revient à 95 % une fois élargi ×1,5.
-- Le choix prend le plus court qui couvre partout, y compris dans la pire cellule ; échec du contrôle signalé.
+- Le choix prend le plus court qui couvre partout, y compris dans la pire cellule ; **deux mesures aux besoins différents reçoivent deux facteurs** ; échec du contrôle signalé.
 - CDaR rapide égale à celle du projet ; exposition égale ; ex æquo du bootstrap de Spearman ; graines toutes distinctes ; verrou.
+- **Défaut corrigé avant le lancement** (signalé par la revue) : dans le contrôle sur 7 marchés, le bootstrap partait de la même graine que le monde simulé GARCH. Il a maintenant la sienne, avec un test.
 - **Essai de durée** : 4 histoires par cellule, aucune couverture affichée. Durée du lancement estimée à 30 minutes au plus.
 
 ## Risques et biais connus

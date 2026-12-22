@@ -5,8 +5,8 @@ de la validation »).
 Mondes : GARCH, GJR (E21) et bootstrap stationnaire (blocs de 250 jours) des rendements d'ENTRAÎNEMENT 1990–2007.
 Longueurs : celles des réserves (structure gelée, aucun rendement lu). Vraie valeur d'un monde = moyenne de la
 statistique sur toutes ses histoires de même longueur. Couverture = part des histoires dont l'intervalle la contient.
-Choix : (famille, facteur d'élargissement) le plus court dont la couverture atteint 90 % dans TOUTES les cellules, sur
-la première moitié des histoires ; contrôle sur la seconde.
+Choix, un par hypothèse ET par fenêtre : (famille, facteur d'élargissement) le plus court dont la couverture atteint 90 %
+dans tous ses mondes, sur la première moitié des histoires ; contrôle sur la seconde.
 
     python -m experiences.e45_intervalle_final essai   # 4 histoires par cellule : durée seulement, aucune couverture
     python -m experiences.e45_intervalle_final         # lancement (après validation)
@@ -98,12 +98,16 @@ def lot_chemin(monde: str, fenetre: str, n: int, graine: tuple) -> list[dict]:
     return lignes
 
 
+def graine_bootstrap(graine: int) -> tuple[int, int]:
+    """Distincte de celle d'e21.mondes (graine + gjr) : sinon le bootstrap reprendrait les tirages du monde simulé."""
+    return graine, 1
+
+
 def lot_conjoint(gjr: bool, n: int, graine: int) -> list[dict]:
     """Contrôle des intervalles déjà publiés : écart moyen sur 7 marchés liés, 2008–2026, blocs de 60 jours."""
     d = {m: x for m, x in e21.donnees(FIN_TRAIN).items() if m != e46.DOUBLON}
     sims = e21.mondes(d, gjr, n, graine, pd.bdate_range("2008-01-01", periods=JOURS_CAC))
-    rng, lignes = np.random.default_rng(graine), []
-    s = []
+    rng, lignes, s = np.random.default_rng(graine_bootstrap(graine)), [], []
     for r, _, cible in sims.values():
         p = positions(r, cible)
         vol = rendements_nets(p["ciblage"], r)
@@ -184,7 +188,7 @@ def couvertures(d: pd.DataFrame, familles: tuple, facteurs=FACTEURS) -> pd.DataF
 
 
 def choisir(t: pd.DataFrame) -> dict:
-    """Le plus court (largeur relative au percentile simple, en moyenne sur les cellules) couvrant au moins 90 % partout."""
+    """Le plus court (largeur relative au percentile simple, en moyenne sur les mondes) couvrant au moins 90 % partout."""
     cellule = ["hypothese", "monde", "fenetre"]
     ref = t[(t.famille == "percentile") & (t.facteur == 1)].set_index(cellule).largeur
     t = t.assign(relative=t.largeur.to_numpy() / ref.loc[pd.MultiIndex.from_frame(t[cellule])].to_numpy())
@@ -196,6 +200,17 @@ def choisir(t: pd.DataFrame) -> dict:
     v = ok.loc[ok.largeur_relative.idxmin()].to_dict()
     tolerance = SEUIL - 2 * np.sqrt(SEUIL * (1 - SEUIL) / (t.histoires.min() / 2))
     return {**v, "statut": "retenu" if v["pire_controle"] >= tolerance else "échec du contrôle : avenant requis"}
+
+
+def choix_par_mesure(t: pd.DataFrame) -> pd.DataFrame:
+    """Un choix par hypothèse et par fenêtre, avec le nom à citer dans le préenregistrement."""
+    lignes = []
+    for (h, f), g in t.groupby(["hypothese", "fenetre"], sort=False):
+        v = choisir(g)
+        nom = (f"intervalle à couverture simulée d'au moins 90 % ({v['famille']} ×{v['facteur']:g})".replace(".", ",")
+               if v["statut"] == "retenu" else "")
+        lignes.append({"hypothese": h, "fenetre": f, **v, "nom": nom})
+    return pd.DataFrame(lignes)
 
 
 def taches(n: int) -> list[tuple]:
@@ -236,7 +251,7 @@ def main() -> None:
     controle = pd.concat([couvertures(d[~lie], CHEMIN),
                           couvertures(d[(d.hypothese != "H84")], ("basique",), (1.0,)),
                           couvertures(d[d.fenetre == "7 marchés 2008–2026"], ("percentile",), (1.0, 1.5))])
-    choix = pd.DataFrame([{"mesure": "chemin (H49, H55 v2, CAC 40)", **choisir(chemin)}, {"mesure": "corrélation (H84)", **choisir(rho)}])
+    choix = choix_par_mesure(pd.concat([chemin, rho]))
     pd.concat([chemin.assign(role="choix"), rho.assign(role="choix"), controle.assign(role="contrôle déclaré")]).to_csv(
         SORTIE / "e45_couverture.csv", index=False)
     choix.to_csv(SORTIE / "e45_choix.csv", index=False)

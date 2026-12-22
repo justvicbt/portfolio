@@ -580,6 +580,8 @@ Sur l'entraînement, la défense à deux vitesses garde +12,1 points de CDaR à 
 ### E45, protocole (simulé, 0 essai)
 Code verrouillé et 8 tests. Changements par rapport à la revue : H55 v2 à exposition égale, H84 rééchantillonnée par épisodes, facteur d'élargissement pris dans une grille. **En attente de la validation de Victor (P28).**
 
+**Relecture par la revue n°5, avant tout lancement** : un choix par hypothèse et par fenêtre (sept au lieu de deux) ; intervalle renommé ; graine du bootstrap corrigée dans le contrôle à 7 marchés ; répétition de la revue sur simulé déclarée ; prédictions réécrites.
+
 ### Prochaine session
 Lancer E45 après validation, puis E30 (49 secteurs) ou E47 (états en temps réel, soutenu par E46).
 

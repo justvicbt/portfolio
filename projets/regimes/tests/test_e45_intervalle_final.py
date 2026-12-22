@@ -48,6 +48,15 @@ def test_choix_prend_le_plus_court_qui_couvre_partout():
     assert e45.choisir(t[t.facteur <= 1.5])["famille"] == "aucune"
 
 
+def test_deux_mesures_aux_besoins_differents_recoivent_deux_facteurs():
+    """Même fenêtre, deux hypothèses : bootstrap juste pour A, deux fois trop étroit pour B."""
+    t = pd.concat([e45.couvertures(histoires(4000, b, g).assign(hypothese=h, monde=m), e45.CHEMIN)
+                   for h, b in (("A", 1.0), ("B", 0.5)) for g, m in enumerate(e45.MONDES)])
+    v = e45.choix_par_mesure(t).set_index("hypothese")
+    assert v.facteur.to_dict() == {"A": 1.0, "B": 1.75} and (v.statut == "retenu").all()
+    assert v.nom["B"].startswith("intervalle à couverture simulée d'au moins 90 % (") and "×1,75" in v.nom["B"]
+
+
 def test_echec_du_controle_est_signale():
     t = e45.couvertures(histoires(1000), e45.CHEMIN)
     assert e45.choisir(t.assign(couverture_controle=0.80))["statut"].startswith("échec")
@@ -68,9 +77,24 @@ def test_monde_a_relation_forte_a_le_bon_spearman():
     assert d.point.mean() == pytest.approx(e45.RHO_FORT, abs=0.03) and (d.n == 31).all()
 
 
+def test_bootstrap_conjoint_ne_reprend_pas_les_tirages_du_monde(monkeypatch):
+    """La suite aléatoire du bootstrap diffère de celle d'e21.mondes, pour GARCH et GJR."""
+    vues = []
+    monkeypatch.setattr(e45.e21, "donnees", lambda fin: {})
+    monkeypatch.setattr(e45.e21, "mondes", lambda d, gjr, n, graine, index: vues.append(np.random.default_rng(graine + gjr).random(5)) or {})
+    vrai = np.random.default_rng
+    monkeypatch.setattr(e45.np.random, "default_rng", lambda g: vues.append(vrai(g).random(5)) or vrai(g))
+    for gjr in (False, True):
+        vues.clear()
+        e45.lot_conjoint(gjr, 0, 20271101)
+        assert len(vues) >= 2 and not np.allclose(vues[-1], vues[-2])
+
+
 def test_graines_distinctes_et_verrou():
     t = e45.taches(e45.N)
     chemins = [a[-1] for f, a in t if f is not e45.lot_conjoint]
     conjoints = [a[-1] + a[0] for f, a in t if f is e45.lot_conjoint]      # mondes() ajoute 1 au GJR
     assert len(set(chemins)) == len(chemins) and len(set(conjoints)) == len(conjoints)
+    mondes = set(conjoints)
+    assert not mondes & {e45.graine_bootstrap(a[-1]) for f, a in t if f is e45.lot_conjoint}
     assert not e45.protocole_valide("**Statut : en attente de la validation de Victor.**")
