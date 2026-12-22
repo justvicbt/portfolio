@@ -2,7 +2,7 @@
 
 *Protocole préenregistré : ce fichier est rempli et commité **avant** le lancement. Après, on n'y change plus que les sections « Résultat » et « Écarts au protocole ».*
 
-- **Date du préenregistrement** : 22/12/2026. Origine : revue critique n°5 (21/12/2026), NP-54 et FAI-48. **Statut : en attente de la validation finale de Victor.**
+- **Date du préenregistrement** : 22/12/2026. Origine : revue critique n°5 (21/12/2026), NP-54 et FAI-48. **Statut : validé par Victor le 22/12/2026 (protocole commité tel quel en `8f66b16`, poussé avant le lancement).**
 - **Hypothèse** : aucune. C'est un outil, à finir avant le dépôt OSF.
 - **Maillon du fil rouge** : 6 (est-ce vrai sur des données jamais vues ?). **Papier** : P2, et une phrase de P1.
 
@@ -90,7 +90,43 @@ Chacun est essayé avec un élargissement de 1 ; 1,25 ; 1,5 ; 1,75 ; 2 ; 2,5 ou 
 - **H84** : les épisodes d'un seul marché sont traités comme indépendants.
 
 ## Résultat
-*(rempli après l'expérience)*
+*Lancé le 22/12/2026 après validation (`python -m experiences.e45_intervalle_final`, 27 min, données simulées) ; sorties `resultats/experiences/e45_choix.csv` et `e45_couverture.csv`.*
+
+**Les sept mesures ont un intervalle, aucun échec au contrôle.** Couverture dans la pire cellule :
+
+| Mesure | Fenêtre | **Intervalle retenu** | Moitié « choix » | Moitié « contrôle » | Largeur moyenne selon le monde |
+|---|---|---|---|---|---|
+| H49 | US 1926–1984 | **percentile ×1,25** | 91,8 % | 93,2 % | 17 à 40 pt |
+| H49 | US 1885–1925 | **percentile ×1,25** | 90,4 % | **87,6 %** | 17 à 39 pt |
+| H49 | CAC 2008–2026 | **percentile ×1,5** | 93,4 % | 93,4 % | 32 à 33 pt |
+| H55 v2 | US 1926–1984 | **stationnaire ×1** | 91,0 % | 92,2 % | 21 à 23 pt |
+| H55 v2 | US 1885–1925 | **percentile ×1,25** | 91,0 % | **89,2 %** | 23 à 26 pt |
+| H55 v2 | CAC 2008–2026 | **percentile ×1** | 92,6 % | 93,8 % | 20 à 22 pt |
+| H84 | épisodes US 1885–1984 | **Fisher ×1** | 94,2 % | 94,8 % | 0,57 à 0,97 |
+
+- **Réserve sur 1885–1925** : H49 (monde GARCH) et H55 v2 (monde bootstrap) passent la tolérance écrite d'avance (87,3 %), mais restent sous 90 % sur la moitié de contrôle. Le nom « couverture simulée d'au moins 90 % » y est légèrement optimiste : **à citer avec ce tableau**.
+- **L'intervalle actuel (percentile simple) est trop étroit** pour H49 dans les mondes GARCH et GJR (84 à 87 % de couverture), et pour H55 v2 dans le monde bootstrap aux longueurs américaines (**72 à 77 %**).
+- **Raison pour H49** : dans ces mondes, le bootstrap annonce un écart-type de 5,5 à 8,8 points, contre 9,1 à 13,6 en réalité d'une histoire à l'autre, soit un facteur 1,5 à 1,7. La revue disait 1,5.
+
+**Contrôles déclarés**
+- **Monde agité** (volatilité × 1,5, 1926–1984) : les intervalles retenus tiennent, 95,6 % (H49) et 99,3 % (H55 v2).
+- **Intervalles déjà publiés, 7 marchés** :
+
+| Écart moyen sur 7 marchés | Percentile ×1 | Percentile ×1,5 | Basique |
+|---|---|---|---|
+| Ciblage − buy & hold | **81 à 82 %** | 92 à 93 % | 64 à 65 % |
+| Deux vitesses − ciblage | 97 à 98 % | 100 % | 70 à 71 % |
+
+  Le basique est à écarter partout : 51 à 76 % sur l'ensemble des autres cellules aussi. La revue (67 à 79 %) était même un peu optimiste. Les verdicts d'E20 et d'E44, pris au percentile face au ciblage, ne sont pas affaiblis.
+
+**Ce que cela annonce pour le test final**
+- **H49 a peu de chances de trancher** : l'intervalle retenu exclut zéro dans 46 % des histoires GARCH, 32 % des GJR et moins de 1 % des mondes bootstrap (1926–1984). **NP-35 était optimiste** : son écart-type de 3,3 points vient du seul monde bootstrap ; il est de 11 à 13 points sous GARCH et GJR. D12 (H49 en estimation) est confirmée.
+- **H55 v2 ne tranchera presque jamais** : zéro exclu dans 5 % des histoires au plus.
+- **H84** : si la vraie corrélation est de 0,5 avec 31 épisodes, l'intervalle exclut zéro dans 82 % des cas. Mais zéro n'est pas la bonne barre : face au 95e centile du nul GJR (environ 0,59 avec si peu d'épisodes), la puissance tombe à **25 % environ** (calcul rapide, approximation normale, non déclaré d'avance). C'est aussi l'estimation de la revue.
+
+**Prédictions** : justes pour H49 États-Unis (×1,25), H49 CAC 40 (×1,5), H84 (Fisher ×1), le basique (sous 82 %) et l'absence d'échec. **Fausse pour H55 v2** : facteur 1 dans deux fenêtres sur trois seulement (j'avais dit 70 %, la revue 85 %).
+
+**Essais** : 0 ; tests : 0. Compteurs inchangés (150 et 27).
 
 ## Écarts au protocole
-*(tout changement après le lancement, avec la raison)*
+Aucun.

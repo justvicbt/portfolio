@@ -139,7 +139,7 @@ Depuis le 19 décembre 2026, le ciblage de volatilité tourne en direct sur le S
 
 \paragraph{Données déjà vues et marchés corrélés.} Les périodes de test de cinq marchés ont servi plusieurs fois ; les expériences E05, E12 et E13 sont confirmatoires. Les huit marchés partagent leurs crises. Les trois réserves (CAC~40, États-Unis 1926--1984 et 1885--1925) n'ont pas été touchées.
 
-\paragraph{Bootstrap et fenêtre.} Le drawdown et la CDaR dépendent de l'ordre des jours : recoller des blocs fabrique des chemins que le marché n'a pas suivis, et la distribution bootstrap n'est pas centrée sur l'estimation (dans E14, le milieu de l'intervalle n'est pas l'estimation). Ces intervalles sont donc indicatifs. Le bootstrap à blocs fixes utilisé jusqu'ici sous-pondère aussi les bords de la période ; il est corrigé (blocs circulaires). Un recalcul préenregistré des 336 intervalles publiés (E35) change le statut de 10 d'entre eux, tous proches de zéro et secondaires (HMM, règles simples, comparaisons au buy \& hold) ; aucun verdict d'hypothèse ne change. L'intervalle \og basique\fg{} (symétrisé autour de l'estimation) donne un autre statut que l'intervalle percentile dans 34 cas : un intervalle de chemin qui frôle zéro ne doit pas porter un argument. Enfin, la fenêtre commune d'E14 s'arrête au 27 septembre 2024 et exclut le krach rapide d'avril 2025.
+\paragraph{Bootstrap et fenêtre.} Le drawdown et la CDaR dépendent de l'ordre des jours : recoller des blocs fabrique des chemins que le marché n'a pas suivis, et la distribution bootstrap n'est pas centrée sur l'estimation (dans E14, le milieu de l'intervalle n'est pas l'estimation). Ces intervalles sont donc indicatifs. Le bootstrap à blocs fixes utilisé jusqu'ici sous-pondère aussi les bords de la période ; il est corrigé (blocs circulaires). Un recalcul préenregistré des 336 intervalles publiés (E35) change le statut de 10 d'entre eux, tous proches de zéro et secondaires (HMM, règles simples, comparaisons au buy \& hold) ; aucun verdict d'hypothèse ne change. L'intervalle \og basique\fg{} (symétrisé autour de l'estimation) donne un autre statut que l'intervalle percentile dans 34 cas : un intervalle de chemin qui frôle zéro ne doit pas porter un argument. Des simulations (E45 : sept marchés liés, mondes GARCH et GJR ajustés sur 1990--2007) montrent que le basique ne contient la vraie valeur que dans 64 à 71~\% des cas, au lieu de 95~\% ; nous ne l'utilisons plus. Le percentile la contient dans 97 à 98~\% des cas pour l'écart entre la défense à deux vitesses et le ciblage, mais dans 81 à 82~\% seulement pour l'écart entre le ciblage et le buy \& hold : nos intervalles face au buy \& hold sont donc trop étroits. Les intervalles du test final ont été choisis d'avance sur ces critères. Enfin, la fenêtre commune d'E14 s'arrête au 27 septembre 2024 et exclut le krach rapide d'avril 2025.
 
 \paragraph{Réalisme.} Indices et non ETF ; dividendes et cash rémunéré vérifiés sur les seuls États-Unis ; coûts proportionnels sans impact de marché ; barème de coûts de crise hypothétique.
 
@@ -216,6 +216,7 @@ E20 & 7 & défense à deux vitesses \\
 E38 & 0 & fuite publiée M4 (simulé) \\
 E46 & 0 & timing et vitesse de la baisse \\
 E44 & 2 & variantes à exposition égale \\
+E45 & 0 & intervalles du test final (simulé) \\
 \midrule
 Total & 150 & \\
 \bottomrule
@@ -251,6 +252,7 @@ E20 & H55 v2 & \texttt{6a725e0} & \texttt{d489e1e} \\
 E38 & H75 & \texttt{72a9555} & \texttt{7be7aa0} \\
 E46 & H84 & \texttt{78d9953} & \texttt{ebf804e} \\
 E44 & H82 & \texttt{78d9953} & \texttt{ebf804e} \\
+E45 & --- & \texttt{8f66b16} & à venir \\
 \bottomrule
 \end{tabular}
 \end{center}

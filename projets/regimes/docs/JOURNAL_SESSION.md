@@ -562,7 +562,6 @@ Sur l'entraînement, la défense à deux vitesses garde +12,1 points de CDaR à 
 ### Non fait
 - Simulations de la revue non refaites (e-processus après un calme, couverture des intervalles) : NP-55 et E45.
 - Ses 24 références n'ont pas été vérifiées ; `lectures.md` n'est pas mis à jour.
-- Papier : l'IC basique attend E45.
 
 ### Essais ajoutés au journal
 2 (E44 ; compteur 148 → 150, reste 50) ; tests : 25 → 27.
@@ -578,12 +577,17 @@ Sur l'entraînement, la défense à deux vitesses garde +12,1 points de CDaR à 
 - **Compteurs** : 148 → 150 essais, 25 → 27 tests. Papier FR et EN à jour.
 
 ### E45, protocole (simulé, 0 essai)
-Code verrouillé et 8 tests. Changements par rapport à la revue : H55 v2 à exposition égale, H84 rééchantillonnée par épisodes, facteur d'élargissement pris dans une grille. **En attente de la validation de Victor (P28).**
+Code verrouillé et 8 tests. Changements par rapport à la revue : H55 v2 à exposition égale, H84 rééchantillonnée par épisodes, facteur d'élargissement pris dans une grille. Validé par Victor et lancé (protocole poussé en `8f66b16`).
 
 **Relecture par la revue n°5, avant tout lancement** : un choix par hypothèse et par fenêtre (sept au lieu de deux) ; intervalle renommé ; graine du bootstrap corrigée dans le contrôle à 7 marchés ; répétition de la revue sur simulé déclarée ; prédictions réécrites.
 
+### E45, résultat
+- Sept intervalles retenus pour le test final, aucun échec au contrôle. Percentile simple trop étroit pour H49 ; intervalle basique écarté partout (51 à 76 % de couverture).
+- **Surprise** : l'écart-type de H49 entre histoires est de 11 à 14 points sous GARCH et GJR, contre 3,3 dans NP-35. Le test final de H49 sera peu informatif ; pour H84, la puissance face au nul GJR est d'environ 25 %.
+- Prédiction fausse pour H55 v2 (×1,25 sur 1885–1925).
+
 ### Prochaine session
-Lancer E45 après validation, puis E30 (49 secteurs) ou E47 (états en temps réel, soutenu par E46).
+E30 (49 secteurs) ou E47 (états en temps réel, soutenu par E46).
 
 ---
 

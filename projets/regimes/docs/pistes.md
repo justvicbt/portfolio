@@ -404,8 +404,8 @@ Source : PDF chez Victor, annexe dans [`revue_2026-12-21_n5.yaml`](revue_2026-12
 | NP-52 | Deux vitesses et Wang-Yan à exposition égale | 5 | H82 | E44 | 2 | **Fait** (22/12/2026) : H82 non démontrée (+0,1 pt à exposition égale) |
 | NP-53 | Reclasser la crise de 2008 | 4 | — | erratum, E46 | 0 | **Errata faits** le 22/12/2026 (E28, E40, NP-43, fiche de risque, papier) ; recalcul fait dans E46, chiffres de la revue confirmés |
 | NP-45 | Règle de puissance v2 et facteurs de prudence | tous | — | modèle v3 | 0 | **Fait** le 22/12/2026 ([`facteurs_prudence.md`](facteurs_prudence.md)) |
-| NP-54 | Calibrer l'intervalle du test final sur simulé | 6 | — | E45 | 0 | **Protocole écrit** le 22/12/2026 ([E45](protocoles/E45_intervalle_final.md)), en attente de validation |
-| NP-51 | La règle simple est-elle difficile à battre, et en combien d'années le saurait-on ? | 5 | H81 | E43 | 1 | À faire, après E45 (E44 fait) |
+| NP-54 | Calibrer l'intervalle du test final sur simulé | 6 | — | E45 | 0 | **Fait** (22/12/2026, [E45](protocoles/E45_intervalle_final.md)) : sept intervalles retenus, à citer dans le dépôt OSF |
+| NP-51 | La règle simple est-elle difficile à battre, et en combien d'années le saurait-on ? | 5 | H81 | E43 | 1 | À faire (E44 et E45 faits) |
 | NP-56 | E30 repensé : 49 secteurs, une seule statistique | 4 | H67 v2, H84 | E30 | 2 | À faire (E46 fait) ; remplace DEC-03 |
 | NP-55 | Un détecteur de panne qui ne s'endort pas | risque | H83 | E34 | 0 | À faire ; ne pas toucher à l'ombre sur E11 |
 | NP-60 | Préenregistrement OSF pour données existantes, avec a priori | 6 | H78 | test final | 0 | À faire (phase 4) ; absorbe NP-36 et NP-47 |

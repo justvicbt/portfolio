@@ -2,6 +2,8 @@
 
 *21/12/2026 · `python -m experiences.puissance_finale` (8 s) · chiffres dans `resultats/experiences/puissance_finale.csv` · tests : `tests/test_puissance_finale.py` · **0 essai**.*
 
+**Note du 22/12/2026 ([E45](../docs/protocoles/E45_intervalle_final.md))** : les écarts-types de H49 ci-dessous (3,3 et 3,4 points) viennent du seul monde bootstrap. Sous GARCH et GJR, ils sont de 11 à 14 points : le MDE de H49 est donc sous-estimé ici. H49 reste une estimation (D12).
+
 **Aucune donnée de la réserve n'a été lue** : ni les rendements 1926–1984 (Fama-French), ni 1885–1925 (Schwert, téléchargé le 21/12/2026 mais seule sa structure est lue), ni le CAC 40. Trois entrées seulement :
 - les **dates d'épisodes publiées** par Maheu, McCurdy et Song (2010, document de travail n°402 de l'université de Toronto, tableau 2, texte intégral lu le 21/12/2026). Ce sont les pics et creux mensuels du marché américain 1885–2010 selon deux algorithmes : Bry-Boschan avec les paramètres de Pagan et Sossounov (2003), et Lunde-Timmermann (2004) au seuil de 20 %. Gonzalez et al. (2005), cité par le dossier, n'est pas en accès libre (dépôt de l'ANU fermé jusqu'en 2037) ; le dépôt QUT de Pagan et Sossounov ne répond pas ;
 - les **rendements du S&P 500 d'entraînement** (1990–2007), rééchantillonnés par bootstrap stationnaire (blocs de 250 jours en moyenne, 400 histoires) à la longueur de la réserve (15 821 jours pour 1926–1984, structure gelée par `reserve_us.py` ; 12 155 pour 1885–1925, structure gelée par `reserve_schwert.py` le 21/12/2026) ;

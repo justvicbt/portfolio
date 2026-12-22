@@ -139,7 +139,7 @@ Since 19~December 2026, volatility targeting has been running live on the S\&P~5
 
 \paragraph{Data already seen and correlated markets.} The test periods of five markets have been used several times; experiments E05, E12 and E13 are confirmatory. The eight markets share their crises. The three reserves (CAC~40, US 1926--1984 and 1885--1925) have not been touched.
 
-\paragraph{Bootstrap and window.} Drawdown and CDaR depend on the order of days: gluing blocks together creates paths the market never followed, and the bootstrap distribution is not centred on the estimate (in E14, the midpoint of the interval is not the estimate). These intervals are therefore indicative. The fixed-block bootstrap used so far also under-weights the edges of the period; it has been corrected (circular blocks). A pre-registered recomputation of the 336 published intervals (E35) changes the status of 10 of them, all close to zero and secondary (HMM, simple rules, comparisons with buy \& hold); no hypothesis verdict changes. The ``basic'' interval (reflected around the estimate) gives a different status from the percentile interval in 34 cases: a path-based interval that grazes zero should not carry an argument. Finally, E14's common window ends on 27 September 2024 and excludes the fast crash of April 2025.
+\paragraph{Bootstrap and window.} Drawdown and CDaR depend on the order of days: gluing blocks together creates paths the market never followed, and the bootstrap distribution is not centred on the estimate (in E14, the midpoint of the interval is not the estimate). These intervals are therefore indicative. The fixed-block bootstrap used so far also under-weights the edges of the period; it has been corrected (circular blocks). A pre-registered recomputation of the 336 published intervals (E35) changes the status of 10 of them, all close to zero and secondary (HMM, simple rules, comparisons with buy \& hold); no hypothesis verdict changes. The ``basic'' interval (reflected around the estimate) gives a different status from the percentile interval in 34 cases: a path-based interval that grazes zero should not carry an argument. Simulations (E45: seven linked markets, GARCH and GJR worlds fitted on 1990--2007) show that the basic interval contains the true value in only 64 to 71\% of cases, instead of 95\%; we no longer use it. The percentile interval contains it in 97 to 98\% of cases for the difference between the two-speed defence and targeting, but in only 81 to 82\% for the difference between targeting and buy \& hold: our intervals against buy \& hold are therefore too narrow. The intervals of the final test were chosen in advance on these criteria. Finally, E14's common window ends on 27 September 2024 and excludes the fast crash of April 2025.
 
 \paragraph{Realism.} Indices rather than ETFs; dividends and interest on cash checked for the US only; proportional costs without market impact; a hypothetical crisis-cost schedule.
 
@@ -216,6 +216,7 @@ E20 & 7 & two-speed defence \\
 E38 & 0 & published leak M4 (simulated) \\
 E46 & 0 & timing and speed of the decline \\
 E44 & 2 & variants at equal exposure \\
+E45 & 0 & intervals for the final test (simulated) \\
 \midrule
 Total & 150 & \\
 \bottomrule
@@ -251,6 +252,7 @@ E20 & H55 v2 & \texttt{6a725e0} & \texttt{d489e1e} \\
 E38 & H75 & \texttt{72a9555} & \texttt{7be7aa0} \\
 E46 & H84 & \texttt{78d9953} & \texttt{ebf804e} \\
 E44 & H82 & \texttt{78d9953} & \texttt{ebf804e} \\
+E45 & --- & \texttt{8f66b16} & forthcoming \\
 \bottomrule
 \end{tabular}
 \end{center}
