@@ -47,6 +47,9 @@ Si l'un échoue : arrêt et avenant écrit.
 Aucune position nouvelle : **0 essai** (compteur 150, reste 50). Tests : **+1** (H85 v2), 27 → 28.
 
 ## Secondaires déclarés (sans effet sur la décision)
+- **Écart intra-épisode, avec ses deux nuls** (ajouté le 22/12/2026 avant la validation, à la demande de Victor) : coût moyen par jour en rebond − coût moyen par jour des autres jours du **même** épisode, pondéré par les jours de rebond. Les épisodes sans rebond, ou entièrement en rebond, n'y entrent pas.
+  - **Raison** (revue n°5, sur simulé, non refait ici) : les rebonds tombent surtout dans les baisses longues et lentes. Un coût lié à la seule vitesse abaisse l'écart principal d'environ 0,7 × 10⁻⁴ par jour. L'écart intra-épisode élimine cet effet.
+  - **Lecture fixée d'avance** : si l'écart principal échoue et que celui-ci dépasse ses deux nuls, H85 v2 est **quand même abandonnée** et l'étape 2 n'a pas lieu. Le désaccord est seulement rapporté.
 - Coût moyen par jour et part des jours dans chacun des quatre états, avec leurs nuls.
 - Écart sans chaque marché (avec ses nuls) ; écart sans la crise de 2008 (sans nul).
 - Corrélation entre vitesse et timing, calculée avec tous les jours puis **sans les jours de rebond**, avec leurs nuls : si elle s'effondre, le rebond explique une partie d'E46.
@@ -59,6 +62,7 @@ Calendrier synthétique, paramètres d'entraînement, 300 histoires par nul. Uni
 | GARCH | +0,2 | 1,4 | **2,5** | 20 % |
 | GJR | −0,5 | 1,7 | **2,0** | 20 % |
 
+- **Écart intra-épisode** (secondaire) : 95es centiles de 2,8 (GARCH) et 2,3 (GJR), écarts-types de 1,5 et 1,9.
 - **Repère** : l'erreur de timing moyenne d'E46 (0,10) sur 282 jours en moyenne donne environ 3,5 par jour. Pour passer le seuil, un jour de rebond doit coûter environ **1,6 fois** le coût moyen ; pour être vu 8 fois sur 10, environ **1,8 fois** (écart de 3,6 à 3,9).
 - **Règle v2** : aucun effet plausible n'est connu d'avance, donc pas de puissance à annoncer. E47 est une **estimation**. « Abandonnée » voudra dire « pas assez d'indices pour dépenser 7 essais », pas « effet nul ».
 
@@ -80,6 +84,7 @@ Calendrier synthétique, paramètres d'entraînement, 300 histoires par nul. Uni
 ## Tests écrits avant le lancement (`tests/test_e47_etat_rebond.py`)
 - **Test du test** : dans un monde où le timing coûte surtout dans les rebonds, l'écart dépasse le seuil des nuls ; dans le monde témoin, sans hausse à manquer, il est négatif (3 graines).
 - **Troncature** : changer tout le mois en cours et la suite ne change pas l'état du jour. Une version fautive, qui lit le mois en cours, est bien attrapée.
+- Écart intra-épisode : nul quand le coût ne dépend que de l'épisode, alors que l'écart principal bouge ; pondération vérifiée à la main.
 - États recalculés à la main ; coûts et jours qui s'additionnent ; exposition constante sans coût ; décision qui exige les deux nuls ; verrou.
 
 ## Risques et biais connus
@@ -87,7 +92,7 @@ Calendrier synthétique, paramètres d'entraînement, 300 histoires par nul. Uni
 - **Fin d'épisode** : l'épisode s'arrête au creux, donc le vrai rebond final n'y est pas. On mesure les rebonds internes aux baisses.
 - **Données déjà vues** : effet probablement surestimé.
 - **Coût approché** : voir le garde-fou 2.
-- **Longs épisodes** : ils pèsent plus, car la moyenne est prise par jour.
+- **Longs épisodes** : ils pèsent plus, car la moyenne est prise par jour. S'ils sont lents et riches en rebonds, l'écart principal est abaissé (voir l'écart intra-épisode) : le critère est donc plutôt sévère pour H85 v2.
 - **Épisodes groupés** : une vingtaine de grappes.
 
 ## Résultat

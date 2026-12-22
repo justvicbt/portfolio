@@ -72,10 +72,22 @@ def ecart(ep: pd.DataFrame) -> float:
     return float(ep.cout_rebond.sum() / jr - ep[[f"cout_{x}" for x in autres]].to_numpy().sum() / ja)
 
 
+def ecart_intra(ep: pd.DataFrame) -> float:
+    """Secondaire : même écart, mais face aux autres jours du MÊME épisode, pondéré par les jours de rebond. Un coût lié à
+    la seule vitesse de l'épisode s'y annule. Épisodes sans rebond, ou tout en rebond : exclus."""
+    autres = [x for x in ETATS if x != "rebond"]
+    ja = ep[[f"jours_{x}" for x in autres]].sum(axis=1)
+    f = (ep.jours_rebond > 0) & (ja > 0)
+    if not f.any():
+        return float("nan")
+    d = ep.cout_rebond[f] / ep.jours_rebond[f] - ep[[f"cout_{x}" for x in autres]].sum(axis=1)[f] / ja[f]
+    return float(np.average(d, weights=ep.jours_rebond[f]))
+
+
 def mesures(ep: pd.DataFrame) -> dict:
     j = {x: ep[f"jours_{x}"].sum() for x in ETATS}
     s = ep.cout_total - ep.erreur_timing
-    return {"ecart": ecart(ep), **{f"cout_jour_{x}": ep[f"cout_{x}"].sum() / j[x] if j[x] else np.nan for x in ETATS},
+    return {"ecart": ecart(ep), "ecart_intra": ecart_intra(ep), **{f"cout_jour_{x}": ep[f"cout_{x}"].sum() / j[x] if j[x] else np.nan for x in ETATS},
             **{f"part_jours_{x}": j[x] / ep.jours.sum() for x in ETATS},
             "rho_vitesse": float(spearmanr(ep.vitesse, -ep.cout_total).statistic),
             "rho_vitesse_sans_rebond": float(spearmanr(ep.vitesse, ep.cout_rebond - ep.cout_total).statistic),
@@ -139,6 +151,7 @@ def puissance(n: int = 300) -> None:
     for nom, s in nuls(series, n, pd.bdate_range("1990-01-02", e46.FIN)).items():
         print(f"{nom.upper()} : écart moyen {s.ecart.mean():+.6f}, écart-type {s.ecart.std():.6f}, 95e centile {s.ecart.quantile(0.95):+.6f}, "
               f"histoires sans jour de rebond {int(s.ecart.isna().sum())}/{n}")
+        print(f"   intra-épisode : moyenne {s.ecart_intra.mean():+.6f}, écart-type {s.ecart_intra.std():.6f}, 95e centile {s.ecart_intra.quantile(0.95):+.6f}")
         print("  ", s.filter(regex="cout_jour|part_jours|rho|episodes").mean().round(6).to_dict())
         print("   somme contre erreur de timing :", s[["somme_ecart_absolu_moyen", "somme_rang"]].quantile([0.05, 0.5, 0.95, 0.99]).round(4).to_dict("list"))
 

@@ -93,6 +93,19 @@ def test_ecart_a_la_main_et_sans_rebond():
     assert np.isnan(e47.ecart(ep.assign(jours_rebond=0)))
 
 
+def test_ecart_intra_a_la_main_et_insensible_a_un_cout_propre_a_l_episode():
+    """Épisode lent (rebonds, coût élevé tous les jours) et rapide (peu de rebonds, coût nul) : l'écart principal bouge,
+    l'écart intra-épisode reste nul. Puis un vrai surcoût en rebond, pondéré par les jours de rebond."""
+    ep = pd.DataFrame({"jours_rebond": [30, 10, 0, 5], "jours_baisse": [70, 90, 50, 0], "jours_hausse": 0, "jours_correction": 0,
+                       "cout_hausse": 0.0, "cout_correction": 0.0})
+    c = np.array([0.002, 0.0, 0.001, 0.0])
+    ep["cout_rebond"], ep["cout_baisse"] = c * ep.jours_rebond, c * ep.jours_baisse
+    assert e47.ecart_intra(ep) == pytest.approx(0, abs=1e-15) and abs(e47.ecart(ep)) > 1e-4
+    ep["cout_rebond"] += np.array([0.004, 0.0, 0.0, 0.0]) * ep.jours_rebond
+    assert e47.ecart_intra(ep) == pytest.approx(0.004 * 30 / 40)
+    assert np.isnan(e47.ecart_intra(ep.iloc[2:]))
+
+
 def test_decision_demande_les_deux_nuls():
     s = {"garch": pd.DataFrame({"ecart": np.linspace(-1, 1, 101)}), "gjr": pd.DataFrame({"ecart": np.linspace(-1, 2, 101)})}
     assert e47.decision(1.9, s).startswith("H85 v2 retenue")
