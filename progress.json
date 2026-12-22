@@ -1,11 +1,10 @@
 {
   "project": "Régimes de marché",
-  "updated": "2026-12-22T12:03:02+01:00",
-  "status": "en cours",
-  "percent": 65,
-  "current": "Lancement d'E45 (simulé)",
+  "updated": "2026-12-22T12:31:36+01:00",
+  "status": "en pause",
+  "percent": 67,
+  "current": "Commit des résultats d'E45",
   "done": [
-    "Scénarios ramenés à la cible",
     "Surveillance par e-processus",
     "E40 : le timing explique le biais",
     "Loi de protection v2 figée",
@@ -14,10 +13,10 @@
     "E38 : fuite publiée M4",
     "Revue n°5 : errata et modèle v3",
     "E46 : timing coûteux si baisse lente",
-    "E44 : le gain venait de la prudence"
+    "E44 : le gain venait de la prudence",
+    "E45 : intervalles du test final"
   ],
   "next": [
-    "Intervalle du test final, simulé (E45)",
     "Levier et timing, 49 secteurs (E30)",
     "États en temps réel (E47)",
     "Fin du forward E11 (mi-février)",
