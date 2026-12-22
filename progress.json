@@ -1,12 +1,10 @@
 {
   "project": "Régimes de marché",
-  "updated": "2026-12-22T01:37:13+01:00",
-  "status": "en cours",
-  "percent": 62,
-  "current": "Lancement d'E46 et E44",
+  "updated": "2026-12-22T01:46:54+01:00",
+  "status": "en pause",
+  "percent": 64,
+  "current": "Commit des résultats E46 et E44",
   "done": [
-    "Scénarios de crise rejoués (E39)",
-    "14 décisions tranchées, fusion",
     "Scénarios ramenés à la cible",
     "Surveillance par e-processus",
     "E40 : le timing explique le biais",
@@ -14,12 +12,14 @@
     "E22 : variantes publiées testées",
     "E20 : défense à deux vitesses",
     "E38 : fuite publiée M4",
-    "Revue n°5 : errata et modèle v3"
+    "Revue n°5 : errata et modèle v3",
+    "E46 : timing coûteux si baisse lente",
+    "E44 : le gain venait de la prudence"
   ],
   "next": [
-    "Timing et vitesse des baisses (E46)",
-    "Variantes à exposition égale (E44)",
-    "Levier et timing, 30 à 60 actifs (E30)",
+    "Intervalle du test final, simulé (E45)",
+    "Levier et timing, 49 secteurs (E30)",
+    "États en temps réel (E47)",
     "Fin du forward E11 (mi-février)",
     "Tests finaux : CAC 40 et US 1926-1984"
   ]
