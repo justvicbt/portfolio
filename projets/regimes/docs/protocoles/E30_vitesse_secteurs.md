@@ -3,7 +3,7 @@
 *Protocole préenregistré : ce fichier est rempli et commité **avant** chaque lancement. Après, on n'y change plus que les lignes de statut et les sections « Résultat » et « Écarts au protocole ».*
 
 - **Date du préenregistrement** : 23/12/2026. Origine : NP-56 et P30 (décision de Victor, sur proposition de la revue n°5). Préparation : [`e30_preparation.md`](../e30_preparation.md).
-- **Statut de l'étape A : en attente de la validation de Victor.**
+- **Statut de l'étape A : validé par Victor le 23/12/2026.**
 - **Statut de l'étape B : verrouillée (étape A non lancée).**
 - **Hypothèse** : **H84** ([registre](../hypotheses.md)), sur de nouvelles séries : *dans les baisses d'au moins 10 %, l'effet du timing du ciblage croît avec la vitesse de la baisse, au-delà de nuls GARCH et GJR.*
 - **Maillon du fil rouge** : 4 (où le timing coûte-t-il ?). **Papier** : P2.
