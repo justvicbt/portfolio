@@ -1,9 +1,9 @@
 {
   "project": "Régimes de marché",
-  "updated": "2026-12-23T21:20:41+01:00",
+  "updated": "2026-12-23T21:47:36+01:00",
   "status": "en pause",
   "percent": 68,
-  "current": "Validation d'E49 par Victor",
+  "current": "E49 validé : push avant lancement",
   "done": [
     "E45 : intervalles du test final",
     "E30 : levier des secteurs écarté",
