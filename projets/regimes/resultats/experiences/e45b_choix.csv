@@ -1,0 +1,3 @@
+hypothese,fenetre,famille,facteur,pire_choix,pire_controle,largeur_relative,statut,nom
+H86,US 1885–1984,percentile,1.0,0.906,0.912,1.0,retenu,intervalle à couverture simulée d'au moins 90 % (percentile ×1)
+H86,CAC 2008–2026,student,1.0,0.914,0.922,1.918908581575202,retenu,intervalle à couverture simulée d'au moins 90 % (student ×1)

@@ -26,7 +26,7 @@ Le dossier complet v2 du 20/12/2026 (revues n°2 à n°4, littérature publiée,
 | 5 | Peut-on faire mieux que la règle simple ? | Non démontré (E20, E22) ; à exposition égale, le filtre de tendance n'apporte rien de mesurable (E44) ; puis E43 |
 | 6 | Est-ce vrai sur des données jamais vues ? | Test final unique, en estimation (D12) |
 
-**Budget restant proposé** (50 essais) : E43 1, NP-25 7, E31 et E32 14 ; marge de 28 avant le test final (libérés : 7 essais de l'étape 2 d'E47, 1 de l'étape B d'E30).
+**Budget restant proposé** (50 essais) : E49 1, E43 1, NP-25 7, E31 et E32 14 ; marge de 27 avant le test final (libérés : 7 essais de l'étape 2 d'E47, 1 de l'étape B d'E30).
 
 **Quatre papiers** (un papier = une affirmation résumable en une phrase) :
 
@@ -62,7 +62,8 @@ Le dossier complet v2 du 20/12/2026 (revues n°2 à n°4, littérature publiée,
 | 12a | 3 | Revue n°5 : errata sur 2008, modèle de protocole v3, D13 à D16 (session A) | Tous | **Fait** (22/12/2026) |
 | 12b | 3 | Timing et vitesse de la baisse (NP-57, E46) | P2 | **Fait** (22/12/2026) : H84 à porter au test final (0,53 ; p ajusté 0,022 sous GJR) |
 | 12c | 3 | Variantes à exposition égale (NP-52, E44) ; intervalle du test final sur simulé (NP-54, E45) | P2 | **E44 fait** (22/12/2026) : H82 non démontrée ; compteur 150 ; **E45 fait** (22/12/2026, [protocole](protocoles/E45_intervalle_final.md)) : sept intervalles retenus |
-| 13c | 3 | Effet moyen du timing pendant les baisses (NP-61, H86, E48) : candidat au résultat principal de P2 | P2 | **Fait** (23/12/2026) : H86 portée au test final, en estimation ; place et fenêtre à décider (P35) |
+| 13c | 3 | Effet moyen du timing pendant les baisses (NP-61, H86, E48) : candidat au résultat principal de P2 | P2 | **Fait** (23/12/2026) : H86 portée au test final, en estimation : US 1885–1984 en principal, CAC 40 en secondaire (D17) ; intervalles calibrés ([E45b](protocoles/E45b_intervalle_h86.md)) |
+| 13d | 3 | Réplication de H86 sur huit indices jamais utilisés (NP-62, E49) | P2 | Protocole écrit (23/12/2026), 1 essai, en attente de validation (P36) |
 | 12d | 3 | Comparaison conjointe et horizon de détectabilité (NP-51, E43) ; e-détecteur (NP-55, E34) | P2, N1 | À faire |
 | 13a | 3 | Cas M4 (fuite d'échelle de Moreira-Muir) dans le corpus de l'outil (NP-40, E38) | P1 | **Fait** (21/12/2026) : M4 vue 20/20 ; H75 non démontrée (gravité dispersée) |
 | 14 | 3 | DEC-02 sur 1985–2026 (E29), comparateur multifactoriel (NP-42, H66 v2) | P3 | À faire |

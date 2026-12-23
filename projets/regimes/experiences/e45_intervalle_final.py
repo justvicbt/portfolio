@@ -19,7 +19,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-from scipy.stats import rankdata, spearmanr
+from scipy.stats import rankdata, spearmanr, t as student
 
 from experiences import e21_choc_protection as e21
 from experiences import e46_timing_vitesse as e46
@@ -167,6 +167,9 @@ def intervalle(d: pd.DataFrame, famille: str, c: float) -> tuple[pd.Series, pd.S
         return d.point - c * Z * d.blocs_et, d.point + c * Z * d.blocs_et
     if famille == "basique":                           # rapporté, jamais éligible (FAI-48)
         return 2 * d.point - d.blocs_haut, 2 * d.point - d.blocs_bas
+    if famille == "student":                           # moyenne de n épisodes (E45b)
+        e = c * student.ppf(0.975, d.n - 1) * d.erreur_type
+        return d.point - e, d.point + e
     z, e = np.arctanh(d.point), c * Z * np.sqrt((1 + d.point ** 2 / 2) / (d.n - 3))              # Bonett et Wright 2000
     return np.tanh(z - e), np.tanh(z + e)
 

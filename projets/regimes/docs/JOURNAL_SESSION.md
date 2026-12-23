@@ -631,8 +631,14 @@ Code verrouillé et 8 tests. Changements par rapport à la revue : H55 v2 à exp
 - **Papier** : E48 ajoutée au journal des essais et à l'annexe C seulement, avec H86 « exploratoire, à confirmer ». Aucun résultat d'E48 dans le texte.
 - **Compteurs** : 150 essais (inchangé), 29 → 30 tests.
 
+### P35 et protocole E49 (23/12/2026, rien lancé)
+- **D17** : H86 au test final sur US 1885–1984 en principal, CAC 40 en secondaire. **E45b** (simulé) : percentile ×1 et Student ×1. Avec 4 épisodes, le CAC 40 n'apprendra presque rien sur H86.
+- **E49, univers** : règle commitée (`e1372eb`) avant tout téléchargement, premier téléchargement coupé à fin 2007. OMX Stockholm exclu (aucune donnée avant 2008 chez Yahoo), Straits Times à la place ; huit indices, aucun défaut.
+- **Erreur de ma part, trouvée sur simulé** : les chocs tirés sur les seuls jours communs aux quinze indices avaient une moyenne négative, ce qui relevait les seuils de 0,011 en faveur d'E49. Corrigé (`reduire=True`), avec un test. E46 et E48 ont le même biais en plus petit (moyenne de −0,01 à −0,02) ; non recalculés, la marge d'E48 est bien plus grande.
+- **Puissance** : 94 % à −0,05 (× 1), 86 % en × 1,5. Elle est haute parce que la barre est basse (seuils proches de zéro) : phrase de lecture ajoutée, sans effet sur la décision.
+
 ### Prochaine session
-E43 (NP-51, 1 essai), après décision de Victor sur P35.
+Lancer E49 après validation (P36), puis E43 (NP-51, 1 essai).
 
 ---
 

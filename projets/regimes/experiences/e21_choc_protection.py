@@ -147,14 +147,16 @@ def donnees(fin: str) -> dict[str, tuple[pd.Series, float]]:
     return out
 
 
-def mondes(series: dict, gjr: bool, n: int, graine: int, index: pd.DatetimeIndex | None = None) -> dict:
+def mondes(series: dict, gjr: bool, n: int, graine: int, index: pd.DatetimeIndex | None = None, reduire: bool = False) -> dict:
     """{marché: (rendements simulés (n, T), calendrier, cible)}. Les innovations des marchés sont tirées aux MÊMES
     dates de l'entraînement (résidus alignés sur leurs jours communs) : les chocs communs, donc les grappes
-    d'épisodes, sont conservés. `index` : calendrier simulé commun (par défaut, celui de chaque marché)."""
+    d'épisodes, sont conservés. `index` : calendrier simulé commun (par défaut, celui de chaque marché). `reduire` : résidus
+    ramenés à une moyenne nulle et une variance de 1 sur les jours communs, utile si ces jours sont une sous-période (E49)."""
     rng = np.random.default_rng(graine + int(gjr))
     pars = {m: ajuster(r.loc[:FIN_TRAIN].to_numpy(), gjr) for m, (r, _) in series.items()}
     residus = pd.concat({m: pd.Series(pars[m]["residus"], index=r.loc[:FIN_TRAIN].index)
                          for m, (r, _) in series.items()}, axis=1, sort=True).dropna()
+    residus = (residus - residus.mean()) / residus.std() if reduire else residus
     sims = {}
     longueur = {m: len(index) if index is not None else len(r) for m, (r, _) in series.items()}
     tirage = rng.integers(0, len(residus), size=(n, max(longueur.values())))
