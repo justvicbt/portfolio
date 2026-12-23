@@ -1,9 +1,9 @@
 {
   "project": "Régimes de marché",
-  "updated": "2026-12-23T12:41:11+01:00",
-  "status": "en pause",
+  "updated": "2026-12-23T14:18:40+01:00",
+  "status": "en cours",
   "percent": 68,
-  "current": "Validation d'E30, étape A",
+  "current": "E30, étape A : secteurs 1990-2007",
   "done": [
     "E22 : variantes publiées testées",
     "E20 : défense à deux vitesses",
@@ -18,7 +18,6 @@
   ],
   "next": [
     "Fin du forward E11 (mi-février)",
-    "Tests finaux : CAC 40 et US 1926-1984",
-    "H84 sur 49 secteurs (E30, étape A)"
+    "Tests finaux : CAC 40 et US 1926-1984"
   ]
 }
