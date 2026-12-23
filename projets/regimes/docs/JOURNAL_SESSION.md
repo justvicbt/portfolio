@@ -637,8 +637,16 @@ Code verrouillé et 8 tests. Changements par rapport à la revue : H55 v2 à exp
 - **Erreur de ma part, trouvée sur simulé** : les chocs tirés sur les seuls jours communs aux quinze indices avaient une moyenne négative, ce qui relevait les seuils de 0,011 en faveur d'E49. Corrigé (`reduire=True`), avec un test. E46 et E48 ont le même biais en plus petit : errata ajoutés, verdicts inchangés, sans recalcul (p ajusté d'E46 sous GJR d'environ 0,02 à 0,03).
 - **Puissance** : 94 % à −0,05 (× 1), 86 % en × 1,5. Elle est haute parce que la barre est basse (seuils proches de zéro). À la demande de Victor : effet négatif exigé avec et sans frais, et trois verdicts (répliquée, en partie, non répliquée). « Répliquée » demande un IC par grappes sous zéro : 67 % de puissance à −0,075 et 44 % à −0,05 (dispersion × 1,5), 4 à 6 % de fausses alertes contre 23 à 37 % pour la règle seule.
 
+### E49, résultat (23/12/2026, validé par Victor et poussé en `fedb32a` avant le lancement)
+- **« H86 répliquée sur des indices jamais utilisés (pas démontrée) »** : −0,069, IC par grappes [−0,108 ; −0,029], −0,056 sans frais, sous les deux nuls. Aucun indice retiré.
+- **La réserve principale** : 63 épisodes sur 69 tombent à moins de 90 jours d'un creux d'E46. Les six autres donnent −0,039, au ras du seuil GJR (p 0,0496).
+- **Même profil que les sept indices** : −17, −1 et +11 points d'écart avec l'exposition moyenne, dans les trois tranches de perte.
+- **Contrastes** : Straits Times −0,148 (entré comme remplaçant), Bovespa à zéro ; quatre indices sur huit passent seuls sous les deux nuls.
+- **Défaut des nuls trouvé après coup** : 4 % des histoires simulées contiennent une perte de plus de 100 % en un jour (KOSPI surtout). Rejouées sans elles : rien ne change. À corriger avant de réutiliser ces nuls.
+- **Compteurs** : 150 → 151 essais, 30 → 31 tests.
+
 ### Prochaine session
-Lancer E49 après validation (P36), puis E43 (NP-51, 1 essai).
+Décision de Victor sur P37 (H86 dans le texte de P2), puis E43 (NP-51, 1 essai).
 
 ---
 
