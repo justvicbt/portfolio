@@ -1,6 +1,6 @@
 # E15 — Test final, lu une seule fois
 
-*Écrit le 23/12/2026. Ce fichier porte le verrou du code et la correspondance entre les règles et le code. **Le texte de référence est le [préenregistrement OSF](../osf_brouillon.md)** ; en cas d'écart, c'est lui qui compte.*
+*Écrit le 23/12/2026. Ce fichier porte le verrou du code et la correspondance entre les règles et le code. **Le texte de référence est le [préenregistrement OSF](../osf_brouillon.md)** ; en cas d'écart, c'est lui qui compte. **Après le dépôt, seul le texte déposé sur l'OSF fait foi.***
 
 - **Statut : en attente de la validation de Victor.**
 - **Code : commit `63b5017`.**
@@ -12,6 +12,7 @@ Code relu et validé par la revue n°5 au commit `63b5017`. **Plus aucun changem
 ## Verrou (`experiences/e15_test_final.py`)
 Le code refuse d'ouvrir une réserve tant que ces conditions ne sont pas réunies :
 1. **les trois lignes ci-dessus** deviennent exactement « **Statut : validé par Victor le JJ/MM/AAAA.** », « **Code : commit `xxxxxxx`.** » et « **Dépôt OSF : https://osf.io/xxxxx, le JJ/MM/AAAA, commit `xxxxxxx`.** » ;
+   - **L'adresse OSF s'écrit `https://osf.io/xxxxx`, sans barre oblique finale**, en minuscules et chiffres. Avec une barre finale, le verrou refuse la ligne ;
 2. **le commit cité est le même** dans E15 et sur OSF, et le code lancé lui est identique : `experiences/`, `outils/`, `veille/` et les fichiers `e45c_*choix.csv` ;
 3. ces fichiers et ce protocole sont commités ;
 4. **aucune lecture n'a déjà eu lieu.**

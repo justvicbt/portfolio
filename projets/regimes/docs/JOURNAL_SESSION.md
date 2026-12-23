@@ -673,7 +673,8 @@ Code verrouillé et 8 tests. Changements par rapport à la revue : H55 v2 à exp
 - **Code validé par la revue n°5, gelé au commit `63b5017`** : plus aucun changement dans `experiences/`, `outils/`, `veille/` ni dans les `e45c_*choix.csv` avant la fin du test final. Nuls du CAC 40 ajustés sur 1990–2026 : confirmé.
 - **Dépôt OSF préparé** : versions exactes du Mac, version anglaise, archive du code sans donnée (SHA-256 dans le brouillon).
 - **E43** : protocole en brouillon, sans code ni calcul. Elle passe après le test final.
-- **Connaissances préalables complétées** (réponses de la revue n°5) : la revue n°5 est déclarée comme une IA ; quinze études recoupant la réserve ou le CAC 40 sont listées. **Découvert en vérifiant** : Rickenberg, Wang et Yan, Xu et Cederburg utilisent aussi le marché de Kenneth French depuis 1926 ou 1929. Six fiches ont été corrigées ou complétées.
+- **Connaissances préalables complétées** (réponses de la revue n°5) : la revue n°5 est déclarée comme une IA ; quinze études recoupant la réserve ou le CAC 40 sont listées. **Découvert en vérifiant** : Rickenberg, Wang et Yan, Xu et Cederburg utilisent aussi le marché de Kenneth French depuis 1926 ou 1929. Sept fiches ont été corrigées ou complétées. **Erreur de ma part** : la perte maximale plus faible d'Harvey est bien dans le texte principal (sans chiffre) ; je l'avais manquée à cause d'un mot coupé, et attribuée à tort à la revue n°5.
+- **Dossier OSF validé par la revue n°5 sur `b37d79d`**, avec cinq retouches : langue de référence après le dépôt, liens GitHub fixés sur un commit, empreintes complètes, seconde archive (protocoles et résultats cités).
 
 ### Prochaine session
 Prédiction de Victor, relecture, dépôt OSF, puis validation d'E15 (P39). E43 ensuite.
