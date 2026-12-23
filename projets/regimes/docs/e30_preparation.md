@@ -8,7 +8,7 @@
 
 ## 2. Chargeur (`experiences/e30_secteurs.py`)
 - Le fichier commence en 1926 et recouvre la réserve 1926–1984. La date est lue **comme du texte** et filtrée **avant** toute conversion d'un rendement.
-- Une demande avant le 01/01/1990 est toujours refusée. Une demande après le 31/12/2007 est refusée tant que `docs/protocoles/E30_*.md` ne porte pas « Statut : validé par Victor ».
+- Une demande avant le 01/01/1990 est toujours refusée. Une demande après le 31/12/2007 est refusée tant que `docs/protocoles/E30_*.md` ne porte pas « Statut : validé par Victor ». *Durci le 23/12/2026 : il faut désormais que l'étape A soit passée **et** que l'étape B soit validée à part ([protocole E30](protocoles/E30_vitesse_secteurs.md)).*
 - Seul le tableau pondéré par la capitalisation est lu ; −99,99 et −999 deviennent des valeurs manquantes ; les pourcentages sont divisés par 100.
 
 ## 3. Univers (règle fixée d'avance)

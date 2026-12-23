@@ -600,8 +600,15 @@ Code verrouillé et 8 tests. Changements par rapport à la revue : H55 v2 à exp
 - La corrélation vitesse-timing tient sans les jours de rebond (0,48) : le rebond n'explique pas E46.
 - **Compteurs** : 150 essais (inchangé), 27 → 28 tests. 7 essais libérés.
 
+### E30, protocole en deux étapes (23/12/2026, rien lancé)
+- P30 décidée par Victor : H84 sur les épisodes propres à un secteur. Étape A (1990–2007, 0 essai), puis étape B (creux après 2007, 1 essai) si A passe et s'il la valide à part.
+- Verrou du chargeur durci (A passée **et** B validée), un statut par étape ; ancien statut unique sans effet.
+- Puissance sur simulé : 97 % (A) et 99 % (B) pour un lien de 0,50 avec dispersion × 1,5 ; 74 % et 82 % pour 0,35. Règle v2 non atteinte : estimation.
+- **Découvert en l'écrivant** : le S&P 500 n'a qu'un creux daté avant 2008. Les krachs de 1990, 1998 et 2020 ne sont pas datés, donc leurs épisodes comptent comme « propres ». Secondaire strict ajouté, à confirmer.
+- Papier : « R² » s'affichait mal, corrigé ; statut de H85 v2 précisé ; annexe C d'E47 remplie (`73cd662`).
+
 ### Prochaine session
-Décision de Victor sur H84 et les secteurs (P30), puis E43.
+Lancer l'étape A d'E30 après validation (P31). Ensuite, étape B ou non, puis E43.
 
 ---
 

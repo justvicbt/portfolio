@@ -26,7 +26,7 @@ Le dossier complet v2 du 20/12/2026 (revues n°2 à n°4, littérature publiée,
 | 5 | Peut-on faire mieux que la règle simple ? | Non démontré (E20, E22) ; à exposition égale, le filtre de tendance n'apporte rien de mesurable (E44) ; puis E43 |
 | 6 | Est-ce vrai sur des données jamais vues ? | Test final unique, en estimation (D12) |
 
-**Budget restant proposé** (50 essais) : E43 1, E30 1 (en attente), NP-25 7, E31 et E32 14 ; marge de 27 avant le test final (les 7 essais de l'étape 2 d'E47 sont libérés).
+**Budget restant proposé** (50 essais) : E43 1, E30 1 (étape B, si A passe), NP-25 7, E31 et E32 14 ; marge de 27 avant le test final (les 7 essais de l'étape 2 d'E47 sont libérés).
 
 **Quatre papiers** (un papier = une affirmation résumable en une phrase) :
 
@@ -57,7 +57,7 @@ Le dossier complet v2 du 20/12/2026 (revues n°2 à n°4, littérature publiée,
 | 10 | 2 | Fin du forward E11 : bilan H45 ; décisions F4, D3, D5 | — | Vers mi-février 2027 |
 | 11 | 3 | E22 avec variantes publiées : Wang-Yan et Bongaerts (NP-27) | P2 | **Fait** (21/12/2026) : H58 v2 et H59 v2 non démontrées ; compteur 141 |
 | 12 | 3 | Deux vitesses (NP-16, E20), prédiction réécrite avec Kim-Tse-Wald | P2 | **Fait** (21/12/2026) : H55 v2 non démontrée (+5,1 pt) ; compteur 148 |
-| 13 | 3 | E30 repensé : 49 secteurs de K. French (NP-56 ; remplace DEC-03) | P2 | **H67 v2 abandonnée sans essai** (22/12/2026, [préparation](e30_preparation.md)) ; **H84 sur les secteurs en attente**, chargeur verrouillé après 2007 ; E47 est fait, à réexaminer maintenant (P30) |
+| 13 | 3 | E30 repensé : 49 secteurs de K. French (NP-56 ; remplace DEC-03) | P2 | **H67 v2 abandonnée sans essai** (22/12/2026, [préparation](e30_preparation.md)) ; **H84 sur les secteurs** : [protocole E30](protocoles/E30_vitesse_secteurs.md) en deux étapes, A en attente de validation (P31) ; si A ou B échoue, P2 ne présente plus H84 comme résultat principal |
 | 13b | 3 | États en temps réel : le timing coûte-t-il plus en rebond ? (NP-58, H85 v2, E47) | P2 | **Fait** (23/12/2026) : H85 v2 abandonnée, pas d'étape 2 |
 | 12a | 3 | Revue n°5 : errata sur 2008, modèle de protocole v3, D13 à D16 (session A) | Tous | **Fait** (22/12/2026) |
 | 12b | 3 | Timing et vitesse de la baisse (NP-57, E46) | P2 | **Fait** (22/12/2026) : H84 à porter au test final (0,53 ; p ajusté 0,022 sous GJR) |

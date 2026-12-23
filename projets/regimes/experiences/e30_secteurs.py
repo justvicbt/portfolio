@@ -2,7 +2,8 @@
 H67 v2). Règles et seuils écrits avant le téléchargement : docs/e30_preparation.md. 0 essai.
 
 Le fichier commence en 1926 et recouvre la réserve 1926–1984 : la date est filtrée AVANT toute conversion d'un
-rendement. L'après-2007 est refusé tant que le protocole E30 n'est pas validé. Redistribution interdite par le site :
+rendement. L'après-2007 est refusé tant que l'étape A d'E30 n'est pas passée ET que Victor n'a pas validé l'étape B
+(docs/protocoles/E30_vitesse_secteurs.md). Redistribution interdite par le site :
 le zip reste dans data/ (non versionné), aucune série n'est écrite dans le dépôt.
 
     python -m experiences.e30_secteurs telecharger    # zip, empreinte, structure
@@ -10,6 +11,7 @@ le zip reste dans data/ (non versionné), aucune série n'est écrite dans le d�
 """
 import hashlib
 import io
+import re
 import sys
 import zipfile
 from pathlib import Path
@@ -34,13 +36,27 @@ DEBUT, FIN = pd.Timestamp("1990-01-01"), pd.Timestamp(FIN_TRAIN)
 COUPURE = "1998-12-31"                                 # première moitié : levier et σ* ; seconde : valeur du timing
 SEUIL_STABILITE, N_BOOT, BLOC, GRAINE = 0.5, 1000, 60, 20270201
 MANQUANTS = (-99.99, -999.0)
+MIN_EPISODES = 30                                      # protocole E30 : en dessous, étape non testable, donc non passée
 
 
 # ---------- Chargeur gardé ----------
 
-def protocole_valide() -> bool:
-    """Vrai seulement si un protocole E30 existe et porte la validation de Victor."""
-    return any("Statut : validé par Victor" in p.read_text() for p in (RACINE / "docs" / "protocoles").glob("E30_*.md"))
+def statut_valide(etape: str) -> bool:
+    """Vrai si la ligne de statut de CETTE étape porte la validation datée de Victor. Ligne entière exigée : une phrase du
+    protocole qui cite le statut ne déverrouille rien."""
+    p = RACINE / "docs" / "protocoles" / "E30_vitesse_secteurs.md"
+    return p.exists() and bool(re.search(rf"^- \*\*Statut de l'étape {etape} : validé par Victor le \d\d/\d\d/\d{{4}}\.\*\*$", p.read_text(), re.M))
+
+
+def passe(v) -> bool:
+    """Règle commune aux deux étapes : assez d'épisodes, et ρ au-dessus du 95e centile des DEUX nuls."""
+    return bool(v["episodes"] >= MIN_EPISODES and v["rho"] > v["garch_q95"] and v["rho"] > v["gjr_q95"])
+
+
+def apres_2007_autorise() -> bool:
+    """Étape A passée (recalculé depuis les chiffres de son verdict) ET étape B validée à part."""
+    v = RACINE / "resultats" / "experiences" / "e30_a_verdict.csv"
+    return v.exists() and passe(pd.read_csv(v).iloc[0]) and statut_valide("B")
 
 
 def lire(texte: str, debut: pd.Timestamp = DEBUT, fin: pd.Timestamp = FIN) -> pd.DataFrame:
@@ -48,8 +64,8 @@ def lire(texte: str, debut: pd.Timestamp = DEBUT, fin: pd.Timestamp = FIN) -> pd
     debut, fin = pd.Timestamp(debut), pd.Timestamp(fin)
     if debut < DEBUT:
         raise ValueError("Refus : avant 1990, le fichier recouvre la réserve du test final.")
-    if fin > FIN and not protocole_valide():
-        raise ValueError("Refus : l'après-2007 demande un protocole E30 validé par Victor.")
+    if fin > FIN and not apres_2007_autorise():
+        raise ValueError("Refus : l'après-2007 demande l'étape A d'E30 passée et l'étape B validée par Victor.")
     lignes = texte.splitlines()
     titres = [i for i, l in enumerate(lignes) if "value weighted returns" in l.lower()]
     if len(titres) != 1:

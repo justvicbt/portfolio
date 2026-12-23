@@ -406,7 +406,7 @@ Source : PDF chez Victor, annexe dans [`revue_2026-12-21_n5.yaml`](revue_2026-12
 | NP-45 | Règle de puissance v2 et facteurs de prudence | tous | — | modèle v3 | 0 | **Fait** le 22/12/2026 ([`facteurs_prudence.md`](facteurs_prudence.md)) |
 | NP-54 | Calibrer l'intervalle du test final sur simulé | 6 | — | E45 | 0 | **Fait** (22/12/2026, [E45](protocoles/E45_intervalle_final.md)) : sept intervalles retenus, à citer dans le dépôt OSF |
 | NP-51 | La règle simple est-elle difficile à battre, et en combien d'années le saurait-on ? | 5 | H81 | E43 | 1 | À faire (E44 et E45 faits) |
-| NP-56 | E30 repensé : 49 secteurs, une seule statistique | 4 | H67 v2, H84 | E30 | 2 → 1 | **H67 v2 abandonnée sans essai** (22/12/2026, [préparation](e30_preparation.md)) ; **H84 sur les secteurs en attente** (décision de Victor, 22/12/2026) : chargeur verrouillé après 2007 ; E47 est fait (23/12/2026), **à réexaminer maintenant** (P30) |
+| NP-56 | E30 repensé : 49 secteurs, une seule statistique | 4 | H67 v2, H84 | E30 | 2 → 1 | **H67 v2 abandonnée sans essai** (22/12/2026, [préparation](e30_preparation.md)) ; **H84 sur les secteurs : [protocole E30](protocoles/E30_vitesse_secteurs.md) écrit** (23/12/2026), en deux étapes (A : 0 essai, B : 1 essai si A passe) ; étape A en attente de validation (P31) |
 | NP-55 | Un détecteur de panne qui ne s'endort pas | risque | H83 | E34 | 0 | À faire ; ne pas toucher à l'ombre sur E11 |
 | NP-60 | Préenregistrement OSF pour données existantes, avec a priori | 6 | H78 | test final | 0 | À faire (phase 4) ; absorbe NP-36 et NP-47 |
 | NP-48 | Garde-fous de la réserve 1885–1925 (t + 2, cash, 1914) | 6 | H49 étendue v2 | R42 | 0 | À faire avant le préenregistrement final |

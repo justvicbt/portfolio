@@ -42,25 +42,50 @@ def test_ponderation_capitalisation_manquants_et_pourcentages():
 
 def test_refus_avant_1990_toujours_et_apres_2007_sans_protocole(monkeypatch):
     for valide in (False, True):
-        monkeypatch.setattr(e30, "protocole_valide", lambda v=valide: v)
+        monkeypatch.setattr(e30, "apres_2007_autorise", lambda v=valide: v)
         with pytest.raises(ValueError, match="réserve"):
             e30.lire(FAUX, debut="1989-12-31")
-    monkeypatch.setattr(e30, "protocole_valide", lambda: False)
-    with pytest.raises(ValueError, match="protocole"):
+    monkeypatch.setattr(e30, "apres_2007_autorise", lambda: False)
+    with pytest.raises(ValueError, match="étape A"):
         e30.lire(FAUX, fin="2008-01-02")
-    monkeypatch.setattr(e30, "protocole_valide", lambda: True)
+    monkeypatch.setattr(e30, "apres_2007_autorise", lambda: True)
     assert len(e30.lire(FAUX.replace("20080102,  ILLISIBLE", "20080102,  1.00"), fin="2008-01-02")) == 4
 
 
-def test_protocole_absent_ou_en_attente_ne_deverrouille_pas(monkeypatch, tmp_path):
+VALIDE = "- **Statut de l'étape {} : validé par Victor le 01/01/2027.**\n"
+
+
+def test_verrou_il_faut_a_passee_et_b_validee(monkeypatch, tmp_path):
     monkeypatch.setattr(e30, "RACINE", tmp_path)
-    d = tmp_path / "docs" / "protocoles"
-    d.mkdir(parents=True)
-    assert not e30.protocole_valide()
-    (d / "E30_secteurs.md").write_text("**Statut : en attente de la validation finale de Victor.**")
-    assert not e30.protocole_valide()
-    (d / "E30_secteurs.md").write_text("**Statut : validé par Victor le 01/01/2027.**")
-    assert e30.protocole_valide()
+    protocole, verdict = tmp_path / "docs/protocoles/E30_vitesse_secteurs.md", tmp_path / "resultats/experiences/e30_a_verdict.csv"
+    for p in (protocole, verdict):
+        p.parent.mkdir(parents=True)
+
+    def ouvert(texte, rho=None, episodes=100):
+        protocole.write_text(texte)
+        verdict.unlink(missing_ok=True)
+        if rho is not None:
+            pd.DataFrame([{"rho": rho, "garch_q95": 0.16, "gjr_q95": 0.25, "episodes": episodes}]).to_csv(verdict, index=False)
+        return e30.apres_2007_autorise()
+
+    a, b = VALIDE.format("A"), VALIDE.format("B")
+    assert not e30.apres_2007_autorise()                               # aucun protocole
+    assert ouvert(a + b, 0.40)                                         # seul cas ouvert
+    assert not ouvert(a, 0.40)                                         # A passée, B non validée
+    assert not ouvert(a + b)                                           # B validée, A jamais lancée
+    assert not ouvert(a + b, 0.20) and not ouvert(a + b, 0.25)         # A sous un nul, ou juste au seuil
+    assert not ouvert(a + b, float("nan")) and not ouvert(a + b, 0.40, episodes=29)
+    assert not ouvert("- **Statut : validé par Victor le 01/01/2027.**\n", 0.40)              # ancien statut unique
+    assert not ouvert(a + "Le verrou exige « Statut de l'étape B : validé par Victor le 01/01/2027. »\n", 0.40)
+    assert not ouvert(a + "- **Statut de l'étape B : verrouillée.**\n", 0.40)
+
+
+def test_statut_d_une_etape_ne_vaut_pas_pour_l_autre(monkeypatch, tmp_path):
+    monkeypatch.setattr(e30, "RACINE", tmp_path)
+    p = tmp_path / "docs/protocoles/E30_vitesse_secteurs.md"
+    p.parent.mkdir(parents=True)
+    p.write_text(VALIDE.format("A"))
+    assert e30.statut_valide("A") and not e30.statut_valide("B")
 
 
 def test_tableau_absent_ou_double_refuse():
