@@ -1,6 +1,6 @@
 # OSF preregistration of the final test: draft
 
-> **English version of [`osf_brouillon.md`](osf_brouillon.md), 24 December 2026. NOTHING HAS BEEN DEPOSITED.** It follows the OSF "Secondary Data Preregistration" template (questions read on 23 December 2026 in an [unofficial copy](https://docs.google.com/document/d/1p6UE2b0D0ON4XEccOCOU1pdaCTiyGLOfP-g-8Ayxylk/), to be compared with the online form). **[TO BE WRITTEN]** = to be settled before deposit. If the two versions differ, the French text prevails until the deposit.
+> **English version of `osf_brouillon.md`, 24 December 2026. NOTHING HAS BEEN DEPOSITED.** It follows the OSF "Secondary Data Preregistration" template (questions read on 23 December 2026 in an [unofficial copy](https://docs.google.com/document/d/1p6UE2b0D0ON4XEccOCOU1pdaCTiyGLOfP-g-8Ayxylk/), to be compared with the online form). **[TO BE WRITTEN]** = to be settled before deposit. If the two versions differ, the French text prevails until the deposit. **After the deposit, only the text deposited on the OSF is authoritative.**
 
 ## Metadata
 - **Title**: Does volatility targeting move at the wrong time during market declines? A test on the US stock market, 1885–1984
@@ -31,9 +31,9 @@
 ## Data
 | Dataset | Role | Access | Downloaded on | SHA-256 |
 |---|---|---|---|---|
-| Schwert (1990), daily returns, 17 February 1885 to 31 December 1925, 12,155 days | primary | author's web page; private use, no redistribution | 21 December 2026 | `34841bb7…f71289` |
-| Kenneth French, daily US market, 1 July 1926 to 31 December 1984, 15,821 days | primary | public, academic use, no redistribution | 19 December 2026 | `22ddbe90…e0199fa` |
-| CAC 40, March 1990 to 16 December 2026 (troughs after 2007), Yahoo Finance | secondary | public | 19 December 2026 | `1160f19e…2dce06` |
+| Schwert (1990), daily returns, 17 February 1885 to 31 December 1925, 12,155 days | primary | author's web page; private use, no redistribution | 21 December 2026 | `34841bb769160902e088b3cfe4ed34704cd1190db2811024f8f01fce03f71289` |
+| Kenneth French, daily US market, 1 July 1926 to 31 December 1984, 15,821 days | primary | public, academic use, no redistribution | 19 December 2026 | `22ddbe90cb8a14084074524f6c5c2b7d64f79ae31c7575143cefc0e68e0199fa` |
+| CAC 40, March 1990 to 16 December 2026 (troughs after 2007), Yahoo Finance | secondary | public | 19 December 2026 | `1160f19e2e16f5f46208fbe1c6137d6e1b654947b544c10e5cbba1f52b2dce06` |
 
 - **State**: downloaded and frozen. Only their structure has been read (dates, number of rows, empty fields). **No return has been computed.** January to June 1926 is not covered.
 - **Format check, 24 December 2026**: the raw text of the three files was compared with an expected pattern (number of rows and fields, headers, shape of the numbers, zero integer part in Schwert's file). No value was converted or displayed; the program only answered "conforms" to the nine checks. The check will be repeated at launch, before the reading.
@@ -75,7 +75,7 @@ Written by the assistant from memory, without checking and without consulting th
 | Study | Data and period | What was read | Result | Direction for H86 |
 |---|---|---|---|---|
 | **Moreira and Muir 2017** | US market (French), monthly with daily variance, 1926–2015; subsamples 1926–1955 and 1956–1985 | working paper, in part | positive alpha on the market; factor portfolios: positive alphas in each subsample, weaker in 1956–1985; less risk in recessions | **contrary** |
-| **Harvey et al. 2018** | US equities, daily French data since July 1926 (**same source as the 1926–1984 window**), statistics 1927–2017 | author's text, in part; online supplements not read | Sharpe ratio from 0.40 to 0.48–0.51; smaller extreme monthly losses. Smaller maximum loss, according to review no. 5 (not found in the text read) | rather contrary; mean exposure not equal (higher with targeting) |
+| **Harvey et al. 2018** | US equities, daily French data since July 1926 (**same source as the 1926–1984 window**), statistics 1927–2017 | author's text, in part; online supplements not read | Sharpe ratio from 0.40 to 0.48–0.51; smaller extreme monthly losses; smaller maximum loss, stated without a figure in the text; details in a supplement not read | rather contrary; mean exposure not equal (higher with targeting) |
 | **Dreyer and Hubrich 2019** | US equities, daily, data since 1926, results 1929–2018 | online text, in part; appendices not read | Sharpe ratio better by 20 to 30% for holding periods up to a quarter; thinner tails; opportunities lost by reducing risk during crises, not measured | rather contrary; acknowledges a cost |
 | **Rickenberg 2019** | US market (French), November 1929 to 2018, in an appendix; DAX otherwise | full text, in part | strategies switching between volatility and CVaR targets: return close to the market, volatility and maximum loss clearly lower | rather contrary; mean exposure not equal |
 | **Cederburg et al. 2020** | US market (French), August 1926 to 2016, among 103 strategies | full text, in part | market: Sharpe ratio from 0.42 to 0.51 over the full sample (p = 0.30), but 0.42 against 0.46 in real time (market with and without its managed version) | mixed; does not measure declines |
@@ -94,7 +94,7 @@ Written by the assistant from memory, without checking and without consulting th
 - **Overall results of volatility targeting over 1926–1984 are therefore known. No study read measures the timing effect within declines, at equal mean exposure. No study of targeting that was read covers 1885–1925**: all those whose period is known start in 1926 or later. The period could not be checked for the four studies read as abstracts only (Liu, Kim, Imai, Lai).
 
 ## Analyses
-**Nulls**: GARCH(1,1) and GJR fitted on logarithmic returns, recentred shocks, converted back to simple returns ([E45c](protocoles/E45c_simulateur_final.md), in French); 5,000 histories each, same dating, same strategy, at the actual lengths.
+**Nulls**: GARCH(1,1) and GJR fitted on logarithmic returns, recentred shocks, converted back to simple returns ([E45c](https://github.com/justvicbt/portfolio/blob/359cf810a753c1f85fa10eb5c3f56cc55acdd153/projets/regimes/docs/protocoles/E45c_simulateur_final.md), in French); 5,000 histories each, same dating, same strategy, at the actual lengths.
 - **Fitting period (D19, decided on 23 December 2026)**: each window of the reserve, at launch, by the same code; 1990–2007 parameters as a secondary analysis. In simulations, this option keeps 5.5% false alarms in a calm world and in a turbulent one; the other drops to 1.5% in a turbulent world and loses up to 23 points of power there. The fit reads the returns of the reserve, never the timing effect.
 - **CAC 40**: nulls fitted on the whole dated series (1990–2026), then simulated, dated and filtered like the observed data; 1990–2007 parameters as a secondary analysis.
 
@@ -113,7 +113,7 @@ Written by the assistant from memory, without checking and without consulting th
 
 **Effect size**: E49 gives −0.069; smallest effect of interest −0.05.
 
-**Intervals and power** (simulated, [E45c](protocoles/E45c_simulateur_final.md)):
+**Intervals and power** (simulated, [E45c](https://github.com/justvicbt/portfolio/blob/359cf810a753c1f85fa10eb5c3f56cc55acdd153/projets/regimes/docs/protocoles/E45c_simulateur_final.md)):
 
 | | Interval | Power, dispersion × 1 (× 1.5) |
 |---|---|---|
@@ -149,8 +149,9 @@ Written by the assistant from memory, without checking and without consulting th
 The two AI predictions are not independent: same provider, similar training knowledge, and the second was written after reading the first.
 
 **Code**
-- `experiences/e15_test_final.py`, locked ([E15](protocoles/E15_test_final.md), in French). **Commit `63b5017`** (`63b50177d0d078ac04292cc38b5dfeb5b4a8dfdf`, public repository `justvicbt/portfolio`, folder `projets/regimes`), the same as in E15. The code refuses to run if it differs from this commit.
-- **Attached archive**: `osf_code_63b5017.zip`, 112 files (code, tests, selected intervals), **with no market data**. SHA-256: `21c2970d3008471deda298a7929ea2bf01e8a7abeaf4e9ece30715523f26b14d`.
+- `experiences/e15_test_final.py`, locked ([E15](https://github.com/justvicbt/portfolio/blob/359cf810a753c1f85fa10eb5c3f56cc55acdd153/projets/regimes/docs/protocoles/E15_test_final.md), in French). **Commit `63b5017`** (`63b50177d0d078ac04292cc38b5dfeb5b4a8dfdf`, public repository `justvicbt/portfolio`, folder `projets/regimes`), the same as in E15. The code refuses to run if it differs from this commit.
+- **First attached archive, the code**: `osf_code_63b5017.zip`, 112 files (code, tests, selected intervals), **with no market data**. SHA-256: `21c2970d3008471deda298a7929ea2bf01e8a7abeaf4e9ece30715523f26b14d`.
+- **Second attached archive, the protocols and results cited**: `osf_protocoles_359cf81.zip`, 51 files (E15, E30, E45, E45b, E45c, E46, E48, E49, NP-35, register of hypotheses, universe rule of E49), taken from commit `359cf810a753c1f85fa10eb5c3f56cc55acdd153`, in French. No price or return series: only computed results, including the dates and losses of the declines already studied. SHA-256: `32c3dc3731c910397d610ca24003c00e9c4e26aa6e0c7e3b08a4391c33b494c8`.
 - **Versions on the Mac that will run the test** (recorded on 24 December 2026): **Python 3.14.10, numpy 2.5.3, scipy 1.18.1, pandas 3.0.5**, macOS 27.3 (arm64). `requirements.txt` gives the same versions of these three libraries, tested with Python 3.13 on Linux.
 
 ## Vocabulary

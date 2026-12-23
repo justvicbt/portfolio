@@ -1,6 +1,6 @@
 # Brouillon du préenregistrement OSF du test final
 
-> **Brouillon du 23/12/2026. RIEN N'EST DÉPOSÉ.** Il suit le modèle « Secondary Data Preregistration » de l'OSF (questions lues le 23/12/2026 dans une [copie non officielle](https://docs.google.com/document/d/1p6UE2b0D0ON4XEccOCOU1pdaCTiyGLOfP-g-8Ayxylk/), à comparer au formulaire en ligne). **[À ÉCRIRE]** = à régler avant le dépôt. Version anglaise : [`osf_draft_en.md`](osf_draft_en.md) ; en cas d'écart, le texte français compte jusqu'au dépôt.
+> **Brouillon du 23/12/2026. RIEN N'EST DÉPOSÉ.** Il suit le modèle « Secondary Data Preregistration » de l'OSF (questions lues le 23/12/2026 dans une [copie non officielle](https://docs.google.com/document/d/1p6UE2b0D0ON4XEccOCOU1pdaCTiyGLOfP-g-8Ayxylk/), à comparer au formulaire en ligne). **[À ÉCRIRE]** = à régler avant le dépôt. Version anglaise : fichier `osf_draft_en.md`. En cas d'écart, le texte français compte jusqu'au dépôt. **Après le dépôt, seul le texte déposé sur l'OSF fait foi.**
 
 ## Métadonnées
 - **Titre** : Le ciblage de volatilité bouge-t-il au mauvais moment pendant les baisses ? Test sur la bourse américaine, 1885–1984
@@ -31,9 +31,9 @@
 ## Données
 | Données | Rôle | Accès | Téléchargées le | Empreinte SHA-256 |
 |---|---|---|---|---|
-| Schwert (1990), rendements quotidiens, 17/02/1885 au 31/12/1925, 12 155 jours | principal | page de l'auteur ; usage privé, pas de redistribution | 21/12/2026 | `34841bb7…f71289` |
-| Kenneth French, marché américain quotidien, 01/07/1926 au 31/12/1984, 15 821 jours | principal | public, usage académique, pas de redistribution | 19/12/2026 | `22ddbe90…e0199fa` |
-| CAC 40, mars 1990 au 16/12/2026 (creux après 2007), Yahoo Finance | secondaire | public | 19/12/2026 | `1160f19e…2dce06` |
+| Schwert (1990), rendements quotidiens, 17/02/1885 au 31/12/1925, 12 155 jours | principal | page de l'auteur ; usage privé, pas de redistribution | 21/12/2026 | `34841bb769160902e088b3cfe4ed34704cd1190db2811024f8f01fce03f71289` |
+| Kenneth French, marché américain quotidien, 01/07/1926 au 31/12/1984, 15 821 jours | principal | public, usage académique, pas de redistribution | 19/12/2026 | `22ddbe90cb8a14084074524f6c5c2b7d64f79ae31c7575143cefc0e68e0199fa` |
+| CAC 40, mars 1990 au 16/12/2026 (creux après 2007), Yahoo Finance | secondaire | public | 19/12/2026 | `1160f19e2e16f5f46208fbe1c6137d6e1b654947b544c10e5cbba1f52b2dce06` |
 
 - **État** : téléchargées et figées. Seule la structure a été lue (dates, nombre de lignes, champs vides). **Aucun rendement n'a été calculé.** Janvier à juin 1926 n'est pas couvert.
 - **Contrôle de format, le 24/12/2026** : le texte brut des trois fichiers a été comparé à un motif attendu (nombre de lignes et de champs, en-têtes, forme des nombres, partie entière nulle chez Schwert). Aucune valeur n'a été convertie ni affichée ; le programme a seulement répondu « conforme » aux neuf contrôles. Il sera refait au lancement, avant la lecture.
@@ -75,7 +75,7 @@
 | Étude | Données et période | Ce qui a été lu | Résultat | Sens pour H86 |
 |---|---|---|---|---|
 | **Moreira et Muir 2017** | marché américain (French), mensuel et variance quotidienne, 1926–2015 ; sous-périodes 1926–1955 et 1956–1985 | version de travail, en partie | alpha positif sur le marché ; portefeuilles de facteurs : alphas positifs dans chaque sous-période, plus faibles sur 1956–1985 ; moins de risque en récession | **contraire** |
-| **Harvey et al. 2018** | actions américaines, quotidien French depuis juillet 1926 (**même source que la fenêtre 1926–1984**), statistiques 1927–2017 | texte de l'auteur, en partie ; suppléments en ligne non lus | Sharpe de 0,40 à 0,48–0,51 ; pertes extrêmes mensuelles plus faibles. Perte maximale plus faible, selon la revue n°5 (non retrouvé dans le texte lu) | plutôt contraire ; exposition moyenne non égale (plus haute avec le ciblage) |
+| **Harvey et al. 2018** | actions américaines, quotidien French depuis juillet 1926 (**même source que la fenêtre 1926–1984**), statistiques 1927–2017 | texte de l'auteur, en partie ; suppléments en ligne non lus | Sharpe de 0,40 à 0,48–0,51 ; pertes extrêmes mensuelles plus faibles ; perte maximale plus faible, affirmé sans chiffre dans le texte ; détail dans un supplément non lu | plutôt contraire ; exposition moyenne non égale (plus haute avec le ciblage) |
 | **Dreyer et Hubrich 2019** | actions américaines, quotidien, données depuis 1926, résultats 1929–2018 | texte en ligne, en partie ; annexes non lues | Sharpe meilleur de 20 à 30 % jusqu'à un trimestre de détention ; queues réduites ; des occasions perdues en réduisant le risque pendant les crises, sans mesure | plutôt contraire ; reconnaît un coût |
 | **Rickenberg 2019** | marché américain (French), novembre 1929 à 2018, en annexe ; DAX sinon | texte intégral, en partie | stratégies alternant cible de volatilité et cible de CVaR : rendement proche du marché, volatilité et perte maximale nettement plus basses | plutôt contraire ; exposition moyenne non égale |
 | **Cederburg et al. 2020** | marché américain (French), août 1926 à 2016, parmi 103 stratégies | texte intégral, en partie | marché : Sharpe de 0,42 à 0,51 sur tout l'échantillon (p = 0,30), mais 0,42 contre 0,46 en temps réel (marché avec et sans version gérée) | mitigé ; ne mesure pas les baisses |
@@ -94,7 +94,7 @@
 - **Des résultats globaux du ciblage sur 1926–1984 sont donc connus. Aucune étude lue ne mesure l'effet du timing à l'intérieur des baisses, à exposition moyenne égale. Aucune étude du ciblage lue ne porte sur 1885–1925** : toutes celles dont la période est connue commencent en 1926 ou après. La période n'a pas pu être vérifiée pour les quatre études lues sur résumé (Liu, Kim, Imai, Lai).
 
 ## Analyses
-**Nuls** : GARCH(1,1) et GJR ajustés sur les rendements logarithmiques, chocs recentrés, retour aux rendements simples ([E45c](protocoles/E45c_simulateur_final.md)) ; 5 000 histoires chacun, même datation, même stratégie, aux longueurs réelles.
+**Nuls** : GARCH(1,1) et GJR ajustés sur les rendements logarithmiques, chocs recentrés, retour aux rendements simples ([E45c](https://github.com/justvicbt/portfolio/blob/359cf810a753c1f85fa10eb5c3f56cc55acdd153/projets/regimes/docs/protocoles/E45c_simulateur_final.md)) ; 5 000 histoires chacun, même datation, même stratégie, aux longueurs réelles.
 - **Période d'ajustement (D19, décidée le 23/12/2026)** : chaque fenêtre de la réserve, au lancement, par le même code ; paramètres 1990–2007 en secondaire. Sur simulé, cette option garde 5,5 % de fausses alertes dans un monde calme comme dans un monde agité ; l'autre tombe à 1,5 % dans un monde agité et y perd jusqu'à 23 points de puissance. L'ajustement lit les rendements de la réserve, jamais l'effet du timing.
 - **CAC 40** : nuls ajustés sur toute la série datée (1990–2026), simulés, datés et triés comme l'observé ; paramètres 1990–2007 en secondaire.
 
@@ -113,7 +113,7 @@
 
 **Taille d'effet** : E49 donne −0,069 ; plus petit effet d'intérêt −0,05.
 
-**Intervalles et puissance** (simulé, [E45c](protocoles/E45c_simulateur_final.md)) :
+**Intervalles et puissance** (simulé, [E45c](https://github.com/justvicbt/portfolio/blob/359cf810a753c1f85fa10eb5c3f56cc55acdd153/projets/regimes/docs/protocoles/E45c_simulateur_final.md)) :
 
 | | Intervalle | Puissance, dispersion × 1 (× 1,5) |
 |---|---|---|
@@ -149,12 +149,13 @@
 Les deux prédictions d'IA ne sont pas indépendantes : même fournisseur, connaissances d'entraînement proches, et la seconde a été écrite après lecture de la première.
 
 **Code**
-- `experiences/e15_test_final.py`, verrouillé ([E15](protocoles/E15_test_final.md)). **Commit `63b5017`** (`63b50177d0d078ac04292cc38b5dfeb5b4a8dfdf`, dépôt public `justvicbt/portfolio`, dossier `projets/regimes`), le même que dans E15. Le code refuse de tourner s'il diffère de ce commit.
-- **Archive jointe** : `osf_code_63b5017.zip`, 112 fichiers (code, tests, intervalles retenus), **sans aucune donnée de marché**. SHA-256 : `21c2970d3008471deda298a7929ea2bf01e8a7abeaf4e9ece30715523f26b14d`.
+- `experiences/e15_test_final.py`, verrouillé ([E15](https://github.com/justvicbt/portfolio/blob/359cf810a753c1f85fa10eb5c3f56cc55acdd153/projets/regimes/docs/protocoles/E15_test_final.md)). **Commit `63b5017`** (`63b50177d0d078ac04292cc38b5dfeb5b4a8dfdf`, dépôt public `justvicbt/portfolio`, dossier `projets/regimes`), le même que dans E15. Le code refuse de tourner s'il diffère de ce commit.
+- **Première archive jointe, le code** : `osf_code_63b5017.zip`, 112 fichiers (code, tests, intervalles retenus), **sans aucune donnée de marché**. SHA-256 : `21c2970d3008471deda298a7929ea2bf01e8a7abeaf4e9ece30715523f26b14d`.
+- **Seconde archive jointe, les protocoles et résultats cités** : `osf_protocoles_359cf81.zip`, 51 fichiers (E15, E30, E45, E45b, E45c, E46, E48, E49, NP-35, registre des hypothèses, règle d'univers d'E49), tirés du commit `359cf810a753c1f85fa10eb5c3f56cc55acdd153`, en français. Aucune série de prix ni de rendements : seulement des résultats calculés, dont les dates et pertes des baisses déjà étudiées. SHA-256 : `32c3dc3731c910397d610ca24003c00e9c4e26aa6e0c7e3b08a4391c33b494c8`.
 - **Versions du Mac qui fera le lancement** (relevées le 24/12/2026) : **Python 3.14.10, numpy 2.5.3, scipy 1.18.1, pandas 3.0.5**, macOS 27.3 (arm64). `requirements.txt` donne les mêmes versions de ces trois bibliothèques, testées avec Python 3.13 sous Linux.
 
 ## Avant le dépôt
 1. Prédiction de Victor et version de l'IA de la revue n°5, dans les deux langues.
-2. Relire la [version anglaise](osf_draft_en.md) et la comparer au formulaire en ligne de l'OSF.
+2. Relire la version anglaise (`osf_draft_en.md`) et la comparer au formulaire en ligne de l'OSF.
 3. Vérifier que les versions de Python et des bibliothèques n'ont pas changé.
-4. Dépôt par Victor, avec l'archive. L'adresse du dépôt et sa validation, écrites dans E15, ouvrent le verrou.
+4. Dépôt par Victor, avec les deux archives. L'adresse du dépôt et sa validation, écrites dans E15, ouvrent le verrou.
