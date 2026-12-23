@@ -1,9 +1,9 @@
 {
   "project": "Régimes de marché",
-  "updated": "2026-12-23T20:01:26+01:00",
-  "status": "en pause",
+  "updated": "2026-12-23T20:14:52+01:00",
+  "status": "en cours",
   "percent": 68,
-  "current": "E48 validé : push avant lancement",
+  "current": "E48 : calcul en cours",
   "done": [
     "Revue n°5 : errata et modèle v3",
     "E46 : timing coûteux si baisse lente",
