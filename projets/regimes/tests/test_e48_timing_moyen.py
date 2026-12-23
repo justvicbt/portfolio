@@ -60,6 +60,64 @@ def test_du_test_rebonds_apres_choc_donnent_un_effet_negatif():
         assert a["moyenne_sans_frais"] < -0.05 and a["moyenne_sans_frais"] < b["moyenne_sans_frais"] - 0.05
 
 
+def test_placebo_interne_recalcule_a_la_main():
+    pos, r = np.array([1.0, 0.5, 0.2]), np.array([-0.10, 0.05, -0.08])
+    perte = np.prod(1 + r) - 1
+    s = lambda p: 1 - (np.prod(1 + np.array(p) * r) - 1) / perte
+    np.testing.assert_allclose(sorted(e48.effets_decales(pos, r, 0.4, perte)), sorted(s(p) - 0.4 for p in ([1, 0.5, 0.2], [0.5, 0.2, 1], [0.2, 1, 0.5])))
+    assert e48.effets_decales(pos, r, 0.4, perte)[0] == pytest.approx(s(pos) - 0.4)          # le premier : sans décalage
+    monde = monde_simule(("a", "b"))
+    ep = episodes(monde)
+    x = e48.placebo_interne(ep, monde, 2000)
+    assert x["observe"] == pytest.approx(ep.effet_sans_frais.mean()) and x["episodes"] == len(ep)
+    exact = np.mean([e48.effets_decales(p, q, e.s_exposition, e.perte_bh)[1:].mean() for e, _, p, q in e48.fenetres(ep, monde)])
+    assert x["placebo_moyenne"] == pytest.approx(exact, abs=0.005)                           # tirages uniformes, sans le vrai calendrier
+
+
+def test_placebo_interne_sans_effet_si_l_exposition_ne_bouge_pas():
+    monde = {m: (r, 100.0) for m, (r, _) in monde_simule(("a", "b")).items()}                # cible énorme : exposition 1 partout
+    assert e48.placebo_interne(episodes(monde), monde, 500)["p_negatif"] == 1.0
+
+
+def p_interne(serie: pd.Series) -> float:
+    monde = {"m": (serie, 0.12)}
+    ep = episodes(monde)
+    return e48.placebo_interne(ep, monde, 1000)["p_negatif"] if len(ep) else np.nan
+
+
+def test_du_test_le_placebo_interne_voit_les_rebonds_apres_choc():
+    assert max(p_interne(marche_a_rebonds(True, g)) for g in range(3)) < 0.05
+
+
+def test_limite_connue_du_placebo_interne_sauts_sans_volatilite_groupee():
+    """Limite écrite au protocole : avec des chocs rares et indépendants, sans rebond ni volatilité groupée, le placebo crie au
+    loup bien plus de 5 % du temps. Un choc ne tombe jamais dans son propre sillage ; décalé, il peut y tomber."""
+    def tire(g):                                                        # 200 graines : 54 sur 197 (27 %)
+        s, rng = marche_a_rebonds(True, g), np.random.default_rng(g + 1000)
+        x = s.to_numpy().copy()
+        for i in range(6):                                              # chaque baisse (248 jours) : jours retirés au hasard, avec remise
+            a = i * 748 + 500
+            x[a:a + 248] = rng.choice(x[a:a + 248], 248)
+        return pd.Series(x, index=s.index)
+    p = pd.Series([p_interne(tire(g)) for g in range(200)]).dropna()
+    print("sauts isolés :", (p < 0.05).sum(), "sur", len(p))
+    assert (p < 0.05).mean() > 0.15
+
+
+@pytest.mark.parametrize("gamma", (0.0, 0.10), ids=("GARCH", "GJR"))
+def test_placebo_interne_fausses_alertes(gamma):
+    """Marchés indépendants : au plus 5 % de p sous 5 % (tolérance : trois écarts-types d'échantillonnage)."""
+    par, n, j = PAR | {"gamma": gamma, "alpha": 0.08 - gamma / 2}, 200, pd.bdate_range("1990-01-02", "2007-12-31")
+    rng = np.random.default_rng(11)
+    r = [simuler(par, len(j), n, rng, rng.standard_normal((n, len(j)))) for _ in range(3)]
+    p = []
+    for k in range(n):
+        monde = {str(m): (pd.Series(x[k], index=j), 0.12) for m, x in enumerate(r)}
+        ep = episodes(monde)
+        p += [e48.placebo_interne(ep, monde, 1000, k)["p_negatif"]] if len(ep) else []
+    assert len(p) > 150 and np.mean(np.array(p) < 0.05) <= 0.05 + 3 * np.sqrt(0.05 * 0.95 / len(p))
+
+
 def test_mesures_a_la_main():
     ep = pd.DataFrame({"effet_timing": [-0.4, -0.1, 0.1, 0.2], "effet_sans_frais": [-0.3, 0.0, 0.1, 0.2], "effet_entre": 0.05,
                        "perte": [0.10, 0.15, 0.19, 0.30], "marche": ["a", "a", "b", "b"]})
@@ -127,6 +185,8 @@ def test_repetition_generale_sur_series_simulees(monkeypatch, tmp_path):
     pub36.to_csv(tmp_path / "e36_par_marche.csv", index=False)
     e48.main()
     assert pd.read_csv(tmp_path / "e48_verdict.csv").decision[0].startswith("H86")
+    interne = pd.read_csv(tmp_path / "e48_placebo_interne.csv")
+    assert set(interne.analyse) == {"indices", "secteurs, tous", "secteurs, propres"} and interne.p_negatif.between(0, 1).all()
     t = pd.read_csv(tmp_path / "e48_nuls.csv")
     assert set(t.analyse) == {"indices", "secteurs, tous", "secteurs, propres"} and t.garch_p_negatif.between(0, 1).all()
     pub36.assign(cdar_vrai=pub36.cdar_vrai + 1e-6).to_csv(tmp_path / "e36_par_marche.csv", index=False)

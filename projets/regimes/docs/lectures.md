@@ -42,6 +42,7 @@ Accès au texte indiqué en tête de chaque fiche : **intégral** (lu dans le PD
 | Lo & MacKinlay 1988, *Stock market prices do not follow random walks* (RFS) : ratio de variance et z* | non lu en session (formule contrôlée par simulation dans NP-28) | NP-28 |
 | Magdon-Ismail, Atiya, Pratap & Abu-Mostafa 2004, *On the maximum drawdown of a Brownian motion* (J. Appl. Prob.) : E[MDD] = (2σ²/μ) Q_p(μ²T/2σ²) | intégral (version de travail 2003) | NP-35 |
 | [Girgin 2026](fiches/2026_girgin_baisses-lentes.md), baisses lentes et krachs rapides (SSRN) | résumé (**à lire par Victor**) | NP-61, NP-57 |
+| [Lai 2026](fiches/2026_lai_cout-ciblage.md), coût du ciblage : occasions manquées et frais (SSRN) | résumé | NP-61 |
 | [Imai 2026](fiches/2026_imai_levier-vol.md), levier géré par la volatilité à exposition moyenne égale (JIS) | résumé | NP-61, NP-52 |
 | [Xu 2026](fiches/2026_xu_target-timing.md), « target timing » (JPM) | résumé | NP-61 |
 | [Rickenberg 2019](fiches/2019_rickenberg_cible-cvar.md), cibler la VaR et la CVaR (SSRN) | intégral, en partie | NP-61 |

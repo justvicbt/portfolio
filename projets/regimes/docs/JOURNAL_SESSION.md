@@ -618,7 +618,9 @@ Code verrouillé et 8 tests. Changements par rapport à la revue : H55 v2 à exp
 - **H86, candidate au résultat principal de P2** : effet moyen du timing négatif pendant les baisses. Née après coup d'E46 et d'E30.
 - **À savoir** : la réponse principale est presque connue d'avance (E46 : −0,099 contre des 5es centiles d'environ 0,00 et −0,03). E48 vaut surtout par b), c), d) et e).
 - Puissance sur US 1885–1984 : 91 % pour −0,10, 69 % pour −0,075, 32 % pour −0,05. Règle v2 non atteinte : estimation.
-- Antériorité : six fiches ; trois articles proches lus en résumé seulement, dont Girgin 2026 (SSRN), le plus proche.
+- Antériorité : sept fiches ; quatre articles proches lus en résumé seulement, dont Girgin 2026 (SSRN), le plus proche.
+- **Ajouts avant validation** (demandés par Victor ; décision, seuils et prédictions inchangés) : ce que la revue n°5 a déjà lu dans E46 est déclaré ; **placebo interne** (positions décalées en cercle dans chaque épisode) ajouté comme secondaire ; fiche de Lai 2026, fiche de Girgin complétée.
+- Placebo interne sur simulé : 0 % de fausses alertes sous GARCH, 3,5 à 4,5 % sous GJR, chocs communs compris. **Découvert en testant** : dans un monde à sauts isolés sans volatilité groupée, il en donne environ 27 %. Limite écrite au protocole.
 - Papier : le long passage sur le placebo du timing est coupé en cinq paragraphes ; annexe C d'E30 remplie (`5c72d38`). Statut de l'étape B d'E30 : n'a pas lieu.
 
 ### Prochaine session

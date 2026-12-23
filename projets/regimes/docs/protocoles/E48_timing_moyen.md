@@ -19,14 +19,16 @@
 - **Indices** : les 5es centiles n'ont pas été publiés. Si les nuls sont à peu près symétriques, ils valent environ 0,00 (GARCH) et −0,03 (GJR). L'observé est loin en dessous.
 - **Secteurs propres** : les p publiés (1,000 du côté droit) impliquent que les 5 000 histoires de chaque nul, ou presque, sont au-dessus de l'observé.
 - **Conséquence** : passer a) n'apprendra presque rien. b) est probable aussi, car les frais sont faibles. **Le critère de décision est donc presque acquis d'avance**, et « H86 portée au test final » ne sera pas une preuve. Ce qu'E48 apporte vraiment : le poids des frais, la solidité (c), la réconciliation avec E36 (d) et la puissance au test final (e).
-- **Pas encore vu** : la médiane, l'effet sans frais, les seuils de 15 et 20 %, le détail par marché, la réconciliation.
+- **Vu par la revue n°5, pas par moi** : elle a lu dans `e46_episodes.csv` la **médiane**, la **part d'épisodes négatifs**, l'**IC par grappes** et les **moyennes par période et par marché**. Pour la revue, ces lignes d'E48 ne sont donc plus des inconnues. Je ne sais pas si cette lecture a précédé sa proposition de H86. Je n'ai ni reçu ni lu ces valeurs : **mes prédictions, écrites sans elles, ne changent pas.**
+- **Pas encore vu, ni par la revue (à ma connaissance) ni par moi** : l'effet sans frais, les seuils de 15 et 20 %, la réconciliation, le placebo interne.
 
 ## Antériorité (recherche du 23/12/2026)
-Six fiches. Aucun texte trouvé ne mesure l'effet du timing **à l'intérieur** des baisses datées, à exposition moyenne égale, contre un modèle nul. **Ce n'est pas une preuve de nouveauté** : les trois articles les plus proches n'ont été lus qu'en résumé.
+Sept fiches. Aucun texte trouvé ne mesure l'effet du timing **à l'intérieur** des baisses datées, à exposition moyenne égale, contre un modèle nul. **Ce n'est pas une preuve de nouveauté** : les quatre articles les plus proches n'ont été lus qu'en résumé.
 
 | Texte | Accès | Ce qu'il fait déjà | Ce qu'il ne fait pas, d'après ce que j'ai lu |
 |---|---|---|---|
-| [Girgin 2026](../fiches/2026_girgin_baisses-lentes.md) (SSRN) | résumé | ciblage dans les baisses lentes et rapides, 2000–2025 | exposition égale, modèle nul |
+| [Girgin 2026](../fiches/2026_girgin_baisses-lentes.md) (SSRN) | résumé, et précisions de la revue n°5 | ciblage dans les baisses lentes et rapides, 2000–2025 ; six baisses de 15 % ou plus, treize autres ETF | exposition égale, modèle nul |
+| [Lai 2026](../fiches/2026_lai_cout-ciblage.md) (SSRN) | résumé | **coût du ciblage** séparé en occasions manquées et frais | séparer niveau d'exposition et timing ; baisses datées ; modèle nul |
 | [Imai 2026](../fiches/2026_imai_levier-vol.md) | résumé | ciblage contre levier constant de **même exposition moyenne** | analyse des baisses |
 | [Xu 2026](../fiches/2026_xu_target-timing.md) (JPM) | résumé | décomposition en effets de timing, dont un négatif lié aux krachs | même mécanisme (sa cible varie) |
 | [Rickenberg 2019](../fiches/2019_rickenberg_cible-cvar.md) | intégral, en partie | crise contre reprise, sur le DAX | exposition égale |
@@ -55,11 +57,14 @@ Six fiches. Aucun texte trouvé ne mesure l'effet du timing **à l'intérieur** 
   - *sur la CDaR d'E36* (7 marchés, 2008–2026) : ciblage réel, ciblage dont l'exposition est **figée à sa moyenne dans chaque épisode**, exposition constante. Réel − figé = mouvements à l'intérieur des baisses ; figé − constante = niveau pendant les baisses, et tout ce qui se passe en dehors. La somme est exacte. L'écart d'E36 face aux placebos est rappelé à côté ; il ne lui est pas égal, car un placebo garde les variations d'exposition.
   - Ces contrefactuels utilisent des dates connues après coup : ce ne sont pas des stratégies.
 - **e)** Puissance au test final (ci-dessous, déjà calculée sur simulé).
+- **f) Placebo interne (secondaire déclaré, sans effet sur la décision).** Dans chaque épisode, les positions sont décalées en cercle d'un nombre de jours tiré au hasard (1 à durée − 1). Les vrais rendements ne changent pas, et l'exposition moyenne non plus. Sans frais, 5 000 tirages, un décalage par épisode. p = part des moyennes au niveau de l'observé ou en dessous. Indices, et secteurs à part (tous, propres).
+  - *Ce qu'il ajoute* : a) compare à des marchés simulés ; f) garde les vrais rendements et ne casse que le calendrier des positions.
+  - *Lecture fixée d'avance* : p < 5 %, « le calendrier précis des positions a coûté plus que les mêmes positions décalées » ; sinon, « le coût observé ne se distingue pas d'un calendrier décalé ». Aucune des deux phrases ne change la décision.
 
 ## Critère de décision (fixé à l'avance, sur les 56 épisodes des indices)
 - **H86 est portée au test final** si l'effet **moyen** est sous le 5e centile des deux nuls **et** si l'effet moyen **sans frais** l'est aussi.
 - **H86 est abandonnée** sinon.
-- La médiane, c), d) et les secteurs ne changent pas la décision : ils sont rapportés, favorables ou non.
+- La médiane, c), d), f) et les secteurs ne changent pas la décision : ils sont rapportés, favorables ou non.
 - H84 garde sa place en tête du test final (D15). « Portée au test final » ne fait pas de H86 un résultat : le papier ne la présentera pas comme établie.
 
 ## Puissance au test final (simulé, `python -m experiences.e48_timing_moyen puissance`, `e48_puissance.csv`)
@@ -78,6 +83,18 @@ Six fiches. Aucun texte trouvé ne mesure l'effet du timing **à l'intérieur** 
 - **Épisodes simulés contre dates publiées** : Maheu, McCurdy et Song datent 31 baisses sur 1885–1984 (NP-35), sans filtre de 10 %. La simulation en garde 22 à 23.
 - La fenêtre de H86 au test final n'est pas choisie ici : ce sera à écrire dans le préenregistrement final.
 
+## Placebo interne : fausses alertes (simulé, `python -m experiences.e48_timing_moyen fausses_alertes`, `e48_fausses_alertes.csv`)
+1 000 histoires par monde, paramètres d'entraînement, **chocs communs aux marchés**. Aucun épisode observé n'est lu. Part des histoires où p < 5 % :
+
+| Épisodes | GARCH | GJR |
+|---|---|---|
+| Indices | 0,0 % | 3,5 % |
+| Secteurs, propres | 0,0 % | 4,5 % |
+| Secteurs, tous | 0,0 % | 4,1 % |
+
+- **La condition est tenue** (5 % ou moins). Erreur d'échantillonnage : environ ± 1,3 point.
+- **Pourquoi si peu sous GARCH** : le vrai calendrier y protège un peu mieux que le calendrier décalé (+0,05 contre +0,01), donc le test est prudent du côté négatif.
+
 ## Variantes et nombre d'essais
 Aucune position nouvelle : **0 essai** (compteur 150, reste 50). Tests : **+1** (H86), 29 → 30.
 
@@ -93,12 +110,15 @@ Aucune position nouvelle : **0 essai** (compteur 150, reste 50). Tests : **+1** 
 | Les sept marchés négatifs | 45 % |
 | d) effet entre positif ; sur la CDaR, mouvements intérieurs négatifs en moyenne | 85 % ; 75 % |
 
+**Placebo interne** (prédiction ajoutée le 23/12/2026 avec ce secondaire ; les lignes du tableau n'ont pas bougé) : p < 5 % sur les indices, 90 % ; sur les secteurs propres, 90 %.
+
 Ces chiffres sont hauts parce que la réponse est presque connue, pas parce que la preuve est forte. **Prédiction de Victor** : *à écrire avant le lancement, s'il le souhaite.*
 
 ## Garde-fous (tolérance 1e-9)
 1. Effet moyen des indices = E46 ; effet moyen des secteurs propres = E30.
 2. Moyennes des quatre nuls = celles publiées par E46 et E30 (mêmes mondes simulés).
 3. CDaR du ciblage de chaque marché = E36.
+4. Effet sans décalage du placebo interne = effet moyen sans frais.
 
 Si l'un échoue : arrêt et avenant écrit.
 
@@ -106,6 +126,7 @@ Si l'un échoue : arrêt et avenant écrit.
 - **Test du test** : dans un monde où chaque choc est suivi de hausses, l'effet est nettement plus négatif que si les **mêmes jours** sont remis au hasard (3 graines).
 - Effets sans frais et entre recalculés à la main ; leur somme redonne l'écart avec l'exposition de toute la période.
 - Réconciliation additive, et mouvements intérieurs nuls si l'exposition ne bouge pas dans l'épisode.
+- **Placebo interne** : décalages recalculés à la main ; p = 1 si l'exposition ne bouge pas ; p < 5 % quand chaque choc est suivi de hausses ; au plus 5 % de fausses alertes en mondes GARCH et GJR (à l'erreur d'échantillonnage près) ; limite des sauts vérifiée.
 - Décision qui exige les deux nuls, avec et sans frais ; p du côté négatif ; puissance aux extrêmes ; verrou.
 - **Répétition générale** sur séries simulées : le lancement va au bout, puis s'arrête si un chiffre publié diffère. Les secteurs ne sont jamais demandés après 2007.
 - **Troncature** : l'exposition vient du code d'E46, déjà testé. L'exposition moyenne de la période et la datation sont connues après coup, par définition : E48 décrit, il ne décide rien en temps réel.
@@ -117,6 +138,8 @@ Durée prévue : environ 20 minutes.
 - **Baisses choisies après coup** : dater du pic au creux sélectionne des chemins. Les nuls subissent la même datation, ce qui corrige ce biais **si** leurs baisses ressemblent aux vraies.
 - **Ce que les nuls n'ont pas** : GARCH et GJR n'ont ni rebonds groupés après les chocs, ni retour à la moyenne. Passer sous les nuls dit que quelque chose de cet ordre existe, pas quoi.
 - **Exposition constante approchée** : la formule (1 + perte)^w ignore un petit terme de volatilité, présent aussi dans les nuls.
+- **Placebo interne, épisodes simultanés** : ils sont décalés séparément, comme s'ils étaient indépendants. Le p est donc sans doute trop petit sur les secteurs (49 séries, mêmes crises), et un peu sur les indices. Dans les mondes simulés à chocs communs, cela ne fait pas dépasser 5 %, mais de vraies crises peuvent être plus synchrones.
+- **Placebo interne, sauts isolés** : un choc ne tombe jamais dans son propre sillage, alors qu'un calendrier décalé peut l'y placer. Dans un monde artificiel à chocs rares et indépendants, sans rebond ni volatilité groupée, le placebo donne environ **27 % de fausses alertes** (54 histoires sur 197). Un p sous 5 % ne prouve donc pas des rebonds après les chocs.
 - **Secteurs et indices partagent des crises** (E30 : 49 % des creux propres sont proches d'un creux d'E46). Les secteurs ne sont pas une confirmation indépendante.
 - **Portée économique** : un timing coûteux pendant les baisses ne rend pas le ciblage inutile. Il peut rester gagnant par son niveau d'exposition ; c'est l'objet de d).
 

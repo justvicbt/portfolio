@@ -6,9 +6,11 @@ Effet du timing (E46) = part évitée réelle − part évitée à exposition co
 Effet entre = part évitée à cette exposition − part évitée à l'exposition moyenne de toute la période.
 Leur somme = part évitée réelle − part évitée à l'exposition moyenne de toute la période (réconciliation avec E36).
 Épisodes et nuls d'E46 (mêmes graines), et secteurs 1990–2007 d'E30 à part ; l'après-2007 des secteurs reste verrouillé.
+Placebo interne (secondaire, sans effet sur la décision) : positions décalées en cercle dans chaque épisode, sans frais.
 
-    python -m experiences.e48_timing_moyen puissance   # mondes simulés aux longueurs des réserves, aucune réserve lue
-    python -m experiences.e48_timing_moyen             # lancement (après validation)
+    python -m experiences.e48_timing_moyen puissance         # mondes simulés aux longueurs des réserves, aucune réserve lue
+    python -m experiences.e48_timing_moyen fausses_alertes   # placebo interne sur mondes GARCH et GJR, aucun épisode observé lu
+    python -m experiences.e48_timing_moyen                   # lancement (après validation)
 """
 import re
 import sys
@@ -31,6 +33,7 @@ from experiences.e09_replication import FIN_E09
 
 PROTOCOLE = Path(__file__).resolve().parents[1] / "docs" / "protocoles" / "E48_timing_moyen.md"
 N_SIMULATIONS, GRAINE_PUISSANCE, NIVEAU, TOL = 5000, 20270301, 0.05, 1e-9
+N_PLACEBO, GRAINE_PLACEBO, GRAINE_ALERTES = 5000, 20270315, 20270401
 SEUILS_PERTE = (0.15, 0.20)
 EFFETS, DISPERSIONS = (-0.10, -0.075, -0.05), (1.0, 1.5)
 RESERVES = {"US 1926–1984": ("SPX", "1926-07-01", "1984-12-31", e45.JOURS_1926_1984),
@@ -44,19 +47,25 @@ def protocole_valide(texte: str) -> bool:
 
 # ---------- Épisodes et mesures ----------
 
-def completer(ep: pd.DataFrame, monde: dict[str, tuple[pd.Series, float]]) -> pd.DataFrame:
-    """Ajoute à chaque épisode l'effet du timing sans frais et l'effet « entre »."""
-    if ep.empty:
-        return ep.assign(effet_timing=0.0, effet_sans_frais=0.0, effet_entre=0.0, perte=0.0)
-    out = pd.DataFrame(index=ep.index, columns=["effet_sans_frais", "effet_entre"], dtype=float)
+def fenetres(ep: pd.DataFrame, monde: dict[str, tuple[pd.Series, float]]):
+    """(épisode, exposition moyenne de toute la période, positions et rendements des jours de l'épisode)."""
     for m, g in ep.groupby("marche"):
         ret, cible = monde[m]
         vol = np.sqrt(ret.pow(2).ewm(span=FENETRE_VOL).mean() * 252)
         pos, r = (cible / vol).clip(upper=1.0).shift(2).fillna(0.0).to_numpy(), ret.to_numpy()
         for e in g.itertuples():
             a, b = ret.index.searchsorted([e.pic, e.creux], side="right")      # jours > pic et ≤ creux, comme E21
-            sans_frais = 1 - (np.prod(1 + pos[a:b] * r[a:b]) - 1) / e.perte_bh
-            out.loc[e.Index] = sans_frais - e.s_exposition, e.s_exposition - e40.part_exposition(float(pos[2:].mean()), e.perte_bh)
+            yield e, float(pos[2:].mean()), pos[a:b], r[a:b]
+
+
+def completer(ep: pd.DataFrame, monde: dict[str, tuple[pd.Series, float]]) -> pd.DataFrame:
+    """Ajoute à chaque épisode l'effet du timing sans frais et l'effet « entre »."""
+    if ep.empty:
+        return ep.assign(effet_timing=0.0, effet_sans_frais=0.0, effet_entre=0.0, perte=0.0)
+    out = pd.DataFrame(index=ep.index, columns=["effet_sans_frais", "effet_entre"], dtype=float)
+    for e, moyenne, pos, r in fenetres(ep, monde):
+        sans_frais = 1 - (np.prod(1 + pos * r) - 1) / e.perte_bh
+        out.loc[e.Index] = sans_frais - e.s_exposition, e.s_exposition - e40.part_exposition(moyenne, e.perte_bh)
     return ep.join(out)
 
 
@@ -69,13 +78,17 @@ def mesures(ep: pd.DataFrame, marches: tuple = ()) -> dict:
             **{f"moyenne_{m}": x[ep.marche == m].mean() for m in marches}}
 
 
-def ensembles(monde: dict, secteurs: bool) -> dict[str, dict]:
-    """{analyse: mesures} d'un monde, observé ou simulé."""
+def groupes(monde: dict, secteurs: bool) -> dict[str, pd.DataFrame]:
+    """{analyse: épisodes} d'un monde, observé ou simulé."""
     if secteurs:
         ep = completer(ev.episodes(monde, "A"), monde)
-        return {"secteurs, tous": mesures(ep), "secteurs, propres": mesures(ep[ep.propres] if len(ep) else ep)}
-    ep = completer(pd.concat([e46.episodes(r, c, m) for m, (r, c) in monde.items()], ignore_index=True), monde)
-    return {"indices": mesures(ep, tuple(monde))}
+        return {"secteurs, tous": ep, "secteurs, propres": ep[ep.propres] if len(ep) else ep}
+    return {"indices": completer(pd.concat([e46.episodes(r, c, m) for m, (r, c) in monde.items()], ignore_index=True), monde)}
+
+
+def ensembles(monde: dict, secteurs: bool) -> dict[str, dict]:
+    """{analyse: mesures} d'un monde, observé ou simulé."""
+    return {a: mesures(ep, () if secteurs else tuple(monde)) for a, ep in groupes(monde, secteurs).items()}
 
 
 def lot(series: dict, gjr: bool, n: int, graine: int, index: pd.DatetimeIndex | None, secteurs: bool) -> list[dict]:
@@ -107,6 +120,53 @@ def decision(obs: dict, sims: dict[str, pd.DataFrame]) -> str:
     """Moyenne ET moyenne sans frais sous le 5e centile des DEUX nuls (indices d'E46 seulement)."""
     echecs = [f"{x} ({k.upper()})" for x in ("moyenne", "moyenne_sans_frais") for k, s in sims.items() if not obs[x] < s[x].quantile(NIVEAU)]
     return "H86 abandonnée, pas sous le 5e centile : " + ", ".join(echecs) if echecs else "H86 portée au test final (données déjà vues : pas une démonstration)"
+
+
+# ---------- Placebo interne (secondaire, sans effet sur la décision) ----------
+
+def effets_decales(pos: np.ndarray, r: np.ndarray, s_exposition: float, perte_bh: float) -> np.ndarray:
+    """Effet du timing sans frais pour chaque décalage en cercle des positions ; le premier est le vrai calendrier."""
+    decalees = np.lib.stride_tricks.sliding_window_view(np.tile(pos, 2), len(pos))[:len(pos)]
+    return 1 - (np.prod(1 + decalees * r, axis=1) - 1) / perte_bh - s_exposition
+
+
+def placebo_interne(ep: pd.DataFrame, monde: dict[str, tuple[pd.Series, float]], n: int = N_PLACEBO, graine: int = GRAINE_PLACEBO) -> dict:
+    """Décalage tiré au hasard (1 à durée − 1) dans chaque épisode, séparément ; p = part des moyennes au niveau de l'observé
+    ou en dessous. L'exposition moyenne et les rendements de l'épisode ne changent pas."""
+    rng, observe, tirages = np.random.default_rng(graine), 0.0, np.zeros(n)
+    for e, _, pos, r in fenetres(ep, monde):
+        effets = effets_decales(pos, r, e.s_exposition, e.perte_bh)
+        observe += effets[0]
+        tirages += effets[rng.integers(1, len(effets), size=n)]
+    s = pd.Series(tirages / len(ep))
+    return {"observe": observe / len(ep), "placebo_moyenne": s.mean(), "placebo_q05": s.quantile(NIVEAU), "p_negatif": p_negatif(observe / len(ep), s), "episodes": len(ep)}
+
+
+def lot_alertes(series: dict, gjr: bool, n: int, graine: int, index: pd.DatetimeIndex, secteurs: bool) -> list[dict]:
+    """Placebo interne de n histoires simulées (chocs communs aux marchés, comme les nuls)."""
+    sims, out = e21.mondes(series, gjr, n, graine, index), []
+    for k in range(n):
+        monde = {m: (pd.Series(x[k], index=i), c) for m, (x, i, c) in sims.items()}
+        out += [{"analyse": a, "monde": "GJR" if gjr else "GARCH", **placebo_interne(ep, monde, graine=graine + k)}
+                for a, ep in groupes(monde, secteurs).items() if len(ep)]
+    return out
+
+
+def fausses_alertes(n: int = 1000) -> None:
+    """Part des histoires simulées où p < 5 %. Paramètres d'entraînement ; aucun épisode observé n'est lu."""
+    s = {False: {m: x for m, x in e21.donnees(FIN_TRAIN).items() if m != e46.DOUBLON}, True: ev.series(FIN_TRAIN)}
+    index = {False: pd.bdate_range("1990-01-02", e46.FIN), True: next(r for m, (r, _) in s[True].items() if m != ev.SPX).index}
+    t0 = time.time()
+    with ProcessPoolExecutor(max_workers=ev.PROCESSUS) as ex:
+        f = [ex.submit(lot_alertes, s[x], gjr, ev.LOT, GRAINE_ALERTES + 1000 * i, index[x], x) for x in s for gjr in (False, True) for i in range(n // ev.LOT)]
+        for i, x in enumerate(as_completed(f), 1):
+            x.result()
+            print(f"  fausses alertes : lot {i}/{len(f)} ({time.time() - t0:.0f} s, reste ~{(time.time() - t0) / i * (len(f) - i):.0f} s)", flush=True)
+        d = pd.DataFrame([h for x in f for h in x.result()])
+    t = d.groupby(["analyse", "monde"]).agg(histoires=("p_negatif", "size"), episodes_median=("episodes", "median"), observe_moyenne=("observe", "mean"),
+                                            placebo_moyenne=("placebo_moyenne", "mean"), fausses_alertes=("p_negatif", lambda p: (p < NIVEAU).mean())).reset_index()
+    t.to_csv(SORTIE / "e48_fausses_alertes.csv", index=False)
+    print(t.round(4).to_string(index=False))
 
 
 # ---------- Réconciliation avec E36 (CDaR, 7 marchés, 2008–2026) ----------
@@ -177,6 +237,9 @@ def main() -> None:
     if len(sys.argv) > 1 and sys.argv[1] == "puissance":
         puissance()
         return
+    if len(sys.argv) > 1 and sys.argv[1] == "fausses_alertes":
+        fausses_alertes()
+        return
     if not protocole_valide(PROTOCOLE.read_text()):
         sys.exit("Protocole E48 non validé : lancement refusé (voir docs/protocoles/E48_timing_moyen.md).")
     pub46 = pd.read_csv(SORTIE / "e46_nuls.csv").query("analyse == 'principal : 7 marchés' and mesure == 'moyenne_effet_timing'").iloc[0]
@@ -185,14 +248,18 @@ def main() -> None:
     secteurs = ev.series(FIN_TRAIN)
     P, R, dates = e36.panneau(DEBUT_TEST, FIN_E09)
 
-    ep = completer(pd.concat([e46.episodes(r, c, m) for m, (r, c) in indices.items()], ignore_index=True), indices)
-    obs = {"indices": mesures(ep, tuple(indices)), **ensembles(secteurs, True)}
+    g = {**groupes(indices, False), **groupes(secteurs, True)}
+    ep, obs = g["indices"], {a: mesures(d, tuple(indices) if a == "indices" else ()) for a, d in g.items()}
     verifier("effet moyen des indices (E46)", obs["indices"]["moyenne"], pub46.observe)
     verifier("effet moyen des secteurs propres (E30)", obs["secteurs, propres"]["moyenne"], pub30.observe)
     rec = reconciliation(P, R, dates, ep)
     pub36 = pd.read_csv(SORTIE / "e36_par_marche.csv")
     for m, a, b in zip(rec.marche, rec.cdar_reel, pub36.cdar_vrai):
         verifier(f"CDaR du ciblage, {m} (E36)", a, b)
+
+    interne = {a: placebo_interne(d, indices if a == "indices" else secteurs) for a, d in g.items()}
+    for a, x in interne.items():
+        verifier(f"effet sans frais du placebo interne, {a}", x["observe"], obs[a]["moyenne_sans_frais"])
 
     sims = {**nuls(indices, N_SIMULATIONS, False), **nuls(secteurs, N_SIMULATIONS, True)}
     for k in ("garch", "gjr"):
@@ -209,8 +276,10 @@ def main() -> None:
     ep.to_csv(SORTIE / "e48_episodes.csv", index=False)
     pd.DataFrame(lignes).to_csv(SORTIE / "e48_nuls.csv", index=False)
     rec.to_csv(SORTIE / "e48_reconciliation.csv", index=False)
+    interne = pd.DataFrame(interne).T.rename_axis("analyse").reset_index()
+    interne.to_csv(SORTIE / "e48_placebo_interne.csv", index=False)
     pd.DataFrame([verdict]).to_csv(SORTIE / "e48_verdict.csv", index=False)
-    print(pd.DataFrame(lignes).round(4).to_string(index=False)); print(rec.round(4).to_string(index=False))
+    print(pd.DataFrame(lignes).round(4).to_string(index=False)); print(rec.round(4).to_string(index=False)); print(interne.round(4).to_string(index=False))
     print("\n".join(f"{k} : {v}" for k, v in verdict.items()))
 
 
