@@ -1,11 +1,10 @@
 {
   "project": "Régimes de marché",
-  "updated": "2026-12-23T11:42:21+01:00",
-  "status": "en cours",
+  "updated": "2026-12-23T11:48:45+01:00",
+  "status": "en pause",
   "percent": 68,
-  "current": "E47 : coût du timing en rebond",
+  "current": "Décision sur H84 et les secteurs",
   "done": [
-    "E40 : le timing explique le biais",
     "Loi de protection v2 figée",
     "E22 : variantes publiées testées",
     "E20 : défense à deux vitesses",
@@ -14,7 +13,8 @@
     "E46 : timing coûteux si baisse lente",
     "E44 : le gain venait de la prudence",
     "E45 : intervalles du test final",
-    "E30 : levier des secteurs écarté"
+    "E30 : levier des secteurs écarté",
+    "E47 : le rebond n'explique pas le coût"
   ],
   "next": [
     "Fin du forward E11 (mi-février)",
