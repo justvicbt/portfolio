@@ -130,3 +130,4 @@ Dans cet ordre :
 
 ## Écarts au protocole
 Aucun sur le calcul. Durée : 8 minutes, contre environ 6 annoncées.
+- **Erratum du 23/12/2026** : la moyenne des chocs simulés n'était pas recentrée (−0,005 à −0,021 écart-type). Effet mesuré sur les nuls des sept indices (simulé, 1 500 histoires) : 0,003 au plus sur l'effet moyen ; corrélation requise sous GJR de 0,48 à 0,51 et p ajusté d'environ 0,02 à 0,03. Verdict inchangé, avec une marge plus mince ; pas de recalcul.

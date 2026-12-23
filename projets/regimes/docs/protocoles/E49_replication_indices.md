@@ -46,11 +46,15 @@ Celles d'[E48](E48_timing_moyen.md), avec le même code :
 - *Différence avec E46* : les nouveaux indices ne commencent pas tous la même année. Ils sont donc simulés sur un calendrier commun (celui du S&P 500), puis coupés à leur vraie première date. Sinon les crises simulées ne tomberaient plus en même temps, et les nuls seraient trop étroits.
 - *Défaut trouvé et corrigé avant ce commit, sur simulé* : les chocs sont tirés sur les jours où les quinze bourses sont ouvertes (1 985 jours, juillet 1997 à 2007). Leur moyenne y est négative (−0,01 à −0,06 écart-type). Dans la première version, cela relevait les nuls des sept indices de 0,011 et rendait E49 plus facile à passer. Les chocs sont maintenant recentrés, avec un test. Contrôle : les sept indices redonnent +0,027 et −0,006, contre +0,029 et −0,001 publiés.
 
-## Critère de décision (fixé à l'avance ; la règle d'E48)
-- **E49 passe** si l'effet moyen est sous le 5e centile des **deux** nuls, **avec frais et sans frais**.
+## Critère de décision (fixé à l'avance ; la règle d'E48, et un effet négatif)
+- **E49 passe** si l'effet moyen est sous le 5e centile des **deux** nuls **et négatif**, **avec frais et sans frais**.
+  - *Exiger un effet négatif ne déplace que le seuil sans frais, de +0,001 à 0* (seuils simulés ci-dessous). Avec frais, le seuil est déjà sous zéro.
 - **Si E49 passe** : H86 est « **répliquée sur des indices jamais utilisés** », pas « démontrée ». Elle garde sa place au test final.
 - **Sinon** : H86 n'est pas le résultat principal de P2.
-- **Phrase de lecture, sans effet sur la décision** : si E49 passe alors que l'effet moyen, avec ou sans frais, n'est pas négatif, le verdict porte « passe sous les nuls, mais l'effet n'est pas négatif : rien à en conclure sur un coût ».
+
+**Lecture fixée d'avance, sans effet sur la décision :**
+- si E49 passe **et** que l'IC à 95 % par grappes, avec frais, est entièrement sous zéro : « **le timing coûte pendant les baisses, sur ces indices** » ;
+- si E49 passe sans cela : « **le timing protège moins que ne le prévoient GARCH et GJR ; un coût n'est pas établi** ». P2 n'emploiera alors pas le mot « coûte ».
 
 ## Secondaires déclarés (avec leurs nuls, sans effet sur la décision)
 1. **Loin des creux d'E46** : épisodes dont le creux est à plus de 90 jours de tout creux des sept indices. Dans chaque histoire simulée, le tri se fait contre les sept indices **simulés**.
@@ -65,12 +69,14 @@ Celles d'[E48](E48_timing_moyen.md), avec le même code :
 
 | Effet moyen vrai (avec frais) | Dispersion × 1 | Dispersion × 1,5 |
 |---|---|---|
-| −0,075 | 99,1 % | 95,6 % |
-| **−0,05** | **94,0 %** | 86,3 % |
+| −0,075 | 99,1 % | 95,5 % |
+| **−0,05** | **93,8 %** | 85,6 % |
+
+**Puissance de la lecture « le timing coûte »** (E49 passe et IC par grappes sous zéro), dispersion × 1,5 : **67 %** à −0,075 et **44 %** à −0,05. Si l'effet vrai vaut −0,05, la seconde phrase est donc plus probable que la première.
 
 - **La condition d'arrêt (moins de 60 % à −0,05, × 1) n'est pas remplie.** 48 à 58 épisodes par histoire (médianes), dont 15 à 17 loin des creux des sept indices.
 - **Règle de puissance v2 atteinte** : effet d'E48 divisé par deux (−0,05) et dispersion × 1,5, 86 % pour 80 % exigés.
-- **Cette puissance est haute parce que la barre est basse.** Sur ces indices, les nuls donnent un timing *favorable* en moyenne (+0,053 sous GARCH, +0,017 sous GJR, contre +0,029 et −0,001 pour les sept). Les seuils sont donc proches de zéro : environ **−0,013 avec frais et +0,001 sans frais**. Un effet nul ou très faible pourrait passer : d'où la phrase de lecture.
+- **Cette puissance est haute parce que la barre est basse.** Sur ces indices, les nuls donnent un timing *favorable* en moyenne (+0,053 sous GARCH, +0,017 sous GJR, contre +0,029 et −0,001 pour les sept). Les seuils sont donc proches de zéro : environ **−0,013 avec frais et 0 sans frais** (+0,001 sans la condition de signe). Un effet très faible pourrait passer : d'où la lecture fixée d'avance.
 - **La dispersion × 1,5 est la plus réaliste** : dans E48, l'écart-type par grappes (0,027) valait 1,6 fois celui du nul GJR.
 
 ## Variantes et nombre d'essais
@@ -98,10 +104,10 @@ J'attends un effet entre −0,04 et −0,09. Je connaissais la prédiction de la
 Si l'un échoue : arrêt et avenant écrit.
 
 ## Tests écrits avant le lancement
-`tests/test_e49_univers.py` (14) et `tests/test_e49_replication_indices.py` (8) :
+`tests/test_e49_univers.py` (14) et `tests/test_e49_replication_indices.py` (9) :
 - règle d'univers : chaque défaut, ancienneté, ordre des remplaçants, une panne du site n'est pas une exclusion, rapport sans rendement ;
 - **verrou** : après 2007, ni chargement, ni téléchargement, ni lancement sans la ligne de statut ;
-- **chocs simultanés** malgré des débuts différents ; chocs recentrés sur les jours communs ; tri à 90 jours ; mesures et tranches à la main ; décision ; puissance aux extrêmes ;
+- **chocs simultanés** malgré des débuts différents ; chocs recentrés sur les jours communs ; tri à 90 jours ; mesures et tranches à la main ; décision, effet négatif compris ; lecture ; puissance aux extrêmes ;
 - **répétition générale** sur séries simulées, avec un indice retiré après 2007, puis arrêt si l'avant-2008 a changé.
 - **Troncature** : l'exposition vient du code d'E46, déjà testé. La datation et les expositions moyennes sont connues après coup : E49 décrit, il ne décide rien en temps réel.
 

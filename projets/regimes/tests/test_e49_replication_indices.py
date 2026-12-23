@@ -33,10 +33,10 @@ def test_chocs_simultanes_malgre_des_debuts_differents(monkeypatch):
     r, c = monde_simule(("x",))["x"]
     vus = []
     monkeypatch.setattr(e49, "episodes", lambda monde: vus.append(monde))
-    monkeypatch.setattr(e49, "mesures", lambda ep, noms: noms)
+    monkeypatch.setattr(e49, "mesures", lambda ep, noms: {"noms": noms})
     out = e49.lot({"SPX": (r, c), "AEX": (r.loc["1996-01-01":], c)}, False, 1, 9, r.index)
     a, b = vus[0]["SPX"][0], vus[0]["AEX"][0]
-    assert out == [("AEX",)] and b.index[0] == pd.Timestamp("1996-01-01") and len(a) == len(r)
+    assert out == [{"noms": ("AEX",)}] and b.index[0] == pd.Timestamp("1996-01-01") and len(a) == len(r)
     assert a.loc["2000-01-01":].corr(b.loc["2000-01-01":]) > 0.99
 
 
@@ -72,12 +72,20 @@ def test_decision_et_puissance():
     assert "répliquée sur" in e49.decision({"moyenne": -0.05, "moyenne_sans_frais": -0.03}, sims)
     d = e49.decision({"moyenne": -0.05, "moyenne_sans_frais": -0.01}, sims)
     assert "non répliquée" in d and "sans_frais (GARCH)" in d and "portée" not in d
-    assert e49.lectures({"moyenne": -0.01, "moyenne_sans_frais": 0.005}, True).startswith("passe sous") and e49.lectures({"moyenne": -0.01, "moyenne_sans_frais": 0.005}, False) == ""
-    assert e49.lectures({"moyenne": -0.03, "moyenne_sans_frais": -0.01}, True) == ""
-    seuils = {x: sims["gjr"][x].quantile(0.05) for x in ("moyenne", "moyenne_sans_frais")}
-    assert e49.puissance_regle(sims["gjr"], seuils, 0.0, 1.0) == pytest.approx(0.05, abs=0.003)
-    assert e49.puissance_regle(sims["gjr"], seuils, -1.0, 1.5) == 1.0
-    assert e49.puissance_regle(sims["gjr"], seuils | {"moyenne_sans_frais": -9.0}, -0.05, 1.0) == 0.0              # les deux conditions sont exigées
+    hauts = {k: d.assign(moyenne_sans_frais=d.moyenne_sans_frais + 0.05) for k, d in sims.items()}                  # nuls très favorables : le seuil sans frais est positif
+    d = e49.decision({"moyenne": -0.05, "moyenne_sans_frais": 0.01}, hauts)
+    assert "non répliquée" in d and d.endswith("pas négatif : moyenne_sans_frais") and "centile" not in d
+    assert "répliquée sur" in e49.decision({"moyenne": -0.05, "moyenne_sans_frais": -0.001}, hauts)
+    seuils, sim = {x: sims["gjr"][x].quantile(0.05) for x in ("moyenne", "moyenne_sans_frais")}, sims["gjr"].assign(ic_haut=s + 0.04)
+    assert e49.puissance_regle(sim, seuils, 0.0, 1.0) == pytest.approx((0.05, 0.0225), abs=0.004)                  # lecture : s < −0,04, soit deux écarts-types
+    assert e49.puissance_regle(sim, seuils, -1.0, 1.5) == (1.0, 1.0)
+    assert e49.puissance_regle(sim, seuils | {"moyenne_sans_frais": -9.0}, -0.05, 1.0) == (0.0, 0.0)               # les deux conditions sont exigées
+
+
+def test_lecture_fixee_d_avance():
+    assert e49.lecture(True, -0.001) == "le timing coûte pendant les baisses, sur ces indices"
+    assert e49.lecture(True, 0.0) == e49.lecture(True, 0.02) == "le timing protège moins que ne le prévoient GARCH et GJR ; un coût n'est pas établi"
+    assert e49.lecture(False, -0.05) == ""
 
 
 def test_controles_apres_2007():
@@ -106,6 +114,8 @@ def test_repetition_generale_sur_series_simulees(monkeypatch, tmp_path):
     v, t = pd.read_csv(tmp_path / "e49_verdict.csv").iloc[0], pd.read_csv(tmp_path / "e49_nuls.csv").set_index("mesure")
     assert v.decision.startswith("H86") and v.indices.split() == list(NOUVEAUX) and v.retires == "STI (sauts annulés : 1)"
     assert {"moyenne", "moyenne_sans_frais", "moyenne_loin", "effet_total", "total_perte_35+", "moyenne_AEX"} <= set(t.index) and t.garch_p_negatif.between(0, 1).all()
+    attendue = "" if "non répliquée" in v.decision else e49.lecture(True, v.ic_haut)
+    assert ("" if pd.isna(v.lecture) else v.lecture) == attendue
     assert len(pd.read_csv(tmp_path / "e49_episodes.csv")) == v.episodes == t.observe["episodes"]
     monkeypatch.setattr(e49, "avant_2008", lambda code: prix[code].loc[:"2007-12-31"] * 1.001)
     with pytest.raises(RuntimeError, match="a changé"):

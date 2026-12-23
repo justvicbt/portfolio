@@ -1,5 +1,5 @@
 """E49 — H86 sur huit indices jamais utilisés : pendant les baisses datées d'au moins 10 %, l'effet moyen du timing du ciblage est-il
-négatif, sous le 5e centile de nuls GARCH et GJR, avec et sans frais ? 1 essai, 1 test.
+négatif, et sous le 5e centile de nuls GARCH et GJR, avec et sans frais ? 1 essai, 1 test.
 Protocole : docs/protocoles/E49_replication_indices.md (lancement et après-2007 refusés sans la ligne de statut validée par Victor).
 Univers : docs/e49_univers.md, règle commitée avant tout téléchargement.
 
@@ -101,18 +101,22 @@ def mesures(ep: pd.DataFrame, indices: tuple) -> dict:
 
 # ---------- Nuls ----------
 
-def lot(tous: dict, gjr: bool, n: int, graine: int, calendrier: pd.DatetimeIndex) -> list[dict]:
+def lot(tous: dict, gjr: bool, n: int, graine: int, calendrier: pd.DatetimeIndex, ic: bool = False) -> list[dict]:
     """Chaque marché est simulé sur le calendrier commun, puis coupé à sa vraie première date : les chocs restent simultanés. Résidus
     recentrés : sur les jours communs aux quinze indices (1997–2007), leur moyenne est négative et relèverait les seuils."""
     sims, nouveaux = e21.mondes(tous, gjr, n, graine, calendrier, reduire=True), tuple(m for m in tous if m not in SEPT)
     debuts = {m: calendrier.searchsorted(r.index[0]) for m, (r, _) in tous.items()}
-    return [mesures(episodes({m: (pd.Series(x[k, debuts[m]:], index=i[debuts[m]:]), c) for m, (x, i, c) in sims.items()}), nouveaux) for k in range(n)]
+    out = []
+    for k in range(n):
+        ep = episodes({m: (pd.Series(x[k, debuts[m]:], index=i[debuts[m]:]), c) for m, (x, i, c) in sims.items()})
+        out.append(mesures(ep, nouveaux) | ({"ic_haut": e40.ic_grappes(ep, "effet_timing")[1]} if ic else {}))      # borne haute : puissance de la lecture
+    return out
 
 
-def nuls(tous: dict, n: int, graine: int, calendrier: pd.DatetimeIndex) -> dict[str, pd.DataFrame]:
+def nuls(tous: dict, n: int, graine: int, calendrier: pd.DatetimeIndex, ic: bool = False) -> dict[str, pd.DataFrame]:
     lots, t0 = [(graine + 2 * i, min(LOT, n - LOT * i)) for i in range(-(-n // LOT))], time.time()
     with ProcessPoolExecutor(max_workers=PROCESSUS) as ex:
-        f = {k: [ex.submit(lot, tous, gjr, m, g, calendrier) for g, m in lots] for k, gjr in (("garch", False), ("gjr", True))}
+        f = {k: [ex.submit(lot, tous, gjr, m, g, calendrier, ic) for g, m in lots] for k, gjr in (("garch", False), ("gjr", True))}
         attente = [x for v in f.values() for x in v]
         for i, x in enumerate(as_completed(attente), 1):
             x.result()                                 # une erreur dans un lot arrête tout de suite
@@ -121,32 +125,39 @@ def nuls(tous: dict, n: int, graine: int, calendrier: pd.DatetimeIndex) -> dict[
 
 
 def decision(obs: dict, sims: dict[str, pd.DataFrame]) -> str:
-    """Règle d'E48 : moyenne ET moyenne sans frais sous le 5e centile des DEUX nuls."""
-    d = e48.decision(obs, sims)
-    return ("H86 répliquée sur des indices jamais utilisés (pas « démontrée »)" if d.startswith("H86 portée")
-            else "H86 non répliquée, elle n'est pas le résultat principal de P2 ; " + d.split(", ", 1)[1])
+    """Règle d'E48 (moyenne ET moyenne sans frais sous le 5e centile des DEUX nuls), et les deux moyennes négatives."""
+    d, positifs = e48.decision(obs, sims), [x for x in ("moyenne", "moyenne_sans_frais") if not obs[x] < 0]
+    if d.startswith("H86 portée") and not positifs:
+        return "H86 répliquée sur des indices jamais utilisés (pas « démontrée »)"
+    raisons = ([] if d.startswith("H86 portée") else [d.split(", ", 1)[1]]) + (["pas négatif : " + ", ".join(positifs)] if positifs else [])
+    return "H86 non répliquée, elle n'est pas le résultat principal de P2 ; " + " ; ".join(raisons)
 
 
-def lectures(obs: dict, passe: bool) -> str:
+def lecture(passe: bool, ic_haut: float) -> str:
     """Phrase fixée d'avance, écrite à côté du verdict ; elle ne change jamais la décision."""
-    return "passe sous les nuls, mais l'effet n'est pas négatif : rien à en conclure sur un coût" if passe and max(obs["moyenne"], obs["moyenne_sans_frais"]) >= 0 else ""
+    if not passe:
+        return ""
+    return ("le timing coûte pendant les baisses, sur ces indices" if ic_haut < 0
+            else "le timing protège moins que ne le prévoient GARCH et GJR ; un coût n'est pas établi")
 
 
 # ---------- Puissance (simulé seulement) ----------
 
-def puissance_regle(sim: pd.DataFrame, seuils: dict[str, float], effet: float, dispersion: float) -> float:
-    """Part des histoires qui passent la règle entière quand l'effet moyen (avec frais) vaut `effet` ; l'écart dû aux frais reste celui du monde."""
+def puissance_regle(sim: pd.DataFrame, seuils: dict[str, float], effet: float, dispersion: float) -> tuple[float, float]:
+    """Part des histoires qui passent la règle entière, puis part de celles qui donnent aussi la lecture « coûte », quand l'effet moyen (avec
+    frais) vaut `effet`. L'écart dû aux frais reste celui du monde ; la borne haute de l'IC se déplace et s'étire comme la moyenne."""
     centre = {"moyenne": effet, "moyenne_sans_frais": effet + sim.moyenne_sans_frais.mean() - sim.moyenne.mean()}
-    return float(np.logical_and.reduce([centre[x] + dispersion * (sim[x] - sim[x].mean()) < s for x, s in seuils.items()]).mean())
+    passe = np.logical_and.reduce([centre[x] + dispersion * (sim[x] - sim[x].mean()) < s for x, s in seuils.items()])
+    return float(passe.mean()), float((passe & (effet + dispersion * (sim.ic_haut - sim.moyenne.mean()) < 0)).mean())
 
 
 def puissance(n: int = 1000) -> pd.DataFrame:
     s7 = sept(FIN_TRAIN)
-    sims = nuls({**s7, **series(FIN_TRAIN)[0]}, n, GRAINE_PUISSANCE, e21.donnees(e46.FIN)["SPX"][0].index)       # calendrier : dates seulement
-    seuils = {x: min(s[x].quantile(e48.NIVEAU) for s in sims.values()) for x in ("moyenne", "moyenne_sans_frais")}
+    sims = nuls({**s7, **series(FIN_TRAIN)[0]}, n, GRAINE_PUISSANCE, e21.donnees(e46.FIN)["SPX"][0].index, ic=True)       # calendrier : dates seulement
+    seuils = {x: min(0.0, *(s[x].quantile(e48.NIVEAU) for s in sims.values())) for x in ("moyenne", "moyenne_sans_frais")}
     t = pd.DataFrame([{"monde": k, "histoires": len(s), "episodes_median": s.episodes.median(), "episodes_loin_median": s.episodes_loin.median(),
                        "nul_moyenne": s.moyenne.mean(), "nul_ecart_type": s.moyenne.std(), "seuil": seuils["moyenne"], "seuil_sans_frais": seuils["moyenne_sans_frais"],
-                       "effet": e, "dispersion": d, "puissance": puissance_regle(s, seuils, e, d)} for k, s in sims.items() for e in EFFETS for d in DISPERSIONS])
+                       "effet": e, "dispersion": d, **dict(zip(("puissance", "puissance_lecture"), puissance_regle(s, seuils, e, d)))} for k, s in sims.items() for e in EFFETS for d in DISPERSIONS])
     t.to_csv(SORTIE / "e49_puissance.csv", index=False)
     print(t.round(4).to_string(index=False))
     return t
@@ -178,7 +189,7 @@ def main() -> None:
     lo, hi = e40.ic_grappes(ep, "effet_timing")
     verdict = {"moyenne": obs["moyenne"], "ic_bas": lo, "ic_haut": hi, "moyenne_sans_frais": obs["moyenne_sans_frais"], "episodes": len(ep), "grappes": len(np.unique(e21.clusters(ep))),
                "indices": " ".join(noms), "retires": " ; ".join(f"{k} ({v})" for k, v in retires.items()), "decision": decision(obs, sims)}
-    verdict["lectures"] = lectures(obs, "répliquée sur" in verdict["decision"])
+    verdict["lecture"] = lecture(verdict["decision"].startswith("H86 répliquée"), hi)
     ep.to_csv(SORTIE / "e49_episodes.csv", index=False)
     t.to_csv(SORTIE / "e49_nuls.csv", index=False)
     pd.DataFrame([interne]).to_csv(SORTIE / "e49_placebo_interne.csv", index=False)

@@ -253,3 +253,4 @@ Durée prévue : environ 20 minutes.
 
 ## Écarts au protocole
 Aucun. Le tableau par marché de la réconciliation par épisode a été ajouté à la demande de Victor, à partir de `e48_episodes.csv` : il est descriptif.
+- **Erratum du 23/12/2026** : la moyenne des chocs simulés n'était pas recentrée. Effet mesuré sur les nuls des sept indices (simulé, 1 500 histoires) : 0,003 au plus sur les moyennes, 0,007 au plus sur les 5es centiles, qui seraient plus bas. Verdict inchangé (−0,099 contre −0,034 ; −0,082 contre −0,017 sans frais) ; pas de recalcul.
