@@ -1,11 +1,10 @@
 {
   "project": "Régimes de marché",
-  "updated": "2026-12-23T23:25:23+01:00",
+  "updated": "2026-12-23T23:58:32+01:00",
   "status": "en pause",
   "percent": 71,
-  "current": "Relecture du plan P2 et du brouillon OSF",
+  "current": "Relecture du test final par Victor",
   "done": [
-    "E30 : protocole en deux étapes",
     "E30 : lien non répliqué (secteurs)",
     "E48 : protocole et antériorité",
     "E48 : placebo interne ajouté",
@@ -14,7 +13,8 @@
     "E49 : univers et protocole",
     "E49 : H86 répliquée, pas démontrée",
     "Simulateur du test final corrigé",
-    "Plan de P2 et brouillon OSF"
+    "Plan de P2 et brouillon OSF",
+    "Code du test final verrouillé"
   ],
   "next": [
     "Comparaison conjointe (E43)",
