@@ -1,11 +1,10 @@
 {
   "project": "Régimes de marché",
-  "updated": "2026-12-24T00:30:27+01:00",
+  "updated": "2026-12-24T00:40:04+01:00",
   "status": "en pause",
   "percent": 71,
-  "current": "Dernière relecture du test final",
+  "current": "Dépôt OSF par Victor",
   "done": [
-    "E30 : lien non répliqué (secteurs)",
     "E48 : protocole et antériorité",
     "E48 : placebo interne ajouté",
     "E48 : coût moyen du timing mesuré",
@@ -14,11 +13,12 @@
     "E49 : H86 répliquée, pas démontrée",
     "Simulateur du test final corrigé",
     "Plan de P2 et brouillon OSF",
-    "Code du test final verrouillé"
+    "Code du test final verrouillé",
+    "Dossier du dépôt OSF préparé"
   ],
   "next": [
+    "Tests finaux : CAC 40 et US 1926-1984",
     "Comparaison conjointe (E43)",
-    "Fin du forward E11 (mi-février)",
-    "Tests finaux : CAC 40 et US 1926-1984"
+    "Fin du forward E11 (mi-février)"
   ]
 }
