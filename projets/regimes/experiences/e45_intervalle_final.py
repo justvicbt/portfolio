@@ -93,14 +93,15 @@ def bornes(rep: np.ndarray, point: float, prefixe: str) -> dict:
     return {f"{prefixe}_bas": lo, f"{prefixe}_haut": hi, f"{prefixe}_et": rep.std(ddof=1), "point": point}
 
 
-def lot_chemin(monde: str, fenetre: str, n: int, graine: tuple) -> list[dict]:
+def lot_chemin(monde: str, fenetre: str, n: int, graine: tuple, hypotheses: tuple = ("H49", "H55 v2")) -> list[dict]:
     marche, T = FENETRES[fenetre]
     rng, lignes = np.random.default_rng(graine), []
     s = series(*simuler(monde, marche, T, n, rng))
     for i in range(n):
         idx = {"blocs": indices_bootstrap(T, BLOC, N_BOOT, rng),
                "stationnaire": indices_bootstrap(T, BLOC_MOYEN, N_BOOT, rng, stationnaire=True)}
-        for h, (a, b) in s.items():
+        for h in hypotheses:
+            a, b = s[h]
             point = float((cdar(a[i:i + 1]) - cdar(b[i:i + 1]))[0])
             ligne = {"hypothese": h, "monde": monde, "fenetre": fenetre}
             for nom, x in idx.items():

@@ -3,7 +3,9 @@ elle-même ou sur 1990–2007 ? Données SIMULÉES : 0 essai, 0 test, aucune ré
 Règles : docs/protocoles/E45c_simulateur_final.md (celles d'E45, d'E45b et d'E48).
 
     python -m experiences.e45c_simulateur_final calibrer   # intervalles et puissance
-    python -m experiences.e45c_simulateur_final d19        # fausses réserves, nuls réajustés sur chacune (~15 min)
+    python -m experiences.e45c_simulateur_final d19        # fausses réserves, nuls réajustés sur chacune (~20 min)
+    python -m experiences.e45c_simulateur_final avenant    # P38 : un seul tirage de 4 000 histoires pour H86 (US)
+    python -m experiences.e45c_simulateur_final h49        # intervalles de H49 sur les deux fenêtres américaines
 """
 import sys
 import time
@@ -25,6 +27,7 @@ MONDES, CONTROLE = ("GARCH corrigé", "GJR corrigé"), "GJR agité corrigé"
 FENETRES = {f: parts for f, (parts, _) in e45b.FENETRES.items()}
 US = "US 1885–1984"
 LIENS = (0.50, 0.35, 0.27)                             # 0,27 : la moitié d'E46
+GRAINE_AVENANT, N_AVENANT, GRAINE_H49 = 20271001, 4000, 20271101
 N_RESERVES, N_NULS = 200, 200                          # D19 : fausses réserves par monde, histoires par nul
 
 
@@ -107,6 +110,32 @@ def calibrer() -> None:
     print(choix.round(3).to_string(index=False)); print(p.round(3).to_string(index=False))
 
 
+# ---------- Avenant P38, et H49 ----------
+
+def retenir(choix: pd.Series) -> dict:
+    """Règle de l'avenant : l'intervalle choisi s'il passe son contrôle, sinon Student ×1, sans autre tirage."""
+    return {**choix, "avenant": "tirage de 4 000"} if choix["statut"] == "retenu" else {**choix, "famille": "student", "facteur": 1.0, "statut": "retenu", "avenant": "échec du contrôle : Student ×1",
+                                                                                      "nom": "intervalle de Student ×1 (repli écrit d'avance)"}
+
+
+def avenant() -> None:
+    couv, choix = e45b.calibrer((*MONDES, "bootstrap"), CONTROLE, GRAINE_AVENANT, N_AVENANT)
+    v = retenir(choix[choix.fenetre == US].iloc[0])
+    couv[couv.fenetre == US].to_csv(SORTIE / "e45c_avenant_couverture.csv", index=False)
+    pd.DataFrame([v]).to_csv(SORTIE / "e45c_avenant_choix.csv", index=False)
+    p = puissance_h86(histoires(MONDES, N, GRAINE), pd.concat([pd.DataFrame([v]), pd.read_csv(SORTIE / "e45c_choix.csv").query("fenetre != @US")]))
+    p.to_csv(SORTIE / "e45c_avenant_puissance.csv", index=False)
+    print(pd.DataFrame([v]).T.to_string()); print(p[p.fenetre == US].round(3).to_string(index=False))
+
+
+def h49() -> None:
+    t = [(e45.lot_chemin, m, f, e45.LOT, (GRAINE_H49, j, k, i), ("H49",)) for j, f in enumerate(FENETRES[US]) for k, m in enumerate((*MONDES, "bootstrap")) for i in range(N // e45.LOT)]
+    couv = e45.couvertures(pd.DataFrame([l for x in paralleliser(t, "H49") for l in x]), e45.CHEMIN)
+    choix = e45.choix_par_mesure(couv)
+    couv.to_csv(SORTIE / "e45c_h49_couverture.csv", index=False); choix.to_csv(SORTIE / "e45c_h49_choix.csv", index=False)
+    print(choix.round(3).to_string(index=False))
+
+
 # ---------- D19 : nuls ajustés sur la réserve, ou sur 1990–2007 ----------
 
 def episodes_de(r: np.ndarray, jours: pd.DatetimeIndex, cible: float, k: int) -> pd.DataFrame:
@@ -151,4 +180,4 @@ def d19() -> None:
 
 
 if __name__ == "__main__":
-    {"calibrer": calibrer, "d19": d19}.get(sys.argv[1] if len(sys.argv) > 1 else "", lambda: sys.exit(__doc__))()
+    {"calibrer": calibrer, "d19": d19, "avenant": avenant, "h49": h49}.get(sys.argv[1] if len(sys.argv) > 1 else "", lambda: sys.exit(__doc__))()

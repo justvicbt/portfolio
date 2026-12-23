@@ -2,8 +2,10 @@
 
 *23/12/2026, à relire par Victor. P1 n'est pas modifié. Titre de travail : « Le ciblage de volatilité bouge-t-il au mauvais moment pendant les baisses ? »*
 
-## La phrase du papier (P37)
-> Sur huit indices jamais utilisés, les mouvements d'exposition du ciblage de volatilité ont coûté en moyenne 6,9 % de la perte pendant les baisses d'au moins 10 %, face à une exposition constante de même moyenne (effet −0,069, IC à 95 % par grappes [−0,108 ; −0,029]) : l'hypothèse H86 est **répliquée, pas démontrée**, car 63 épisodes sur 69 partagent les crises des sept indices où elle est née, et seule la réserve 1885–1984 ne partage aucune de ces crises ; son histoire est connue, mais l'effet n'y a pas été mesuré dans ce projet.
+## Le résultat, puis sa portée (P37)
+> Sur huit indices jamais utilisés, les mouvements d'exposition du ciblage de volatilité ont coûté en moyenne 6,9 % de la perte pendant les baisses d'au moins 10 %, face à une exposition constante de même moyenne (effet −0,069, IC à 95 % par grappes [−0,108 ; −0,029]).
+>
+> L'hypothèse H86 est **répliquée, pas démontrée** : 63 épisodes sur 69 partagent les crises des sept indices où elle est née, et seule la réserve 1885–1984 ne partage aucune de ces crises ; son histoire est connue, mais l'effet n'y a pas été mesuré dans ce projet.
 
 ## Question
 Pendant une baisse, réduire l'exposition quand la volatilité monte protège-t-il mieux qu'une exposition constante de même moyenne ?
@@ -39,7 +41,7 @@ Pendant une baisse, réduire l'exposition quand la volatilité monte protège-t-
 - Nuls sans rebonds groupés ; baisses datées après coup ; indices, pas des fonds.
 
 ## Test final
-**H86 en tête, H84 en secondaire (D18)**, sur US 1885–1984 ; CAC 40 en secondaire. Estimation, pas test confirmatoire : 88 % de puissance si l'effet vaut −0,10, 27 % s'il vaut −0,05. Voir le [brouillon OSF](osf_brouillon.md) et [E45c](protocoles/E45c_simulateur_final.md).
+**H86 en tête, H84 en secondaire (D18)**, sur US 1885–1984 ; CAC 40 en secondaire. Estimation, pas test confirmatoire : 88 % de puissance si l'effet vaut −0,10, 27 % s'il vaut −0,05. Voir le [brouillon OSF](osf_brouillon.md) et le [code verrouillé](protocoles/E15_test_final.md).
 
 ## Ce qui quitterait P1
 - **Section 6** : « Protection par épisode (E21, E28) », « Exposition et timing (E40, E46) », « Timing et vitesse de la baisse (E46, E47, E30) ». **Résumé** : la phrase sur les baisses lentes. **Annexes** : lignes E21, E28, E30, E40, E45 à E49 ; H57, H65, H84, H85 v2, H86.

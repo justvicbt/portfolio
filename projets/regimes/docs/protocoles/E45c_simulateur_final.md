@@ -102,6 +102,31 @@ Dans 4 % des histoires d'[E49](E49_replication_indices.md), un indice perdait pl
 ### Prédictions
 Fausse pour les intervalles (75 % qu'ils ne bougent pas : celui du CAC 40 a changé et celui des États-Unis a échoué). Justes pour la puissance à −0,05, les fausses alertes et le monde agité.
 
-**Non recalibrés** : H49 et H55 v2 (E45) gardent l'ancien simulateur ; à faire avant le dépôt si elles y entrent.
+**Non recalibrés à cette étape** : H49 et H55 v2 (E45). H49 l'est dans l'avenant ci-dessous ; H55 v2 est retirée du test final.
 
 **Essais** : 0 ; tests : 0. Compteurs inchangés (151 et 31).
+
+## Avenant P38 et H49 (accepté par Victor le 23/12/2026 ; règle écrite avant le calcul)
+**H86, US 1885–1984** : même règle, mêmes familles, mêmes mondes, **4 000 histoires nouvelles** par cellule (2 000 pour le choix, 2 000 pour le contrôle), graine neuve 20271001, **un seul tirage**.
+- Contrôle : au moins 90 % moins deux erreurs types, soit 88,7 % avec 2 000 histoires.
+- **S'il échoue au contrôle : Student ×1, sans autre tirage.**
+- La puissance « règle et intervalle » est ensuite refaite avec l'intervalle retenu, sur les histoires déjà tirées pour la puissance.
+- Le CAC 40 et H84 ne sont pas retirés : leurs intervalles ont passé le contrôle.
+
+**H49, descriptive** (deux fenêtres américaines séparées) : règle, familles et mondes d'E45, avec le simulateur corrigé ; 1 000 histoires par cellule, graine 20271101. Si un contrôle échoue : la fenêtre est donnée sans intervalle, sauf avenant.
+
+### Résultat de l'avenant
+*Calculé le 23/12/2026, un seul tirage ; sorties `e45c_avenant_*.csv` et `e45c_h49_*.csv`.*
+
+**H86, US 1885–1984 : le percentile ×1 est retenu.** Pire cellule : 90,2 % au choix, **90,1 % au contrôle**, pour 88,7 % exigés. Le repli (Student ×1) n'a pas servi.
+- La marge est mince : la couverture vraie est proche de 90 %, pas de 95 %. Le premier échec (86,8 % sur 500 histoires) et ce passage sont tous deux à citer.
+- **Puissance « règle et intervalle »** : même intervalle, donc mêmes chiffres que ci-dessus : 86 / 68 % à −0,10, 62 / 46 % à −0,075, 26 / 25 % à −0,05.
+
+**H49** : deux intervalles, aucun échec.
+
+| Fenêtre | Ancien (E45) | **Simulateur corrigé** | Pire cellule, choix / contrôle | Largeur moyenne selon le monde |
+|---|---|---|---|---|
+| US 1926–1984 | percentile ×1,25 | **percentile ×1,25** | 92,8 % / 91,4 % | 17 à 37 points |
+| US 1885–1925 | percentile ×1,25 | **percentile ×1,5** | 91,2 % / 91,6 % | 20 à 45 points |
+
+- Ces intervalles sont très larges : même là où l'écart vrai simulé atteint 12 à 15 points, ils n'excluent zéro que dans 3 à 51 % des histoires. C'est une raison de plus de ne donner aucun verdict.

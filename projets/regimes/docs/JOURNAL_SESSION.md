@@ -653,8 +653,16 @@ Code verrouillé et 8 tests. Changements par rapport à la revue : H55 v2 à exp
 - **Contrôles de la revue n°5 refaits** : mêmes valeurs. L'effet d'E49 n'est pas établi pour les creux après 2007 (−0,040 [−0,085 ; +0,008]). Vu en vérifiant, non déclaré : sur les sept indices, cette même période donne −0,122 [−0,217 ; −0,052].
 - **[Brouillon OSF](osf_brouillon.md)** : connaissances préalables déclarées (1929, Maheu et al., Moreira et Muir). Rien n'est déposé.
 
+### Test final : décisions, avenant et code (23/12/2026, aucune réserve lue, rien de déposé)
+- **D19 adoptée.** **P38** : un seul tirage de 4 000 histoires, le percentile ×1 passe (90,1 % au contrôle) ; le repli n'a pas servi.
+- **Périmètre réduit** : H86 principale, H84 secondaire, H49 descriptive. H49 étendue v2, H55 v2, H65 v2, H73 et H78 retirées avant toute lecture : non testées, pas réfutées.
+- **Quatre verdicts**, dont « contredite ». Fermeture de 1914 sans interpolation ; 1929–1932 en robustesse.
+- **Code E15** : verrou à quatre conditions (validation, adresse OSF, code commité, jamais lu), une seule lecture, répétition générale avec de vrais fichiers au contenu inventé.
+- **Répétition sur 120 fausses réserves** : 2 fausses « soutenue » sur 40 sans effet ; 40 sur 40 justes quand un coût, puis un gain, est fabriqué.
+- **Six choix faits en écrivant le code**, à confirmer par Victor, dont le σ* du CAC 40.
+
 ### Prochaine session
-Décisions de Victor (D19, P38, P39), puis E43 (NP-51, 1 essai).
+Relecture de Victor (P39), puis E43 (NP-51, 1 essai).
 
 ---
 

@@ -380,7 +380,7 @@ Source : `docs/dossier_2026-12-19.yaml` (PDF chez Victor). « Remplacée » = la
 |---|---|---|---|---|---|
 | NP-31 | Placebo conjoint d'E12 (corrige le décompte du résumé, FAI-23) | H72 | E36 | P1 | **Fait** le 21/12/2026 : H72 non démontrée (+6,4 pt, p = 0,074) |
 | NP-32 | Recalcul des IC : blocs circulaires, centre bootstrap, IC basique, n_eff de la statistique | — | E35 | P1 | **Fait** le 21/12/2026 : 10 statuts secondaires changés sur 336, aucun verdict ; n_eff de la statistique ≈ 2,9 |
-| NP-33 | Prédire le CAC 40 avant de le lire (intervalle de prédiction préenregistré) | H73 | test final | P2 | À faire (phase 4) |
+| NP-33 | Prédire le CAC 40 avant de le lire (intervalle de prédiction préenregistré) | H73 | test final | P2 | À faire (phase 4) ; **H73 retirée du test final** (23/12/2026), non testée |
 | NP-34 | Agrandir la réserve : quotidien américain 1885–1925 (Schwert), figé sans lecture | H49 étendue | R42 | P2 | **Fait** le 21/12/2026 : structure de 1885–1925 gelée sans lecture (12 155 jours, fermeture de 1914 visible), [`reserve_schwert.md`](../resultats/donnees/reserve_schwert.md) |
 | NP-35 | Puissance du test final calculée maintenant, à partir des dates d'épisodes publiées | — | outil | P2 | **Fait** le 21/12/2026 ([rapport](../resultats/puissance_finale.md)) |
 | NP-36 | Ordre fixe des hypothèses du test final (gatekeeping) | — | doc | P2 | À faire (phase 4) |
@@ -408,8 +408,8 @@ Source : PDF chez Victor, annexe dans [`revue_2026-12-21_n5.yaml`](revue_2026-12
 | NP-51 | La règle simple est-elle difficile à battre, et en combien d'années le saurait-on ? | 5 | H81 | E43 | 1 | À faire (E44 et E45 faits) |
 | NP-56 | E30 repensé : 49 secteurs, une seule statistique | 4 | H67 v2, H84 | E30 | 2 → 1 | **H67 v2 abandonnée sans essai** (22/12/2026, [préparation](e30_preparation.md)) ; **H84 sur les secteurs : [protocole E30](protocoles/E30_vitesse_secteurs.md) écrit** (23/12/2026), étape A **non passée** le même jour (ρ 0,08, seuils 0,15 et 0,25) ; pas d'étape B, 0 essai dépensé |
 | NP-55 | Un détecteur de panne qui ne s'endort pas | risque | H83 | E34 | 0 | À faire ; ne pas toucher à l'ombre sur E11 |
-| NP-60 | Préenregistrement OSF pour données existantes, avec a priori | 6 | H78 | test final | 0 | **[Brouillon](osf_brouillon.md) écrit** (23/12/2026), rien n'est déposé ; absorbe NP-36 et NP-47 |
-| NP-48 | Garde-fous de la réserve 1885–1925 (t + 2, cash, 1914) | 6 | H49 étendue v2 | R42 | 0 | À faire avant le préenregistrement final |
+| NP-60 | Préenregistrement OSF pour données existantes, avec a priori | 6 | H78 | test final | 0 | **[Brouillon](osf_brouillon.md) écrit** (23/12/2026), rien n'est déposé ; absorbe NP-36 et NP-47 ; H78 retirée |
+| NP-48 | Garde-fous de la réserve 1885–1925 (t + 2, cash, 1914) | 6 | H49 étendue v2 | R42 | 0 | À faire avant le préenregistrement final ; **fermeture de 1914 réglée** (23/12/2026 : aucune interpolation), H49 étendue v2 retirée |
 | NP-44 | Preuve d'antériorité par l'activité GitHub | tous | — | procédure | 0 | À faire par Victor (export de l'activité) ; push avant lancement décidé (D13) |
 | NP-58 | États en temps réel : le rebond explique-t-il le coût ? | 4 | H85 v2 | E47 | 0 | **Fait, abandonnée** (23/12/2026, [E47](protocoles/E47_etat_rebond.md)) : un jour de rebond ne coûte pas plus qu'un autre ; l'étape 2 (7 essais) n'a pas lieu |
 | NP-61 | Le timing coûte-t-il en moyenne pendant les baisses ? (ajoutée le 23/12/2026, hors revue n°5) | 4, 6 | H86 | E48 | 0 | **Fait** (23/12/2026, [E48](protocoles/E48_timing_moyen.md)) : effet moyen −0,099, −0,082 sans frais, sous les deux nuls ; H86 portée au test final, non démontrée ; sept fiches d'antériorité |
