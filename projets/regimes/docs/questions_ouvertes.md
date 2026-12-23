@@ -61,7 +61,8 @@
 | P26 | ~~Valider E44~~ : validé et lancé le 22/12/2026 (H82 non démontrée). |
 | P27 | Exporter l'activité GitHub du dépôt (`gh api repos/justvicbt/portfolio/activity`) comme preuve de l'ordre protocole puis résultat (NP-44) ? |
 | P28 | ~~Valider E45~~ : validé et lancé le 22/12/2026 (sept intervalles retenus, aucun échec au contrôle). |
-| P29 | Valider le protocole E47, étape 1 (`protocoles/E47_etat_rebond.md`, coût du timing en état de rebond, génératif, 0 essai, 1 test). |
+| P29 | ~~Valider E47, étape 1~~ : validé le 22/12/2026, lancé le 23/12/2026 (H85 v2 abandonnée, pas d'étape 2). |
+| P30 | Réexaminer H84 sur les 49 secteurs (E30, 1 essai), en attente jusqu'à E47 : la lancer, la garder en attente ou l'abandonner ? Chargeur toujours verrouillé après 2007. |
 | P11 | Trouver un *endorser* arXiv pour le papier P1 (enseignant de l'INSEEC ou de l'ESSCA actif en q-fin) et une relecture extérieure avant tout dépôt (FAI-17, NP-24). **Plus tard (21/12/2026)**, à la main de Victor ; compléter aussi le prénom de Gençay (2026). |
 | P12 | Préenregistrement public et horodaté des tests finaux (OSF ou équivalent, ou au minimum un tag signé poussé) avant de lancer E15 et le CAC 40 (FAI-22, NP-30). **Décidé le 21/12/2026 : OSF** (Victor crée le compte et dépose le fichier préparé). |
 | P13 | Fusionner `regimes` dans `main` à chaque jalon pour que le portfolio public soit à jour (FAI-19) ; jamais sans accord. Jalon possible : E12 à E14, fiches et papier. **Fait le 21/12/2026** : fusion `11b9863` poussée sur main, avec l'accord de Victor. |

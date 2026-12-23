@@ -594,8 +594,14 @@ Code verrouillé et 8 tests. Changements par rapport à la revue : H55 v2 à exp
 - H84 sur les secteurs mise en attente par Victor, chargeur verrouillé après 2007. H85 remplacée par H85 v2 avant tout calcul.
 - Protocole, code verrouillé et 9 tests. Sur simulé : seuils de 2,5 (GARCH) et 2,0 (GJR) × 10⁻⁴ par jour ; un jour de rebond doit coûter environ 1,6 fois le coût moyen pour passer. **En attente de validation (P29).**
 
+### E47, étape 1, résultat (23/12/2026, protocole validé par Victor et poussé en `745c2ba` avant le lancement)
+- **H85 v2 abandonnée, pas d'étape 2** : écart −1,6 × 10⁻⁴ par jour (IC [−4,1 ; +1,5]) contre des seuils de +2,5 et +2,2 ; p 0,92 et 0,78. Même verdict en intra-épisode (−0,4).
+- **Surprise** : le signe est contraire à ma prédiction. L'état le plus coûteux est la hausse (19 % des jours, 45 % du coût), vu après coup et non testé.
+- La corrélation vitesse-timing tient sans les jours de rebond (0,48) : le rebond n'explique pas E46.
+- **Compteurs** : 150 essais (inchangé), 27 → 28 tests. 7 essais libérés.
+
 ### Prochaine session
-Lancer E47 après validation. Ensuite : étape 2 si H85 v2 est retenue, sinon réexaminer E30, puis E43.
+Décision de Victor sur H84 et les secteurs (P30), puis E43.
 
 ---
 

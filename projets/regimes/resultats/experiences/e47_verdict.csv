@@ -1,0 +1,2 @@
+ecart,ic_bas,ic_haut,garch_q95,gjr_q95,episodes,jours_rebond,episodes_avec_rebond,decision
+-0.00016154927526836922,-0.00041372079163311465,0.0001536289233935939,0.0002491102352791145,0.00021595688304394255,56,3224,38,"H85 v2 abandonnée (ne dépasse pas le 95e centile de : GARCH, GJR) : pas d'étape 2"

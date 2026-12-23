@@ -96,7 +96,41 @@ Calendrier synthétique, paramètres d'entraînement, 300 histoires par nul. Uni
 - **Épisodes groupés** : une vingtaine de grappes.
 
 ## Résultat
-*(rempli après l'expérience)*
+*Lancé le 23/12/2026 après validation et push du protocole (`745c2ba`), avec `python -m experiences.e47_etat_rebond` (4 min 30) ; sorties `resultats/experiences/e47_verdict.csv`, `e47_nuls.csv`, `e47_episodes.csv`. Garde-fous passés : les 56 épisodes d'E46 sont retrouvés ; somme des coûts contre erreur de timing : écart absolu moyen 0,048 (limite 0,07), rang 0,93 (limite 0,90).*
+
+**H85 v2 est abandonnée : l'étape 2 (7 essais) n'a pas lieu.** L'écart observé est négatif : un jour de rebond coûte plutôt **moins** qu'un autre jour. Il ne dépasse aucun des deux seuils, et n'en est pas proche.
+
+Unité : part de la perte de l'épisode, par jour, × 10⁻⁴. 5 000 histoires par nul.
+
+| Mesure | Observé | Seuil GARCH (95e centile) | Seuil GJR | p GARCH | p GJR |
+|---|---|---|---|---|---|
+| **Écart principal** (décision) | **−1,62** | 2,49 | 2,16 | 0,918 | 0,781 |
+| Écart intra-épisode (secondaire) | −0,45 | 2,89 | 2,60 | 0,752 | 0,586 |
+
+IC à 95 % par grappes de l'écart principal : [−4,14 ; +1,54]. Il contient zéro : E47 ne montre pas non plus que le rebond coûte moins. 3 224 jours de rebond, dans 38 épisodes sur 56.
+
+**Secondaires**
+- **Coût par jour dans les quatre états** (moyenne et 95e centile des nuls entre parenthèses) :
+
+| État | Coût par jour | GARCH | GJR | Part des jours | Part du coût total |
+|---|---|---|---|---|---|
+| Hausse | **11,7** | −1,5 (1,3) | 2,8 (5,7) | 19 % | 45 % |
+| Correction | 4,4 | −1,3 (1,0) | 0,3 (2,9) | 23 % | 20 % |
+| Baisse | 2,7 | −1,5 (0,1) | −1,6 (0,6) | 37 % | 20 % |
+| Rebond | 3,8 | −1,2 (0,6) | −0,4 (1,7) | 20 % | 15 % |
+
+- **Le rebond coûte, mais les autres états aussi** : les quatre coûts dépassent leurs nuls. Le coût du timing n'est donc pas propre au rebond.
+- **L'état le plus coûteux est la hausse** (54 épisodes sur 56 en contiennent). Constat fait après coup, sur des données déjà vues, sans hypothèse écrite. Explication possible, **non vérifiée** : au début d'une baisse, l'exposition est encore élevée.
+- **Vitesse et timing** : corrélation de 0,46 avec tous les jours et de **0,48 sans les jours de rebond** (95es centiles sans rebond : 0,21 et 0,32 ; p bruts 0,0002 et 0,0014). Elle ne s'effondre pas : le rebond n'explique pas E46. Elle est calculée sur la somme des coûts, d'où 0,46 au lieu du 0,53 d'E46.
+- **Sans un marché** : l'écart reste négatif dans les sept cas (de −2,9 sans le FTSE à −0,8 sans le Nikkei). Sans la crise de 2008 : −1,6.
+
+**Prédictions** : « dépasse les deux nuls » (35 % pour moi, 30 % pour la revue) ne s'est pas produit. Signe positif (75 %) : **faux**. Corrélation sans rebond au-dessus de 0,35 (65 %) : juste. Victor n'a pas écrit de prédiction.
+
+**Limite** : la somme des coûts vaut 0,142 en moyenne par épisode, contre 0,099 pour l'erreur de timing d'E46. Les coûts par jour sont donc surestimés en niveau ; c'est l'approximation annoncée au garde-fou 2, dans les tolérances.
+
+**Contrôle** : les écarts observés, principal et intra-épisode, ont été refaits par un second calcul écrit séparément (différence nulle à 1e-9 près). Les nuls n'ont pas été refaits.
+
+**Essais** : 0 (compteur 150) ; tests : 27 → 28.
 
 ## Écarts au protocole
-*(tout changement après le lancement, avec la raison)*
+Aucun.
