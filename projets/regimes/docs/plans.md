@@ -22,7 +22,7 @@ Le dossier complet v2 du 20/12/2026 (revues n°2 à n°4, littérature publiée,
 | 1 | Les gains publiés des détecteurs de régime sont-ils réels ? | En bonne part non (E00, E08, E09) |
 | 2 | Un détecteur honnête bat-il le ciblage de volatilité ? | Non démontré (E04, E09, E10, E14) |
 | 3 | Le ciblage bat-il une exposition plus basse, à prudence égale ? | Non démontré en moyenne (E12, E36) |
-| 4 | Où le timing aide-t-il, où coûte-t-il ? | Il coûte en moyenne dans les baisses datées (E46, E30). Surtout dans les lentes ? Vu sur 7 indices (E46), **non répliqué sur 49 secteurs** (E30) ; à trancher au test final. Pas plus en état de rebond qu'ailleurs (E47) |
+| 4 | Où le timing aide-t-il, où coûte-t-il ? | Il coûte en moyenne dans les baisses datées (E46, E30, E48 : −0,10, non démontré), au point d'annuler le gain d'une exposition plus basse. Surtout dans les lentes ? Vu sur 7 indices (E46), **non répliqué sur 49 secteurs** (E30) ; à trancher au test final. Pas plus en état de rebond qu'ailleurs (E47) |
 | 5 | Peut-on faire mieux que la règle simple ? | Non démontré (E20, E22) ; à exposition égale, le filtre de tendance n'apporte rien de mesurable (E44) ; puis E43 |
 | 6 | Est-ce vrai sur des données jamais vues ? | Test final unique, en estimation (D12) |
 
@@ -62,7 +62,7 @@ Le dossier complet v2 du 20/12/2026 (revues n°2 à n°4, littérature publiée,
 | 12a | 3 | Revue n°5 : errata sur 2008, modèle de protocole v3, D13 à D16 (session A) | Tous | **Fait** (22/12/2026) |
 | 12b | 3 | Timing et vitesse de la baisse (NP-57, E46) | P2 | **Fait** (22/12/2026) : H84 à porter au test final (0,53 ; p ajusté 0,022 sous GJR) |
 | 12c | 3 | Variantes à exposition égale (NP-52, E44) ; intervalle du test final sur simulé (NP-54, E45) | P2 | **E44 fait** (22/12/2026) : H82 non démontrée ; compteur 150 ; **E45 fait** (22/12/2026, [protocole](protocoles/E45_intervalle_final.md)) : sept intervalles retenus |
-| 13c | 3 | Effet moyen du timing pendant les baisses (NP-61, H86, E48) : candidat au résultat principal de P2 | P2 | Protocole écrit (23/12/2026), en attente de validation (P33) |
+| 13c | 3 | Effet moyen du timing pendant les baisses (NP-61, H86, E48) : candidat au résultat principal de P2 | P2 | **Fait** (23/12/2026) : H86 portée au test final, en estimation ; place et fenêtre à décider (P35) |
 | 12d | 3 | Comparaison conjointe et horizon de détectabilité (NP-51, E43) ; e-détecteur (NP-55, E34) | P2, N1 | À faire |
 | 13a | 3 | Cas M4 (fuite d'échelle de Moreira-Muir) dans le corpus de l'outil (NP-40, E38) | P1 | **Fait** (21/12/2026) : M4 vue 20/20 ; H75 non démontrée (gravité dispersée) |
 | 14 | 3 | DEC-02 sur 1985–2026 (E29), comparateur multifactoriel (NP-42, H66 v2) | P3 | À faire |

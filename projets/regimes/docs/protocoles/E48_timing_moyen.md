@@ -145,7 +145,111 @@ Durée prévue : environ 20 minutes.
 - **Portée économique** : un timing coûteux pendant les baisses ne rend pas le ciblage inutile. Il peut rester gagnant par son niveau d'exposition ; c'est l'objet de d).
 
 ## Résultat
-*(rempli après l'expérience)*
+*Lancé le 23/12/2026 après validation et push du protocole (`25a3fb5`), avec `python -m experiences.e48_timing_moyen` (19 min) ; sorties `resultats/experiences/e48_verdict.csv`, `e48_nuls.csv`, `e48_reconciliation.csv`, `e48_placebo_interne.csv`, `e48_episodes.csv`. Les quatre garde-fous sont passés.*
+
+**Décision : H86 est portée au test final.** Ce n'est **pas une démonstration** : l'hypothèse est née de ces données, et la réponse à a) était presque connue. Au test final, ce sera une estimation (règle v2 non atteinte).
+
+### d) Réconciliation avec E36
+**Par épisode** (56 baisses des indices, 1990–2026, moyennes) :
+
+| | Observé | Moyenne GARCH / GJR | 5es centiles GARCH / GJR | Part des histoires au niveau de l'observé ou en dessous |
+|---|---|---|---|---|
+| Effet entre (exposition plus basse pendant la baisse) | **+0,094** | +0,045 / +0,065 | +0,024 / +0,043 | 99,9 % / 97,1 % |
+| Effet du timing (mouvements à l'intérieur) | **−0,099** | +0,029 / −0,001 | +0,003 / −0,029 | 0,02 % / 0,02 % |
+| **Somme** : écart avec l'exposition moyenne de toute la période | **−0,005** | +0,075 / +0,064 | +0,041 / +0,028 | 0,02 % / 0,06 % |
+
+- **Les deux effets s'annulent.** Le ciblage est investi à 75 % en moyenne pendant ces baisses, contre 86 % sur toute la période. Il évite 11 % de la perte. Ces 75 % tenus constants en éviteraient 21 % ; les 86 % tenus constants, 12 %.
+- **Par marché** (moyennes, sans nul, descriptif) :
+
+| Marché | Épisodes | Entre | Timing | Somme |
+|---|---|---|---|---|
+| S&P 500 | 4 | +0,208 | −0,055 | +0,152 |
+| DAX | 9 | +0,099 | −0,043 | +0,055 |
+| Nikkei 225 | 10 | +0,018 | −0,183 | **−0,165** |
+| FTSE 100 | 7 | +0,102 | −0,088 | +0,014 |
+| Hang Seng | 10 | +0,064 | −0,090 | −0,026 |
+| TSX | 8 | +0,140 | −0,067 | +0,073 |
+| SMI | 8 | +0,115 | −0,132 | −0,017 |
+
+**Sur la CDaR d'E36** (2008–2026, points de pourcentage, positif = mieux) :
+
+| Marché | Mouvements à l'intérieur (réel − figé) | Niveau pendant les baisses, et tout le dehors (figé − constante) | Total (réel − constante) | *Rappel E36 : contre placebos* |
+|---|---|---|---|---|
+| S&P 500 | **+1,8** | +11,6 | +13,4 | *+15,8* |
+| DAX | −2,8 | +7,0 | +4,2 | *+5,6* |
+| Nikkei 225 | −6,6 | +7,6 | +1,0 | *+3,2* |
+| FTSE 100 | −3,6 | +7,8 | +4,2 | *+6,6* |
+| Hang Seng | −5,3 | **−3,9** | −9,3 | *−6,3* |
+| TSX | −4,0 | +14,8 | +10,8 | *+12,9* |
+| SMI | −4,7 | +10,8 | +6,1 | *+7,6* |
+| **Moyenne** | **−3,6** | **+8,0** | **+4,3** | *+6,5* |
+
+- **E36 et E46 ne se contredisent pas.** L'avantage de CDaR vient du niveau d'exposition et de ce qui se passe hors des baisses (+8,0). Les mouvements à l'intérieur des baisses en reprennent près de la moitié (−3,6).
+- **Exceptions** : sur le S&P 500, les mouvements intérieurs aident ; sur le Hang Seng, tout est défavorable.
+- **Prudence** : cette décomposition de la CDaR n'a ni IC ni nul, et l'avantage d'E36 n'était pas démontré. Les deux tableaux ne couvrent pas la même période et ne pèsent pas les épisodes de la même façon.
+
+### a) et b) Effet moyen, avec et sans frais (décision)
+
+| Indices, 56 épisodes | Observé | 5e centile GARCH | 5e centile GJR | p GARCH | p GJR |
+|---|---|---|---|---|---|
+| **Avec frais** | **−0,099** | +0,003 | −0,029 | 0,0002 | 0,0002 |
+| **Sans frais** | **−0,082** | +0,021 | −0,011 | 0,0002 | 0,0002 |
+
+- 0,0002 est le plus petit p possible : aucune des 5 000 histoires n'atteint l'observé, pour aucun des deux nuls.
+- IC à 95 % par grappes (descriptif, 21 grappes) : [−0,159 ; −0,052].
+- **Les frais n'expliquent que 17 % de l'effet** (0,017 sur 0,099).
+
+### f) Placebo interne
+
+| Épisodes | Observé, sans frais | Moyenne des décalages | 5e centile | p |
+|---|---|---|---|---|
+| Indices | −0,082 | +0,015 | −0,016 | 0,0002 |
+| Secteurs, tous | −0,067 | +0,016 | +0,002 | 0,0002 |
+| Secteurs, propres | −0,060 | +0,014 | −0,001 | 0,0002 |
+
+**Lecture fixée d'avance** : « le calendrier précis des positions a coûté plus que les mêmes positions décalées ». Limites déjà écrites : épisodes simultanés décalés séparément, et fausses alertes si les chocs sont isolés. Ce p ne prouve pas que des rebonds suivent les chocs.
+
+### c) Médiane, seuils, épisode le plus coûteux, marchés
+
+| Indices | Observé | 5e centile GARCH / GJR | p GARCH / GJR |
+|---|---|---|---|
+| Médiane (sans frais : −0,050) | −0,064 | −0,002 / −0,027 | 0,0002 / 0,0002 |
+| Baisses d'au moins 15 % (49 épisodes) | −0,086 | +0,009 / −0,022 | 0,0002 / 0,0002 |
+| Baisses d'au moins 20 % (39 épisodes) | −0,067 | +0,016 / −0,014 | 0,0002 / 0,0002 |
+| Sans l'épisode le plus coûteux | −0,087 | +0,009 / −0,023 | 0,0002 / 0,0002 |
+| Nikkei 225 | −0,183 | −0,003 / −0,046 | 0,0002 / 0,0002 |
+| SMI | −0,132 | −0,036 / −0,078 | 0,0006 / 0,006 |
+| Hang Seng | −0,090 | −0,021 / −0,051 | 0,001 / 0,007 |
+| FTSE 100 | −0,088 | −0,027 / −0,075 | 0,0004 / 0,024 |
+| TSX | −0,067 | −0,056 / −0,077 | 0,032 / **0,076** |
+| S&P 500 | −0,055 | −0,047 / −0,087 | 0,033 / **0,171** |
+| DAX | −0,043 | −0,033 / −0,067 | 0,027 / **0,159** |
+
+- **Les sept marchés sont négatifs**, mais trois (S&P 500, DAX, TSX) ne passent pas sous le nul GJR pris seuls. Le Nikkei pèse le plus. Pas de correction pour sept lectures.
+- **L'effet est plus faible dans les baisses plus profondes** : −0,099, puis −0,086, puis −0,067.
+
+### Secteurs, 1990–2007 (à part, sans effet sur la décision)
+
+| | Tous (164 épisodes) | 5es centiles GARCH / GJR | Propres (141 épisodes) | 5es centiles GARCH / GJR |
+|---|---|---|---|---|
+| Effet moyen | −0,082 | +0,007 / −0,015 | −0,076 | +0,005 / −0,019 |
+| Sans frais | −0,067 | +0,023 / +0,000 | −0,060 | +0,021 / −0,002 |
+| Médiane | −0,062 | +0,000 / −0,013 | −0,058 | −0,001 / −0,015 |
+| Baisses d'au moins 15 % | −0,086 | +0,011 / −0,010 | −0,081 | +0,010 / −0,013 |
+| Baisses d'au moins 20 % | −0,084 | +0,016 / −0,004 | −0,080 | +0,015 / −0,006 |
+| Sans le plus coûteux | −0,080 | +0,009 / −0,013 | −0,074 | +0,008 / −0,015 |
+| Effet entre | +0,060 | +0,024 / +0,037 | +0,040 | +0,018 / +0,029 |
+| Entre + timing | −0,022 | +0,042 / +0,033 | −0,036 | +0,037 / +0,024 |
+
+- Tous les p sont à 0,0002, sauf ceux de l'effet entre (0,79 et 0,51 ; 0,42 et 0,18), qui est ordinaire sous les nuls.
+- Même signe et même ordre de grandeur que sur les indices. Ce **n'est pas une confirmation indépendante** : l'hypothèse vient aussi de là, et les crises sont partagées.
+
+### Bilan
+- **Ce que cela veut dire** : sur ces données, le ciblage réduit bien l'exposition pendant les baisses, mais au mauvais moment à l'intérieur. En moyenne, il n'y protège pas plus que sa propre exposition moyenne tenue constante. Ni les frais, ni un épisode, ni GARCH ou GJR ne suffisent à l'expliquer.
+- **Ce que cela ne veut pas dire** : ni que H86 est démontrée, ni que le ciblage est inutile (CDaR : +4,3 points contre une exposition constante, non testé ici), ni que le mécanisme est connu.
+- **Prédictions** : toutes les issues annoncées se sont produites, y compris les sept marchés négatifs (45 %). C'était attendu, puisque la réponse principale était presque connue. Victor n'a pas écrit de prédiction.
+- **Contrôle** : valeurs observées, réconciliation et placebo interne refaits par un second calcul (mêmes valeurs ; placebo avec une autre graine). Les nuls n'ont pas été refaits ; leurs moyennes redonnent celles d'E46 et d'E30.
+- **Essais** : 0 (compteur 150) ; tests : 29 → 30.
 
 ## Écarts au protocole
-*(tout changement après le lancement, avec la raison)*
+Aucun. Le tableau par marché de la réconciliation par épisode a été ajouté à la demande de Victor, à partir de `e48_episodes.csv` : il est descriptif.

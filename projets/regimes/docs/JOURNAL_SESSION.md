@@ -623,8 +623,16 @@ Code verrouillé et 8 tests. Changements par rapport à la revue : H55 v2 à exp
 - Placebo interne sur simulé : 0 % de fausses alertes sous GARCH, 3,5 à 4,5 % sous GJR, chocs communs compris. **Découvert en testant** : dans un monde à sauts isolés sans volatilité groupée, il en donne environ 27 %. Limite écrite au protocole.
 - Papier : le long passage sur le placebo du timing est coupé en cinq paragraphes ; annexe C d'E30 remplie (`5c72d38`). Statut de l'étape B d'E30 : n'a pas lieu.
 
+### E48, résultat (23/12/2026, validé par Victor et poussé en `25a3fb5` avant le lancement)
+- **H86 portée au test final, pas démontrée** : effet moyen −0,099 (−0,082 sans frais), sous les 5es centiles GARCH (+0,003) et GJR (−0,029), p 0,0002. C'était presque connu d'avance.
+- **Ce qu'E48 apprend** : pendant les baisses, le gain d'une exposition plus basse (+0,094) est annulé par les mouvements à l'intérieur (−0,099). Sur la CDaR d'E36 : +8,0 points pour le niveau et le dehors, −3,6 pour l'intérieur.
+- **Contrastes** : S&P 500, DAX et TSX ne passent pas sous le nul GJR pris seuls ; l'effet diminue dans les baisses plus profondes.
+- Placebo interne : p 0,0002 sur les indices et les secteurs.
+- **Papier** : E48 ajoutée au journal des essais et à l'annexe C seulement, avec H86 « exploratoire, à confirmer ». Aucun résultat d'E48 dans le texte.
+- **Compteurs** : 150 essais (inchangé), 29 → 30 tests.
+
 ### Prochaine session
-Lancer E48 après validation (P33), puis E43 (NP-51, 1 essai).
+E43 (NP-51, 1 essai), après décision de Victor sur P35.
 
 ---
 
