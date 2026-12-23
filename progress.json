@@ -1,11 +1,10 @@
 {
   "project": "Régimes de marché",
-  "updated": "2026-12-23T14:18:40+01:00",
-  "status": "en cours",
+  "updated": "2026-12-23T14:33:14+01:00",
+  "status": "en pause",
   "percent": 68,
-  "current": "E30, étape A : secteurs 1990-2007",
+  "current": "Résultat principal de P2 à choisir",
   "done": [
-    "E22 : variantes publiées testées",
     "E20 : défense à deux vitesses",
     "E38 : fuite publiée M4",
     "Revue n°5 : errata et modèle v3",
@@ -14,9 +13,11 @@
     "E45 : intervalles du test final",
     "E30 : levier des secteurs écarté",
     "E47 : le rebond n'explique pas le coût",
-    "E30 : protocole en deux étapes"
+    "E30 : protocole en deux étapes",
+    "E30 : lien non répliqué (secteurs)"
   ],
   "next": [
+    "Comparaison conjointe (E43)",
     "Fin du forward E11 (mi-février)",
     "Tests finaux : CAC 40 et US 1926-1984"
   ]
