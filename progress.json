@@ -1,9 +1,9 @@
 {
   "project": "Régimes de marché",
-  "updated": "2026-12-23T23:58:32+01:00",
-  "status": "en pause",
+  "updated": "2026-12-24T00:05:30+01:00",
+  "status": "en cours",
   "percent": 71,
-  "current": "Relecture du test final par Victor",
+  "current": "Test final : derniers réglages du code",
   "done": [
     "E30 : lien non répliqué (secteurs)",
     "E48 : protocole et antériorité",
