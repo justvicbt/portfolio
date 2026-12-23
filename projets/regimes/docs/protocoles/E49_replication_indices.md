@@ -3,7 +3,7 @@
 *Protocole préenregistré : ce fichier est rempli et commité **avant** le lancement. Après, on n'y change plus que la ligne de statut et les sections « Résultat » et « Écarts au protocole ».*
 
 - **Date du préenregistrement** : 23/12/2026. Origine : demande de Victor, NP-62.
-- **Statut : en attente de la validation de Victor.**
+- **Statut : validé par Victor le 23/12/2026.**
 - **Hypothèse** : **H86** ([registre](../hypotheses.md)) : *pendant les baisses datées d'au moins 10 %, l'effet moyen du timing du ciblage est négatif, sous le 5e centile de nuls GARCH et GJR.*
 - **Maillon du fil rouge** : 4 et 6. **Papier** : P2, dont H86 est le candidat au résultat principal.
 - **Push avant lancement (D13)** : protocole poussé, relu, puis validé.
