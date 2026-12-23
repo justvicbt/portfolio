@@ -1,9 +1,9 @@
 {
   "project": "Régimes de marché",
-  "updated": "2026-12-23T20:36:16+01:00",
-  "status": "en pause",
+  "updated": "2026-12-23T21:08:46+01:00",
+  "status": "en cours",
   "percent": 68,
-  "current": "Relecture d'E48 par Victor",
+  "current": "H86 : intervalle et protocole E49",
   "done": [
     "E46 : timing coûteux si baisse lente",
     "E44 : le gain venait de la prudence",
