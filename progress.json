@@ -1,11 +1,10 @@
 {
   "project": "Régimes de marché",
-  "updated": "2026-12-23T15:10:29+01:00",
+  "updated": "2026-12-23T19:45:50+01:00",
   "status": "en pause",
   "percent": 68,
   "current": "Validation d'E48 par Victor",
   "done": [
-    "E38 : fuite publiée M4",
     "Revue n°5 : errata et modèle v3",
     "E46 : timing coûteux si baisse lente",
     "E44 : le gain venait de la prudence",
@@ -14,7 +13,8 @@
     "E47 : le rebond n'explique pas le coût",
     "E30 : protocole en deux étapes",
     "E30 : lien non répliqué (secteurs)",
-    "E48 : protocole et antériorité"
+    "E48 : protocole et antériorité",
+    "E48 : placebo interne ajouté"
   ],
   "next": [
     "Coût moyen du timing en baisse (E48)",
