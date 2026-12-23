@@ -1,9 +1,9 @@
 {
   "project": "Régimes de marché",
-  "updated": "2026-12-23T19:45:50+01:00",
+  "updated": "2026-12-23T20:01:26+01:00",
   "status": "en pause",
   "percent": 68,
-  "current": "Validation d'E48 par Victor",
+  "current": "E48 validé : push avant lancement",
   "done": [
     "Revue n°5 : errata et modèle v3",
     "E46 : timing coûteux si baisse lente",
