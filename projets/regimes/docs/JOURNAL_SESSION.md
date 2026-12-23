@@ -608,8 +608,14 @@ Code verrouillé et 8 tests. Changements par rapport à la revue : H55 v2 à exp
 - **Ajouts avant validation** (demandes de Victor, décision et seuils inchangés) : nombre de grappes comparé aux nuls, ρ sans une grappe, deux phrases de lecture fixées d'avance. Lectures confirmées : même règle pour B avec seuil recalculé ; tests 29 après A, 30 après B ; 1 essai pour B seulement.
 - Papier : « R² » s'affichait mal, corrigé ; statut de H85 v2 précisé ; annexe C d'E47 remplie (`73cd662`).
 
+### E30, étape A, résultat (23/12/2026, validée par Victor et poussée en `7571f11` avant le lancement)
+- **Non passée, pas d'étape B** : ρ 0,08, IC [−0,11 ; +0,27], seuils 0,15 (GARCH) et 0,25 (GJR), p 0,18 et 0,52 ; 141 épisodes propres, 23 grappes, nuls ressemblants. Même constat en strict (0,10) et sur tous les épisodes (0,06).
+- **Surprise** : j'attendais 0,3 à 0,4. Le timing coûte aussi sur les secteurs (−0,08 en moyenne), mais sans lien avec la vitesse.
+- **Conséquence écrite d'avance** : H84 garde sa place au test final ; P2 ne la présente plus comme résultat principal (P32 : lequel à la place ?).
+- **Compteurs** : 150 essais (inchangé), 28 → 29 tests. L'essai de B est libéré.
+
 ### Prochaine session
-Lancer l'étape A d'E30 après validation (P31). Ensuite, étape B ou non, puis E43.
+E43 (NP-51, 1 essai), et P32 à décider par Victor.
 
 ---
 

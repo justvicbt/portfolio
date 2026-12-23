@@ -1,0 +1,2 @@
+etape,rho,ic_bas,ic_haut,garch_q95,gjr_q95,garch_p,gjr_p,episodes,grappes,garch_grappes_q05,gjr_grappes_q05,garch_grappes_position,gjr_grappes_position,rho_sans_plus_grosse_grappe,rho_min_sans_une_grappe,secteurs,part_creux_proches_d_e46,decision,lectures
+A,0.07780093090561724,-0.10865397529779196,0.26840376428458707,0.1537852094797813,0.2508227433649642,0.1829634073185363,0.5232953409318136,141,23,18.0,18.0,0.621,0.632,0.11066798293861477,-0.004273886087318993,49,0.48936170212765956,"Étape A non passée : pas d'étape B, H84 n'est plus le résultat principal de P2",

@@ -114,10 +114,42 @@ Si l'un échoue : arrêt et avenant écrit.
 - **Rendements différents** : secteurs avec dividendes, S&P 500 sans.
 
 ## Résultat de l'étape A
-*(rempli après l'étape A)*
+*Lancée le 23/12/2026 après validation et push du protocole (`7571f11`), avec `python -m experiences.e30_vitesse_secteurs A` (13 min) ; sorties `resultats/experiences/e30_a_verdict.csv` et `e30_a_nuls.csv`. Garde-fous passés.*
+
+**L'étape A n'est pas passée : l'étape B n'a pas lieu et l'après-2007 reste verrouillé.** Le lien d'E46 ne se retrouve pas sur les épisodes propres aux secteurs. H84 garde sa place au test final (D15), mais **P2 ne la présente plus comme résultat principal**.
+
+| Mesure (5 000 histoires par nul) | Observé | Seuil GARCH (95e centile) | Seuil GJR | Moyenne GARCH / GJR | p GARCH | p GJR |
+|---|---|---|---|---|---|---|
+| **ρ, épisodes propres** (décision) | **0,08** | 0,15 | 0,25 | −0,01 / 0,08 | 0,183 | 0,523 |
+| ρ, tous les épisodes | 0,06 | 0,14 | 0,24 | 0,00 / 0,10 | 0,244 | 0,658 |
+| ρ, épisodes stricts | 0,10 | 0,18 | 0,27 | −0,02 / 0,07 | 0,151 | 0,396 |
+
+- **IC à 95 % par grappes** (descriptif) : [−0,11 ; +0,27]. Il contient zéro et la valeur moyenne du nul GJR ; il ne contient ni 0,35 ni 0,50.
+- **Ce que cela veut dire** : 0,08 est à peu près ce que produit en moyenne un monde GJR sans autre mécanisme. Avec 74 à 97 % de chances de voir un lien de 0,35 à 0,50 (dispersion × 1,5), un lien de la taille d'E46 est peu plausible sur ces épisodes. Un lien plus faible reste possible.
+- **Ce que cela ne veut pas dire** : H84 n'est pas contredite sur les indices nationaux, ni après 2008, où E46 la voyait plus forte (0,65 contre 0,39 avant). Rien n'a été testé ici après 2007.
+
+**Les nuls ressemblent-ils aux données ?** Oui sur la taille de l'échantillon.
+
+| | Observé | Moyenne GARCH / GJR | Position |
+|---|---|---|---|
+| Épisodes propres | 141 (49 secteurs) | 132 / 127 | 34 % et 24 % des histoires en ont autant ou plus |
+| Grappes propres | 23 | 23 / 23 | 62 % et 63 % des histoires en ont autant ou moins (5e centile : 18) |
+
+**Phrases de lecture déclenchées : aucune.** Le nombre de grappes n'est pas sous le 5e centile, et la phrase sur les krachs ne s'applique que si l'étape passe.
+
+**Autres secondaires**
+- **Poids d'une grappe** : ρ = 0,11 sans la grappe la plus nombreuse ; au plus bas, 0,00 en retirant une grappe. Aucune grappe ne cache un lien.
+- **Creux proches de ceux d'E46** (90 jours au plus) : 49 % des épisodes propres.
+- **Effet moyen du timing** : −0,08, contre +0,03 et 0,00 sous les nuls. Le timing coûte donc aussi sur les secteurs ; c'est son lien avec la vitesse qui manque.
+
+**Prédictions** : « A passe » (60 % pour moi, 60 % pour la revue) ne s'est pas produit. ρ attendu entre 0,3 et 0,4 : **faux**. Ma crainte d'un échantillon réel concentré sur quelques krachs ne s'est pas vérifiée non plus. Victor n'a pas écrit de prédiction.
+
+**Contrôle** : les trois ρ observés ont été refaits par un second calcul sur le détail des épisodes (mêmes valeurs). Les nuls n'ont pas été refaits.
+
+**Essais** : 0 (compteur 150) ; tests : 28 → 29. L'essai prévu pour B est libéré.
 
 ## Résultat de l'étape B
-*(rempli après l'étape B, si elle a lieu)*
+**N'a pas lieu** (étape A non passée, 23/12/2026). Aucune donnée sectorielle après 2007 n'a été lue.
 
 ## Écarts au protocole
-*(tout changement après un lancement, avec la raison)*
+Aucun écart. Après le verdict, j'ai regardé le détail des épisodes par grappe pour le contrôle ; rien n'en est tiré.

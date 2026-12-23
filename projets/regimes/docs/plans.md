@@ -22,18 +22,18 @@ Le dossier complet v2 du 20/12/2026 (revues n°2 à n°4, littérature publiée,
 | 1 | Les gains publiés des détecteurs de régime sont-ils réels ? | En bonne part non (E00, E08, E09) |
 | 2 | Un détecteur honnête bat-il le ciblage de volatilité ? | Non démontré (E04, E09, E10, E14) |
 | 3 | Le ciblage bat-il une exposition plus basse, à prudence égale ? | Non démontré en moyenne (E12, E36) |
-| 4 | Où le timing aide-t-il, où coûte-t-il ? | Il coûte surtout dans les baisses lentes : exploratoire (E40, E46), à confirmer au test final ; pas plus en état de rebond qu'ailleurs (E47) |
+| 4 | Où le timing aide-t-il, où coûte-t-il ? | Il coûte en moyenne dans les baisses datées (E46, E30). Surtout dans les lentes ? Vu sur 7 indices (E46), **non répliqué sur 49 secteurs** (E30) ; à trancher au test final. Pas plus en état de rebond qu'ailleurs (E47) |
 | 5 | Peut-on faire mieux que la règle simple ? | Non démontré (E20, E22) ; à exposition égale, le filtre de tendance n'apporte rien de mesurable (E44) ; puis E43 |
 | 6 | Est-ce vrai sur des données jamais vues ? | Test final unique, en estimation (D12) |
 
-**Budget restant proposé** (50 essais) : E43 1, E30 1 (étape B, si A passe), NP-25 7, E31 et E32 14 ; marge de 27 avant le test final (les 7 essais de l'étape 2 d'E47 sont libérés).
+**Budget restant proposé** (50 essais) : E43 1, NP-25 7, E31 et E32 14 ; marge de 28 avant le test final (libérés : 7 essais de l'étape 2 d'E47, 1 de l'étape B d'E30).
 
 **Quatre papiers** (un papier = une affirmation résumable en une phrase) :
 
 | Papier | En une phrase | Contenu | Données | Échéance indicative |
 |---|---|---|---|---|
 | **P1** (existant, `papier/`) | Une bonne part des gains publiés des détecteurs vient de décodages qui lisent le test ; en ligne, le détecteur ne bat pas un ciblage de volatilité, dont le timing ne bat lui-même le hasard que sur le pire épisode | E00–E14, DEC-06, NP-21 | déjà vues | janvier 2027 |
-| **P2** | Quand le ciblage de volatilité protège-t-il ? Une loi par épisode, testée sur un siècle de données jamais vues | NP-28, NP-26, DEC-01, DEC-03, NP-27, NP-16 | exploration 1990–2026, découverte sur la réserve | après les tests finaux (2027) |
+| **P2** | Quand le ciblage de volatilité protège-t-il ? Une loi par épisode, testée sur un siècle de données jamais vues (*depuis le 23/12/2026, H84 n'en est plus le résultat principal : E30, étape A non passée*) | NP-28, NP-26, DEC-01, DEC-03, NP-27, NP-16 | exploration 1990–2026, découverte sur la réserve | après les tests finaux (2027) |
 | **P3** (optionnel) | Timing ou prudence ? Placebos à exposition égale sur une centaine de facteurs | DEC-02 | 1985–2026 | printemps 2027 |
 | **N1** (note courte) | Surveiller à tout instant un modèle de risque de portefeuille (e-processus) | NP-20, DEC-07, NP-23 | 8 marchés, journal d'E11 | mars 2027 |
 
@@ -57,7 +57,7 @@ Le dossier complet v2 du 20/12/2026 (revues n°2 à n°4, littérature publiée,
 | 10 | 2 | Fin du forward E11 : bilan H45 ; décisions F4, D3, D5 | — | Vers mi-février 2027 |
 | 11 | 3 | E22 avec variantes publiées : Wang-Yan et Bongaerts (NP-27) | P2 | **Fait** (21/12/2026) : H58 v2 et H59 v2 non démontrées ; compteur 141 |
 | 12 | 3 | Deux vitesses (NP-16, E20), prédiction réécrite avec Kim-Tse-Wald | P2 | **Fait** (21/12/2026) : H55 v2 non démontrée (+5,1 pt) ; compteur 148 |
-| 13 | 3 | E30 repensé : 49 secteurs de K. French (NP-56 ; remplace DEC-03) | P2 | **H67 v2 abandonnée sans essai** (22/12/2026, [préparation](e30_preparation.md)) ; **H84 sur les secteurs** : [protocole E30](protocoles/E30_vitesse_secteurs.md) en deux étapes, A en attente de validation (P31) ; si A ou B échoue, P2 ne présente plus H84 comme résultat principal |
+| 13 | 3 | E30 repensé : 49 secteurs de K. French (NP-56 ; remplace DEC-03) | P2 | **H67 v2 abandonnée sans essai** (22/12/2026, [préparation](e30_preparation.md)) ; **H84 sur les secteurs** : [protocole E30](protocoles/E30_vitesse_secteurs.md) **étape A non passée** (23/12/2026 ; ρ 0,08, seuils 0,15 et 0,25), pas d'étape B ; P2 ne présente plus H84 comme résultat principal |
 | 13b | 3 | États en temps réel : le timing coûte-t-il plus en rebond ? (NP-58, H85 v2, E47) | P2 | **Fait** (23/12/2026) : H85 v2 abandonnée, pas d'étape 2 |
 | 12a | 3 | Revue n°5 : errata sur 2008, modèle de protocole v3, D13 à D16 (session A) | Tous | **Fait** (22/12/2026) |
 | 12b | 3 | Timing et vitesse de la baisse (NP-57, E46) | P2 | **Fait** (22/12/2026) : H84 à porter au test final (0,53 ; p ajusté 0,022 sous GJR) |

@@ -202,10 +202,10 @@ En cours (21/12/2026 ; forward test E11 en marche, fin vers mi-février 2027).
   - **risque** : scénarios de crise rejoués (E39, E39b : l'arrêt de −9 % se déclenche toujours ; la protection est modeste dans les baisses lentes), fiche de risque de modèle, surveillance par e-processus (NP-20) ;
   - **réserves** : US 1885–1925 (Schwert) gelée sans lecture ; puissance du test final calculée (NP-35) : le test final sera une estimation (D12).
 - **Revue critique n°5 (22/12/2026)** : errata sur la crise de 2008 (classée par son pic, en 2007, elle manquait dans les épisodes dits « 2008–2026 »), modèle de protocole v3, et deux expériences :
-  - **le timing du ciblage coûte surtout dans les baisses lentes** ([E46](docs/protocoles/E46_timing_vitesse.md), exploratoire : corrélation 0,53, au-delà de nuls GARCH et GJR). À confirmer au test final, où cette hypothèse passe en tête ;
+  - **le timing du ciblage semble coûter surtout dans les baisses lentes** ([E46](docs/protocoles/E46_timing_vitesse.md), exploratoire : corrélation 0,53 sur 7 indices, au-delà de nuls GARCH et GJR). **Ce lien ne se retrouve pas sur 49 secteurs américains** avant 2008 ([E30](docs/protocoles/E30_vitesse_secteurs.md), 23/12/2026 : 0,08, sous les deux seuils). Il reste à trancher au test final ;
   - **à exposition égale, le filtre de tendance n'apporte rien de mesurable** ([E44](docs/protocoles/E44_exposition_egale.md) : +0,1 pt de CDaR, IC [−8,2 ; +4,1]). La prudence explique 97 % du gain vu dans E20 ;
   - **les intervalles du test final sont choisis d'avance sur données simulées** ([E45](docs/protocoles/E45_intervalle_final.md)) : l'intervalle habituel est trop étroit pour comparer le ciblage au buy & hold ;
   - **le timing ne coûte pas plus en état de rebond qu'ailleurs** ([E47](docs/protocoles/E47_etat_rebond.md), 23/12/2026, exploratoire) : l'hypothèse est abandonnée, et la règle qui devait en découler ne sera pas testée.
-- **Garde-fous** : CAC 40, US 1926–1984 et US 1885–1925 réservés au test final unique. Le journal compte **150 essais**, sur un budget de 200, et 28 tests d'hypothèses.
+- **Garde-fous** : CAC 40, US 1926–1984 et US 1885–1925 réservés au test final unique. Le journal compte **150 essais**, sur un budget de 200, et 29 tests d'hypothèses.
 
 Voir [`docs/plans.md`](docs/plans.md) et [`docs/JOURNAL_SESSION.md`](docs/JOURNAL_SESSION.md).
