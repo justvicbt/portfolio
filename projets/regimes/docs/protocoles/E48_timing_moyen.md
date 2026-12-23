@@ -1,0 +1,127 @@
+# E48 (génératif) — Le timing du ciblage coûte-t-il, en moyenne, pendant les baisses ?
+
+*Protocole préenregistré : ce fichier est rempli et commité **avant** le lancement. Après, on n'y change plus que la ligne de statut et les sections « Résultat » et « Écarts au protocole ».*
+
+- **Date du préenregistrement** : 23/12/2026. Origine : P32 et NP-61 (proposition reçue de Victor).
+- **Statut : en attente de la validation de Victor.**
+- **Hypothèse** : **H86** ([registre](../hypotheses.md)) : *pendant les baisses datées d'au moins 10 %, l'effet moyen du timing du ciblage est négatif, sous le 5e centile de nuls GARCH et GJR.*
+- **Maillon du fil rouge** : 4 (où le timing coûte-t-il ?). **Papier** : P2, dont H86 est le **candidat** au résultat principal.
+- **Push avant lancement (D13)** : protocole poussé, relu, puis validé.
+
+## Ce qui a déjà été vu : la réponse à a) est presque connue
+**H86 est née après coup.** Elle vient d'un secondaire d'E46 et d'un secondaire d'E30, sur les données mêmes qu'E48 réutilise.
+
+| Déjà publié | Effet moyen | Nul GARCH : moyenne (95e centile) | Nul GJR : moyenne (95e centile) |
+|---|---|---|---|
+| Indices, 56 épisodes (E46) | **−0,099** | +0,029 (+0,056) | −0,001 (+0,029) |
+| Secteurs propres, 141 épisodes (E30) | **−0,076** | +0,029 (+0,054) | +0,005 (+0,030) |
+
+- **Indices** : les 5es centiles n'ont pas été publiés. Si les nuls sont à peu près symétriques, ils valent environ 0,00 (GARCH) et −0,03 (GJR). L'observé est loin en dessous.
+- **Secteurs propres** : les p publiés (1,000 du côté droit) impliquent que les 5 000 histoires de chaque nul, ou presque, sont au-dessus de l'observé.
+- **Conséquence** : passer a) n'apprendra presque rien. b) est probable aussi, car les frais sont faibles. **Le critère de décision est donc presque acquis d'avance**, et « H86 portée au test final » ne sera pas une preuve. Ce qu'E48 apporte vraiment : le poids des frais, la solidité (c), la réconciliation avec E36 (d) et la puissance au test final (e).
+- **Pas encore vu** : la médiane, l'effet sans frais, les seuils de 15 et 20 %, le détail par marché, la réconciliation.
+
+## Antériorité (recherche du 23/12/2026)
+Six fiches. Aucun texte trouvé ne mesure l'effet du timing **à l'intérieur** des baisses datées, à exposition moyenne égale, contre un modèle nul. **Ce n'est pas une preuve de nouveauté** : les trois articles les plus proches n'ont été lus qu'en résumé.
+
+| Texte | Accès | Ce qu'il fait déjà | Ce qu'il ne fait pas, d'après ce que j'ai lu |
+|---|---|---|---|
+| [Girgin 2026](../fiches/2026_girgin_baisses-lentes.md) (SSRN) | résumé | ciblage dans les baisses lentes et rapides, 2000–2025 | exposition égale, modèle nul |
+| [Imai 2026](../fiches/2026_imai_levier-vol.md) | résumé | ciblage contre levier constant de **même exposition moyenne** | analyse des baisses |
+| [Xu 2026](../fiches/2026_xu_target-timing.md) (JPM) | résumé | décomposition en effets de timing, dont un négatif lié aux krachs | même mécanisme (sa cible varie) |
+| [Rickenberg 2019](../fiches/2019_rickenberg_cible-cvar.md) | intégral, en partie | crise contre reprise, sur le DAX | exposition égale |
+| [Dreyer et Hubrich 2019](../fiches/2019_dreyer_queue-vol-geree.md) | intégral, en partie | dit que réduire le risque en crise fait perdre des occasions | mesure de ce coût |
+| [Moreira et Muir 2017](../fiches/2017_moreira_vol-geree.md) | intégral, en partie | **thèse opposée** : la stratégie sort au krach et rachète à temps | baisses datées |
+
+À lire aussi : Bongaerts et al. 2020 et Harvey et al. 2018 (fiches existantes). Un billet de MSCI (2020, lu dans des extraits) montre par simulation qu'une limite de risque coûte dans une reprise en V.
+
+## Données
+- **Indices** (sur eux porte la décision) : 7 marchés, 1990-01-01 au 2026-12-16, les 56 épisodes d'E46.
+- **Secteurs, à part, sans effet sur la décision** : 49 secteurs de K. French, **1990–2007 seulement**, épisodes d'E30 (tous, et propres). **L'après-2007 reste verrouillé.**
+- Réserves non lues.
+
+## Mesures
+- **Effet du timing** (définition d'E46) = part évitée réelle − part évitée par une exposition constante, égale à l'exposition moyenne tenue **pendant l'épisode**. Négatif : les mouvements d'exposition ont coûté.
+- **Effet sans frais** : la même chose, avec une part évitée réelle calculée sans les 10 pb par changement de position. Les nuls sont recalculés sans frais aussi.
+- **Effet entre** = part évitée par l'exposition moyenne de l'épisode − part évitée par l'exposition moyenne de toute la période. Positif : le ciblage est moins investi pendant les baisses que d'habitude.
+- **Nuls** : mêmes mondes GARCH et GJR qu'E46 (indices) et qu'E30 (secteurs), mêmes graines, 5 000 histoires chacun. **p du côté négatif** = part des histoires au niveau de l'observé ou en dessous.
+
+## Analyses
+- **a)** Effet moyen, médiane, 5e centile des deux nuls, p du côté négatif. IC à 95 % par grappes (descriptif).
+- **b)** Même calcul sans frais.
+- **c)** Baisses d'au moins 15 %, puis 20 % ; sans l'épisode le plus coûteux (retiré aussi dans chaque histoire simulée) ; par marché (indices). Avec leurs nuls.
+- **d) Réconciliation avec E36.** E36 trouve un ciblage plutôt meilleur que ses placebos sur toute la période (+6,4 points de CDaR, non démontré), alors qu'E46 trouve un timing coûteux pendant les baisses. Les deux ne se contredisent pas si le gain vient du **niveau** d'exposition pendant les baisses :
+  - *par épisode* : effet entre + effet du timing = écart avec l'exposition moyenne de toute la période, avec les nuls ;
+  - *sur la CDaR d'E36* (7 marchés, 2008–2026) : ciblage réel, ciblage dont l'exposition est **figée à sa moyenne dans chaque épisode**, exposition constante. Réel − figé = mouvements à l'intérieur des baisses ; figé − constante = niveau pendant les baisses, et tout ce qui se passe en dehors. La somme est exacte. L'écart d'E36 face aux placebos est rappelé à côté ; il ne lui est pas égal, car un placebo garde les variations d'exposition.
+  - Ces contrefactuels utilisent des dates connues après coup : ce ne sont pas des stratégies.
+- **e)** Puissance au test final (ci-dessous, déjà calculée sur simulé).
+
+## Critère de décision (fixé à l'avance, sur les 56 épisodes des indices)
+- **H86 est portée au test final** si l'effet **moyen** est sous le 5e centile des deux nuls **et** si l'effet moyen **sans frais** l'est aussi.
+- **H86 est abandonnée** sinon.
+- La médiane, c), d) et les secteurs ne changent pas la décision : ils sont rapportés, favorables ou non.
+- H84 garde sa place en tête du test final (D15). « Portée au test final » ne fait pas de H86 un résultat : le papier ne la présentera pas comme établie.
+
+## Puissance au test final (simulé, `python -m experiences.e48_timing_moyen puissance`, `e48_puissance.csv`)
+1 000 histoires par nul, aux longueurs des réserves, paramètres d'entraînement (S&P 500 pour les réserves américaines, DAX pour le CAC 40, comme dans E45). **Aucune réserve n'est lue.** La moyenne des histoires est placée sur l'effet voulu ; seuil = le plus bas des deux 5es centiles ; la plus faible puissance des deux mondes est retenue.
+
+| Fenêtre | Épisodes simulés (médiane) | Seuil | −0,10 (× 1 / × 1,5) | −0,075 (× 1 / × 1,5) | −0,05 (× 1 / × 1,5) |
+|---|---|---|---|---|---|
+| **US 1885–1984** (fenêtre d'H84) | 22 | −0,061 | **91 % / 81 %** | **69 % / 62 %** | **32 % / 37 %** |
+| US 1926–1984 | 13 | −0,078 | 72 % / 65 % | 46 % / 47 % | 17 % / 27 % |
+| US 1885–1925 | 9 | −0,087 | 62 % / 59 % | 37 % / 43 % | 14 % / 24 % |
+| CAC 2008–2026 | 4 | −0,100 | 51 % / 51 % | 32 % / 38 % | 17 % / 27 % |
+| Les trois réserves | 26 | −0,054 | 96 % / 88 % | 80 % / 72 % | 42 % / 45 % |
+
+- **Sous 50 %, une dispersion plus forte augmente la puissance** : c'est mécanique (l'effet est au-dessus du seuil), pas une bonne nouvelle.
+- **Règle v2** (effet d'E46 divisé par deux, soit −0,05, dispersion × 1,5) : **37 %** sur US 1885–1984, 45 % sur les trois réserves, sous les 80 % exigés. **Au test final, H86 serait une estimation, pas un test confirmatoire.** Le test ne verrait bien qu'un effet proche de −0,10, celui d'E46, sans doute surestimé.
+- **Épisodes simulés contre dates publiées** : Maheu, McCurdy et Song datent 31 baisses sur 1885–1984 (NP-35), sans filtre de 10 %. La simulation en garde 22 à 23.
+- La fenêtre de H86 au test final n'est pas choisie ici : ce sera à écrire dans le préenregistrement final.
+
+## Variantes et nombre d'essais
+Aucune position nouvelle : **0 essai** (compteur 150, reste 50). Tests : **+1** (H86), 29 → 30.
+
+## Prédiction
+
+| Issue | Moi |
+|---|---|
+| a) sous les deux 5es centiles | 98 % |
+| b) sans frais, sous les deux | 95 % |
+| **H86 portée au test final** | **95 %** |
+| Médiane sous les deux | 85 % |
+| Baisses d'au moins 20 % : moyenne sous les deux | 85 % |
+| Les sept marchés négatifs | 45 % |
+| d) effet entre positif ; sur la CDaR, mouvements intérieurs négatifs en moyenne | 85 % ; 75 % |
+
+Ces chiffres sont hauts parce que la réponse est presque connue, pas parce que la preuve est forte. **Prédiction de Victor** : *à écrire avant le lancement, s'il le souhaite.*
+
+## Garde-fous (tolérance 1e-9)
+1. Effet moyen des indices = E46 ; effet moyen des secteurs propres = E30.
+2. Moyennes des quatre nuls = celles publiées par E46 et E30 (mêmes mondes simulés).
+3. CDaR du ciblage de chaque marché = E36.
+
+Si l'un échoue : arrêt et avenant écrit.
+
+## Tests écrits avant le lancement (`tests/test_e48_timing_moyen.py`)
+- **Test du test** : dans un monde où chaque choc est suivi de hausses, l'effet est nettement plus négatif que si les **mêmes jours** sont remis au hasard (3 graines).
+- Effets sans frais et entre recalculés à la main ; leur somme redonne l'écart avec l'exposition de toute la période.
+- Réconciliation additive, et mouvements intérieurs nuls si l'exposition ne bouge pas dans l'épisode.
+- Décision qui exige les deux nuls, avec et sans frais ; p du côté négatif ; puissance aux extrêmes ; verrou.
+- **Répétition générale** sur séries simulées : le lancement va au bout, puis s'arrête si un chiffre publié diffère. Les secteurs ne sont jamais demandés après 2007.
+- **Troncature** : l'exposition vient du code d'E46, déjà testé. L'exposition moyenne de la période et la datation sont connues après coup, par définition : E48 décrit, il ne décide rien en temps réel.
+
+Durée prévue : environ 20 minutes.
+
+## Risques et biais connus
+- **Hypothèse née des données** : l'effet est probablement surestimé. Seules les réserves peuvent la confirmer.
+- **Baisses choisies après coup** : dater du pic au creux sélectionne des chemins. Les nuls subissent la même datation, ce qui corrige ce biais **si** leurs baisses ressemblent aux vraies.
+- **Ce que les nuls n'ont pas** : GARCH et GJR n'ont ni rebonds groupés après les chocs, ni retour à la moyenne. Passer sous les nuls dit que quelque chose de cet ordre existe, pas quoi.
+- **Exposition constante approchée** : la formule (1 + perte)^w ignore un petit terme de volatilité, présent aussi dans les nuls.
+- **Secteurs et indices partagent des crises** (E30 : 49 % des creux propres sont proches d'un creux d'E46). Les secteurs ne sont pas une confirmation indépendante.
+- **Portée économique** : un timing coûteux pendant les baisses ne rend pas le ciblage inutile. Il peut rester gagnant par son niveau d'exposition ; c'est l'objet de d).
+
+## Résultat
+*(rempli après l'expérience)*
+
+## Écarts au protocole
+*(tout changement après le lancement, avec la raison)*

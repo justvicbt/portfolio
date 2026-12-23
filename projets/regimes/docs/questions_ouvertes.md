@@ -64,7 +64,9 @@
 | P29 | ~~Valider E47, étape 1~~ : validé le 22/12/2026, lancé le 23/12/2026 (H85 v2 abandonnée, pas d'étape 2). |
 | P30 | ~~Réexaminer H84 sur les 49 secteurs~~ : **décidé le 23/12/2026**, on la teste en deux étapes (E30). |
 | P31 | ~~Valider l'étape A d'E30~~ : validée et lancée le 23/12/2026 (non passée, pas d'étape B). |
-| P32 | Quel résultat principal pour P2, maintenant que H84 ne l'est plus (E30) ? À décider avant le préenregistrement final. |
+| P32 | Quel résultat principal pour P2, maintenant que H84 ne l'est plus (E30) ? **Candidat retenu le 23/12/2026 : H86** (E48) ; rien d'acquis tant que les réserves n'ont pas parlé. |
+| P33 | Valider le protocole E48 (`protocoles/E48_timing_moyen.md`, H86, génératif, 0 essai, 1 test). À peser : sa réponse principale est presque connue d'avance. |
+| P34 | Lire Girgin 2026 (SSRN 7564983), l'article le plus proche de H84 et H86, que je n'ai pu lire qu'en résumé. |
 | P11 | Trouver un *endorser* arXiv pour le papier P1 (enseignant de l'INSEEC ou de l'ESSCA actif en q-fin) et une relecture extérieure avant tout dépôt (FAI-17, NP-24). **Plus tard (21/12/2026)**, à la main de Victor ; compléter aussi le prénom de Gençay (2026). |
 | P12 | Préenregistrement public et horodaté des tests finaux (OSF ou équivalent, ou au minimum un tag signé poussé) avant de lancer E15 et le CAC 40 (FAI-22, NP-30). **Décidé le 21/12/2026 : OSF** (Victor crée le compte et dépose le fichier préparé). |
 | P13 | Fusionner `regimes` dans `main` à chaque jalon pour que le portfolio public soit à jour (FAI-19) ; jamais sans accord. Jalon possible : E12 à E14, fiches et papier. **Fait le 21/12/2026** : fusion `11b9863` poussée sur main, avec l'accord de Victor. |

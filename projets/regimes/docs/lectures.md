@@ -41,6 +41,12 @@ Accès au texte indiqué en tête de chaque fiche : **intégral** (lu dans le PD
 | Maheu, McCurdy & Song 2010, *Components of bull and bear markets* (document de travail Toronto n°402 ; JBES 2012) : tableau 2, pics et creux US 1885–2010 (Bry-Boschan et Lunde-Timmermann) | intégral (version de travail) | NP-35 |
 | Lo & MacKinlay 1988, *Stock market prices do not follow random walks* (RFS) : ratio de variance et z* | non lu en session (formule contrôlée par simulation dans NP-28) | NP-28 |
 | Magdon-Ismail, Atiya, Pratap & Abu-Mostafa 2004, *On the maximum drawdown of a Brownian motion* (J. Appl. Prob.) : E[MDD] = (2σ²/μ) Q_p(μ²T/2σ²) | intégral (version de travail 2003) | NP-35 |
+| [Girgin 2026](fiches/2026_girgin_baisses-lentes.md), baisses lentes et krachs rapides (SSRN) | résumé (**à lire par Victor**) | NP-61, NP-57 |
+| [Imai 2026](fiches/2026_imai_levier-vol.md), levier géré par la volatilité à exposition moyenne égale (JIS) | résumé | NP-61, NP-52 |
+| [Xu 2026](fiches/2026_xu_target-timing.md), « target timing » (JPM) | résumé | NP-61 |
+| [Rickenberg 2019](fiches/2019_rickenberg_cible-cvar.md), cibler la VaR et la CVaR (SSRN) | intégral, en partie | NP-61 |
+| [Dreyer & Hubrich 2019](fiches/2019_dreyer_queue-vol-geree.md), volatilité gérée et queues (JIS) | intégral, en partie | NP-61 |
+| [Moreira & Muir 2017](fiches/2017_moreira_vol-geree.md), portefeuilles gérés par la volatilité (JF) | intégral (version de travail), en partie | NP-61, référence de production |
 | [Liu, Tang & Zhou 2019](fiches/2019_liu_vol-timing.md), le ciblage marche-t-il vraiment ? (JPM) | résumé | référence de production |
 | [Kim, Tse & Wald 2016](fiches/2016_kim_tsmom-vol.md), momentum et mise à l'échelle (JFM) | résumé | NP-16 |
 

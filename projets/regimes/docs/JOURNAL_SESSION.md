@@ -614,8 +614,15 @@ Code verrouillé et 8 tests. Changements par rapport à la revue : H55 v2 à exp
 - **Conséquence écrite d'avance** : H84 garde sa place au test final ; P2 ne la présente plus comme résultat principal (P32 : lequel à la place ?).
 - **Compteurs** : 150 essais (inchangé), 28 → 29 tests. L'essai de B est libéré.
 
+### E48, protocole (23/12/2026, rien lancé)
+- **H86, candidate au résultat principal de P2** : effet moyen du timing négatif pendant les baisses. Née après coup d'E46 et d'E30.
+- **À savoir** : la réponse principale est presque connue d'avance (E46 : −0,099 contre des 5es centiles d'environ 0,00 et −0,03). E48 vaut surtout par b), c), d) et e).
+- Puissance sur US 1885–1984 : 91 % pour −0,10, 69 % pour −0,075, 32 % pour −0,05. Règle v2 non atteinte : estimation.
+- Antériorité : six fiches ; trois articles proches lus en résumé seulement, dont Girgin 2026 (SSRN), le plus proche.
+- Papier : le long passage sur le placebo du timing est coupé en cinq paragraphes ; annexe C d'E30 remplie (`5c72d38`). Statut de l'étape B d'E30 : n'a pas lieu.
+
 ### Prochaine session
-E43 (NP-51, 1 essai), et P32 à décider par Victor.
+Lancer E48 après validation (P33), puis E43 (NP-51, 1 essai).
 
 ---
 
