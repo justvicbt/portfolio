@@ -130,3 +130,25 @@ Fausse pour les intervalles (75 % qu'ils ne bougent pas : celui du CAC 40 a chan
 | US 1885–1925 | percentile ×1,25 | **percentile ×1,5** | 91,2 % / 91,6 % | 20 à 45 points |
 
 - Ces intervalles sont très larges : même là où l'écart vrai simulé atteint 12 à 15 points, ils n'excluent zéro que dans 3 à 51 % des histoires. C'est une raison de plus de ne donner aucun verdict.
+
+## CAC 40 : datation depuis 1990 (demandé par Victor le 24/12/2026 ; règle écrite avant le calcul)
+**Pourquoi** : dater le CAC sur 2008–2026 seulement perdait la crise de 2008, dont le pic est en 2007 (FAI-47). Il est maintenant **daté sur la série entière depuis 1990**, et seuls les **creux après 2007** sont gardés, comme les secteurs d'E30.
+- **Simulation** : 9 346 séances du 02/03/1990 au 16/12/2026 (structure publiée, aucun rendement lu), modèles du DAX, même datation, même tri.
+- **Si le nombre médian d'épisodes change**, l'intervalle et la puissance sont refaits : règle, familles et mondes d'E45b, simulateur corrigé, 1 000 histoires par cellule, graine 20271301. Le monde « effets observés » prend le nombre médian d'épisodes du GJR.
+- Si le contrôle échoue : pas d'intervalle pour le CAC, sauf avenant.
+
+### Résultat pour le CAC 40
+*Calculé le 24/12/2026 (12 s) ; sorties `e45c_cac_*.csv`.*
+
+**Le nombre d'épisodes augmente un peu** : 3,5 → 3,7 en moyenne sous GARCH, 4,2 → 4,5 sous GJR ; les histoires de moins de 3 épisodes passent de 24 à 18 % et de 9 à 6 %. La médiane reste à 4. La règle ci-dessus parlait de la médiane ; la demande de Victor porte sur le nombre d'épisodes. **Le recalibrage est donc adopté.**
+
+| | Avant (2008–2026 seul) | **Daté depuis 1990** |
+|---|---|---|
+| Intervalle | percentile ×1,75 | **centré ×1,75** (estimation ± 1,75 × 1,96 écart-type bootstrap) |
+| Pire cellule, choix / contrôle | 91,6 / 90,8 % | 90,4 / 91,4 % |
+| Largeur moyenne selon le monde | 0,23 à 0,36 | 0,23 à 0,37 |
+| Puissance, la règle, à −0,10 (× 1 / × 1,5) | 41 / 42 % | 41 / 44 % |
+| Puissance, la règle, à −0,05 | 12 / 21 % | 13 / 23 % |
+| Puissance, règle et intervalle, à −0,10 | 29 / 19 % | 23 / 17 % |
+
+Le CAC 40 garde l'épisode de 2008, mais n'apprend toujours presque rien sur H86.

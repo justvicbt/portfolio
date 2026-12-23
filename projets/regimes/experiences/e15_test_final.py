@@ -1,11 +1,14 @@
 """E15 — Test final, lu UNE SEULE FOIS : H86 (principale), H84 (secondaire) et H49 (descriptive) sur la réserve américaine 1885–1984 ; H86 sur
 le CAC 40 en secondaire. Règles : docs/osf_brouillon.md et docs/protocoles/E15_test_final.md.
 
-Verrou : refuse de lire un rendement de réserve sans (1) la validation datée de Victor, (2) l'adresse du dépôt OSF, (3) un code commité, et
-(4) si une lecture a déjà eu lieu. Empreintes, structure et reproduction d'E48 sont contrôlées AVANT la lecture.
+Verrou : refuse de lire un rendement de réserve sans (1) la validation datée de Victor, (2) l'adresse du dépôt OSF, (3) un code commité et
+identique au commit cité dans E15 et sur OSF, et (4) si une lecture a déjà eu lieu. Reproduction d'E48, empreintes, structure et format des
+fichiers sont contrôlés AVANT la lecture. Le résultat principal est enregistré avant tout secondaire.
 
     python -m experiences.e15_test_final repetition   # fausses réserves simulées, aucune réserve lue
+    python -m experiences.e15_test_final format       # format des trois fichiers, sur le texte brut : ni conversion, ni affichage de valeur
     python -m experiences.e15_test_final              # lancement (après validation et dépôt)
+    python -m experiences.e15_test_final reprise      # après une panne technique : même commit, mêmes empreintes, mêmes graines
 """
 import hashlib
 import io
@@ -42,20 +45,53 @@ FERMETURE = (pd.Timestamp("1914-07-31"), pd.Timestamp("1914-12-12"))       # der
 CRISE_1929 = (pd.Timestamp("1929-10-01"), pd.Timestamp("1932-12-31"))      # creux retirés dans la robustesse
 N_SIMULATIONS, LOT, PROCESSUS, GRAINE, N_BOOT, MIN_EPISODES = 5000, 100, 6, 20271201, 10000, 3
 FRAIS = (2, 3)
+CODE = ("experiences", "outils", "veille", "resultats/experiences/e45c_*choix.csv")           # ce que le commit cité doit contenir à l'identique
+BORNES = {"alpha": (1e-6, 0.5), "beta": (0.3, 0.999), "gamma": (0.0, 0.5)}                     # celles de l'ajustement (e21.ajuster)
 PUISSANCE = "avec 27 % de puissance à −0,05, ce résultat ne réfute pas H86"
 
 
-# ---------- Verrou ----------
+# ---------- Verrou, lecture unique et reprise ----------
 
-def refus() -> list[str]:
-    """Raisons de ne pas lire la réserve. Lignes entières exigées : citer un statut dans une phrase ne déverrouille rien."""
+def git(*args: str) -> subprocess.CompletedProcess:
+    return subprocess.run(["git", *args], cwd=RACINE, capture_output=True, text=True)
+
+
+def commits_cites() -> tuple[str, str]:
+    """(commit cité dans E15, commit cité avec le dépôt OSF), vides s'ils manquent. Lignes entières exigées : citer un statut dans une phrase
+    ne déverrouille rien."""
     t = PROTOCOLE.read_text() if PROTOCOLE.exists() else ""
-    sale = subprocess.run(["git", "status", "--porcelain", "--", "experiences", "outils", "docs/protocoles/E15_test_final.md"], cwd=RACINE, capture_output=True, text=True)
-    return [r for r, vrai in (
+    code = re.search(r"^- \*\*Code : commit `([0-9a-f]{7,40})`\.\*\*$", t, re.M)
+    osf = re.search(r"^- \*\*Dépôt OSF : https://osf\.io/[a-z0-9]{5,}, le \d\d/\d\d/\d{4}, commit `([0-9a-f]{7,40})`\.\*\*$", t, re.M)
+    return code[1] if code else "", osf[1] if osf else ""
+
+
+def identite() -> list[str]:
+    """Ce qui doit être identique pour une reprise."""
+    return [f"commit : {commits_cites()[0]}", f"empreintes : {' ; '.join(e for _, e in (*ZIPS.values(), CAC))}", f"graines : {GRAINE}, {N_SIMULATIONS} histoires par nul, lots de {LOT}, {N_BOOT} tirages"]
+
+
+def refus(reprise: bool = False) -> list[str]:
+    """Raisons de ne pas lire la réserve."""
+    t = PROTOCOLE.read_text() if PROTOCOLE.exists() else ""
+    code, osf = commits_cites()
+    statut, ecart = git("status", "--porcelain", "--", *CODE, "docs/protocoles/E15_test_final.md"), git("diff", "--quiet", code or "HEAD", "--", *CODE)
+    raisons = [r for r, vrai in (
         ("protocole E15 non validé par Victor", not re.search(r"^- \*\*Statut : validé par Victor le \d\d/\d\d/\d{4}\.\*\*$", t, re.M)),
-        ("dépôt OSF absent", not re.search(r"^- \*\*Dépôt OSF : https://osf\.io/[a-z0-9]{5,}, le \d\d/\d\d/\d{4}\.\*\*$", t, re.M)),
-        ("code ou protocole non commité", sale.returncode != 0 or bool(sale.stdout.strip())),
-        ("la réserve a déjà été lue : avenant écrit requis", LECTURE.exists())) if vrai]
+        ("dépôt OSF absent, ou sans commit", not osf), ("commit du code absent d'E15", not code), ("E15 et OSF citent deux commits différents", bool(code and osf and code != osf)),
+        ("code ou protocole non commité", statut.returncode != 0 or bool(statut.stdout.strip())), ("le code lancé n'est pas celui du commit cité", ecart.returncode != 0)) if vrai]
+    lu = LECTURE.read_text().splitlines() if LECTURE.exists() else None
+    if lu is None:
+        return raisons + (["aucune lecture à reprendre"] if reprise else [])
+    if not reprise:
+        return raisons + ["la réserve a déjà été lue : reprise après panne technique, ou avenant écrit"]
+    if any(l.endswith("terminé sans erreur") for l in lu):
+        return raisons + ["le test final est terminé : toute relance demande un avenant écrit"]
+    return raisons + ([] if lu[1:4] == identite() else ["commit, empreintes ou graines différents de la première lecture : avenant écrit requis"])
+
+
+def noter(evenement: str) -> None:
+    with LECTURE.open("a") as f:
+        f.write(f"{pd.Timestamp.now():%d/%m/%Y %H:%M:%S} — {evenement}\n")
 
 
 # ---------- Lecture (jamais appelée avant le verrou) ----------
@@ -65,6 +101,30 @@ def octets(chemin, empreinte: str) -> bytes:
     if hashlib.sha256(b).hexdigest() != empreinte:
         raise RuntimeError(f"Garde-fou : empreinte de {chemin.name} différente. Arrêt, avenant écrit requis.")
     return b
+
+
+def textes_bruts() -> dict[str, str]:
+    """Texte des trois fichiers, empreintes contrôlées. Rien n'est converti en nombre."""
+    out = {}
+    for nom, (chemin, empreinte) in ZIPS.items():
+        with zipfile.ZipFile(io.BytesIO(octets(chemin, empreinte))) as z:
+            out[nom] = z.read(z.namelist()[0]).decode("latin-1")
+    return out | {FENETRE_CAC: octets(*CAC).decode("utf-8")}
+
+
+def controler_format(textes: dict[str, str]) -> dict[str, bool]:
+    """{contrôle: réussi}, sur le texte brut : nombre de lignes et de champs, motif des nombres, en-têtes. Aucune conversion, aucune valeur rendue."""
+    s = [l for l in reserve_schwert.lignes_de_donnees(textes["US 1885–1925"]) if l[0] <= f"{reserve_schwert.FIN_RESERVE:%Y%m%d}"]
+    brut = textes["US 1926–1984"]
+    f = [[c.strip() for c in l] for l in reserve_us.lignes_de_donnees(brut) if l[0].strip() <= f"{reserve_us.FIN_RESERVE:%Y%m%d}"]
+    entetes = [[c.strip() for c in l.split(",")][1:5] for l in brut.splitlines() if "Mkt-RF" in l]
+    c = textes[FENETRE_CAC].splitlines()
+    motif = lambda m, champs: all(re.fullmatch(m, x) for x in champs)
+    return {"Schwert, nombre de lignes": len(s) == STRUCTURE["US 1885–1925"][0], "Schwert, 4 champs par ligne": all(len(l) == 4 for l in s),
+            "Schwert, 7 décimales et partie entière nulle": motif(r"-?0?\.\d{7}", (x for l in s for x in l[1:])),
+            "French, nombre de lignes": len(f) == STRUCTURE["US 1926–1984"][0], "French, en-tête Mkt-RF, SMB, HML, RF": entetes == [["Mkt-RF", "SMB", "HML", "RF"]],
+            "French, 5 champs par ligne": all(len(l) == 5 for l in f), "French, pourcentages à deux chiffres au plus": motif(r"-?\d{0,2}\.\d+", (x for l in f for x in l[1:])),
+            "CAC 40, en-tête date,close": c[0].strip() == "date,close", "CAC 40, date et clôture positive ou vide": motif(r"\d{4}-\d\d-\d\d,(\d{3,5}(\.\d+)?)?", (l.strip() for l in c[1:]))}
 
 
 def lire_schwert(texte: str) -> pd.Series:
@@ -89,21 +149,20 @@ def controler(nom: str, r: pd.Series) -> pd.Series:
     return r
 
 
-def lire_reserve() -> tuple[dict[str, pd.Series], pd.Series]:
+def lire_reserve(textes: dict[str, str]) -> tuple[dict[str, pd.Series], pd.Series]:
     """(fenêtres américaines, CAC 40 depuis 1990)."""
-    us = {}
-    for (nom, (chemin, empreinte)), lire in zip(ZIPS.items(), (lire_schwert, lire_french)):
-        with zipfile.ZipFile(io.BytesIO(octets(chemin, empreinte))) as z:
-            us[nom] = controler(nom, lire(z.read(z.namelist()[0]).decode("latin-1")))
-    cac = pd.read_csv(io.BytesIO(octets(*CAC)), parse_dates=["date"], index_col="date")["close"].dropna().pct_change().dropna()
+    us = {nom: controler(nom, lire(textes[nom])) for nom, lire in zip(ZIPS, (lire_schwert, lire_french))}
+    cac = pd.read_csv(io.StringIO(textes[FENETRE_CAC]), parse_dates=["date"], index_col="date")["close"].dropna().pct_change().dropna()
     return us, cac.loc[e21.DEBUT:e46.FIN]
 
 
 # ---------- Mesures ----------
 
 def episodes(monde: dict[str, tuple[pd.Series, float]]) -> pd.DataFrame:
-    """Épisodes d'E48 dans chaque fenêtre, datée séparément, avec l'effet du timing à frais × 2 et × 3."""
+    """Épisodes d'E48 dans chaque fenêtre, datée séparément, avec l'effet du timing à frais × 2 et × 3. CAC 40 : daté sur la série entière
+    depuis 1990, seuls les creux après 2007 sont gardés (règle d'E30, FAI-47)."""
     ep = pd.concat([e46.episodes(r, c, m) for m, (r, c) in monde.items()], ignore_index=True)
+    ep = ep[(ep.marche != FENETRE_CAC) | (ep.creux > FIN_TRAIN)].reset_index(drop=True) if len(ep) else ep
     ep = e48.completer(ep, monde)
     if ep.empty:
         return ep
@@ -129,17 +188,18 @@ def mesures(ep: pd.DataFrame, fenetres: tuple) -> dict:
             "ecart_exposition_moyenne": total.mean(), **{f"timing_perte_{k}": x[f].mean() for k, f in tranche.items()}, **{f"ecart_perte_{k}": total[f].mean() for k, f in tranche.items()},
             **{f"episodes_perte_{k}": int(f.sum()) for k, f in tranche.items()}, **{f"robustesse_frais_x{k}": ep[f"effet_frais_x{k}"].mean() for k in FRAIS},
             **({"robustesse_sans_fermeture_1914": x[~fermeture].mean(), "robustesse_sans_1929_1932": x[~ep.creux.between(*CRISE_1929)].mean(),
-                **{f"robustesse_{f}": x[ep.marche == f].mean() for f in fenetres}} if len(fenetres) > 1 else {})}         # propres aux États-Unis
+                **{f"robustesse_{f}": x[ep.marche == f].mean() if (ep.marche == f).sum() >= MIN_EPISODES else np.nan for f in fenetres}} if len(fenetres) > 1 else {})}         # propres aux États-Unis
 
 
 # ---------- Nuls ----------
 
 def ajuster(r: np.ndarray, gjr: bool) -> dict:
+    """Ajustement du simulateur final ; `a_la_borne` signale un paramètre collé à sa borne, sans rien arrêter."""
     p = final.ajuster(r, gjr)
-    v = [p[k] for k in ("mu", "omega", "alpha", "beta", "gamma")]
-    if not np.isfinite(v).all() or not np.isfinite(p["residus"]).all() or p["alpha"] + p["beta"] + p["gamma"] / 2 >= 0.999:
-        raise RuntimeError("Ajustement GARCH ou GJR non convergé : arrêt, avenant écrit requis.")
-    return p
+    if not np.isfinite([p[k] for k in ("mu", "omega", "alpha", "beta", "gamma")]).all() or not np.isfinite(p["residus"]).all():
+        raise RuntimeError("Ajustement GARCH ou GJR sans solution finie.")
+    colle = [k for k, (a, b) in BORNES.items() if (k != "gamma" or gjr) and min(p[k] - a, b - p[k]) < 1e-4]
+    return {**p, "a_la_borne": " ".join(colle + (["persistance"] if p["alpha"] + p["beta"] + p["gamma"] / 2 > 0.9985 else []))}
 
 
 def lot(par: dict[str, dict], jours: dict[str, pd.DatetimeIndex], cibles: dict[str, float], n: int, graine: tuple) -> list[dict]:
@@ -148,14 +208,16 @@ def lot(par: dict[str, dict], jours: dict[str, pd.DatetimeIndex], cibles: dict[s
     return [mesures(episodes({f: (pd.Series(v[k], index=jours[f]), cibles[f]) for f, v in x.items()}), tuple(par)) for k in range(n)]
 
 
-def nuls(monde: dict[str, tuple[pd.Series, float]], ajustement: dict[str, np.ndarray], n: int, graine: tuple, ex: ProcessPoolExecutor) -> dict[str, pd.DataFrame]:
-    """{nul: mesures par histoire}, aux dates réelles de chaque fenêtre. `ajustement` : rendements sur lesquels GARCH et GJR sont ajustés."""
+def nuls(monde: dict[str, tuple[pd.Series, float]], ajustement: dict[str, np.ndarray], n: int, graine: tuple, ex: ProcessPoolExecutor) -> tuple[dict[str, pd.DataFrame], pd.DataFrame]:
+    """({nul: mesures par histoire}, paramètres ajustés), aux dates réelles de chaque fenêtre. `ajustement` : rendements sur lesquels GARCH et
+    GJR sont ajustés."""
     jours, cibles = {f: r.index for f, (r, _) in monde.items()}, {f: c for f, (_, c) in monde.items()}
-    f = {}
+    f, lignes = {}, []
     for k, gjr in (("garch", False), ("gjr", True)):
         par = {m: ajuster(x, gjr) for m, x in ajustement.items()}
+        lignes += [{"nul": k, "fenetre": m, **{x: v for x, v in p.items() if x != "residus"}} for m, p in par.items()]
         f[k] = [ex.submit(lot, par, jours, cibles, min(LOT, n - i), (*graine, int(gjr), i)) for i in range(0, n, LOT)]
-    return {k: pd.DataFrame([h for x in v for h in x.result()]) for k, v in f.items()}
+    return {k: pd.DataFrame([h for x in v for h in x.result()]) for k, v in f.items()}, pd.DataFrame(lignes)
 
 
 # ---------- Intervalles et verdicts ----------
@@ -201,9 +263,9 @@ def h49(r: pd.Series, cible: float, famille: str, facteur: float) -> dict:
 
 def intervalles_retenus() -> dict:
     """Intervalles calibrés par E45c : {mesure: (famille, facteur)}. « aucun » si un contrôle a échoué sans repli."""
-    a, c, h = (pd.read_csv(RACINE / "resultats" / "experiences" / f"e45c_{f}.csv") for f in ("avenant_choix", "choix", "h49_choix"))
+    a, c, h, k = (pd.read_csv(RACINE / "resultats" / "experiences" / f"e45c_{f}.csv") for f in ("avenant_choix", "choix", "h49_choix", "cac_choix"))
     v = lambda t, m, f: next(((x.famille, float(x.facteur)) if x.statut == "retenu" else ("aucun", np.nan)) for x in t.itertuples() if x.hypothese == m and x.fenetre == f)
-    return {"H86 US": v(a, "H86", "US 1885–1984"), "H86 CAC": v(c, "H86", FENETRE_CAC), "H84": v(c, "H84", "épisodes US 1885–1984"), **{f"H49 {f}": v(h, "H49", f) for f in ZIPS}}
+    return {"H86 US": v(a, "H86", "US 1885–1984"), "H86 CAC": v(k, "H86", FENETRE_CAC), "H84": v(c, "H84", "épisodes US 1885–1984"), **{f"H49 {f}": v(h, "H49", f) for f in ZIPS}}
 
 
 def tableau(obs: dict, sims: dict[str, pd.DataFrame], analyse: str) -> pd.DataFrame:
@@ -211,33 +273,50 @@ def tableau(obs: dict, sims: dict[str, pd.DataFrame], analyse: str) -> pd.DataFr
                           **{f"{k}_q95": s[x].quantile(1 - e48.NIVEAU) for k, s in sims.items()}, **{f"{k}_p_bas": e48.p_negatif(v, s[x]) for k, s in sims.items()}} for x, v in obs.items()])
 
 
-def analyser(us: dict[str, pd.Series], cac: pd.Series, spx: np.ndarray, cible: float, n: int, ex: ProcessPoolExecutor, retenus: dict, secondaires: bool = True) -> dict:
-    """{nom: tableau}. `spx` et `cible` : S&P 500 1990–2007 (paramètres secondaires, et σ* des fenêtres américaines, D19)."""
+def principal(us: dict[str, pd.Series], cible: float, n: int, ex: ProcessPoolExecutor, retenus: dict) -> dict[str, pd.DataFrame]:
+    """Résultat principal, {fichier: tableau} : épisodes, nuls ajustés sur la réserve (D19), verdicts de H86 et de H84."""
     monde = {f: (r, cible) for f, r in us.items()}
     ep = episodes(monde)
-    if ep.empty or ep.groupby("marche").size().reindex(list(us), fill_value=0).min() < MIN_EPISODES:
-        raise RuntimeError(f"Moins de {MIN_EPISODES} épisodes dans une fenêtre : arrêt, avenant écrit requis.")
-    obs, sims = mesures(ep, tuple(us)), nuls(monde, {f: r.to_numpy() for f, r in us.items()}, n, (GRAINE, 1), ex)
+    if ep.empty:
+        raise RuntimeError("Aucun épisode dans la réserve américaine : avenant écrit requis.")
+    obs, (sims, par) = mesures(ep, tuple(us)), nuls(monde, {f: r.to_numpy() for f, r in us.items()}, n, (GRAINE, 1), ex)
     lo, hi = intervalle_moyenne(ep.effet_timing, *retenus["H86 US"])
-    r = pd.DataFrame({"point": [obs["rho"]], "n": [len(ep)]})
-    rlo, rhi = (float(x[0]) for x in e45.intervalle(r, *retenus["H84"]))
-    v = {"H86": verdict(obs, sims, lo, hi), "effet_moyen": obs["moyenne"], "ic_bas": lo, "ic_haut": hi, "effet_sans_frais": obs["moyenne_sans_frais"], "episodes": len(ep),
-         "H84": verdict_h84(obs["rho"], sims), "rho": obs["rho"], "rho_ic_bas": rlo, "rho_ic_haut": rhi}
-    out = {"episodes": ep, "nuls": tableau(obs, sims, "US, nuls ajustés sur la réserve"), "verdict": pd.DataFrame([v])}
-    if not secondaires:
-        return out
-    t = [out["nuls"], tableau(obs, nuls(monde, {f: spx for f in us}, n, (GRAINE, 2), ex), "US, paramètres 1990–2007")]
-    x = cac.loc["2008":]
-    m_cac = {FENETRE_CAC: (x, cible_entrainement(cac.loc[:FIN_TRAIN]))}
-    ep_cac = episodes(m_cac)
-    if len(ep_cac):
-        o = mesures(ep_cac, (FENETRE_CAC,))
-        for nom, serie, g in ((f"{FENETRE_CAC}, nuls ajustés sur la fenêtre", x, 3), (f"{FENETRE_CAC}, paramètres 1990–2007", cac.loc[:FIN_TRAIN], 4)):
-            t.append(tableau(o, nuls(m_cac, {FENETRE_CAC: serie.to_numpy()}, n, (GRAINE, g), ex), nom))
-        lo, hi = intervalle_moyenne(ep_cac.effet_timing, *retenus["H86 CAC"])
-        out["verdict"] = out["verdict"].assign(cac_effet_moyen=o["moyenne"], cac_ic_bas=lo, cac_ic_haut=hi, cac_episodes=len(ep_cac))
-    h = pd.DataFrame([{"fenetre": f, **h49(r, cible, *retenus[f"H49 {f}"])} for f, r in us.items()])
-    return out | {"episodes": pd.concat([ep, ep_cac], ignore_index=True), "nuls": pd.concat(t, ignore_index=True), "h49": h}
+    rlo, rhi = (float(x[0]) for x in e45.intervalle(pd.DataFrame({"point": [obs["rho"]], "n": [len(ep)]}), *retenus["H84"])) if len(ep) > 3 else (np.nan, np.nan)
+    n_f = ep.groupby("marche").size().reindex(list(us), fill_value=0)
+    return {"episodes": ep, "nuls": tableau(obs, sims, "US, nuls ajustés sur la réserve"), "ajustements": par, "verdict": pd.DataFrame([{
+        "H86": verdict(obs, sims, lo, hi), "effet_moyen": obs["moyenne"], "ic_bas": lo, "ic_haut": hi, "effet_sans_frais": obs["moyenne_sans_frais"], "episodes": len(ep), "H84": verdict_h84(obs["rho"], sims),
+        "rho": obs["rho"], "rho_ic_bas": rlo, "rho_ic_haut": rhi, "fenetres_non_rapportees_seules": " ; ".join(n_f.index[n_f < MIN_EPISODES]),
+        "ajustements_a_la_borne": " ; ".join(f"{x.nul} {x.fenetre} ({x.a_la_borne})" for x in par.itertuples() if x.a_la_borne)}])}
+
+
+def secondaires(us: dict[str, pd.Series], cac: pd.Series, spx: np.ndarray, cible: float, n: int, retenus: dict) -> dict:
+    """{nom: calcul}, chaque calcul rendant {fichier: tableau}. Indépendants : une erreur dans l'un n'arrête pas les autres."""
+    monde, m_cac = {f: (r, cible) for f, r in us.items()}, {FENETRE_CAC: (cac, cible_entrainement(cac.loc[:FIN_TRAIN]))}
+
+    def parametres_1990(ex):
+        sims, par = nuls(monde, {f: spx for f in us}, n, (GRAINE, 2), ex)
+        return {"nuls_1990_2007": tableau(mesures(episodes(monde), tuple(us)), sims, "US, paramètres 1990–2007"), "ajustements_1990_2007": par}
+
+    def cac_40(ex):
+        ep = episodes(m_cac)
+        if ep.empty:
+            raise RuntimeError("aucun épisode")
+        o, (sims, par) = mesures(ep, (FENETRE_CAC,)), nuls(m_cac, {FENETRE_CAC: cac.to_numpy()}, n, (GRAINE, 3), ex)
+        lo, hi = intervalle_moyenne(ep.effet_timing, *retenus["H86 CAC"])
+        return {"cac_episodes": ep, "cac_nuls": tableau(o, sims, f"{FENETRE_CAC}, nuls ajustés sur sa série"), "cac_ajustements": par,
+                "cac_resume": pd.DataFrame([{"effet_moyen": o["moyenne"], "ic_bas": lo, "ic_haut": hi, "effet_sans_frais": o["moyenne_sans_frais"], "episodes": len(ep), "sigma_cible": m_cac[FENETRE_CAC][1]}])}
+
+    def cac_1990(ex):
+        sims, par = nuls(m_cac, {FENETRE_CAC: cac.loc[:FIN_TRAIN].to_numpy()}, n, (GRAINE, 4), ex)
+        return {"cac_nuls_1990_2007": tableau(mesures(episodes(m_cac), (FENETRE_CAC,)), sims, f"{FENETRE_CAC}, paramètres 1990–2007"), "cac_ajustements_1990_2007": par}
+
+    return {"H49": lambda ex: {"h49": pd.DataFrame([{"fenetre": f, **h49(r, cible, *retenus[f"H49 {f}"])} for f, r in us.items()])},
+            "CAC 40": cac_40, "paramètres 1990–2007": parametres_1990, "CAC 40, paramètres 1990–2007": cac_1990}
+
+
+def enregistrer(tables: dict[str, pd.DataFrame]) -> None:
+    for nom, t in tables.items():
+        t.to_csv(SORTIE / f"e15_{nom}.csv", index=False)
 
 
 # ---------- Répétition sur fausses réserves ----------
@@ -252,21 +331,21 @@ def fausse_reserve(biais: float, graine: tuple) -> tuple[dict[str, pd.Series], p
         jours, x = a + pd.to_timedelta(np.linspace(0, (b - a).days, T).astype(int), unit="D"), pd.Series(x[0])
         pos = (cible / np.sqrt(x.pow(2).ewm(span=FENETRE_VOL).mean() * 252)).clip(upper=1.0).shift(2).fillna(1.0)
         us[nom] = pd.Series((x + biais * (pos.mean() - pos)).to_numpy(), index=jours)
-    j = pd.bdate_range("1990-03-01", e46.FIN)
+    j = pd.bdate_range("1990-03-02", e46.FIN)
     return us, pd.Series(e45.simuler("GJR corrigé", "DAX", len(j), 1, rng)[0][0], index=j)
 
 
 def repetition(par_monde: int = 40, n: int = 300) -> None:
     """Le code du lancement, sur des réserves inventées : verdicts attendus dans trois mondes."""
-    spx, cible, *_ = e45.entrainement("SPX")
+    cible = e45.entrainement("SPX")[1]
     retenus, lignes, t0, i = intervalles_retenus(), [], time.time(), 0
     with ProcessPoolExecutor(max_workers=PROCESSUS) as ex:
         for m, (nom, biais) in enumerate((("aucun effet", 0.0), ("le timing coûte", 0.010), ("le timing aide", -0.010))):
             for k in range(par_monde):
-                us, cac = fausse_reserve(biais, (GRAINE, 9, m, k))
+                us, _ = fausse_reserve(biais, (GRAINE, 9, m, k))
                 i += 1
                 try:
-                    v = analyser(us, cac, spx, cible, n, ex, retenus, secondaires=False)["verdict"].iloc[0]
+                    v = principal(us, cible, n, ex, retenus)["verdict"].iloc[0]
                 except RuntimeError as e:
                     v = {"H86": f"arrêt : {e}", "effet_moyen": np.nan}
                 lignes.append({"monde": nom, "verdict": v["H86"].split(" :")[0], "effet_moyen": v["effet_moyen"]})
@@ -286,24 +365,58 @@ def garde_fou_e48() -> None:
     e48.verifier("effet moyen d'E48", episodes(d).effet_timing.mean(), pd.read_csv(SORTIE / "e48_verdict.csv").moyenne[0])
 
 
-def main() -> None:
-    if len(sys.argv) > 1 and sys.argv[1] == "repetition":
-        repetition()
-        return
-    if raisons := refus():
+def meme_principal(tables: dict[str, pd.DataFrame]) -> None:
+    """Reprise : le résultat principal déjà enregistré doit être retrouvé (1e-9)."""
+    for nom, x in tables.items():
+        chemin = SORTIE / f"e15_{nom}.csv"
+        if chemin.exists():
+            pd.testing.assert_frame_equal(pd.read_csv(chemin), pd.read_csv(io.StringIO(x.to_csv(index=False))), rtol=1e-9, atol=1e-12, obj=f"résultat principal, {nom}")
+
+
+def lancer(reprise: bool) -> None:
+    if raisons := refus(reprise):
         sys.exit("Test final refusé, aucune réserve lue : " + " ; ".join(raisons) + ".")
     retenus, (spx, cible, *_) = intervalles_retenus(), e45.entrainement("SPX")
     garde_fou_e48()
-    for chemin, empreinte in (*ZIPS.values(), CAC):
-        octets(chemin, empreinte)                      # empreintes contrôlées avant de consommer la lecture
-    commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=RACINE, capture_output=True, text=True).stdout.strip()
-    LECTURE.write_text(f"Réserve lue le {pd.Timestamp.now():%d/%m/%Y à %H:%M}, code {commit}. Une seule lecture : tout nouveau lancement demande un avenant écrit.\n")
-    us, cac = lire_reserve()
+    textes = textes_bruts()                            # empreintes, puis format sur le texte brut : un échec ici ne consomme pas la lecture
+    if echecs := [k for k, ok in controler_format(textes).items() if not ok]:
+        sys.exit("Test final refusé, aucun rendement lu : format inattendu (" + " ; ".join(echecs) + ").")
+    if reprise:
+        noter("reprise après une panne technique")
+    else:
+        LECTURE.write_text("\n".join(["Test final E15 : une seule lecture de la réserve.", *identite()]) + "\n")
+        noter("réserve lue")
+    us, cac = lire_reserve(textes)
     with ProcessPoolExecutor(max_workers=PROCESSUS) as ex:
-        out = analyser(us, cac, spx, cible, N_SIMULATIONS, ex, retenus)
-    for nom, t in out.items():
-        t.to_csv(SORTIE / f"e15_{nom}.csv", index=False)
-    print(out["verdict"].T.to_string()); print(out["nuls"].round(4).to_string(index=False)); print(out["h49"].round(4).to_string(index=False))
+        tables = principal(us, cible, N_SIMULATIONS, ex, retenus)
+    if reprise:
+        meme_principal(tables)
+    enregistrer(tables)
+    noter("résultat principal enregistré")
+    print(tables["verdict"].T.to_string()); print(tables["nuls"].round(4).to_string(index=False), flush=True)
+    erreurs = []
+    for nom, calcul in secondaires(us, cac, spx, cible, N_SIMULATIONS, retenus).items():
+        try:
+            with ProcessPoolExecutor(max_workers=PROCESSUS) as ex:      # un groupe de processus par secondaire : une panne ne contamine pas le suivant
+                tables = calcul(ex)
+            enregistrer(tables)
+            print(f"\n{nom}"); print("\n".join(x.round(4).to_string(index=False) for k, x in tables.items() if "episodes" not in k), flush=True)
+        except Exception as e:
+            erreurs.append(nom); noter(f"ERREUR dans un secondaire, {nom} : {type(e).__name__}, {e}")
+            print(f"\nERREUR dans un secondaire, {nom} : {type(e).__name__}, {e}", flush=True)
+    noter("terminé avec erreurs : " + " ; ".join(erreurs) if erreurs else "terminé sans erreur")
+
+
+def main() -> None:
+    commande = sys.argv[1] if len(sys.argv) > 1 else ""
+    if commande == "repetition":
+        repetition()
+    elif commande == "format":
+        print("\n".join(f"{'conforme ' if ok else 'ÉCHEC    '} {k}" for k, ok in controler_format(textes_bruts()).items()))
+    elif commande in ("", "reprise"):
+        lancer(commande == "reprise")
+    else:
+        sys.exit(__doc__)
 
 
 if __name__ == "__main__":

@@ -661,8 +661,16 @@ Code verrouillé et 8 tests. Changements par rapport à la revue : H55 v2 à exp
 - **Répétition sur 120 fausses réserves** : 2 fausses « soutenue » sur 40 sans effet ; 40 sur 40 justes quand un coût, puis un gain, est fabriqué.
 - **Six choix faits en écrivant le code**, à confirmer par Victor, dont le σ* du CAC 40.
 
+### Test final, derniers réglages (24/12/2026, aucune réserve lue, rien de déposé)
+- **CAC 40** : daté sur la série entière depuis 1990, creux après 2007 gardés. L'ancienne règle perdait la crise de 2008 (FAI-47). Intervalle recalibré : centré ×1,75 ; toujours presque sans information.
+- **Panne** : le résultat principal est enregistré avant tout secondaire ; une erreur dans un secondaire est signalée ; reprise permise à l'identique seulement (commit, empreintes, graines).
+- **Verrou** : le commit cité dans E15 et sur OSF doit être celui du code lancé, `veille/` et intervalles compris.
+- **Format des trois vrais fichiers contrôlé** sur le texte brut, sans conversion ni affichage : conforme. Les rendements de Schwert sont bien des fractions.
+- **OSF** : σ* = 12,68 % ; annualisation à 252 séances déclarée (volatilité sous-estimée d'environ 8 % puis 3 % sur la réserve, nuls compris).
+- **Répétition générale à taille réelle** sur de faux fichiers : principal enregistré en 86 secondes, coupure brutale, relance refusée, reprise réussie à l'identique. Les 120 fausses réserves redonnent les mêmes verdicts.
+
 ### Prochaine session
-Relecture de Victor (P39), puis E43 (NP-51, 1 essai).
+Dernière relecture de Victor (P39), puis E43 (NP-51, 1 essai).
 
 ---
 

@@ -6,6 +6,7 @@ Règles : docs/protocoles/E45c_simulateur_final.md (celles d'E45, d'E45b et d'E4
     python -m experiences.e45c_simulateur_final d19        # fausses réserves, nuls réajustés sur chacune (~20 min)
     python -m experiences.e45c_simulateur_final avenant    # P38 : un seul tirage de 4 000 histoires pour H86 (US)
     python -m experiences.e45c_simulateur_final h49        # intervalles de H49 sur les deux fenêtres américaines
+    python -m experiences.e45c_simulateur_final cac        # CAC 40 daté depuis 1990, creux après 2007
 """
 import sys
 import time
@@ -19,7 +20,7 @@ from experiences import e45b_intervalle_h86 as e45b
 from experiences import e46_timing_vitesse as e46
 from experiences import e48_timing_moyen as e48
 from experiences import simulateur_final as final
-from experiences.e00_anticipation import SORTIE
+from experiences.e00_anticipation import FIN_TRAIN, SORTIE
 from experiences.e30_vitesse_secteurs import rhos_avec_lien
 
 GRAINE, GRAINE_D19, N, LOT, PROCESSUS = 20270801, 20270901, 1000, 50, 6
@@ -27,7 +28,8 @@ MONDES, CONTROLE = ("GARCH corrigé", "GJR corrigé"), "GJR agité corrigé"
 FENETRES = {f: parts for f, (parts, _) in e45b.FENETRES.items()}
 US = "US 1885–1984"
 LIENS = (0.50, 0.35, 0.27)                             # 0,27 : la moitié d'E46
-GRAINE_AVENANT, N_AVENANT, GRAINE_H49 = 20271001, 4000, 20271101
+GRAINE_AVENANT, N_AVENANT, GRAINE_H49, GRAINE_CAC = 20271001, 4000, 20271101, 20271301
+CAC, SEANCES_CAC = "CAC 2008–2026", pd.DatetimeIndex(pd.Timestamp("1990-03-02") + pd.to_timedelta(np.linspace(0, 13438, 9346).astype(int), unit="D"))   # structure publiée
 N_RESERVES, N_NULS = 200, 200                          # D19 : fausses réserves par monde, histoires par nul
 
 
@@ -63,9 +65,9 @@ def passe(d: pd.DataFrame, seuil, seuil_sans_frais, effet: float | None, dispers
 
 # ---------- Intervalles et puissance ----------
 
-def puissance_h86(d: dict[str, pd.DataFrame], choix: pd.DataFrame) -> pd.DataFrame:
+def puissance_h86(d: dict[str, pd.DataFrame], choix: pd.DataFrame, fenetres: dict = FENETRES) -> pd.DataFrame:
     lignes = []
-    for f, parts in FENETRES.items():
+    for f, parts in fenetres.items():
         c = choix[choix.fenetre == f].iloc[0]
         s = {m: resumer(x[x.fenetre.isin(parts)], np.random.default_rng((GRAINE, 9, k))) for k, (m, x) in enumerate(d.items())}
         seuil, sf = (min(x[v].quantile(e48.NIVEAU) for x in s.values()) for v in ("moyenne", "moyenne_sans_frais"))
@@ -136,6 +138,34 @@ def h49() -> None:
     print(choix.round(3).to_string(index=False))
 
 
+def lot_cac(monde: str, n: int, graine: tuple) -> pd.DataFrame:
+    """CAC 40 simulé depuis 1990 (modèles du DAX), daté en entier ; seuls les creux après 2007 sont gardés (E30, FAI-47)."""
+    r, cible = e45.simuler(monde, "DAX", len(SEANCES_CAC), n, np.random.default_rng(graine))
+    out = []
+    for k in range(n):
+        s = (pd.Series(r[k], index=SEANCES_CAC), cible)
+        ep = e48.completer(e46.episodes(*s, CAC), {CAC: s})
+        out.append(ep[ep.creux > FIN_TRAIN][["effet_timing", "effet_sans_frais", "vitesse"]].assign(fenetre=CAC, histoire=f"{graine}-{k}") if len(ep) else pd.DataFrame())
+    return pd.concat(out, ignore_index=True)
+
+
+def cac() -> None:
+    mondes = (*MONDES, "bootstrap", CONTROLE)
+    t = [(lot_cac, m, LOT, (GRAINE_CAC, k, i)) for k, m in enumerate(mondes) for i in range(N // LOT)]
+    r = paralleliser(t, "CAC")
+    d = {m: pd.concat([x for x, (_, w, *_) in zip(r, t) if w == m], ignore_index=True) for m in mondes}
+    n = {m: x.groupby("histoire").size() for m, x in d.items()}
+    print("épisodes (médiane ; histoires avec au moins 1, au moins 3) :", {m: (x.median(), len(x), int((x >= e45b.MIN_EPISODES).sum())) for m, x in n.items()})
+    rng, effets = np.random.default_rng((GRAINE_CAC, 8)), pd.read_csv(SORTIE / "e48_episodes.csv").effet_timing.to_numpy()
+    lignes = [e45b.ligne(g, m, CAC, rng) for m, x in d.items() for _, g in x.groupby("histoire").effet_timing if len(g) >= e45b.MIN_EPISODES]
+    lignes += [e45b.ligne(rng.choice(effets, int(n[MONDES[1]].median())), e45b.OBSERVES, CAC, rng) for _ in range(N)]
+    couv = e45.couvertures(pd.DataFrame(lignes), e45b.FAMILLES).assign(part_sans_intervalle=lambda x: 1 - x.histoires / N)
+    choix = e45.choix_par_mesure(couv[couv.monde != CONTROLE])
+    p = puissance_h86({m: d[m] for m in MONDES}, choix, {CAC: [CAC]})
+    couv.to_csv(SORTIE / "e45c_cac_couverture.csv", index=False); choix.to_csv(SORTIE / "e45c_cac_choix.csv", index=False); p.to_csv(SORTIE / "e45c_cac_puissance.csv", index=False)
+    print(choix.round(3).to_string(index=False)); print(p.round(3).to_string(index=False)); print(couv.merge(choix[["famille", "facteur"]])[["monde", "histoires", "couverture_choix", "couverture_controle", "largeur", "exclut_zero"]].round(3).to_string(index=False))
+
+
 # ---------- D19 : nuls ajustés sur la réserve, ou sur 1990–2007 ----------
 
 def episodes_de(r: np.ndarray, jours: pd.DatetimeIndex, cible: float, k: int) -> pd.DataFrame:
@@ -180,4 +210,4 @@ def d19() -> None:
 
 
 if __name__ == "__main__":
-    {"calibrer": calibrer, "d19": d19, "avenant": avenant, "h49": h49}.get(sys.argv[1] if len(sys.argv) > 1 else "", lambda: sys.exit(__doc__))()
+    {"calibrer": calibrer, "d19": d19, "avenant": avenant, "h49": h49, "cac": cac}.get(sys.argv[1] if len(sys.argv) > 1 else "", lambda: sys.exit(__doc__))()

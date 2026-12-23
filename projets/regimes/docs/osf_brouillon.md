@@ -33,16 +33,18 @@
 |---|---|---|---|---|
 | Schwert (1990), rendements quotidiens, 17/02/1885 au 31/12/1925, 12 155 jours | principal | page de l'auteur ; usage privé, pas de redistribution | 21/12/2026 | `34841bb7…f71289` |
 | Kenneth French, marché américain quotidien, 01/07/1926 au 31/12/1984, 15 821 jours | principal | public, usage académique, pas de redistribution | 19/12/2026 | `22ddbe90…e0199fa` |
-| CAC 40, 2008 au 16/12/2026, Yahoo Finance | secondaire | public | 19/12/2026 | `1160f19e…2dce06` |
+| CAC 40, mars 1990 au 16/12/2026 (creux après 2007), Yahoo Finance | secondaire | public | 19/12/2026 | `1160f19e…2dce06` |
 
 - **État** : téléchargées et figées. Seule la structure a été lue (dates, nombre de lignes, champs vides). **Aucun rendement n'a été calculé.** Janvier à juin 1926 n'est pas couvert.
+- **Contrôle de format, le 24/12/2026** : le texte brut des trois fichiers a été comparé à un motif attendu (nombre de lignes et de champs, en-têtes, forme des nombres, partie entière nulle chez Schwert). Aucune valeur n'a été convertie ni affichée ; le programme a seulement répondu « conforme » aux neuf contrôles. Il sera refait au lancement, avant la lecture.
 - **Collecte** : Dow Jones composite puis S&P composite chez Schwert (dividendes estimés à partir du mensuel) ; indice pondéré par la capitalisation chez French, dividendes compris.
 - **Données manquantes** : aucune cellule vide. Bourse fermée du 30/07 au 12/12/1914 (135 jours) : **aucune interpolation**. Le rendement de la réouverture compte pour une séance, avec la position fixée avant la fermeture.
 - **Valeurs extrêmes** : aucune n'est retirée. Les samedis comptent comme des séances.
 
 ## Variables
-- **Exposition** : min(1 ; σ*/σ̂), σ̂ = volatilité exponentielle (span 20), appliquée au rendement de t + 2, 10 pb par unité de changement. σ* = médiane 1990–2007 du S&P 500, inchangée (D19) ; pour le CAC 40, sa propre médiane 1990–2007 **[À CONFIRMER]**. **Cash à 0 %**, comme dans E46 à E49.
-- **Épisode** : baisse datée par Pagan et Sossounov, perte d'au moins 10 %, dans chaque fenêtre séparément.
+- **Exposition** : min(1 ; σ*/σ̂), σ̂ = volatilité exponentielle (span 20), appliquée au rendement de t + 2, 10 pb par unité de changement. σ* = médiane 1990–2007 du S&P 500, inchangée (D19) : **12,68 % par an** (0,126762). Pour le CAC 40, sa propre médiane 1990–2007, qui ne sera connue qu'à la lecture. **Cash à 0 %**, comme dans E46 à E49.
+- **Annualisation** : la volatilité est annualisée avec **252 séances par an**, comme dans E46 à E49. La réserve en compte davantage, à cause des samedis : environ 297 par an sur 1885–1925 et 270 sur 1926–1984. La volatilité annuelle y est donc sous-estimée d'environ 8 % et 3 %, et l'exposition un peu plus haute qu'avec le bon nombre de séances. Les nuls ont le même calendrier et le même calcul.
+- **Épisode** : baisse datée par Pagan et Sossounov, perte d'au moins 10 %, dans chaque fenêtre américaine séparément. **CAC 40 : daté sur la série entière depuis 1990, seuls les creux après 2007 sont gardés**, pour ne pas perdre la crise de 2008, dont le pic est en 2007.
 - **Effet du timing** = part de la perte évitée − part évitée par une exposition constante, égale à la moyenne tenue pendant l'épisode. Avec et sans frais.
 - **Écart avec l'exposition moyenne de toute la période** ; **vitesse** = perte par mois de 21 séances.
 - **Unité d'analyse** : l'épisode. Nombre attendu : 17 à 21 sur US 1885–1984 (simulé) ; 31 baisses sans filtre de perte d'après des dates publiées. Environ 4 sur le CAC 40.
@@ -89,7 +91,7 @@
 |---|---|---|
 | H86, US 1885–1984, la règle | — | 88 % (80 %) à −0,10 ; 63 % (58 %) à −0,075 ; 27 % (34 %) à −0,05 |
 | H86, US 1885–1984, « soutenue » | percentile ×1 (après un premier échec au contrôle, puis un avenant sur 4 000 histoires neuves) | 86 % (68 %) à −0,10 ; 62 % (46 %) à −0,075 ; 26 % (25 %) à −0,05 |
-| H86, CAC 40 | percentile ×1,75 ; aucun sous 3 épisodes | règle : 41 % (42 %) à −0,10 ; 12 % (21 %) à −0,05 |
+| H86, CAC 40, la règle | centré ×1,75 ; aucun sous 3 épisodes | 41 % (44 %) à −0,10 ; 13 % (23 %) à −0,05 |
 | H84, US 1885–1984 | Fisher ×1 | 41 % (46 %) pour un lien de 0,50 ; 15 % (26 %) pour 0,35 |
 | H49, par fenêtre | percentile ×1,25 sur 1926–1984 ; percentile ×1,5 sur 1885–1925 | sans verdict |
 
@@ -97,7 +99,12 @@
 
 **Critères d'inférence** : tests unilatéraux à 5 %, sans correction : une seule hypothèse principale, tout le reste est secondaire et dit comme tel.
 
-**Problèmes prévus** : si un ajustement GARCH ou GJR ne converge pas, ou si une fenêtre compte moins de 3 épisodes : arrêt et avenant écrit avant de continuer. Un garde-fou vérifie d'abord que le code redonne E48 à 1e-9.
+**Problèmes prévus**
+- **Fenêtre de moins de 3 épisodes** : elle n'est pas rapportée seule, l'analyse continue.
+- **Ajustement GARCH ou GJR à sa borne** : gardé et signalé.
+- **Erreur dans un secondaire** : signalée, sans arrêter le reste. Le résultat principal est enregistré avant tous les secondaires.
+- **Panne technique** (coupure, mémoire) : reprise permise seulement avec le même commit, les mêmes empreintes et les mêmes graines, et notée dans le journal de lecture. **Toute autre relance demande un avenant écrit.**
+- Avant la lecture, un garde-fou vérifie que le code redonne E48 à 1e-9.
 
 **Robustesse, déclarée, sans effet sur le verdict** : frais × 2 et × 3 ; paramètres 1990–2007 ; chaque fenêtre seule ; sans l'épisode qui contient la fermeture de 1914 ; sans les épisodes dont le creux tombe entre octobre 1929 et décembre 1932.
 
@@ -111,10 +118,10 @@
 | Assistant (IA), écrite après avoir lu celle de la revue | 42 % | 7 % | 49 % | 2 % |
 | Victor | **[À ÉCRIRE]** | | | |
 
-**Code** : `experiences/e15_test_final.py`, verrouillé ([E15](protocoles/E15_test_final.md)) ; commit à citer au moment du dépôt.
+**Code** : `experiences/e15_test_final.py`, verrouillé ([E15](protocoles/E15_test_final.md)). **Commit : [À ÉCRIRE]**, le même que dans E15 ; le code refuse de tourner s'il diffère.
 
 ## Avant le dépôt
-1. Confirmer les six choix faits en écrivant le code ([E15](protocoles/E15_test_final.md)), dont le σ* du CAC 40.
+1. Confirmer la période d'ajustement des nuls du CAC 40 ([E15](protocoles/E15_test_final.md)).
 2. Prédiction de Victor.
 3. Comparer ce texte au formulaire en ligne de l'OSF ; version anglaise ; relecture.
-4. Citer le commit du code, puis dépôt par Victor. Son adresse ouvre le verrou, avec sa validation.
+4. Écrire le même commit ici et dans E15, puis dépôt par Victor. Son adresse, le commit et sa validation ouvrent le verrou.
