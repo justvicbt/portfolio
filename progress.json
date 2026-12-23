@@ -1,11 +1,10 @@
 {
   "project": "Régimes de marché",
-  "updated": "2026-12-23T14:33:14+01:00",
+  "updated": "2026-12-23T15:10:29+01:00",
   "status": "en pause",
   "percent": 68,
-  "current": "Résultat principal de P2 à choisir",
+  "current": "Validation d'E48 par Victor",
   "done": [
-    "E20 : défense à deux vitesses",
     "E38 : fuite publiée M4",
     "Revue n°5 : errata et modèle v3",
     "E46 : timing coûteux si baisse lente",
@@ -14,9 +13,11 @@
     "E30 : levier des secteurs écarté",
     "E47 : le rebond n'explique pas le coût",
     "E30 : protocole en deux étapes",
-    "E30 : lien non répliqué (secteurs)"
+    "E30 : lien non répliqué (secteurs)",
+    "E48 : protocole et antériorité"
   ],
   "next": [
+    "Coût moyen du timing en baisse (E48)",
     "Comparaison conjointe (E43)",
     "Fin du forward E11 (mi-février)",
     "Tests finaux : CAC 40 et US 1926-1984"
