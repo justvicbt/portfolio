@@ -3,7 +3,7 @@
 *Protocole préenregistré : ce fichier est rempli et commité **avant** le lancement. Après, on n'y change plus que la ligne de statut et les sections « Résultat » et « Écarts au protocole ».*
 
 - **Date du préenregistrement** : 23/12/2026. Origine : P32 et NP-61 (proposition reçue de Victor).
-- **Statut : en attente de la validation de Victor.**
+- **Statut : validé par Victor le 23/12/2026.**
 - **Hypothèse** : **H86** ([registre](../hypotheses.md)) : *pendant les baisses datées d'au moins 10 %, l'effet moyen du timing du ciblage est négatif, sous le 5e centile de nuls GARCH et GJR.*
 - **Maillon du fil rouge** : 4 (où le timing coûte-t-il ?). **Papier** : P2, dont H86 est le **candidat** au résultat principal.
 - **Push avant lancement (D13)** : protocole poussé, relu, puis validé.
@@ -19,7 +19,8 @@
 - **Indices** : les 5es centiles n'ont pas été publiés. Si les nuls sont à peu près symétriques, ils valent environ 0,00 (GARCH) et −0,03 (GJR). L'observé est loin en dessous.
 - **Secteurs propres** : les p publiés (1,000 du côté droit) impliquent que les 5 000 histoires de chaque nul, ou presque, sont au-dessus de l'observé.
 - **Conséquence** : passer a) n'apprendra presque rien. b) est probable aussi, car les frais sont faibles. **Le critère de décision est donc presque acquis d'avance**, et « H86 portée au test final » ne sera pas une preuve. Ce qu'E48 apporte vraiment : le poids des frais, la solidité (c), la réconciliation avec E36 (d) et la puissance au test final (e).
-- **Vu par la revue n°5, pas par moi** : elle a lu dans `e46_episodes.csv` la **médiane**, la **part d'épisodes négatifs**, l'**IC par grappes** et les **moyennes par période et par marché**. Pour la revue, ces lignes d'E48 ne sont donc plus des inconnues. Je ne sais pas si cette lecture a précédé sa proposition de H86. Je n'ai ni reçu ni lu ces valeurs : **mes prédictions, écrites sans elles, ne changent pas.**
+- **Vu par la revue n°5** : elle a lu dans `e46_episodes.csv` la **médiane**, la **part d'épisodes négatifs**, l'**IC par grappes** et les **moyennes par période et par marché**. Pour la revue, ces lignes d'E48 ne sont donc plus des inconnues. L'idée de H86 vient des moyennes publiées par E46 et E30. La revue a lu ces valeurs avant d'écrire sa proposition et la liste des analyses. Elle a aussi lu l'exposition moyenne pendant les épisodes et les parts évitées, réelle et à exposition constante. Elle n'a calculé ni l'effet sans frais, ni les seuils de 15 et 20 %, ni la réconciliation, ni le placebo interne observé.
+- **Ce que je savais moi-même en écrivant mes prédictions** : E46 avait publié que l'effet n'est positif que dans **10 épisodes sur 56**, donc que la médiane n'est pas positive. E40, sur 8 marchés, avait publié l'effet moyen pour les pics de 2008–2026 (−0,145) et pour toute la période (−0,093, IC par grappes [−0,149 ; −0,048]). Je n'ai lu ni la valeur de la médiane, ni les moyennes par marché. **Mes prédictions ne changent pas.**
 - **Pas encore vu, ni par la revue (à ma connaissance) ni par moi** : l'effet sans frais, les seuils de 15 et 20 %, la réconciliation, le placebo interne.
 
 ## Antériorité (recherche du 23/12/2026)
