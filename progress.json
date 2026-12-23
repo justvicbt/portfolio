@@ -1,11 +1,10 @@
 {
   "project": "Régimes de marché",
-  "updated": "2026-12-23T11:48:45+01:00",
+  "updated": "2026-12-23T12:41:11+01:00",
   "status": "en pause",
   "percent": 68,
-  "current": "Décision sur H84 et les secteurs",
+  "current": "Validation d'E30, étape A",
   "done": [
-    "Loi de protection v2 figée",
     "E22 : variantes publiées testées",
     "E20 : défense à deux vitesses",
     "E38 : fuite publiée M4",
@@ -14,11 +13,12 @@
     "E44 : le gain venait de la prudence",
     "E45 : intervalles du test final",
     "E30 : levier des secteurs écarté",
-    "E47 : le rebond n'explique pas le coût"
+    "E47 : le rebond n'explique pas le coût",
+    "E30 : protocole en deux étapes"
   ],
   "next": [
     "Fin du forward E11 (mi-février)",
     "Tests finaux : CAC 40 et US 1926-1984",
-    "H84 sur 49 secteurs (en attente)"
+    "H84 sur 49 secteurs (E30, étape A)"
   ]
 }
