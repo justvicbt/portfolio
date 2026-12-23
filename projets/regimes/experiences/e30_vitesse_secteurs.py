@@ -63,9 +63,25 @@ def rho(ep: pd.DataFrame) -> float:
     return float(spearmanr(ep.vitesse, ep.effet_timing).statistic) if len(ep) >= 3 else float("nan")
 
 
+def grappes(ep: pd.DataFrame) -> np.ndarray:
+    """Numéro de grappe d'E21 (creux chaînés à 90 jours au plus) de chaque épisode."""
+    return e21.clusters(ep.reset_index(drop=True)) if len(ep) else np.array([], dtype=int)
+
+
+def sans_grappe(ep: pd.DataFrame) -> dict:
+    """Secondaire descriptif : ρ sans la grappe la plus nombreuse (la plus ancienne si égalité), puis le plus petit ρ quand
+    on retire chaque grappe à son tour."""
+    g = grappes(ep)
+    r = [rho(ep[g != k]) for k in np.unique(g)]
+    if np.isnan(r).all():                              # aucune grappe, ou une seule
+        return {"rho_sans_plus_grosse_grappe": np.nan, "rho_min_sans_une_grappe": np.nan}
+    return {"rho_sans_plus_grosse_grappe": r[np.bincount(g).argmax()], "rho_min_sans_une_grappe": float(np.nanmin(r))}
+
+
 def mesures(ep: pd.DataFrame) -> dict:
     g = {x: ep[ep[x]] if len(ep) else ep for x in ECHANTILLONS}
     return {**{f"rho_{x}": rho(d) for x, d in g.items()}, **{f"episodes_{x}": len(d) for x, d in g.items()},
+            "grappes_propres": len(np.unique(grappes(g["propres"]))),
             "effet_moyen_propres": g["propres"].effet_timing.mean() if len(g["propres"]) else np.nan}
 
 
@@ -148,6 +164,18 @@ def decision(etape: str, v: dict) -> str:
             else "H84 non répliquée sur les secteurs : elle n'est plus le résultat principal de P2")
 
 
+def lectures(passee: bool, obs: dict, sims: dict[str, pd.DataFrame]) -> str:
+    """Phrases fixées d'avance, écrites à côté du verdict ; elles ne changent jamais la décision."""
+    out = []
+    if any(obs["grappes_propres"] < d.grappes_propres.quantile(0.05) for d in sims.values()):
+        out.append("nuls peu ressemblants : seuil sans doute trop bas")
+    if passee and np.isnan(obs["rho_stricts"]):
+        out.append("ρ strict non calculable")
+    elif passee and obs["rho_stricts"] <= sims["gjr"].rho_stricts.mean():
+        out.append("lien vu surtout pendant les krachs du marché")
+    return " ; ".join(out)
+
+
 def lancer(etape: str) -> None:
     if not e30.statut_valide(etape):
         sys.exit(f"Étape {etape} d'E30 non validée par Victor : lancement refusé (voir docs/protocoles/E30_vitesse_secteurs.md).")
@@ -162,9 +190,11 @@ def lancer(etape: str) -> None:
     commun = (np.abs(p.creux.to_numpy()[:, None] - e46_creux[None, :]) / np.timedelta64(1, "D")).min(axis=1) <= JOURS_PROPRE
     v = {"etape": etape, "rho": obs["rho_propres"], "ic_bas": lo, "ic_haut": hi, "garch_q95": sims["garch"].rho_propres.quantile(0.95),
          "gjr_q95": sims["gjr"].rho_propres.quantile(0.95), "garch_p": p_brut(obs["rho_propres"], sims["garch"].rho_propres),
-         "gjr_p": p_brut(obs["rho_propres"], sims["gjr"].rho_propres), "episodes": len(p), "grappes": len(np.unique(e21.clusters(p))),
+         "gjr_p": p_brut(obs["rho_propres"], sims["gjr"].rho_propres), "episodes": len(p), "grappes": obs["grappes_propres"],
+         **{f"{k}_grappes_q05": d.grappes_propres.quantile(0.05) for k, d in sims.items()},
+         **{f"{k}_grappes_position": (d.grappes_propres <= obs["grappes_propres"]).mean() for k, d in sims.items()}, **sans_grappe(p),
          "secteurs": p.marche.nunique(), "part_creux_proches_d_e46": commun.mean()}
-    v["decision"] = decision(etape, v)
+    v["decision"], v["lectures"] = decision(etape, v), lectures(e30.passe(v), obs, sims)
     lignes = [{"mesure": x, "observe": o, **{f"{k}_moyenne": d[x].mean() for k, d in sims.items()}, **{f"{k}_q95": d[x].quantile(0.95) for k, d in sims.items()},
                **{f"{k}_p_brut": p_brut(o, d[x]) for k, d in sims.items()}} for x, o in obs.items()]
     ep.to_csv(e30.DOSSIER / f"e30_{etape.lower()}_episodes.csv", index=False)      # détail par secteur : hors du dépôt

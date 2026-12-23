@@ -41,7 +41,7 @@ Le lien trouvé par E46 sur 7 indices nationaux (0,53) se retrouve-t-il sur les 
 - **IC à 95 %** par grappes d'épisodes (creux à moins de 90 jours, 2 000 tirages, code d'E46) : **descriptif**. Avec 49 secteurs, une grappe peut réunir beaucoup d'épisodes : le nombre de grappes est publié.
 
 ## Critère de décision (fixé à l'avance, le même pour A et B)
-**Une étape est passée si le ρ observé dépasse le 95e centile des deux nuls**, avec au moins 30 épisodes propres. Le seuil de B est recalculé sur la période de B, par la même règle. Moins de 30 épisodes : étape non testable, donc non passée.
+**Une étape est passée si le ρ observé dépasse le 95e centile des deux nuls**, avec au moins 30 épisodes propres. Le seuil de B est recalculé sur la période de B, par la même règle (lecture confirmée par Victor). Moins de 30 épisodes : étape non testable, donc non passée.
 
 | Issue | Conséquence écrite d'avance |
 |---|---|
@@ -51,9 +51,15 @@ Le lien trouvé par E46 sur 7 indices nationaux (0,53) se retrouve-t-il sur les 
 
 Dans tous les cas, H84 reste en tête du test final, en estimation.
 
+## Lectures fixées d'avance, écrites à côté du verdict (ajoutées le 23/12/2026, avant la validation de A, à la demande de Victor)
+Elles valent pour A et pour B et **ne changent jamais la décision**.
+- **Nuls ressemblants ?** Le nombre de grappes propres est calculé dans chaque histoire simulée, et la position du nombre observé est publiée pour chaque nul (part des histoires qui en ont autant ou moins). S'il est **sous le 5e centile d'au moins un des deux nuls**, le verdict porte : « **nuls peu ressemblants : seuil sans doute trop bas** ». Raison : avec moins de grappes, ρ varie plus que les nuls ne le prévoient.
+- **Lien porté par les krachs ?** Si l'étape passe mais que le ρ strict **ne dépasse pas la moyenne de son nul GJR**, elle reste passée, et le texte dit : « **lien vu surtout pendant les krachs du marché** ». Si le ρ strict n'est pas calculable (moins de 3 épisodes), le texte le dit.
+
 ## Secondaires déclarés (sans effet sur la décision)
 - **Tous les épisodes**, proches ou non d'un creux du S&P 500, avec leurs nuls.
-- **Épisodes propres au sens strict** (*ajout de ma part, à confirmer par Victor en validant A*) : épisodes propres pendant lesquels le S&P 500 a perdu **moins de 10 %**, avec leurs nuls. Raison : voir le premier risque.
+- **Épisodes propres au sens strict** (confirmé par Victor le 23/12/2026) : épisodes propres pendant lesquels le S&P 500 a perdu **moins de 10 %**, avec leurs nuls. La perte du S&P 500 est mesurée **entre le pic et le creux du secteur**. **Un krach suivi d'une reprise dans l'intervalle n'est donc pas exclu.** Raison de ce secondaire : voir le premier risque.
+- **Poids d'une seule grappe** (descriptif, sans nul) : ρ des épisodes propres sans la grappe la plus nombreuse (la plus ancienne en cas d'égalité), puis la plus petite valeur de ρ quand on retire chaque grappe à son tour.
 - Effet moyen du timing sur les épisodes propres ; part de leurs creux situés à 90 jours au plus d'un creux d'E46, tous marchés confondus.
 
 ## Puissance (simulé seulement, `python -m experiences.e30_vitesse_secteurs puissance`, `e30_puissance.csv`)
@@ -70,7 +76,7 @@ Dans tous les cas, H84 reste en tête du test final, en estimation.
 - **Seuils attendus** : environ 0,25 pour A et 0,23 pour B, fixés par le nul GJR (moyenne 0,08). Sous GARCH : 0,16 et 0,13.
 - **Taille simulée** : 125 à 133 épisodes propres en A (23 grappes), 147 à 153 en B (25 grappes), en médiane. **Le nombre réel n'a pas été regardé.**
 - **Règle v2** (effet d'E46 divisé par deux, soit 0,27, dispersion × 1,5) : environ 53 % pour A et 61 % pour B (approximation normale), sous les 80 % exigés. **E30 est donc une estimation, pas un test confirmatoire.**
-- **Limite** : cette puissance est sans doute optimiste. Le vrai S&P 500 a peu de creux datés, et les épisodes propres réels peuvent se concentrer sur quelques krachs (1990, 1998, 2020), donc former moins de grappes que dans les simulations.
+- **Limite** : cette puissance est sans doute optimiste. Le vrai S&P 500 a peu de creux datés, et les épisodes propres réels peuvent se concentrer sur quelques krachs (1990, 1998, 2020), donc former moins de grappes que dans les simulations. Le nombre de grappes observé sera comparé aux nuls (voir les lectures fixées d'avance).
 
 ## Prédiction
 
@@ -94,6 +100,8 @@ Si l'un échoue : arrêt et avenant écrit.
 - **Verrou** : l'après-2007 ne s'ouvre que si A est passée et B validée. Refus vérifié pour : A seule, B validée sans A, A sous un nul ou juste au seuil, moins de 30 épisodes, ancien statut unique, phrase du protocole qui cite le statut, statut d'une étape pris pour l'autre.
 - **Tri** : 90 jours exclus, 91 gardés ; étape B retenue par le creux, pas par le pic ; épisode de 1998 propre mais pas strict.
 - **Test du test** : un lien injecté de 0, 0,35 ou 0,50 est retrouvé.
+- **Lectures** : phrases déclenchées aux bonnes bornes (5e centile, égalité avec la moyenne du nul GJR, étape non passée) ; grappes comptées sur les épisodes propres seulement ; ρ sans une grappe recalculé à la main ; krach effacé par une reprise non exclu du sens strict.
+- **Répétition générale** : le lanceur de A tourne de bout en bout sur des séries simulées, sans aucun secteur réel.
 - Chaque histoire simulée est triée par son propre S&P 500 ; graines de A et de B disjointes ; décision qui exige les deux nuls.
 - **Troncature** : la datation est faite après coup, par nature. L'exposition vient du code d'E46, déjà testé, et le chargeur ne convertit rien hors de sa fenêtre.
 

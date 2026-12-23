@@ -65,6 +65,47 @@ def test_decision_exige_les_deux_nuls_et_assez_d_episodes():
         assert "non passée" in ev.decision("A", {**v, k: x}) and "non répliquée" in ev.decision("B", {**v, k: x})
 
 
+def grappe(creux, n, sens):
+    """n épisodes de même creux ; ρ interne de signe `sens`."""
+    return pd.DataFrame({"creux": pd.Timestamp(creux), "vitesse": np.arange(n) / 100, "effet_timing": sens * np.arange(n) / 100})
+
+
+def test_sans_grappe_calcule_a_la_main():
+    g = [grappe("1998-08-31", 6, 1), grappe("2001-09-30", 4, -1), grappe("2005-04-30", 5, 1)]
+    ep = pd.concat(g).sample(frac=1, random_state=0)                   # ordre et index quelconques
+    r = ev.sans_grappe(ep)
+    assert r["rho_sans_plus_grosse_grappe"] == pytest.approx(ev.rho(pd.concat(g[1:])))
+    assert r["rho_min_sans_une_grappe"] == pytest.approx(min(ev.rho(pd.concat([x for j, x in enumerate(g) if j != i])) for i in range(3)))
+    assert np.isnan(list(ev.sans_grappe(g[0]).values())).all() and np.isnan(list(ev.sans_grappe(g[0][:0]).values())).all()
+
+
+def test_mesures_comptent_les_grappes_propres_seulement(monkeypatch):
+    m = faux_monde(monkeypatch, ["2002-09-30"], [("2001-12-31", "2002-09-30"), ("1995-01-31", "1996-01-31"), ("1995-01-31", "1996-03-31"),
+                                                 ("1998-03-31", "1998-08-31")])
+    assert ev.mesures(ev.episodes(m, "A"))["grappes_propres"] == 2     # creux de janvier et mars 1996 : 60 jours, même grappe
+
+
+def test_lectures_fixees_d_avance():
+    nul = pd.DataFrame({"grappes_propres": np.arange(1, 101), "rho_stricts": 0.125})
+    sims = {"garch": nul.assign(rho_stricts=-0.5), "gjr": nul}
+    ok = {"grappes_propres": 50, "rho_stricts": 0.13}
+    peu, krach = "nuls peu ressemblants : seuil sans doute trop bas", "lien vu surtout pendant les krachs du marché"
+    assert ev.lectures(True, ok, sims) == ""
+    assert ev.lectures(True, {**ok, "rho_stricts": 0.125}, sims) == krach                # « ne dépasse pas » : égalité comprise
+    assert ev.lectures(False, {**ok, "rho_stricts": 0.0}, sims) == ""                    # seulement si l'étape est passée
+    for passee in (True, False):
+        assert ev.lectures(passee, {**ok, "grappes_propres": 5}, sims) == peu            # 5e centile : 5,95
+    assert ev.lectures(True, ok, {**sims, "garch": sims["garch"].assign(grappes_propres=80)}) == peu      # un seul nul suffit
+    assert ev.lectures(True, {**ok, "rho_stricts": float("nan")}, sims) == "ρ strict non calculable"
+
+
+def test_strict_un_krach_suivi_d_une_reprise_n_est_pas_exclu(monkeypatch):
+    m = faux_monde(monkeypatch, ["2002-09-30"], [("1998-03-31", "1999-01-31")])
+    assert not ev.episodes(m, "A").stricts[0]
+    m["SPX"][0].loc["1998-11-02"] = 0.25                               # la perte de 20 % est effacée avant le creux du secteur
+    assert ev.episodes(m, "A").stricts[0]
+
+
 def test_graines_des_deux_etapes_disjointes():
     g = {e: {x + 2 * i + k for i in range(ev.N_SIMULATIONS // ev.LOT) for k in (0, 1)} for e, x in ev.GRAINES.items()}
     assert not g["A"] & g["B"]
@@ -86,3 +127,23 @@ def test_b_validee_sans_a_passee_le_chargeur_refuse(monkeypatch, tmp_path):
     monkeypatch.setattr(e30, "passe", lambda v: False)
     with pytest.raises(ValueError, match="étape A"):
         ev.lancer("B")
+
+
+def test_repetition_generale_du_lanceur_sur_series_simulees(monkeypatch, tmp_path):
+    """Tout le lancement de A, de bout en bout, sans secteur réel : le verdict et ses lectures s'écrivent."""
+    j, rng = pd.bdate_range("1990-01-02", "2007-12-31"), np.random.default_rng(5)
+    par = {"mu": 0.0002, "omega": 2e-6, "alpha": 0.08, "beta": 0.90, "gamma": 0.0}
+    s = {m: (pd.Series(simuler(par, len(j), 1, rng, rng.standard_normal((1, len(j))))[0], index=j), 0.12) for m in ("SPX", "a", "b", "c", "d")}
+    (tmp_path / "e46_episodes.csv").write_text((ev.SORTIE / "e46_episodes.csv").read_text())
+    monkeypatch.setattr(ev, "SORTIE", tmp_path)
+    monkeypatch.setattr(e30, "DOSSIER", tmp_path)
+    monkeypatch.setattr(e30, "statut_valide", lambda e: True)
+    monkeypatch.setattr(ev, "series", lambda fin: s)
+    monkeypatch.setattr(ev, "garde_fou", lambda spx, fin: None)
+    monkeypatch.setattr(ev, "N_SIMULATIONS", 6)
+    monkeypatch.setattr(ev, "PROCESSUS", 2)
+    ev.lancer("A")
+    v = pd.read_csv(tmp_path / "e30_a_verdict.csv").iloc[0]
+    assert v.decision.startswith("Étape A") and "lectures" in v and v.grappes >= 1 and 0 <= v.gjr_grappes_position <= 1
+    assert "nuls peu" in str(v.lectures) or v.grappes >= max(v.garch_grappes_q05, v.gjr_grappes_q05)
+    assert "marche" not in pd.read_csv(tmp_path / "e30_a_nuls.csv").columns
