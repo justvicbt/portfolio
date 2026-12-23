@@ -9,7 +9,7 @@
 | Rubrique | Réponse (une à trois lignes) |
 |---|---|
 | Hypothèse / question | Que gagne un investisseur avec une volatilité stabilisée, selon l'horizon et la période ? |
-| Données et période | S&P 500 quotidien depuis 1929 ; sous-périodes depuis 1960 et 1990. |
+| Données et période | Actions américaines, quotidien : **données depuis 1926, résultats 1929–2018** ; sous-périodes depuis 1960 et 1990. *(Corrigé le 24/12/2026 : la fiche disait « depuis 1929 ».)* |
 | Méthode (détecteur, stratégie, allocation) | Exposition = volatilité de long terme / volatilité des 20 derniers jours, sans plafond (levier 64 % des jours). |
 | Coûts inclus ? Lesquels ? | En annexe seulement (non lue) ; les gains y survivraient. |
 | Test hors échantillon ? Inférence en ligne ou lissée ? | Règle en ligne ; volatilité de long terme : construction non relevée. |

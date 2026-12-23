@@ -9,7 +9,7 @@
 | Rubrique | Réponse (une à trois lignes) |
 |---|---|
 | Hypothèse / question | Cibler la VaR ou la CVaR fait-il mieux que cibler la volatilité ? |
-| Données et période | DAX et portefeuille 60/40, quotidien ; sous-périodes 15/07/2008–15/07/2009 (crise) et 16/07/2009–15/07/2011 (reprise). |
+| Données et période | **Marché américain de Kenneth French, novembre 1929 à 2018 (annexe D.4)** ; DAX et portefeuille 60/40, quotidien, 2000–2018 ; sous-périodes 15/07/2008–15/07/2009 (crise) et 16/07/2009–15/07/2011 (reprise). |
 | Méthode (détecteur, stratégie, allocation) | Exposition = cible / risque prévu (historique, EWMA, GARCH) ; variante qui change de mesure selon le régime. |
 | Coûts inclus ? Lesquels ? | **Non** dans l'évaluation principale (dit avant le tableau V) ; la littérature est citée pour dire que l'effet est faible. |
 | Test hors échantillon ? Inférence en ligne ou lissée ? | Prévisions à un jour, en ligne ; choix du découpage 2008–2009 après coup. |

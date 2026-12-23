@@ -3,8 +3,11 @@
 *Écrit le 23/12/2026. Ce fichier porte le verrou du code et la correspondance entre les règles et le code. **Le texte de référence est le [préenregistrement OSF](../osf_brouillon.md)** ; en cas d'écart, c'est lui qui compte.*
 
 - **Statut : en attente de la validation de Victor.**
-- **Code : aucun commit cité pour l'instant.**
+- **Code : commit `63b5017`.**
 - **Dépôt OSF : aucun pour l'instant.**
+
+## Gel du code (24/12/2026)
+Code relu et validé par la revue n°5 au commit `63b5017`. **Plus aucun changement** dans `experiences/`, `outils/`, `veille/` ni dans les fichiers `e45c_*choix.csv` avant la fin du test final : le verrou refuserait le lancement. Si un changement devient indispensable : arrêt, nouvelle relecture, nouveau commit cité ici et sur OSF. E43 attend donc la fin du test final.
 
 ## Verrou (`experiences/e15_test_final.py`)
 Le code refuse d'ouvrir une réserve tant que ces conditions ne sont pas réunies :
@@ -45,7 +48,7 @@ Le code refuse d'ouvrir une réserve tant que ces conditions ne sont pas réunie
 5. **Rendement de Schwert** : le premier champ, dividendes compris, pour rester comparable à celui de French.
 6. **10 000 tirages** pour l'intervalle de H86, contre 400 pendant la calibration.
 
-**Un choix nouveau, à confirmer** : les nuls principaux du CAC 40 sont ajustés sur **toute la série datée** (1990–2026), comme les fenêtres américaines le sont sur la série qu'elles datent. Les paramètres 1990–2007 restent en secondaire.
+7. **Nuls du CAC 40** : ajustés sur **toute la série datée** (1990–2026), comme les fenêtres américaines le sont sur la série qu'elles datent. Les paramètres 1990–2007 restent en secondaire.
 
 ## Contrôle de format, déjà passé (24/12/2026)
 `python -m experiences.e15_test_final format`, sur le texte brut des trois vrais fichiers. Sortie : « conforme » ou « échec », rien d'autre. **Les neuf contrôles sont conformes** : nombre de lignes, nombre de champs, en-têtes, motif des nombres (sept décimales et partie entière nulle chez Schwert, donc des fractions ; pourcentages à deux chiffres au plus chez French ; clôtures positives pour le CAC 40).

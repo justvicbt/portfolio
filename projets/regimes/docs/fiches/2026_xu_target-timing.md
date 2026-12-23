@@ -9,7 +9,7 @@
 | Rubrique | Réponse (une à trois lignes) |
 |---|---|
 | Hypothèse / question | D'où vient la mauvaise performance en temps réel des portefeuilles gérés par la volatilité ? |
-| Données et période | 205 facteurs et anomalies (résumé) ; 197 dans le document de travail de 2024. |
+| Données et période | 205 facteurs et anomalies (résumé) ; 197 dans le document de travail de 2024, **marché américain de juillet 1926 à 2020**. *(Période complétée le 24/12/2026.)* |
 | Méthode (détecteur, stratégie, allocation) | Décomposition du rendement anormal en effets de timing, dont celui de la **cible**. |
 | Coûts inclus ? Lesquels ? | Robustesse aux coûts dans le document de 2024 ; non vérifié (texte intégral non lu) pour l'article. |
 | Test hors échantillon ? Inférence en ligne ou lissée ? | non vérifié (texte intégral non lu) |

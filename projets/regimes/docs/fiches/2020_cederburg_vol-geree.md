@@ -9,7 +9,7 @@
 | Rubrique | Réponse (une à trois lignes) |
 |---|---|
 | Hypothèse / question | Les portefeuilles gérés par la volatilité (Moreira-Muir 2017) battent-ils leur version non gérée pour un investisseur en temps réel ? |
-| Données et période | 103 stratégies actions (facteurs et anomalies), rendements mensuels ; variance réalisée calculée sur les rendements quotidiens du mois précédent. |
+| Données et période | 103 stratégies actions (facteurs et anomalies), rendements mensuels, **marché américain d'août 1926 à 2016** ; variance réalisée calculée sur les rendements quotidiens du mois précédent. |
 | Méthode (détecteur, stratégie, allocation) | Poids = c* / variance réalisée du mois t−1 (éq. 1) ; c* égalise la variance totale de l'échantillon, donc fixé ex post. Comparaison directe (Sharpe) et régressions de couverture (« spanning », éq. 2), puis versions hors échantillon de ces régressions. |
 | Coûts inclus ? Lesquels ? | Non central ; l'argument porte sur l'instabilité, pas sur les coûts (non vérifié en détail). |
 | Test hors échantillon ? Inférence en ligne ou lissée ? | Oui : versions en temps réel des stratégies combinées ; c'est le cœur du papier. |

@@ -1,10 +1,10 @@
 # Brouillon du préenregistrement OSF du test final
 
-> **Brouillon du 23/12/2026. RIEN N'EST DÉPOSÉ.** Il suit le modèle « Secondary Data Preregistration » de l'OSF (questions lues le 23/12/2026 dans une [copie non officielle](https://docs.google.com/document/d/1p6UE2b0D0ON4XEccOCOU1pdaCTiyGLOfP-g-8Ayxylk/), à comparer au formulaire en ligne). **[À CONFIRMER]** et **[À ÉCRIRE]** = à régler avant le dépôt. Une version anglaise sera à écrire.
+> **Brouillon du 23/12/2026. RIEN N'EST DÉPOSÉ.** Il suit le modèle « Secondary Data Preregistration » de l'OSF (questions lues le 23/12/2026 dans une [copie non officielle](https://docs.google.com/document/d/1p6UE2b0D0ON4XEccOCOU1pdaCTiyGLOfP-g-8Ayxylk/), à comparer au formulaire en ligne). **[À ÉCRIRE]** = à régler avant le dépôt. Version anglaise : [`osf_draft_en.md`](osf_draft_en.md) ; en cas d'écart, le texte français compte jusqu'au dépôt.
 
 ## Métadonnées
 - **Titre** : Le ciblage de volatilité bouge-t-il au mauvais moment pendant les baisses ? Test sur la bourse américaine, 1885–1984
-- **Contributeur** : Victor Bessaguet, chercheur indépendant. Code et rédaction assistés par une IA ; décisions et protocoles validés par l'auteur.
+- **Contributeur** : Victor Bessaguet, chercheur indépendant. Code, rédaction et relecture assistés par deux IA ; aucune relecture humaine externe à ce jour. Décisions et protocoles validés par l'auteur.
 - **Licence du texte** : CC BY 4.0. **Mots-clés** : ciblage de volatilité, baisses, timing, exposition constante.
 
 ## Questions de recherche
@@ -58,17 +58,45 @@
 - **Le CAC 40 n'est pas indépendant** : l'AEX et l'IBEX 35, dans E49, partagent ses crises et quelques sociétés.
 - **Prédictions** : voir plus bas.
 
-**Ce que l'assistant (IA) sait déjà.** Il a écrit le code et proposé des analyses. Ses données d'apprentissage contiennent l'histoire boursière américaine. De mémoire, sans vérification ni consultation des fichiers :
+**Ce que les deux IA savent déjà**
+- **L'assistant** a écrit le code et proposé des analyses. Ses données d'apprentissage contiennent l'histoire boursière américaine.
+- **La revue n°5** est aussi une IA. Elle a proposé des analyses et connaît également l'histoire boursière américaine. **Elle n'a eu accès à aucun fichier de réserve.** Ce qui suit vaut pour les deux.
+
+Écrit par l'assistant de mémoire, sans vérification ni consultation des fichiers :
 - **1929–1932** : sommet début septembre 1929 ; chutes d'environ 13 % et 12 % les 28 et 29 octobre ; remontée de près de moitié jusqu'en avril 1930 ; puis baisse jusqu'à l'été 1932, soit près de −90 % sur le Dow Jones ; volatilité très forte, et rebonds violents pendant la baisse (dont l'été 1932 et mars 1933).
 - **Autres baisses** : paniques de 1893 et 1907, fermeture de 1914, 1919–1921, 1937–1938, 1973–1974.
-- **Conséquence probable** : des rebonds violents pendant que la volatilité est haute, donc l'exposition basse, **favorisent H86**. L'assistant ne peut pas exclure que cette connaissance ait influencé ses propositions.
-- **Il ne connaît pas l'effet lui-même** : aucune mesure du timing à l'intérieur de ces baisses n'a été trouvée dans la littérature lue (sept fiches, dont quatre sur résumé seulement).
+- **Conséquence probable** : des rebonds violents pendant que la volatilité est haute, donc l'exposition basse, **favorisent H86**. On ne peut pas exclure que cette connaissance ait influencé leurs propositions.
+- **L'effet lui-même n'est pas connu** : aucune mesure du timing à l'intérieur de ces baisses n'a été trouvée dans la littérature lue.
 
-**A priori contraire à H86** : Moreira et Muir (2017, *Journal of Finance*) étudient le marché américain depuis 1926, donc une partie de la réserve. Ils soutiennent que la stratégie réduit le risque au krach et rachète quand la volatilité retombe, en captant une grande partie du rendement attendu. Leur mesure n'est pas la nôtre (Sharpe et alpha mensuels, pas de baisses datées), mais leur conclusion va dans l'autre sens.
+**A priori contraire à H86** : Moreira et Muir (2017, *Journal of Finance*) étudient le marché américain depuis 1926, donc une partie de la réserve. Ils soutiennent que la stratégie réduit le risque au krach et rachète quand la volatilité retombe, en captant une grande partie du rendement attendu. Ils écrivent qu'elle a bien fonctionné pendant plusieurs crises, dont la Grande Dépression. Leur mesure n'est pas la nôtre (Sharpe et alpha mensuels, pas de baisses datées), mais leur conclusion va dans l'autre sens.
+
+**Études lues dont les données recoupent la réserve ou le CAC 40** (toutes les fiches du projet ont été revues le 24/12/2026 ; « contraire » = plutôt contre H86) :
+
+| Étude | Données et période | Ce qui a été lu | Résultat | Sens pour H86 |
+|---|---|---|---|---|
+| **Moreira et Muir 2017** | marché américain (French), mensuel et variance quotidienne, 1926–2015 ; sous-périodes 1926–1955 et 1956–1985 | version de travail, en partie | alpha positif sur le marché ; portefeuilles de facteurs : alphas positifs dans chaque sous-période, plus faibles sur 1956–1985 ; moins de risque en récession | **contraire** |
+| **Harvey et al. 2018** | actions américaines, quotidien French depuis juillet 1926 (**même source que la fenêtre 1926–1984**), statistiques 1927–2017 | texte de l'auteur, en partie ; suppléments en ligne non lus | Sharpe de 0,40 à 0,48–0,51 ; pertes extrêmes mensuelles plus faibles. Perte maximale plus faible, selon la revue n°5 (non retrouvé dans le texte lu) | plutôt contraire ; exposition moyenne non égale (plus haute avec le ciblage) |
+| **Dreyer et Hubrich 2019** | actions américaines, quotidien, données depuis 1926, résultats 1929–2018 | texte en ligne, en partie ; annexes non lues | Sharpe meilleur de 20 à 30 % jusqu'à un trimestre de détention ; queues réduites ; des occasions perdues en réduisant le risque pendant les crises, sans mesure | plutôt contraire ; reconnaît un coût |
+| **Rickenberg 2019** | marché américain (French), novembre 1929 à 2018, en annexe ; DAX sinon | texte intégral, en partie | stratégies alternant cible de volatilité et cible de CVaR : rendement proche du marché, volatilité et perte maximale nettement plus basses | plutôt contraire ; exposition moyenne non égale |
+| **Cederburg et al. 2020** | marché américain (French), août 1926 à 2016, parmi 103 stratégies | texte intégral, en partie | marché : Sharpe de 0,42 à 0,51 sur tout l'échantillon (p = 0,30), mais 0,42 contre 0,46 en temps réel (marché avec et sans version gérée) | mitigé ; ne mesure pas les baisses |
+| **Wang et Yan 2021** | marché américain (French), août 1926 à 2018, parmi 103 stratégies | texte intégral, en partie | alpha positif du ciblage sur le marché | plutôt contraire ; ne mesure pas les baisses |
+| **Xu 2024** (document de travail lié à l'article de 2026) | marché américain (French), juillet 1926 à 2020 | texte intégral, en partie | la stratégie simple subit une forte baisse au début des années 1940 ; gains finaux proches du marché | mitigé ; autre mécanisme (cible variable) |
+| **Bongaerts et al. 2020** | futures ou indices de 10 marchés, dont **France** et États-Unis, quotidien 1972–2019, stratégies 1982–2019 | texte intégral, en partie | ciblage classique : perte maximale réduite de 3,6 points en France et 7,0 aux États-Unis ; Sharpe inchangé en France | plutôt contraire ; exposition moyenne non égale |
+| **Liu, Tang et Zhou 2019** | marché américain, **période non vérifiée** | résumé seulement | pertes maximales de 68 à 93 % une fois le biais corrigé ; ne bat le marché que pendant la crise financière | plutôt favorable ; ne mesure pas le timing |
+| **Kaminski et Lo 2014** | actions américaines, mensuel, 1950–2004, et 1926–2004 pour un modèle à régimes | version de travail de 2007, en partie | des règles d'arrêt, pas de ciblage | neutre |
+| **Shu et al. 2024** | S&P 500 et deux autres indices, 1970–2023, test 1990–2023 | prépublication | un détecteur de régimes, pas de ciblage | neutre |
+| **Dao et al. 2016** | futures S&P 500, 1983–2015 | texte lu par un agent | suivi de tendance ; deux ans de recoupement | neutre |
+| **Chen 2026** | S&P 500 depuis 1950 et **CAC 40**, quotidien | texte lu en partie, par un agent | durée des baisses et des reprises, pas de ciblage | neutre |
+| **Pagan et Sossounov 2003** | États-Unis, mensuel, 1835–1997 | texte intégral | méthode de datation ; durée et ampleur des baisses | neutre ; fournit la datation |
+| **Maheu, McCurdy et Song 2010** | États-Unis, 1885–2010 | version de travail | dates des pics et des creux | neutre ; dates connues |
+
+- **Recoupement impossible à vérifier** (période ou marchés non lus) : Kim, Tse et Wald 2016 ; Imai 2026 ; Lai 2026 ; Kurth et al. 2026 ; les treize ETF de Girgin 2026.
+- **Des résultats globaux du ciblage sur 1926–1984 sont donc connus. Aucune étude lue ne mesure l'effet du timing à l'intérieur des baisses, à exposition moyenne égale. Aucune étude du ciblage lue ne porte sur 1885–1925** : toutes celles dont la période est connue commencent en 1926 ou après. La période n'a pas pu être vérifiée pour les quatre études lues sur résumé (Liu, Kim, Imai, Lai).
 
 ## Analyses
 **Nuls** : GARCH(1,1) et GJR ajustés sur les rendements logarithmiques, chocs recentrés, retour aux rendements simples ([E45c](protocoles/E45c_simulateur_final.md)) ; 5 000 histoires chacun, même datation, même stratégie, aux longueurs réelles.
 - **Période d'ajustement (D19, décidée le 23/12/2026)** : chaque fenêtre de la réserve, au lancement, par le même code ; paramètres 1990–2007 en secondaire. Sur simulé, cette option garde 5,5 % de fausses alertes dans un monde calme comme dans un monde agité ; l'autre tombe à 1,5 % dans un monde agité et y perd jusqu'à 23 points de puissance. L'ajustement lit les rendements de la réserve, jamais l'effet du timing.
+- **CAC 40** : nuls ajustés sur toute la série datée (1990–2026), simulés, datés et triés comme l'observé ; paramètres 1990–2007 en secondaire.
 
 **H86, règle de décision**, celle d'E49, sur US 1885–1984 :
 
@@ -114,14 +142,19 @@
 
 | | Soutenue | En partie | Non soutenue | Contredite |
 |---|---|---|---|---|
-| Revue n°5 | 40 % | 5 % | 52 % | 3 % |
+| Revue n°5 : IA, Claude (Anthropic), conversation séparée de l'assistant qui a écrit le code ; **[version à compléter par Victor]** | 40 % | 5 % | 52 % | 3 % |
 | Assistant (IA), écrite après avoir lu celle de la revue | 42 % | 7 % | 49 % | 2 % |
 | Victor | **[À ÉCRIRE]** | | | |
 
-**Code** : `experiences/e15_test_final.py`, verrouillé ([E15](protocoles/E15_test_final.md)). **Commit : [À ÉCRIRE]**, le même que dans E15 ; le code refuse de tourner s'il diffère.
+Les deux prédictions d'IA ne sont pas indépendantes : même fournisseur, connaissances d'entraînement proches, et la seconde a été écrite après lecture de la première.
+
+**Code**
+- `experiences/e15_test_final.py`, verrouillé ([E15](protocoles/E15_test_final.md)). **Commit `63b5017`** (`63b50177d0d078ac04292cc38b5dfeb5b4a8dfdf`, dépôt public `justvicbt/portfolio`, dossier `projets/regimes`), le même que dans E15. Le code refuse de tourner s'il diffère de ce commit.
+- **Archive jointe** : `osf_code_63b5017.zip`, 112 fichiers (code, tests, intervalles retenus), **sans aucune donnée de marché**. SHA-256 : `21c2970d3008471deda298a7929ea2bf01e8a7abeaf4e9ece30715523f26b14d`.
+- **Versions du Mac qui fera le lancement** (relevées le 24/12/2026) : **Python 3.14.10, numpy 2.5.3, scipy 1.18.1, pandas 3.0.5**, macOS 27.3 (arm64). `requirements.txt` donne les mêmes versions de ces trois bibliothèques, testées avec Python 3.13 sous Linux.
 
 ## Avant le dépôt
-1. Confirmer la période d'ajustement des nuls du CAC 40 ([E15](protocoles/E15_test_final.md)).
-2. Prédiction de Victor.
-3. Comparer ce texte au formulaire en ligne de l'OSF ; version anglaise ; relecture.
-4. Écrire le même commit ici et dans E15, puis dépôt par Victor. Son adresse, le commit et sa validation ouvrent le verrou.
+1. Prédiction de Victor et version de l'IA de la revue n°5, dans les deux langues.
+2. Relire la [version anglaise](osf_draft_en.md) et la comparer au formulaire en ligne de l'OSF.
+3. Vérifier que les versions de Python et des bibliothèques n'ont pas changé.
+4. Dépôt par Victor, avec l'archive. L'adresse du dépôt et sa validation, écrites dans E15, ouvrent le verrou.

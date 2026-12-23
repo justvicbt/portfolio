@@ -9,7 +9,7 @@
 | Rubrique | Réponse (une à trois lignes) |
 |---|---|
 | Hypothèse / question | Quand une règle d'arrêt des pertes (sortir vers un actif sans risque après une perte cumulée) augmente-t-elle le rendement espéré d'une stratégie ? |
-| Données et période | Actions américaines contre obligations d'État américaines de long terme (l'actif de repli), rendements **mensuels** de janvier 1950 à décembre 2004. |
+| Données et période | Actions américaines contre obligations d'État américaines de long terme (l'actif de repli), rendements **mensuels** de janvier 1950 à décembre 2004 ; de janvier 1926 à décembre 2004 au §5.4 (modèle à régimes). *(Période complétée le 24/12/2026.)* |
 | Méthode (détecteur, stratégie, allocation) | Règle 0/1 (définition 1, éq. 2) : sortir si le rendement cumulé sur J périodes passe sous −γ ; rentrer dès qu'un rendement mensuel dépasse δ. Mesures : « prime d'arrêt » Δμ (gain de rendement espéré), Δμ / p_o (gain par période passée hors marché, p_o = probabilité d'être sorti), variation de variance et de Sharpe. |
 | Coûts inclus ? Lesquels ? | Aucun coût de transaction trouvé dans la version de travail. |
 | Test hors échantillon ? Inférence en ligne ou lissée ? | La règle n'utilise que le passé ; mais la grille de paramètres est évaluée sur tout l'échantillon, sans test hors échantillon séparé. |

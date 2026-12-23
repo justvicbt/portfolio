@@ -669,8 +669,14 @@ Code verrouillé et 8 tests. Changements par rapport à la revue : H55 v2 à exp
 - **OSF** : σ* = 12,68 % ; annualisation à 252 séances déclarée (volatilité sous-estimée d'environ 8 % puis 3 % sur la réserve, nuls compris).
 - **Répétition générale à taille réelle** sur de faux fichiers : principal enregistré en 86 secondes, coupure brutale, relance refusée, reprise réussie à l'identique. Les 120 fausses réserves redonnent les mêmes verdicts.
 
+### Gel du code du test final (24/12/2026, rien lancé, rien de déposé)
+- **Code validé par la revue n°5, gelé au commit `63b5017`** : plus aucun changement dans `experiences/`, `outils/`, `veille/` ni dans les `e45c_*choix.csv` avant la fin du test final. Nuls du CAC 40 ajustés sur 1990–2026 : confirmé.
+- **Dépôt OSF préparé** : versions exactes du Mac, version anglaise, archive du code sans donnée (SHA-256 dans le brouillon).
+- **E43** : protocole en brouillon, sans code ni calcul. Elle passe après le test final.
+- **Connaissances préalables complétées** (réponses de la revue n°5) : la revue n°5 est déclarée comme une IA ; quinze études recoupant la réserve ou le CAC 40 sont listées. **Découvert en vérifiant** : Rickenberg, Wang et Yan, Xu et Cederburg utilisent aussi le marché de Kenneth French depuis 1926 ou 1929. Six fiches ont été corrigées ou complétées.
+
 ### Prochaine session
-Dernière relecture de Victor (P39), puis E43 (NP-51, 1 essai).
+Prédiction de Victor, relecture, dépôt OSF, puis validation d'E15 (P39). E43 ensuite.
 
 ---
 

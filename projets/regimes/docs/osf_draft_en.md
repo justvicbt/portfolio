@@ -1,0 +1,161 @@
+# OSF preregistration of the final test: draft
+
+> **English version of [`osf_brouillon.md`](osf_brouillon.md), 24 December 2026. NOTHING HAS BEEN DEPOSITED.** It follows the OSF "Secondary Data Preregistration" template (questions read on 23 December 2026 in an [unofficial copy](https://docs.google.com/document/d/1p6UE2b0D0ON4XEccOCOU1pdaCTiyGLOfP-g-8Ayxylk/), to be compared with the online form). **[TO BE WRITTEN]** = to be settled before deposit. If the two versions differ, the French text prevails until the deposit.
+
+## Metadata
+- **Title**: Does volatility targeting move at the wrong time during market declines? A test on the US stock market, 1885–1984
+- **Contributor**: Victor Bessaguet, independent researcher. Code, writing and review assisted by two AIs; no external human review to date. Decisions and protocols approved by the author.
+- **Licence of the text**: CC BY 4.0. **Tags**: volatility targeting, market declines, timing, constant exposure.
+
+## Research questions
+1. During dated declines of at least 10%, do the exposure changes of volatility targeting protect less than a constant exposure with the same mean?
+2. Does this effect depend on the speed of the decline?
+
+## Hypotheses (directional)
+- **H86, primary (D18)**: the average timing effect is negative, and below the 5th percentile of GARCH and GJR nulls. *Origin: formed on seven indices (E46, E48), replicated but not demonstrated on eight others (E49).*
+- **H84, secondary**: the timing effect increases with the speed of the decline, above the 95th percentile of both nulls. *Origin: E46; not replicated on 49 industries (E30).*
+- **H49, descriptive**: difference in 95% CDaR between volatility targeting and buy and hold, in each of the two US windows. An interval is reported, with **no verdict**.
+
+**Hypotheses withdrawn before any reading of the reserve: not tested, not refuted.**
+
+| Hypothesis | What it said | Reason for withdrawal |
+|---|---|---|
+| H49 extended v2 | targeting versus buy and hold over 1885–1925, with cash and variants | outside the question; the window is still described by H49 |
+| H55 v2 | a trend filter reduces CDaR | power too low: the interval excludes zero in at most 5% of simulated histories (E45) |
+| H65 v2 | a law predicts protection episode by episode | power too low: a correlation of about 0.68 would be needed (NP-35); outside the question |
+| H73 | the CDaR difference of the CAC 40 falls within a predicted interval | outside the question |
+| H78 | the CDaR difference of 1926–1984 falls within an interval taken from the literature | outside the question |
+
+**Order decided before any reading of the reserve** (D18, 23 December 2026): H86 comes before H84 because H84 was not replicated (E30), because the margin of E46 is thinner since its erratum, and because E49 replicated H86.
+
+## Data
+| Dataset | Role | Access | Downloaded on | SHA-256 |
+|---|---|---|---|---|
+| Schwert (1990), daily returns, 17 February 1885 to 31 December 1925, 12,155 days | primary | author's web page; private use, no redistribution | 21 December 2026 | `34841bb7…f71289` |
+| Kenneth French, daily US market, 1 July 1926 to 31 December 1984, 15,821 days | primary | public, academic use, no redistribution | 19 December 2026 | `22ddbe90…e0199fa` |
+| CAC 40, March 1990 to 16 December 2026 (troughs after 2007), Yahoo Finance | secondary | public | 19 December 2026 | `1160f19e…2dce06` |
+
+- **State**: downloaded and frozen. Only their structure has been read (dates, number of rows, empty fields). **No return has been computed.** January to June 1926 is not covered.
+- **Format check, 24 December 2026**: the raw text of the three files was compared with an expected pattern (number of rows and fields, headers, shape of the numbers, zero integer part in Schwert's file). No value was converted or displayed; the program only answered "conforms" to the nine checks. The check will be repeated at launch, before the reading.
+- **Collection**: Dow Jones composite, then S&P composite, for Schwert (dividends estimated from monthly data); capitalisation-weighted index including dividends for French.
+- **Missing data**: no empty cell. The exchange was closed from 30 July to 12 December 1914 (135 days): **no interpolation**. The return at reopening counts as one session, with the position set before the closure.
+- **Outliers**: none is removed. Saturdays count as sessions.
+
+## Variables
+- **Exposure**: min(1, σ*/σ̂), where σ̂ is an exponentially weighted volatility (span 20), applied to the return of day t + 2, with a cost of 10 basis points per unit of position change. σ* = 1990–2007 median for the S&P 500, unchanged (D19): **12.68% per year** (0.126762). For the CAC 40, its own 1990–2007 median, which will only be known at the reading. **Cash earns 0%**, as in E46 to E49.
+- **Annualisation**: volatility is annualised with **252 sessions per year**, as in E46 to E49. The reserve has more, because of Saturdays: about 297 per year in 1885–1925 and 270 in 1926–1984. Annual volatility is therefore underestimated there by about 8% and 3%, and exposure is slightly higher than with the right number of sessions. The nulls have the same calendar and the same computation.
+- **Episode**: decline dated with the Pagan and Sossounov algorithm, loss of at least 10%, in each US window separately. **CAC 40: dated on the whole series since 1990, keeping only troughs after 2007**, so as not to lose the 2008 crisis, whose peak is in 2007.
+- **Timing effect** = share of the loss avoided − share avoided by a constant exposure equal to the mean held during the episode. With and without costs.
+- **Gap with the mean exposure of the whole period**; **speed** = loss per month of 21 sessions.
+- **Unit of analysis**: the episode. Expected number: 17 to 21 over US 1885–1984 (simulated); 31 declines without a loss filter according to published dates. About 4 for the CAC 40.
+
+## Knowledge of the data
+**Author's previous work on these data**: none.
+
+**What the author and the project already know**
+- **Dates of the declines**: the monthly peaks and troughs of 1885–2010 published by Maheu, McCurdy and Song (2010, Table 2) were copied into the code to compute power. The number and approximate dates of the declines are therefore known.
+- **Exploration elsewhere**: the effect was measured on fifteen indices, 1990–2026 (−0.099, then −0.069), and on 49 industries, 1990–2007 (−0.08).
+- **The CAC 40 is not independent**: the AEX and the IBEX 35, in E49, share its crises and a few companies.
+- **Predictions**: see below.
+
+**What the two AIs already know**
+- **The assistant** wrote the code and suggested analyses. Its training data contain the history of the US stock market.
+- **Review no. 5** is also an AI. It suggested analyses and also knows the history of the US stock market. **It had no access to any reserve file.** What follows applies to both.
+
+Written by the assistant from memory, without checking and without consulting the files:
+- **1929–1932**: peak in early September 1929; falls of about 13% and 12% on 28 and 29 October; a recovery of nearly half until April 1930; then a decline until the summer of 1932, close to −90% for the Dow Jones; very high volatility, and violent rebounds during the decline (including the summer of 1932 and March 1933).
+- **Other declines**: panics of 1893 and 1907, closure of 1914, 1919–1921, 1937–1938, 1973–1974.
+- **Likely consequence**: violent rebounds while volatility is high, hence while exposure is low, **favour H86**. It cannot be ruled out that this knowledge influenced their suggestions.
+- **The effect itself is not known**: no measure of timing within these declines was found in the literature read.
+
+**Prior contrary to H86**: Moreira and Muir (2017, *Journal of Finance*) study the US market since 1926, hence part of the reserve. They argue that the strategy reduces risk in a crash and buys back when volatility falls, capturing much of the expected return. They write that it worked well through several crises, including the Great Depression. Their measure is not ours (monthly Sharpe ratio and alpha, no dated declines), but their conclusion points the other way.
+
+**Studies read whose data overlap the reserve or the CAC 40** (all the project's reading notes were reviewed on 24 December 2026; "contrary" = rather against H86):
+
+| Study | Data and period | What was read | Result | Direction for H86 |
+|---|---|---|---|---|
+| **Moreira and Muir 2017** | US market (French), monthly with daily variance, 1926–2015; subsamples 1926–1955 and 1956–1985 | working paper, in part | positive alpha on the market; factor portfolios: positive alphas in each subsample, weaker in 1956–1985; less risk in recessions | **contrary** |
+| **Harvey et al. 2018** | US equities, daily French data since July 1926 (**same source as the 1926–1984 window**), statistics 1927–2017 | author's text, in part; online supplements not read | Sharpe ratio from 0.40 to 0.48–0.51; smaller extreme monthly losses. Smaller maximum loss, according to review no. 5 (not found in the text read) | rather contrary; mean exposure not equal (higher with targeting) |
+| **Dreyer and Hubrich 2019** | US equities, daily, data since 1926, results 1929–2018 | online text, in part; appendices not read | Sharpe ratio better by 20 to 30% for holding periods up to a quarter; thinner tails; opportunities lost by reducing risk during crises, not measured | rather contrary; acknowledges a cost |
+| **Rickenberg 2019** | US market (French), November 1929 to 2018, in an appendix; DAX otherwise | full text, in part | strategies switching between volatility and CVaR targets: return close to the market, volatility and maximum loss clearly lower | rather contrary; mean exposure not equal |
+| **Cederburg et al. 2020** | US market (French), August 1926 to 2016, among 103 strategies | full text, in part | market: Sharpe ratio from 0.42 to 0.51 over the full sample (p = 0.30), but 0.42 against 0.46 in real time (market with and without its managed version) | mixed; does not measure declines |
+| **Wang and Yan 2021** | US market (French), August 1926 to 2018, among 103 strategies | full text, in part | positive alpha of targeting on the market | rather contrary; does not measure declines |
+| **Xu 2024** (working paper related to the 2026 article) | US market (French), July 1926 to 2020 | full text, in part | the plain strategy suffers a large drawdown in the early 1940s; final gains close to the market's | mixed; another mechanism (time-varying target) |
+| **Bongaerts et al. 2020** | futures or indices of 10 markets, including **France** and the US, daily 1972–2019, strategies 1982–2019 | full text, in part | conventional targeting: maximum loss reduced by 3.6 points in France and 7.0 in the US; Sharpe ratio unchanged in France | rather contrary; mean exposure not equal |
+| **Liu, Tang and Zhou 2019** | US market, **period not verified** | abstract only | maximum losses of 68 to 93% once the bias is corrected; beats the market only during the financial crisis | rather favourable; does not measure timing |
+| **Kaminski and Lo 2014** | US equities, monthly, 1950–2004, and 1926–2004 for a regime model | 2007 working paper, in part | stop-loss rules, no targeting | neutral |
+| **Shu et al. 2024** | S&P 500 and two other indices, 1970–2023, test 1990–2023 | preprint | a regime detector, no targeting | neutral |
+| **Dao et al. 2016** | S&P 500 futures, 1983–2015 | text read by an agent | trend following; two years of overlap | neutral |
+| **Chen 2026** | S&P 500 since 1950 and **CAC 40**, daily | text read in part, by an agent | duration of declines and recoveries, no targeting | neutral |
+| **Pagan and Sossounov 2003** | US, monthly, 1835–1997 | full text | dating method; duration and size of declines | neutral; provides the dating |
+| **Maheu, McCurdy and Song 2010** | US, 1885–2010 | working paper | dates of peaks and troughs | neutral; dates known |
+
+- **Overlap that could not be checked** (period or markets not read): Kim, Tse and Wald 2016; Imai 2026; Lai 2026; Kurth et al. 2026; the thirteen ETFs of Girgin 2026.
+- **Overall results of volatility targeting over 1926–1984 are therefore known. No study read measures the timing effect within declines, at equal mean exposure. No study of targeting that was read covers 1885–1925**: all those whose period is known start in 1926 or later. The period could not be checked for the four studies read as abstracts only (Liu, Kim, Imai, Lai).
+
+## Analyses
+**Nulls**: GARCH(1,1) and GJR fitted on logarithmic returns, recentred shocks, converted back to simple returns ([E45c](protocoles/E45c_simulateur_final.md), in French); 5,000 histories each, same dating, same strategy, at the actual lengths.
+- **Fitting period (D19, decided on 23 December 2026)**: each window of the reserve, at launch, by the same code; 1990–2007 parameters as a secondary analysis. In simulations, this option keeps 5.5% false alarms in a calm world and in a turbulent one; the other drops to 1.5% in a turbulent world and loses up to 23 points of power there. The fit reads the returns of the reserve, never the timing effect.
+- **CAC 40**: nulls fitted on the whole dated series (1990–2026), then simulated, dated and filtered like the observed data; 1990–2007 parameters as a secondary analysis.
+
+**H86, decision rule**, the same as E49, on US 1885–1984:
+
+| Verdict | Condition |
+|---|---|
+| **"Supported by the reserve"** | average effect negative and below the 5th percentile of both nulls, with and without costs, **and** interval entirely below zero |
+| **"Partly supported: a cost is not established"** | the same rule, without the interval |
+| **"Contradicted"** | average effect positive **and** interval entirely above zero |
+| **"Not supported"** | otherwise. *With 27% power at −0.05, this result does not refute H86.* |
+
+**Secondary analyses for H86 (D18), with their nulls, without effect on the verdict**: gap with the mean exposure of the whole period; losses of 10 to 20, 20 to 35 and more than 35%; CAC 40. *The loss brackets have already been seen on the fifteen indices: −15, +1 and +12 points, then −17, −1 and +11.*
+
+**H84**: Spearman correlation between speed and timing effect, above the 95th percentile of both nulls; Fisher interval. The verdict on H86 does not depend on it.
+
+**Effect size**: E49 gives −0.069; smallest effect of interest −0.05.
+
+**Intervals and power** (simulated, [E45c](protocoles/E45c_simulateur_final.md)):
+
+| | Interval | Power, dispersion × 1 (× 1.5) |
+|---|---|---|
+| H86, US 1885–1984, the rule | — | 88% (80%) at −0.10; 63% (58%) at −0.075; 27% (34%) at −0.05 |
+| H86, US 1885–1984, "supported" | percentile ×1 (after a first failure at the control step, then an amendment on 4,000 new histories) | 86% (68%) at −0.10; 62% (46%) at −0.075; 26% (25%) at −0.05 |
+| H86, CAC 40, the rule | centred ×1.75; none below 3 episodes | 41% (44%) at −0.10; 13% (23%) at −0.05 |
+| H84, US 1885–1984 | Fisher ×1 | 41% (46%) for a link of 0.50; 15% (26%) for 0.35 |
+| H49, by window | percentile ×1.25 for 1926–1984; percentile ×1.5 for 1885–1925 | no verdict |
+
+**H86 and H84 are therefore estimations, not confirmatory tests**: neither reaches 80% with the cautious effect.
+
+**Inference criteria**: one-sided tests at 5%, without correction: there is a single primary hypothesis; everything else is secondary and reported as such.
+
+**Anticipated problems**
+- **Window with fewer than 3 episodes**: not reported on its own; the analysis continues.
+- **GARCH or GJR fit at its bound**: kept and flagged.
+- **Error in a secondary analysis**: flagged, without stopping the rest. The primary result is saved before all secondary analyses.
+- **Technical failure** (power cut, memory): resuming is allowed only with the same commit, the same file hashes and the same seeds, and is recorded in the reading log. **Any other relaunch requires a written amendment.**
+- Before the reading, a safeguard checks that the code reproduces E48 to within 1e-9.
+
+**Robustness, declared, without effect on the verdict**: costs × 2 and × 3; 1990–2007 parameters; each window alone; without the episode containing the 1914 closure; without the episodes whose trough falls between October 1929 and December 1932.
+
+**Exploratory**: everything else, reported as such. The reserve is read only once.
+
+**Predictions for H86**
+
+| | Supported | Partly | Not supported | Contradicted |
+|---|---|---|---|---|
+| Review no. 5: AI, Claude (Anthropic), a conversation separate from the assistant that wrote the code; **[version to be completed by Victor]** | 40% | 5% | 52% | 3% |
+| Assistant (AI), written after reading the review's | 42% | 7% | 49% | 2% |
+| Victor | **[TO BE WRITTEN]** | | | |
+
+The two AI predictions are not independent: same provider, similar training knowledge, and the second was written after reading the first.
+
+**Code**
+- `experiences/e15_test_final.py`, locked ([E15](protocoles/E15_test_final.md), in French). **Commit `63b5017`** (`63b50177d0d078ac04292cc38b5dfeb5b4a8dfdf`, public repository `justvicbt/portfolio`, folder `projets/regimes`), the same as in E15. The code refuses to run if it differs from this commit.
+- **Attached archive**: `osf_code_63b5017.zip`, 112 files (code, tests, selected intervals), **with no market data**. SHA-256: `21c2970d3008471deda298a7929ea2bf01e8a7abeaf4e9ece30715523f26b14d`.
+- **Versions on the Mac that will run the test** (recorded on 24 December 2026): **Python 3.14.10, numpy 2.5.3, scipy 1.18.1, pandas 3.0.5**, macOS 27.3 (arm64). `requirements.txt` gives the same versions of these three libraries, tested with Python 3.13 on Linux.
+
+## Vocabulary
+- **Review no. 5**: the fifth critical review of the project, received in December 2026, written by an AI (see the predictions table).
+- **E15, E30, E45 to E49**: numbered experiments; **H49 to H86**: hypotheses; **D18, D19**: decisions; **NP-35**: a power study. All are in the public repository, in French.
+- **CDaR**: conditional drawdown at risk, the mean of the worst 5% of daily drawdowns.
+- **Dispersion × 1.5**: power recomputed as if the spread between histories were 1.5 times larger than simulated, as a precaution.
+- **Loss brackets, in points**: gap with the mean exposure of the whole period, in hundredths of the episode's loss.

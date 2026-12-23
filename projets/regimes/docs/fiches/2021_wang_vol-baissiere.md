@@ -9,7 +9,7 @@
 | Rubrique | Réponse (une à trois lignes) |
 |---|---|
 | Hypothèse / question | Mettre à l'échelle par la volatilité baissière plutôt que totale améliore-t-il les portefeuilles gérés par la volatilité ? |
-| Données et période | 9 facteurs actions et 94 anomalies, rendements mensuels. |
+| Données et période | 9 facteurs actions et 94 anomalies, rendements mensuels, **marché américain d'août 1926 à 2018**. *(Période complétée le 24/12/2026.)* |
 | Méthode (détecteur, stratégie, allocation) | Volatilité baissière du mois = écart des seuls rendements quotidiens négatifs du mois ; s'il y en a moins de 3, on prend les rendements négatifs des mois t et t−1. Mise à l'échelle par la volatilité réalisée retardée (pas la variance), pour des poids moins extrêmes. |
 | Coûts inclus ? Lesquels ? | Discutés (§3.1.2) : l'avantage sur la volatilité totale tient à faibles coûts et disparaît à coûts élevés (conclusion). |
 | Test hors échantillon ? Inférence en ligne ou lissée ? | Oui : comparaisons directes, régressions de couverture et stratégies en temps réel ; les stratégies en temps réel à poids fixes font mieux. |
