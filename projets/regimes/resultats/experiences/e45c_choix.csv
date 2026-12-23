@@ -1,0 +1,4 @@
+hypothese,fenetre,famille,facteur,pire_choix,pire_controle,largeur_relative,statut,nom
+H86,US 1885–1984,percentile,1.0,0.91,0.868,1.0,échec du contrôle : avenant requis,
+H86,CAC 2008–2026,percentile,1.75,0.916,0.908,1.75,retenu,"intervalle à couverture simulée d'au moins 90 % (percentile ×1,75)"
+H84,épisodes US 1885–1984,fisher,1.0,0.934,0.946,0.9553779904763702,retenu,intervalle à couverture simulée d'au moins 90 % (fisher ×1)

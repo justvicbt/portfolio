@@ -645,8 +645,16 @@ Code verrouillé et 8 tests. Changements par rapport à la revue : H55 v2 à exp
 - **Défaut des nuls trouvé après coup** : 4 % des histoires simulées contiennent une perte de plus de 100 % en un jour (KOSPI surtout). Rejouées sans elles : rien ne change. À corriger avant de réutiliser ces nuls.
 - **Compteurs** : 150 → 151 essais, 30 → 31 tests.
 
+### Plan de P2, D18, simulateur corrigé et brouillon OSF (23/12/2026, aucun test, aucune réserve lue)
+- **P37 et D18** : H86 devient le résultat principal de P2, « répliquée, pas démontrée », et passe en tête du test final ; H84 en secondaire. [Plan de P2 en une page](p2_plan.md) ; P1 non modifié.
+- **Simulateur corrigé** ([E45c](protocoles/E45c_simulateur_final.md)) : ajustement sur les rendements logarithmiques, chocs recentrés. Plus aucune perte de plus de 100 % en un jour.
+- **Surprise** : l'intervalle de H86 aux États-Unis échoue de peu à son contrôle (86,8 % pour 87,3 %). Pas de second choix : avenant proposé (P38).
+- **D19** : ajuster les nuls sur la réserve garde 5 % de fausses alertes même dans un monde agité ; les paramètres 1990–2007 y deviennent trop sévères.
+- **Contrôles de la revue n°5 refaits** : mêmes valeurs. L'effet d'E49 n'est pas établi pour les creux après 2007 (−0,040 [−0,085 ; +0,008]). Vu en vérifiant, non déclaré : sur les sept indices, cette même période donne −0,122 [−0,217 ; −0,052].
+- **[Brouillon OSF](osf_brouillon.md)** : connaissances préalables déclarées (1929, Maheu et al., Moreira et Muir). Rien n'est déposé.
+
 ### Prochaine session
-Décision de Victor sur P37 (H86 dans le texte de P2), puis E43 (NP-51, 1 essai).
+Décisions de Victor (D19, P38, P39), puis E43 (NP-51, 1 essai).
 
 ---
 

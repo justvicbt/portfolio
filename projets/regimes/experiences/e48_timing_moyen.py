@@ -197,9 +197,10 @@ def lot_reserve(monde: str, n: int, graine: tuple) -> pd.DataFrame:
         jours = a + pd.to_timedelta(np.linspace(0, (b - a).days, T).astype(int), unit="D")
         r, cible = e45.simuler(monde, marche, T, n, rng)
         for k in range(n):
-            ep = e46.episodes(pd.Series(r[k], index=jours), cible, nom)
+            serie = (pd.Series(r[k], index=jours), cible)
+            ep = completer(e46.episodes(*serie, nom), {nom: serie})
             if len(ep):
-                out.append(ep[["effet_timing"]].assign(fenetre=nom, histoire=f"{graine}-{k}"))
+                out.append(ep[["effet_timing", "effet_sans_frais", "vitesse"]].assign(fenetre=nom, histoire=f"{graine}-{k}"))
     return pd.concat(out, ignore_index=True)
 
 

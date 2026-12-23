@@ -35,18 +35,23 @@ def lot(monde: str, n: int, graine: tuple) -> list[dict]:
             for _, g in d[d.fenetre.isin(parts)].groupby("histoire").effet_timing if len(g) >= MIN_EPISODES]
 
 
-def main() -> None:
+def calibrer(mondes: tuple, controle: str, graine: int) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """(couverture de chaque cellule, intervalle retenu par fenêtre). `mondes` et « effets observés » servent au choix, `controle` non."""
     t0 = time.time()
     with ProcessPoolExecutor(max_workers=6) as ex:
-        f = [ex.submit(lot, m, LOT, (GRAINE, k, i)) for k, m in enumerate((*MONDES, OBSERVES, CONTROLE)) for i in range(N // LOT)]
+        f = [ex.submit(lot, m, LOT, (graine, k, i)) for k, m in enumerate((*mondes, OBSERVES, controle)) for i in range(N // LOT)]
         for i, x in enumerate(as_completed(f), 1):
             x.result()
             if i % 10 == 0:
                 print(f"  lot {i}/{len(f)} ({time.time() - t0:.0f} s, reste ~{(time.time() - t0) / i * (len(f) - i):.0f} s)", flush=True)
         d = pd.DataFrame([l for x in f for l in x.result()])
     t = e45.couvertures(d, FAMILLES).assign(part_sans_intervalle=lambda x: 1 - x.histoires / N)
-    choix = e45.choix_par_mesure(t[t.monde != CONTROLE])
-    t.assign(role=np.where(t.monde == CONTROLE, "contrôle déclaré", "choix")).to_csv(SORTIE / "e45b_couverture.csv", index=False)
+    return t.assign(role=np.where(t.monde == controle, "contrôle déclaré", "choix")), e45.choix_par_mesure(t[t.monde != controle])
+
+
+def main() -> None:
+    t, choix = calibrer(MONDES, CONTROLE, GRAINE)
+    t.to_csv(SORTIE / "e45b_couverture.csv", index=False)
     choix.to_csv(SORTIE / "e45b_choix.csv", index=False)
     print(choix.round(3).to_string(index=False))
     r = t.merge(choix[["fenetre", "famille", "facteur"]])

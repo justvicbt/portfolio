@@ -130,3 +130,4 @@ Chacun est essayé avec un élargissement de 1 ; 1,25 ; 1,5 ; 1,75 ; 2 ; 2,5 ou 
 
 ## Écarts au protocole
 Aucun.
+- **Renvoi du 23/12/2026** : recalibré avec le simulateur corrigé dans [E45c](E45c_simulateur_final.md) (H84 seulement : même intervalle, Fisher ×1 ; H49 et H55 v2 ne sont pas recalibrées).

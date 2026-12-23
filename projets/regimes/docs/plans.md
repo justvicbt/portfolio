@@ -33,7 +33,7 @@ Le dossier complet v2 du 20/12/2026 (revues n°2 à n°4, littérature publiée,
 | Papier | En une phrase | Contenu | Données | Échéance indicative |
 |---|---|---|---|---|
 | **P1** (existant, `papier/`) | Une bonne part des gains publiés des détecteurs vient de décodages qui lisent le test ; en ligne, le détecteur ne bat pas un ciblage de volatilité, dont le timing ne bat lui-même le hasard que sur le pire épisode | E00–E14, DEC-06, NP-21 | déjà vues | janvier 2027 |
-| **P2** | Quand le ciblage de volatilité protège-t-il ? Une loi par épisode, testée sur un siècle de données jamais vues (*depuis le 23/12/2026, H84 n'en est plus le résultat principal : E30, étape A non passée*) | NP-28, NP-26, DEC-01, DEC-03, NP-27, NP-16 | exploration 1990–2026, découverte sur la réserve | après les tests finaux (2027) |
+| **P2** | Pendant les baisses, le ciblage de volatilité bouge au mauvais moment : H86, **répliquée, pas démontrée** (E49 : −0,069, IC [−0,108 ; −0,029] ; 63 épisodes sur 69 partagent les crises d'E46, et seule la réserve 1885–1984 n'en partage aucune). *Remplace la « loi par épisode » (23/12/2026, P37)* | [plan en une page](p2_plan.md) : E40, E46, E30, E47, E48, E49 | 1990–2026, puis la réserve | après les tests finaux (2027) |
 | **P3** (optionnel) | Timing ou prudence ? Placebos à exposition égale sur une centaine de facteurs | DEC-02 | 1985–2026 | printemps 2027 |
 | **N1** (note courte) | Surveiller à tout instant un modèle de risque de portefeuille (e-processus) | NP-20, DEC-07, NP-23 | 8 marchés, journal d'E11 | mars 2027 |
 
@@ -64,11 +64,12 @@ Le dossier complet v2 du 20/12/2026 (revues n°2 à n°4, littérature publiée,
 | 12c | 3 | Variantes à exposition égale (NP-52, E44) ; intervalle du test final sur simulé (NP-54, E45) | P2 | **E44 fait** (22/12/2026) : H82 non démontrée ; compteur 150 ; **E45 fait** (22/12/2026, [protocole](protocoles/E45_intervalle_final.md)) : sept intervalles retenus |
 | 13c | 3 | Effet moyen du timing pendant les baisses (NP-61, H86, E48) : candidat au résultat principal de P2 | P2 | **Fait** (23/12/2026) : H86 portée au test final, en estimation : US 1885–1984 en principal, CAC 40 en secondaire (D17) ; intervalles calibrés ([E45b](protocoles/E45b_intervalle_h86.md)) |
 | 13d | 3 | Réplication de H86 sur huit indices jamais utilisés (NP-62, E49) | P2 | **Fait** (23/12/2026, 1 essai) : « répliquée, pas démontrée » ; H86 reste le candidat au résultat principal de P2 |
+| 13e | 4 | Simulateur du test final corrigé, H84 et H86 recalibrées, étude D19 (E45c) ; plan de P2 ; brouillon OSF | P2 | **Fait** (23/12/2026), à relire : [E45c](protocoles/E45c_simulateur_final.md), [plan](p2_plan.md), [brouillon OSF](osf_brouillon.md). Restent D19 et l'avenant sur l'intervalle de H86 (P38) |
 | 12d | 3 | Comparaison conjointe et horizon de détectabilité (NP-51, E43) ; e-détecteur (NP-55, E34) | P2, N1 | À faire |
 | 13a | 3 | Cas M4 (fuite d'échelle de Moreira-Muir) dans le corpus de l'outil (NP-40, E38) | P1 | **Fait** (21/12/2026) : M4 vue 20/20 ; H75 non démontrée (gravité dispersée) |
 | 14 | 3 | DEC-02 sur 1985–2026 (E29), comparateur multifactoriel (NP-42, H66 v2) | P3 | À faire |
 | 15 | 3 | DEC-07 (E34) ; DEC-04, DEC-05 et NP-39 selon le budget | N1, P2 | À faire |
-| 16 | 4 | Préenregistrement final unique et public (NP-30, NP-36, NP-33) | P2, P3 | À faire |
+| 16 | 4 | Préenregistrement final unique et public (NP-30, NP-36, NP-33) | P2, P3 | [Brouillon OSF](osf_brouillon.md) écrit pour H86 et H84 (23/12/2026), rien n'est déposé |
 | 17 | 4 | Tests finaux, une seule fois : CAC 40, US 1926–1984, US 1885–1925 (R42) ; rédaction de P2 | P2 | À faire |
 
 **Règles propres à cette feuille de route** : préférer les paramètres publiés aux seuils maison (FAI-21) ; une réserve (CAC 40, US 1926–1984) ne se consomme qu'une fois, dans un préenregistrement final unique et public ; aucune donnée d'avant 1985 en exploration ; seul un test sur données jamais vues peut s'appeler découverte ; **budget : 200 essais au total avant les tests finaux** (125 consommés), deux compteurs (variantes, tests) ; un test confirmatoire seulement si MDE ≤ 1,5 × effet plausible ; tout recalcul sur données de test passe par un protocole ; le papier se met à jour après chaque expérience.

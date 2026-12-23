@@ -4,7 +4,7 @@
 
 ## Décision P35 (Victor, 23/12/2026)
 - **US 1885–1984 en principal** (réserves 1885–1925 et 1926–1984 réunies), **CAC 40 (2008–2026) en secondaire**.
-- H86 y est une **estimation** (règle v2 non atteinte, E48). H84 reste en tête (D15).
+- H86 y est une **estimation** (règle v2 non atteinte, E48). H84 reste en tête (D15) *(ordre changé ensuite par D18 : H86 en tête)*.
 
 ## Question
 Quel intervalle « à 95 % » contient vraiment l'effet moyen du timing au moins 9 fois sur 10, avec si peu d'épisodes (environ 22 aux États-Unis, 4 sur le CAC 40) ?
@@ -42,6 +42,7 @@ Quel intervalle « à 95 % » contient vraiment l'effet moyen du timing au moins
 | **US 1885–1984** (principal) | **percentile ×1** | 90,6 % | 91,2 % | 0,08 à 0,12 | 0 % |
 | **CAC 2008–2026** (secondaire) | **Student ×1** | 91,4 % | 92,2 % | 0,25 à 0,39 | 5 à 7 % (GARCH, GJR, bootstrap) |
 
+- **Renvoi du 23/12/2026** : recalibré avec le simulateur corrigé dans [E45c](E45c_simulateur_final.md). Les chiffres ci-dessous restent ceux de l'ancien simulateur.
 - **Aucun échec au contrôle.** Nom à citer dans le dépôt OSF : « intervalle à couverture simulée d'au moins 90 % », avec la famille et le facteur.
 - **États-Unis** : si l'effet vaut celui d'E48 (−0,10), l'intervalle exclut zéro dans 97 % des histoires. Il tient aussi dans le monde agité (92 % et 93 %).
 - **CAC 40 : presque pas d'information.** Avec 4 épisodes, l'intervalle fait 0,25 à 0,39 de large et n'exclut zéro que dans 16 % des histoires, même si l'effet vaut −0,10. Le percentile simple y serait trompeur (74 à 84 % de couverture).

@@ -23,6 +23,7 @@ from scipy.stats import rankdata, spearmanr, t as student
 
 from experiences import e21_choc_protection as e21
 from experiences import e46_timing_vitesse as e46
+from experiences import simulateur_final as final
 from experiences.e00_anticipation import DEBUT_TRAIN, FIN_TRAIN, SORTIE
 from experiences.e12_placebo_vol import rendements_nets
 from experiences.puissance_finale import BLOC_MOYEN, JOURS_1885_1925, JOURS_1926_1984, positions
@@ -53,8 +54,18 @@ def entrainement(marche: str) -> tuple[np.ndarray, float, dict, dict]:
     return r, cible, e21.ajuster(r, False), e21.ajuster(r, True)
 
 
+@lru_cache(maxsize=None)
+def entrainement_corrige(marche: str) -> tuple[dict, dict]:
+    r = entrainement(marche)[0]
+    return final.ajuster(r, False), final.ajuster(r, True)
+
+
 def simuler(monde: str, marche: str, T: int, n: int, rng) -> tuple[np.ndarray, float]:
+    """Les mondes « … corrigé » viennent du simulateur du test final (E45c) ; les autres restent ceux d'E45."""
     r, cible, garch, gjr = entrainement(marche)
+    if monde.endswith("corrigé"):
+        garch, gjr = entrainement_corrige(marche)
+        return final.simuler(garch if monde.startswith("GARCH") else gjr, T, n, rng, 1.5 if "agité" in monde else 1.0), cible
     if monde == "bootstrap":
         return r[indices_bootstrap(len(r), BLOC_MOYEN, n, rng, stationnaire=True, longueur=T)], cible
     x = e21.simuler(garch if monde == "GARCH" else gjr, T, n, rng)

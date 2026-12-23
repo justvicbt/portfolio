@@ -400,7 +400,7 @@ Source : PDF chez Victor, annexe dans [`revue_2026-12-21_n5.yaml`](revue_2026-12
 
 | ID | Piste | Maillon | Hyp. | Protocole | Essais (D14) | État |
 |---|---|---|---|---|---|---|
-| NP-57 | Le coût du timing suit-il la vitesse de la baisse ? | 4, 6 | H84 | E46 | 0 | **Fait** (22/12/2026) : corrélation 0,53, dépasse les deux nuls ; H84 en tête du test final ; **non répliquée sur les secteurs** (E30, 23/12/2026) |
+| NP-57 | Le coût du timing suit-il la vitesse de la baisse ? | 4, 6 | H84 | E46 | 0 | **Fait** (22/12/2026) : corrélation 0,53, dépasse les deux nuls ; H84 au test final, en secondaire de H86 (D18) ; **non répliquée sur les secteurs** (E30, 23/12/2026) |
 | NP-52 | Deux vitesses et Wang-Yan à exposition égale | 5 | H82 | E44 | 2 | **Fait** (22/12/2026) : H82 non démontrée (+0,1 pt à exposition égale) |
 | NP-53 | Reclasser la crise de 2008 | 4 | — | erratum, E46 | 0 | **Errata faits** le 22/12/2026 (E28, E40, NP-43, fiche de risque, papier) ; recalcul fait dans E46, chiffres de la revue confirmés |
 | NP-45 | Règle de puissance v2 et facteurs de prudence | tous | — | modèle v3 | 0 | **Fait** le 22/12/2026 ([`facteurs_prudence.md`](facteurs_prudence.md)) |
@@ -408,7 +408,7 @@ Source : PDF chez Victor, annexe dans [`revue_2026-12-21_n5.yaml`](revue_2026-12
 | NP-51 | La règle simple est-elle difficile à battre, et en combien d'années le saurait-on ? | 5 | H81 | E43 | 1 | À faire (E44 et E45 faits) |
 | NP-56 | E30 repensé : 49 secteurs, une seule statistique | 4 | H67 v2, H84 | E30 | 2 → 1 | **H67 v2 abandonnée sans essai** (22/12/2026, [préparation](e30_preparation.md)) ; **H84 sur les secteurs : [protocole E30](protocoles/E30_vitesse_secteurs.md) écrit** (23/12/2026), étape A **non passée** le même jour (ρ 0,08, seuils 0,15 et 0,25) ; pas d'étape B, 0 essai dépensé |
 | NP-55 | Un détecteur de panne qui ne s'endort pas | risque | H83 | E34 | 0 | À faire ; ne pas toucher à l'ombre sur E11 |
-| NP-60 | Préenregistrement OSF pour données existantes, avec a priori | 6 | H78 | test final | 0 | À faire (phase 4) ; absorbe NP-36 et NP-47 |
+| NP-60 | Préenregistrement OSF pour données existantes, avec a priori | 6 | H78 | test final | 0 | **[Brouillon](osf_brouillon.md) écrit** (23/12/2026), rien n'est déposé ; absorbe NP-36 et NP-47 |
 | NP-48 | Garde-fous de la réserve 1885–1925 (t + 2, cash, 1914) | 6 | H49 étendue v2 | R42 | 0 | À faire avant le préenregistrement final |
 | NP-44 | Preuve d'antériorité par l'activité GitHub | tous | — | procédure | 0 | À faire par Victor (export de l'activité) ; push avant lancement décidé (D13) |
 | NP-58 | États en temps réel : le rebond explique-t-il le coût ? | 4 | H85 v2 | E47 | 0 | **Fait, abandonnée** (23/12/2026, [E47](protocoles/E47_etat_rebond.md)) : un jour de rebond ne coûte pas plus qu'un autre ; l'étape 2 (7 essais) n'a pas lieu |
