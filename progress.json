@@ -1,12 +1,10 @@
 {
   "project": "Régimes de marché",
-  "updated": "2026-12-23T22:58:10+01:00",
-  "status": "en cours",
+  "updated": "2026-12-23T23:25:23+01:00",
+  "status": "en pause",
   "percent": 71,
-  "current": "Plan de P2 et brouillon OSF",
+  "current": "Relecture du plan P2 et du brouillon OSF",
   "done": [
-    "E30 : levier des secteurs écarté",
-    "E47 : le rebond n'explique pas le coût",
     "E30 : protocole en deux étapes",
     "E30 : lien non répliqué (secteurs)",
     "E48 : protocole et antériorité",
@@ -14,7 +12,9 @@
     "E48 : coût moyen du timing mesuré",
     "H86 : intervalles du test final",
     "E49 : univers et protocole",
-    "E49 : H86 répliquée, pas démontrée"
+    "E49 : H86 répliquée, pas démontrée",
+    "Simulateur du test final corrigé",
+    "Plan de P2 et brouillon OSF"
   ],
   "next": [
     "Comparaison conjointe (E43)",
