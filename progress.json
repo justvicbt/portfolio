@@ -1,12 +1,10 @@
 {
   "project": "Régimes de marché",
-  "updated": "2026-12-23T21:08:46+01:00",
-  "status": "en cours",
+  "updated": "2026-12-23T21:20:41+01:00",
+  "status": "en pause",
   "percent": 68,
-  "current": "H86 : intervalle et protocole E49",
+  "current": "Validation d'E49 par Victor",
   "done": [
-    "E46 : timing coûteux si baisse lente",
-    "E44 : le gain venait de la prudence",
     "E45 : intervalles du test final",
     "E30 : levier des secteurs écarté",
     "E47 : le rebond n'explique pas le coût",
@@ -14,9 +12,12 @@
     "E30 : lien non répliqué (secteurs)",
     "E48 : protocole et antériorité",
     "E48 : placebo interne ajouté",
-    "E48 : coût moyen du timing mesuré"
+    "E48 : coût moyen du timing mesuré",
+    "H86 : intervalles du test final",
+    "E49 : univers et protocole"
   ],
   "next": [
+    "Réplication sur 8 indices (E49)",
     "Comparaison conjointe (E43)",
     "Fin du forward E11 (mi-février)",
     "Tests finaux : CAC 40 et US 1926-1984"
