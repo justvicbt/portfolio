@@ -1,10 +1,10 @@
 # Brouillon du préenregistrement OSF du test final
 
-> **Brouillon du 23/12/2026. RIEN N'EST DÉPOSÉ.** Il suit le modèle « Secondary Data Preregistration » de l'OSF (questions lues le 23/12/2026 dans une [copie non officielle](https://docs.google.com/document/d/1p6UE2b0D0ON4XEccOCOU1pdaCTiyGLOfP-g-8Ayxylk/), à comparer au formulaire en ligne). **[À ÉCRIRE]** = à régler avant le dépôt. Version anglaise : fichier `osf_draft_en.md`. En cas d'écart, le texte français compte jusqu'au dépôt. **Après le dépôt, seul le texte déposé sur l'OSF fait foi.**
+> **Brouillon du 23/12/2026. RIEN N'EST DÉPOSÉ.** Il suit le modèle « Secondary Data Preregistration » de l'OSF (questions lues le 23/12/2026 dans une [copie non officielle](https://docs.google.com/document/d/1p6UE2b0D0ON4XEccOCOU1pdaCTiyGLOfP-g-8Ayxylk/), à comparer au formulaire en ligne). Version anglaise : fichier `osf_draft_en.md`. En cas d'écart, le texte français compte jusqu'au dépôt. **Après le dépôt, seul le texte déposé sur l'OSF fait foi.**
 
 ## Métadonnées
 - **Titre** : Le ciblage de volatilité bouge-t-il au mauvais moment pendant les baisses ? Test sur la bourse américaine, 1885–1984
-- **Contributeur** : Victor Bessaguet, chercheur indépendant. Code, rédaction et relecture assistés par deux IA ; aucune relecture humaine externe à ce jour. Décisions et protocoles validés par l'auteur.
+- **Contributeur** : Victor Bessaguet, chercheur indépendant. Code, rédaction et relecture assistés par deux IA ; relecture humaine par l'auteur ; aucune relecture humaine externe à ce jour. Décisions et protocoles validés par l'auteur.
 - **Licence du texte** : CC BY 4.0. **Mots-clés** : ciblage de volatilité, baisses, timing, exposition constante.
 
 ## Questions de recherche
@@ -142,9 +142,9 @@
 
 | | Soutenue | En partie | Non soutenue | Contredite |
 |---|---|---|---|---|
-| Revue n°5 : IA, Claude (Anthropic), conversation séparée de l'assistant qui a écrit le code ; **[version à compléter par Victor]** | 40 % | 5 % | 52 % | 3 % |
+| Revue n°5 : IA, Claude (Anthropic), conversation séparée de l'assistant qui a écrit le code ; version non précisée | 40 % | 5 % | 52 % | 3 % |
 | Assistant (IA), écrite après avoir lu celle de la revue | 42 % | 7 % | 49 % | 2 % |
-| Victor | **[À ÉCRIRE]** | | | |
+| Victor | pas de prédiction | — | — | — |
 
 Les deux prédictions d'IA ne sont pas indépendantes : même fournisseur, connaissances d'entraînement proches, et la seconde a été écrite après lecture de la première.
 
@@ -155,7 +155,7 @@ Les deux prédictions d'IA ne sont pas indépendantes : même fournisseur, conna
 - **Versions du Mac qui fera le lancement** (relevées le 24/12/2026) : **Python 3.14.10, numpy 2.5.3, scipy 1.18.1, pandas 3.0.5**, macOS 27.3 (arm64). `requirements.txt` donne les mêmes versions de ces trois bibliothèques, testées avec Python 3.13 sous Linux.
 
 ## Avant le dépôt
-1. Prédiction de Victor et version de l'IA de la revue n°5, dans les deux langues.
-2. Relire la version anglaise (`osf_draft_en.md`) et la comparer au formulaire en ligne de l'OSF.
+1. Fait : l'auteur ne donne pas de prédiction ; la version de l'IA de la revue n°5 n'est pas précisée.
+2. Relire le texte à déposer, découpé selon les questions du formulaire (`osf_deposit_en.md`), et le comparer au formulaire en ligne de l'OSF.
 3. Vérifier que les versions de Python et des bibliothèques n'ont pas changé.
 4. Dépôt par Victor, avec les deux archives. L'adresse du dépôt et sa validation, écrites dans E15, ouvrent le verrou.

@@ -677,7 +677,7 @@ Code verrouillé et 8 tests. Changements par rapport à la revue : H55 v2 à exp
 - **Dossier OSF validé par la revue n°5 sur `b37d79d`**, avec cinq retouches : langue de référence après le dépôt, liens GitHub fixés sur un commit, empreintes complètes, seconde archive (protocoles et résultats cités).
 
 ### Prochaine session
-Prédiction de Victor, relecture, dépôt OSF, puis validation d'E15 (P39). E43 ensuite.
+Relecture du texte à déposer (`osf_deposit_en.md`), dépôt OSF par Victor (sans prédiction de sa part), puis validation d'E15 (P39). E43 ensuite.
 
 ---
 

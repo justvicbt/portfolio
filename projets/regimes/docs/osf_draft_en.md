@@ -1,10 +1,10 @@
 # OSF preregistration of the final test: draft
 
-> **English version of `osf_brouillon.md`, 24 December 2026. NOTHING HAS BEEN DEPOSITED.** It follows the OSF "Secondary Data Preregistration" template (questions read on 23 December 2026 in an [unofficial copy](https://docs.google.com/document/d/1p6UE2b0D0ON4XEccOCOU1pdaCTiyGLOfP-g-8Ayxylk/), to be compared with the online form). **[TO BE WRITTEN]** = to be settled before deposit. If the two versions differ, the French text prevails until the deposit. **After the deposit, only the text deposited on the OSF is authoritative.**
+> **English version of `osf_brouillon.md`, 24 December 2026. NOTHING HAS BEEN DEPOSITED.** It follows the OSF "Secondary Data Preregistration" template (questions read on 23 December 2026 in an [unofficial copy](https://docs.google.com/document/d/1p6UE2b0D0ON4XEccOCOU1pdaCTiyGLOfP-g-8Ayxylk/), to be compared with the online form). If the two versions differ, the French text prevails until the deposit. **After the deposit, only the text deposited on the OSF is authoritative.**
 
 ## Metadata
 - **Title**: Does volatility targeting move at the wrong time during market declines? A test on the US stock market, 1885–1984
-- **Contributor**: Victor Bessaguet, independent researcher. Code, writing and review assisted by two AIs; no external human review to date. Decisions and protocols approved by the author.
+- **Contributor**: Victor Bessaguet, independent researcher. Code, writing and review assisted by two AIs; human review by the author; no external human review to date. Decisions and protocols approved by the author.
 - **Licence of the text**: CC BY 4.0. **Tags**: volatility targeting, market declines, timing, constant exposure.
 
 ## Research questions
@@ -142,9 +142,9 @@ Written by the assistant from memory, without checking and without consulting th
 
 | | Supported | Partly | Not supported | Contradicted |
 |---|---|---|---|---|
-| Review no. 5: AI, Claude (Anthropic), a conversation separate from the assistant that wrote the code; **[version to be completed by Victor]** | 40% | 5% | 52% | 3% |
+| Review no. 5: AI, Claude (Anthropic), a conversation separate from the assistant that wrote the code; version not specified | 40% | 5% | 52% | 3% |
 | Assistant (AI), written after reading the review's | 42% | 7% | 49% | 2% |
-| Victor | **[TO BE WRITTEN]** | | | |
+| Victor | no prediction | — | — | — |
 
 The two AI predictions are not independent: same provider, similar training knowledge, and the second was written after reading the first.
 
