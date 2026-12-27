@@ -7,6 +7,7 @@ from .cleaning import (
     CleaningRules,
     assign_track_status,
     attach_tyres,
+    fusionner_relais_fantomes,
     gap_ahead,
     mark_clean,
     neutralisation_windows,
@@ -111,6 +112,7 @@ def ingest_race(engine: Engine, year: int, circuit: str, rules: CleaningRules = 
 
     pits = pd.DataFrame(raw["pit"], columns=["driver_number", "lap_number", "lane_duration", "stop_duration"])
     pits = pits[pits["driver_number"].isin(known)].drop_duplicates(["driver_number", "lap_number"])
+    stints = fusionner_relais_fantomes(stints, pits)
 
     rc = pd.DataFrame(raw["race_control"])
     rc["date"] = _dt(rc["date"])

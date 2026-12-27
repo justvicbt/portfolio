@@ -6,6 +6,7 @@ from paddock.socle.cleaning import (
     assign_track_status,
     attach_tyres,
     fuel_corrected,
+    fusionner_relais_fantomes,
     gap_ahead,
     mark_clean,
     neutralisation_windows,
@@ -128,6 +129,47 @@ def test_attach_tyres_counts_age_from_used_tyres():
     assert out["compound"].tolist() == ["SOFT"] * 3 + ["HARD"] * 3
     assert out["tyre_age"].tolist() == [3, 4, 5, 0, 1, 2]
     assert out["stint_number"].tolist() == [1, 1, 1, 2, 2, 2]
+
+
+def _relais(*lignes):
+    return pd.DataFrame([(1, i, *r) for i, r in enumerate(lignes, 1)], columns=[
+        "driver_number", "stint_number", "compound", "lap_start", "lap_end", "tyre_age_at_start"])
+
+
+def _fusion(relais, passages=()):
+    pits = pd.DataFrame({"driver_number": 1, "lap_number": list(passages)})
+    out = fusionner_relais_fantomes(relais, pits)
+    return list(out.drop(columns="driver_number").itertuples(index=False, name=None))
+
+
+def test_relais_fantomes_reunis_quand_l_age_se_suit():
+    # Montréal 2025, Verstappen : la safety car fait passer tout le monde par la voie des stands à chaque tour.
+    relais = _relais(("MEDIUM", 1, 11, 3), ("HARD", 12, 36, 0), ("HARD", 37, 66, 0), ("HARD", 67, 67, 30),
+                     ("HARD", 68, 68, 31), ("HARD", 69, 70, 32))
+    assert _fusion(relais, [12, 37, 67, 68, 69]) == [
+        (1, "MEDIUM", 1, 11, 3), (2, "HARD", 12, 36, 0), (3, "HARD", 37, 70, 0)]
+
+
+def test_relais_fantome_reuni_quand_aucun_arret_ne_le_justifie():
+    # Las Vegas 2025, Russell : l'âge repart de zéro au tour 19 sans passage aux stands.
+    relais = _relais(("MEDIUM", 1, 17, 0), ("HARD", 18, 18, 0), ("HARD", 19, 50, 0))
+    assert _fusion(relais, [17]) == [(1, "MEDIUM", 1, 17, 0), (2, "HARD", 18, 50, 0)]
+
+
+def test_relais_fantome_reuni_malgre_un_numero_manquant():
+    # Melbourne 2025, Bortoleto : relais 3 incohérent, retiré avant la fusion.
+    relais = _relais(("INTERMEDIATE", 2, 2, 2), ("INTERMEDIATE", 3, 3, 3), ("MEDIUM", 4, 43, 0))
+    relais["stint_number"] = [2, 4, 6]
+    assert _fusion(relais, [2, 3]) == [(2, "INTERMEDIATE", 2, 3, 2), (5, "MEDIUM", 4, 43, 0)]
+
+
+@pytest.mark.parametrize("relais, passages", [
+    ([("MEDIUM", 18, 44, 0), ("SOFT", 45, 45, 3), ("SOFT", 46, 71, 3)], [44, 45]),   # Mexico 2026, Gasly : drapeau rouge
+    ([("SOFT", 3, 57, 0), ("SOFT", 58, 58, 0), ("HARD", 59, 78, 0)], [58, 59]),      # arrêt compté au tour de sortie
+    ([("MEDIUM", 1, 13, 0), ("HARD", 14, 14, 13), ("MEDIUM", 15, 50, 14)], []),      # gommes différentes
+])
+def test_vrais_relais_d_un_tour_gardes(relais, passages):
+    assert _fusion(_relais(*relais), passages) == [(i, *r) for i, r in enumerate(relais, 1)]
 
 
 def test_gap_ahead_takes_last_value_before_lap_and_ignores_lapped_text():

@@ -4,8 +4,8 @@ import pytest
 from .fabrique import T0, tours
 
 from paddock.pneus.config import Carburant, Seuils
-from paddock.pneus.nettoyage import (ajouter_meteo, ajouter_pneus, corriger_carburant, ecart_openf1, ecart_physique,
-                               etat_piste, fenetres_neutralisation, marquer, tableau_retraits, tours_annules)
+from paddock.pneus.nettoyage import (ajouter_meteo, ajouter_pneus, construire_tours, corriger_carburant,
+                               ecart_openf1, ecart_physique, etat_piste, fenetres_neutralisation, marquer, tableau_retraits, tours_annules)
 
 
 def _t(s):
@@ -173,3 +173,13 @@ def test_relais_sans_niveau_estime_refuse_clairement():
     m = ModeleNiveaux("relais", ["MEDIUM"], ["relais:ANT-2", "pente:MEDIUM"], np.array([88.0, 0.05]))
     with pytest.raises(ValueError, match="ANT-1"):
         composantes_pilote(x, m)
+
+
+def test_relais_fantome_reuni_avec_son_voisin():
+    laps = [{"driver_number": 1, "lap_number": n, "date_start": _t(80 * n), "lap_duration": 80.0, "is_pit_out_lap": False}
+            for n in range(1, 6)]
+    relais = {"driver_number": 1, "compound": "HARD", "tyre_age_at_start": 0}
+    stints = [relais | {"stint_number": 1, "lap_start": 1, "lap_end": 1}, relais | {"stint_number": 2, "lap_start": 2, "lap_end": 5}]
+    df = construire_tours(laps, stints, [], [{"driver_number": 1, "name_acronym": "AAA"}])
+    assert df["relais"].tolist() == [1] * 5
+    assert df["age_pneus"].tolist() == [0, 1, 2, 3, 4]

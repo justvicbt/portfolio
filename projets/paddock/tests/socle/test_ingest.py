@@ -67,3 +67,15 @@ def test_nombre_de_tours_du_classement_et_non_du_tour_de_rentree(monkeypatch, re
 def test_nombre_de_tours_des_donnees_sans_classement(monkeypatch, reponses):
     engine = _charger(monkeypatch, reponses | {"session_result": []})
     assert read_sql(engine, "SELECT total_laps FROM sessions")["total_laps"].item() == TOURS + 1
+
+
+def test_relais_fantome_n_ajoute_ni_relais_ni_tour_de_sortie(monkeypatch, reponses):
+    relais = {"driver_number": 1, "compound": "HARD", "tyre_age_at_start": 0}
+    reponses["stints"] = [relais | {"stint_number": 1, "lap_start": 1, "lap_end": 1},
+                          relais | {"stint_number": 2, "lap_start": 2, "lap_end": TOURS}, reponses["stints"][1]]
+    engine = _charger(monkeypatch, reponses)
+    tours = read_sql(engine, "SELECT stint_number, tyre_age, is_pit_out_lap FROM laps "
+                             "WHERE driver_number = 1 AND lap_number <= :n ORDER BY lap_number", n=TOURS)
+    assert tours["stint_number"].tolist() == [1] * TOURS
+    assert tours["tyre_age"].tolist() == list(range(TOURS))
+    assert tours["is_pit_out_lap"].sum() == 0

@@ -2,7 +2,7 @@ import re
 
 import numpy as np
 import pandas as pd
-from paddock.socle.cleaning import est_vsc, ferme_rouge, ouvre_rouge
+from paddock.socle.cleaning import est_vsc, ferme_rouge, fusionner_relais_fantomes, ouvre_rouge
 
 from .config import GOMMES_SECHES, Carburant, Seuils
 
@@ -32,7 +32,8 @@ def construire_tours(laps: list[dict], stints: list[dict], pit: list[dict], driv
     df["fin"] = suivant.fillna(df["debut"] + pd.to_timedelta(df["duree"], unit="s"))
     entrees = {(p["driver_number"], p["lap_number"]) for p in pit if p.get("lap_number") is not None}
     df["entree_stands"] = [(n, t) in entrees for n, t in zip(df["numero"], df["tour"])]
-    return ajouter_pneus(df, pd.DataFrame(stints))
+    passages = pd.DataFrame(pit, columns=["driver_number", "lap_number"])
+    return ajouter_pneus(df, fusionner_relais_fantomes(pd.DataFrame(stints), passages))
 
 
 def ajouter_pneus(df: pd.DataFrame, stints: pd.DataFrame) -> pd.DataFrame:
