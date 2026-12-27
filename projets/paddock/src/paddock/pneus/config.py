@@ -23,7 +23,7 @@ class Seuils:
     min_relais_gomme: int = 3          # pente d'une gomme estimée seulement avec ce nombre de relais...
     min_pilotes_gomme: int = 2         # ... venant d'au moins ce nombre de pilotes
     # En dessous (et intervalle sous zéro), un pneu irait plus vite en vieillissant : c'est une piste qui sèche.
-    # Sur les 46 courses 2025-2026 : -0,44 à Spa 2025 et -0,20 à Silverstone 2025 (pluie), au plus -0,03 sur le sec.
+    # Sur les 47 courses 2025-2026 : -0,20 à Silverstone 2025 (pluie), jamais sous -0,03 sur le sec.
     pente_min_s: float = -0.1
 
 

@@ -89,8 +89,8 @@ Au tour d'arrêt médian de chaque circuit, avec un écart initial de 1,5 s (l'�
 |---|---|---|---|---|---|---|
 | Bahreïn (12) | 41 % | 70 % | 25 % | +0,8 s | −6,9 s | −13,3 s |
 | Espagne (16) | 42 % | 70 % | 27 % | +0,9 s | −6,4 s | −9,4 s |
-| Hongrie (20) | 42 % | 67 % | 29 % | +0,9 s | −8,6 s | −10,8 s |
-| Monza (33) | 29 % | 49 % | 23 % | +0,3 s | −12,2 s | −14,4 s |
+| Hongrie (20) | 42 % | 67 % | 29 % | +0,9 s | −8,7 s | −10,8 s |
+| Monza (33) | 29 % | 49 % | 23 % | +0,3 s | −12,3 s | −14,4 s |
 
 Le gain et les centiles sont exprimés en secondes reprises au rival, pour le scénario où il répond au tour suivant. Plus l'arrêt est tardif, plus l'undercut rapporte, parce que le pneu usé du rival perd davantage à chaque tour. La fenêtre réelle d'arrêt dépend bien sûr d'autres choses, comme la durée du relais suivant, que ce modèle ne regarde pas.
 
@@ -120,13 +120,13 @@ Deux colonnes sont à lire avec prudence :
 
 ### Confrontation avec les vraies tentatives
 
-J'ai trouvé 43 tentatives d'undercut en 2025. Le simulateur en évalue 36. Les 7 autres sont à Spa, en Autriche ou au Japon, où une gomme n'a pas assez de tours propres pour estimer sa dégradation, ou bien la régression n'est pas identifiable.
+J'ai trouvé 38 tentatives d'undercut en 2025. Le simulateur en évalue 36. Les 2 autres sont en Autriche et au Japon, où une gomme n'a pas assez de tours propres pour estimer sa dégradation. J'en comptais d'abord 43 : les 5 de Spa, jamais évaluées, reposaient sur des relais mal datés par OpenF1.
 
 | | Valeur |
 |---|---|
 | Tentatives réussies | 17 sur 36 |
-| Réussites attendues par le simulateur | 15,6 (intervalle à 90 % des tirages [11 ; 20]) |
-| Score de Brier du simulateur | 0,225 |
+| Réussites attendues par le simulateur | 15,5 (intervalle à 90 % des tirages [11 ; 20]) |
+| Score de Brier du simulateur | 0,224 |
 | Score de Brier d'une probabilité constante égale au taux observé | 0,249 |
 | Score de Brier de pile ou face | 0,250 |
 
@@ -137,23 +137,23 @@ J'ai trouvé 43 tentatives d'undercut en 2025. Le simulateur en évalue 36. Les 
 | 50 à 75 % | 13 | 59 % | 77 % |
 | 75 à 100 % | 1 | 83 % | 0 % |
 
-Le nombre total de réussites (17) reste dans ce qu'annonce le simulateur (15,6, intervalle [11 ; 20]), et son score de Brier est un peu meilleur que celui des deux références naïves. Mais avec 36 cas, cette différence n'est pas significative, et les tranches de calibration contiennent trop peu de tentatives pour dire si le modèle est bien calibré. Une seule tentative dépasse 75 % de probabilité prédite (Norris sur Russell à Bahreïn, 83 %), et elle a échoué. Je ne peux pas conclure que le simulateur prédit bien. Je peux seulement dire que les données de 2025 ne le contredisent pas. Le graphique de chaque tentative est dans [`docs/undercut/validation.png`](validation.png).
+Le nombre total de réussites (17) reste dans ce qu'annonce le simulateur (15,5, intervalle [11 ; 20]), et son score de Brier est un peu meilleur que celui des deux références naïves. Mais avec 36 cas, cette différence n'est pas significative, et les tranches de calibration contiennent trop peu de tentatives pour dire si le modèle est bien calibré. Une seule tentative dépasse 75 % de probabilité prédite (Norris sur Russell à Bahreïn, 83 %), et elle a échoué. Je ne peux pas conclure que le simulateur prédit bien. Je peux seulement dire que les données de 2025 ne le contredisent pas. Le graphique de chaque tentative est dans [`docs/undercut/validation.png`](validation.png).
 
-**Le test sur 2026.** Une fois la saison 2026 chargée, j'ai refait la validation sur ses courses, avec les mêmes critères (`scripts/valider_undercut_saison.py`, résultats dans `results/validation_2026_parametres_2025_*.csv`). J'y trouve 35 tentatives, dont 15 réussies. J'ai comparé trois façons d'estimer les paramètres :
+**Le test sur 2026.** Une fois la saison 2026 chargée, j'ai refait la validation sur ses courses, avec les mêmes critères (`scripts/valider_undercut_saison.py`, résultats dans `results/validation_2026_parametres_2025_*.csv`). J'y trouve 32 tentatives, dont 13 réussies. Trois autres, à Kuala Lumpur, sont écartées : OpenF1 n'y donne pas les vrais pneus. J'ai comparé trois façons d'estimer les paramètres :
 
 | Variante | Paramètres du circuit | Paramètres de saison | Tentatives évaluées | Réussites (attendues) | Brier | AUC |
 |---|---|---|---|---|---|---|
-| A, dans la saison (comme en 2025) | la course de 2026, sans les deux pilotes | les autres courses de 2026 | 35 | 15 (15,6) | 0,245 | 0,57 |
-| B, saison précédente | la course de 2026, sans les deux pilotes | les 24 courses de 2025 | 35 | 15 (15,8) | 0,245 | 0,57 |
+| A, dans la saison (comme en 2025) | la course de 2026, sans les deux pilotes | les autres courses de 2026 | 32 | 13 (15,0) | 0,229 | 0,65 |
+| B, saison précédente | la course de 2026, sans les deux pilotes | les 24 courses de 2025 | 32 | 13 (15,3) | 0,231 | 0,65 |
 | C, avant la course | la course de 2025 sur le même circuit | les 24 courses de 2025 | 12 | 4 (5,4) | 0,208 | 0,75 |
 
 L'AUC est la probabilité qu'une tentative réussie reçoive une prédiction plus haute qu'une tentative ratée : 0,5 correspond au hasard. Elle était de 0,71 sur la validation de 2025.
 
 Ce que j'en tire :
-- **Le total reste juste.** 15 réussites pour 15,6 attendues, dans l'intervalle à 90 % du simulateur (11 à 20), comme en 2025.
-- **Le simulateur ne fait pas mieux qu'un taux constant.** Face à une probabilité constante égale au taux de réussite de 2025 (49 %), son score de Brier n'est meilleur que de 0,004, avec un intervalle à 90 % de −0,053 à +0,048, qui contient zéro. Il classe aussi à peine mieux les tentatives que le hasard (AUC 0,57).
+- **Le total reste juste.** 13 réussites pour 15,0 attendues, dans l'intervalle à 90 % du simulateur (11 à 19), comme en 2025.
+- **Le simulateur ne fait pas mieux qu'un taux constant.** Face à une probabilité constante égale au taux de réussite de 2025 (45 %), son score de Brier n'est meilleur que de 0,014, avec un intervalle à 90 % de −0,066 à +0,040, qui contient zéro. Il classe un peu mieux les tentatives que le hasard (AUC 0,65).
 - **Les paramètres de saison de 2025 suffisent.** Prendre les safety cars, les VSC et l'air sale de 2025 au lieu de ceux de 2026 (variante B) ne change presque rien.
-- **Prédire avant la course n'est possible que pour 12 tentatives sur 35.** Les autres tombent sur un circuit absent de 2025 (Kuala Lumpur, Madrid), une gomme sans pente estimée en 2025 (Austin, Barcelone, Zandvoort, Hongrie, Abou Dhabi), une course de 2025 sous la pluie (Silverstone, Spa) ou Miami 2025, dont les données commencent au 25e tour. Sur ces 12 tentatives, la variante C fait aussi bien que la variante A sur les mêmes cas (Brier 0,208 contre 0,220, AUC 0,75 dans les deux cas), mais 12 cas ne permettent pas d'aller plus loin.
+- **Prédire avant la course n'est possible que pour 12 tentatives sur 32.** Les autres tombent sur un circuit absent de 2025 (Kuala Lumpur, Madrid), une gomme sans pente estimée en 2025 (Austin, Barcelone, Zandvoort, Hongrie, Abou Dhabi), une course de 2025 sous la pluie (Silverstone, Spa) ou Miami 2025, dont les données commencent au 25e tour et dont les relais sont mal datés. Sur ces 12 tentatives, la variante C fait aussi bien que la variante A sur les mêmes cas (Brier 0,208 contre 0,220, AUC 0,75 dans les deux cas), mais 12 cas ne permettent pas d'aller plus loin.
 
 La conclusion de 2025 tient donc en 2026 : les données ne contredisent pas le simulateur, sans montrer qu'il prédit mieux qu'un taux constant.
 

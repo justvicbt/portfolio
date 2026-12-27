@@ -24,7 +24,8 @@ J'avais prévu d'utiliser FastF1. Au moment de commencer, l'archive officielle d
 - les tours sous safety car, VSC, drapeau rouge ou drapeau jaune. Je reconstruis les fenêtres de neutralisation à partir des messages de la direction de course (« SAFETY CAR DEPLOYED » … « TRACK CLEAR »), et le tour de relance est écarté lui aussi ;
 - les tours dans le trafic, quand la voiture de devant est à moins de 1,5 s au début du tour. OpenF1 donne un écart de 0 au leader : je le traite comme une absence de voiture devant, donc de l'air libre ;
 - les tours aberrants, au-delà de 107 % du temps médian du pilote ;
-- les tours en pneus pluie ou de gomme inconnue.
+- les tours en pneus pluie ou de gomme inconnue ;
+- les tours dont OpenF1 ne donne pas les vrais pneus, après un arrêt qui manque dans ses relais (aucun sur ces quatre courses).
 
 Ensuite, je corrige l'effet du carburant. Une voiture part avec environ 100 kg d'essence, et chaque kilo coûte à peu près 0,03 s au tour. Le temps corrigé retire donc `0,03 × carburant restant`.
 
