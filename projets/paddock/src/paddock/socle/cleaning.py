@@ -51,6 +51,9 @@ def neutralisation_windows(rc: pd.DataFrame, rules: CleaningRules = CleaningRule
 
         if ouvre_rouge(flag, msg):
             open_red = t
+            if open_sc is not None:   # la course s'arrête, la safety car aussi
+                windows.append((open_sc, t, "SC"))
+                open_sc = sc_in_lap = None
         elif ferme_rouge(flag, msg) and open_red is not None:
             windows.append((open_red, t, "RED"))
             open_red = None

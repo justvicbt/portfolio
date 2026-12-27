@@ -76,6 +76,15 @@ def test_drapeau_rouge_de_2026_sans_drapeau_dans_le_message():
     assert f.to_dict("records") == [{"debut": pd.Timestamp(_t(100)), "fin": pd.Timestamp(_t(500)), "type": "ROUGE"}]
 
 
+def test_drapeau_rouge_met_fin_a_la_safety_car():
+    f = fenetres_neutralisation([
+        {"date": _t(100), "category": "SafetyCar", "message": "SAFETY CAR DEPLOYED"},
+        {"date": _t(200), "category": "Other", "message": "RED FLAG - RACE SUSPENDED"},
+        {"date": _t(500), "category": "SessionStatus", "message": "SESSION STARTED"}])
+    assert [((d.debut - T0).total_seconds(), (d.fin - T0).total_seconds(), d.type) for d in f.itertuples()] == [
+        (100, 200, "SC"), (200, 500, "ROUGE")]
+
+
 def test_tour_annule_par_le_temps_ou_par_l_heure_et_reintegration():
     df = tours([{"tour": n, "numero": 4, "duree": d} for n, d in ((1, 90.0), (2, 82.533), (3, 82.0), (4, 81.9))])
     rc = [{"date": _t(500), "message": "CAR 4 (NOR) TIME 1:22.533 DELETED - TRACK LIMITS AT TURN 7 LAP 3 15:42:20"},

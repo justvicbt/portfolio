@@ -124,6 +124,9 @@ def fenetres_neutralisation(rc: list[dict], seuils: Seuils = Seuils()) -> pd.Dat
             continue
         if ouvre_rouge(flag, msg):
             rouge = rouge or t
+            if sc is not None:   # la course s'arrête, la safety car aussi
+                fen.append((sc, t, "SC"))
+                sc, sc_rentre = None, False
         elif ferme_rouge(flag, msg) and rouge is not None:
             fen.append((rouge, t, "ROUGE"))
             rouge = None

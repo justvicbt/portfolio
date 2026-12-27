@@ -72,6 +72,21 @@ def test_drapeau_rouge_reconnu_quel_que_soit_le_libelle(ouverture, fermeture):
     assert assign_track_status(laps_every_100s(5), w).tolist() == ["GREEN", "RED", "RED", "RED", "GREEN"]
 
 
+def test_drapeau_rouge_met_fin_a_la_safety_car():
+    # Mexico 2026 : reprise arrêtée, sans « IN THIS LAP » ; la safety car suivante est un autre événement.
+    w = neutralisation_windows(rc([
+        (100, "SafetyCar", None, None, None, "SAFETY CAR DEPLOYED"),
+        (200, "Other", None, None, None, "RED FLAG - RACE SUSPENDED"),
+        (300, "Flag", "CLEAR", "Track", None, "TRACK CLEAR"),
+        (500, "SessionStatus", None, None, None, "SESSION STARTED"),
+        (900, "SafetyCar", None, None, None, "SAFETY CAR DEPLOYED"),
+        (1000, "SafetyCar", None, None, None, "SAFETY CAR IN THIS LAP"),
+        (1100, "Flag", "CLEAR", "Track", None, "TRACK CLEAR"),
+    ]), CleaningRules(sc_buffer_s=30))
+    assert list(w.itertuples(index=False, name=None)) == [
+        (at(100), at(200), "SC"), (at(200), at(500), "RED"), (at(900), at(1130), "SC")]
+
+
 @pytest.mark.parametrize("message", [
     "RED FLAG INFRINGEMENT", "INCIDENT INVOLVING CAR 6 (HAD) NOTED - RED FLAG INFRINGEMENT", "CHEQUERED FLAG"])
 def test_infraction_et_damier_ne_sont_pas_des_drapeaux_rouges(message):
