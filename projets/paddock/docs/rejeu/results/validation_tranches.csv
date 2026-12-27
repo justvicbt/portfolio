@@ -1,0 +1,41 @@
+decoupe,tranche,mesure,cas,valeur,bas_95,haut_95
+niveau,fragile,"moteur moins repère 1, secondes",106,-3.49,-5.671,-1.403
+niveau,fragile,"moteur moins repère 2, secondes",99,-0.7381,-1.802,0.1525
+niveau,fragile,"moteur moins repère 1, places",106,-0.3868,-0.6691,-0.05154
+niveau,fragile,couverture,106,0.6038,0.4737,0.75
+niveau,solide,"moteur moins repère 1, secondes",633,-6.563,-7.512,-5.633
+niveau,solide,"moteur moins repère 2, secondes",633,-0.4799,-0.8903,-0.09659
+niveau,solide,"moteur moins repère 1, places",633,-1.133,-1.359,-0.9216
+niveau,solide,couverture,633,0.7299,0.6882,0.7733
+saison,2025,"moteur moins repère 1, secondes",406,-7.128,-8.366,-5.871
+saison,2025,"moteur moins repère 2, secondes",403,-0.703,-1.122,-0.3119
+saison,2025,"moteur moins repère 1, places",406,-1.372,-1.636,-1.103
+saison,2025,couverture,406,0.7389,0.683,0.7938
+saison,2026,"moteur moins repère 1, secondes",333,-4.896,-6.043,-3.602
+saison,2026,"moteur moins repère 2, secondes",329,-0.2843,-0.9197,0.3203
+saison,2026,"moteur moins repère 1, places",333,-0.6036,-0.7368,-0.4132
+saison,2026,couverture,333,0.6787,0.6071,0.7427
+neutralisation,sans,"moteur moins repère 1, secondes",616,-7.178,-8.005,-6.22
+neutralisation,sans,"moteur moins repère 2, secondes",613,-0.8123,-1.164,-0.4536
+neutralisation,sans,"moteur moins repère 1, places",616,-1.115,-1.318,-0.9058
+neutralisation,sans,couverture,616,0.7532,0.7079,0.7932
+neutralisation,avec,"moteur moins repère 1, secondes",123,-0.8344,-3.283,1.995
+neutralisation,avec,"moteur moins repère 2, secondes",119,1.018,-0.1014,2.035
+neutralisation,avec,"moteur moins repère 1, places",123,-0.5772,-1.071,-0.1545
+neutralisation,avec,couverture,123,0.5041,0.3774,0.6102
+autre arrêt,sans,"moteur moins repère 1, secondes",712,-6.381,-7.233,-5.481
+autre arrêt,sans,"moteur moins repère 2, secondes",707,-0.5229,-0.9008,-0.1533
+autre arrêt,sans,"moteur moins repère 1, places",712,-1.055,-1.259,-0.8518
+autre arrêt,sans,couverture,712,0.7289,0.6852,0.7699
+autre arrêt,avec,"moteur moins repère 1, secondes",27,0.7059,-1.109,3.144
+autre arrêt,avec,"moteur moins repère 2, secondes",25,-0.2866,-1.924,1.256
+autre arrêt,avec,"moteur moins repère 1, places",27,-0.2593,-0.6,0.1765
+autre arrêt,avec,couverture,27,0.2593,0.1,0.3846
+pneus inconnus,sans,"moteur moins repère 1, secondes",732,-6.23,-7.121,-5.317
+pneus inconnus,sans,"moteur moins repère 2, secondes",725,-0.542,-0.9099,-0.1901
+pneus inconnus,sans,"moteur moins repère 1, places",732,-1.034,-1.24,-0.831
+pneus inconnus,sans,couverture,732,0.7145,0.6692,0.757
+pneus inconnus,avec,"moteur moins repère 1, secondes",7,5.17,1.11,15.48
+pneus inconnus,avec,"moteur moins repère 2, secondes",7,2.293,0.5459,7.72
+pneus inconnus,avec,"moteur moins repère 1, places",7,-0.1429,-0.2308,0
+pneus inconnus,avec,couverture,7,0.4286,0,0.75
