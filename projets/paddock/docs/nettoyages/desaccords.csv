@@ -302,13 +302,12 @@ traffic,tour annulé,1,2025,Interlagos
 traffic,trafic,328,2025,Interlagos
 gardé,aberrant,5,2025,Las Vegas
 gardé,gardé,489,2025,Las Vegas
-gardé,trafic,46,2025,Las Vegas
+gardé,trafic,47,2025,Las Vegas
 lap1,tour 1,20,2025,Las Vegas
 neutralised,neutralisation,68,2025,Las Vegas
 no_time,sans temps,2,2025,Las Vegas
 pit_in,entrée aux stands,21,2025,Las Vegas
 pit_out,sortie des stands,22,2025,Las Vegas
-pit_out,trafic,1,2025,Las Vegas
 traffic,aberrant,8,2025,Las Vegas
 traffic,gardé,10,2025,Las Vegas
 traffic,trafic,196,2025,Las Vegas
@@ -499,9 +498,8 @@ neutralised,drapeau jaune,44,2026,Hungaroring
 neutralised,neutralisation,23,2026,Hungaroring
 no_time,sans temps,3,2026,Hungaroring
 pit_in,entrée aux stands,45,2026,Hungaroring
-pit_out,aberrant,1,2026,Hungaroring
 pit_out,sortie des stands,45,2026,Hungaroring
-traffic,aberrant,28,2026,Hungaroring
+traffic,aberrant,29,2026,Hungaroring
 traffic,gardé,10,2026,Hungaroring
 traffic,tour annulé,5,2026,Hungaroring
 traffic,trafic,282,2026,Hungaroring
@@ -575,21 +573,21 @@ gardé,gardé,286,2026,Kuala Lumpur
 gardé,tour annulé,5,2026,Kuala Lumpur
 gardé,trafic,39,2026,Kuala Lumpur
 lap1,tour 1,22,2026,Kuala Lumpur
-neutralised,drapeau jaune,99,2026,Kuala Lumpur
+neutralised,drapeau jaune,100,2026,Kuala Lumpur
 neutralised,neutralisation,228,2026,Kuala Lumpur
 no_time,sans temps,3,2026,Kuala Lumpur
 not_dry,gomme pluie ou inconnue,4,2026,Kuala Lumpur
-outlier,aberrant,7,2026,Kuala Lumpur
+outlier,aberrant,8,2026,Kuala Lumpur
 outlier,gardé,18,2026,Kuala Lumpur
 outlier,tour annulé,2,2026,Kuala Lumpur
 outlier,trafic,2,2026,Kuala Lumpur
 pit_in,entrée aux stands,72,2026,Kuala Lumpur
-pit_out,aberrant,3,2026,Kuala Lumpur
-pit_out,drapeau jaune,14,2026,Kuala Lumpur
+pit_out,aberrant,1,2026,Kuala Lumpur
+pit_out,drapeau jaune,13,2026,Kuala Lumpur
 pit_out,sortie des stands,72,2026,Kuala Lumpur
 pit_out,tour annulé,1,2026,Kuala Lumpur
 pit_out,trafic,4,2026,Kuala Lumpur
-traffic,aberrant,48,2026,Kuala Lumpur
+traffic,aberrant,49,2026,Kuala Lumpur
 traffic,gardé,7,2026,Kuala Lumpur
 traffic,tour annulé,1,2026,Kuala Lumpur
 traffic,trafic,181,2026,Kuala Lumpur
@@ -623,22 +621,22 @@ traffic,aberrant,10,2026,Austin
 traffic,gardé,13,2026,Austin
 traffic,tour annulé,4,2026,Austin
 traffic,trafic,171,2026,Austin
-gardé,aberrant,12,2026,Mexico City
-gardé,gardé,466,2026,Mexico City
-gardé,tour annulé,6,2026,Mexico City
-gardé,trafic,58,2026,Mexico City
+gardé,aberrant,13,2026,Mexico City
+gardé,gardé,515,2026,Mexico City
+gardé,tour annulé,7,2026,Mexico City
+gardé,trafic,65,2026,Mexico City
 lap1,tour 1,22,2026,Mexico City
-neutralised,drapeau jaune,32,2026,Mexico City
-neutralised,neutralisation,350,2026,Mexico City
+neutralised,drapeau jaune,54,2026,Mexico City
+neutralised,neutralisation,133,2026,Mexico City
 no_time,sans temps,5,2026,Mexico City
 not_dry,tour annulé,1,2026,Mexico City
 pit_in,entrée aux stands,58,2026,Mexico City
 pit_out,sortie des stands,47,2026,Mexico City
 pit_out,trafic,2,2026,Mexico City
-traffic,aberrant,10,2026,Mexico City
+traffic,aberrant,21,2026,Mexico City
 traffic,gardé,2,2026,Mexico City
-traffic,tour annulé,3,2026,Mexico City
-traffic,trafic,295,2026,Mexico City
+traffic,tour annulé,4,2026,Mexico City
+traffic,trafic,420,2026,Mexico City
 gardé,aberrant,66,2026,Interlagos
 gardé,gardé,418,2026,Interlagos
 gardé,tour annulé,3,2026,Interlagos
@@ -688,3 +686,18 @@ pit_out,sortie des stands,41,2026,Lusail
 traffic,aberrant,18,2026,Lusail
 traffic,gardé,10,2026,Lusail
 traffic,trafic,225,2026,Lusail
+gardé,aberrant,24,2026,Yas Marina Circuit
+gardé,gardé,530,2026,Yas Marina Circuit
+gardé,tour annulé,22,2026,Yas Marina Circuit
+gardé,trafic,108,2026,Yas Marina Circuit
+lap1,tour 1,22,2026,Yas Marina Circuit
+neutralised,drapeau jaune,1,2026,Yas Marina Circuit
+neutralised,neutralisation,46,2026,Yas Marina Circuit
+no_time,sans temps,2,2026,Yas Marina Circuit
+pit_in,entrée aux stands,36,2026,Yas Marina Circuit
+pit_out,neutralisation,1,2026,Yas Marina Circuit
+pit_out,sortie des stands,36,2026,Yas Marina Circuit
+traffic,aberrant,8,2026,Yas Marina Circuit
+traffic,gardé,6,2026,Yas Marina Circuit
+traffic,tour annulé,15,2026,Yas Marina Circuit
+traffic,trafic,300,2026,Yas Marina Circuit

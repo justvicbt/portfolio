@@ -12,7 +12,7 @@ Je voulais un projet de données de bout en bout sur un vrai jeu de données, av
 
 ## Ce que j'ai fait
 
-**Les données.** J'ai pris quatre courses de 2025 aux profils différents : Bahreïn (Sakhir), Espagne (Barcelone), Hongrie (Hungaroring) et Italie (Monza). Elles représentent 4 678 tours, 223 relais, 144 arrêts aux stands, les messages de la direction de course, et environ 24 500 points de télémétrie (vitesse, accélérateur, frein, DRS, rapport engagé).
+**Les données.** J'ai pris quatre courses de 2025 aux profils différents : Bahreïn (Sakhir), Espagne (Barcelone), Hongrie (Hungaroring) et Italie (Monza). Elles représentent 4 678 tours, 222 relais, 144 arrêts aux stands, les messages de la direction de course, et environ 24 500 points de télémétrie (vitesse, accélérateur, frein, DRS, rapport engagé).
 
 J'avais prévu d'utiliser FastF1. Au moment de commencer, l'archive officielle de chronométrage qu'il interroge répondait « 401 » sans compte F1, et FastF1 demandait désormais des identifiants F1TV. J'ai donc utilisé [OpenF1](https://openf1.org), une API publique qui donne les mêmes données historiques sans compte. Le petit client que j'ai écrit garde chaque réponse sur le disque et respecte la limite d'environ 30 requêtes par minute.
 

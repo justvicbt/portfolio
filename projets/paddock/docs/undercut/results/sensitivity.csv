@@ -38,7 +38,7 @@ Catalunya,"Rythme de l'attaquant (0,2 s/tour plus lent / plus rapide)",high,0.51
 Hungaroring,Variabilité des arrêts (fixe / x2),low,0.3027,0.4287,-3.109,-10.7
 Hungaroring,Variabilité des arrêts (fixe / x2),high,0.4553,0.4287,-20.93,-10.7
 Hungaroring,Probabilité de SC/VSC (0 / x2),low,0.4377,0.4287,-9.931,-10.7
-Hungaroring,Probabilité de SC/VSC (0 / x2),high,0.4184,0.4287,-11.41,-10.7
+Hungaroring,Probabilité de SC/VSC (0 / x2),high,0.4185,0.4287,-11.41,-10.7
 Hungaroring,Perte aux stands sous SC (13 % / 101 % de la normale),low,0.4234,0.4287,-13.67,-10.7
 Hungaroring,Perte aux stands sous SC (13 % / 101 % de la normale),high,0.4338,0.4287,-9.966,-10.7
 Hungaroring,Air sale à la sortie (0 / x2),low,0.4379,0.4287,-10.64,-10.7
@@ -53,7 +53,7 @@ Hungaroring,Évolution de la piste (0 / x3),low,0.4287,0.4287,-10.7,-10.7
 Hungaroring,Évolution de la piste (0 / x3),high,0.4287,0.4287,-10.7,-10.7
 Hungaroring,"Rythme de l'attaquant (0,2 s/tour plus lent / plus rapide)",low,0.3435,0.4287,-11.23,-10.7
 Hungaroring,"Rythme de l'attaquant (0,2 s/tour plus lent / plus rapide)",high,0.5162,0.4287,-10.16,-10.7
-Monza,Variabilité des arrêts (fixe / x2),low,0.02265,0.2893,-3.29,-14.38
+Monza,Variabilité des arrêts (fixe / x2),low,0.02265,0.2893,-3.289,-14.38
 Monza,Variabilité des arrêts (fixe / x2),high,0.362,0.2893,-28.15,-14.38
 Monza,Probabilité de SC/VSC (0 / x2),low,0.2948,0.2893,-13.7,-14.38
 Monza,Probabilité de SC/VSC (0 / x2),high,0.2833,0.2893,-14.96,-14.38

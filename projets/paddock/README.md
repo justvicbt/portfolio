@@ -1,9 +1,9 @@
 # Paddock
 
 ![Python 3.14](https://img.shields.io/badge/python-3.14-3572a5)
-![126 tests](https://img.shields.io/badge/tests-126%20r%C3%A9ussis-2da44e)
+![146 tests](https://img.shields.io/badge/tests-146%20r%C3%A9ussis-2da44e)
 ![Données OpenF1](https://img.shields.io/badge/donn%C3%A9es-OpenF1-e10600)
-![46 Grands Prix](https://img.shields.io/badge/Grands%20Prix-46%20%282025--2026%29-6e7781)
+![47 Grands Prix](https://img.shields.io/badge/Grands%20Prix-47%20%282025--2026%29-6e7781)
 
 Mon hub d'analyse de la Formule 1, construit sur les données publiques d'OpenF1. Une seule base, chargée course par course, et cinq études qui s'appuient dessus : la dégradation des pneus et le choix du nombre d'arrêts, le risque d'un undercut, l'usure des pneus dans un duel, la carte de vitesse d'un tour et un tableau de bord qui rejoue les courses.
 
@@ -40,7 +40,7 @@ On peut les lire dans cet ordre, du plus simple au plus complet :
 | [Usure des pneus](docs/pneus/README.md) | La stratégie à deux arrêts a-t-elle coûté du temps à Piastri en Hongrie ? | Une course, deux pilotes | Les données ne permettent pas de le dire, et la page explique pourquoi |
 | [Moteur de stratégie](docs/strategie/README.md) | À quelle vitesse les pneus s'usent-ils, et vaut-il mieux 1 ou 2 arrêts ? | 4 Grands Prix 2025 | Le modèle retrouve la stratégie dominante sur 3 courses ; en Hongrie, il ne tranche pas |
 | [Risque d'undercut](docs/undercut/README.md) | Quelle chance a un undercut de réussir, et que risque-t-on ? | Les 24 Grands Prix 2025 | À pneus du même âge, plus d'une chance sur deux sous 0,75 à 1 s d'écart à Bahreïn, en Espagne et en Hongrie, sous 0,25 à 0,5 s seulement à Monza |
-| [Tableau de bord](docs/tableau/README.md) | Que dit chaque modèle, tour par tour, sur une vraie course ? | Toute course chargée (46 Grands Prix, 2025 et 2026) | Chaque enseignement s'affiche avec son incertitude, ou avec un « données insuffisantes » |
+| [Tableau de bord](docs/tableau/README.md) | Que dit chaque modèle, tour par tour, sur une vraie course ? | Toute course chargée (47 Grands Prix, 2025 et 2026) | Chaque enseignement s'affiche avec son incertitude, ou avec un « données insuffisantes » |
 
 Chaque module garde sa page, avec sa démarche, ses résultats et ses limites.
 
@@ -61,13 +61,13 @@ Chaque module garde sa page, avec sa démarche, ses résultats et ses limites.
 - le schéma SQL et l'accès à la base ;
 - le style commun des figures (`socle/couleurs.py`, `socle/style.py`) : les mêmes couleurs de gommes partout, inspirées de Pirelli et lisibles par les daltoniens, avec une forme par gomme, le même format de titre et la virgule décimale. Les pilotes prennent la couleur de leur écurie ; un coéquipier, ou une écurie de teinte voisine, passe en plus foncé et en pointillé.
 
-**Une base unique, qui grandit course par course** (`data/paddock.db`). `python -m paddock charger` ajoute une course, ou la remplace si elle y est déjà, sans toucher aux autres. Le schéma ne contient plus aucun `DROP TABLE`. Recharger une course supprime ses lignes et insère les nouvelles dans la même transaction : si quelque chose échoue, l'ancienne version reste. Chaque course chargée reçoit aussi la météo, le classement officiel, les contrôles de cohérence du tableau de bord, la couleur de chaque écurie et le tracé du circuit (positions et vitesse le long du tour le plus rapide, 2 requêtes de plus à OpenF1). Une colonne ajoutée plus tard, comme la couleur des écuries, arrive dans une base existante par `ALTER TABLE`, sans rien supprimer.
+**Une base unique, qui grandit course par course** (`data/paddock.db`). `python -m paddock charger` ajoute une course, ou la remplace si elle y est déjà, sans toucher aux autres. Le schéma ne contient plus aucun `DROP TABLE`. Recharger une course supprime ses lignes et insère les nouvelles dans la même transaction : si quelque chose échoue, l'ancienne version reste. Chaque course chargée reçoit aussi la météo, le classement officiel, les contrôles de cohérence du tableau de bord, la couleur de chaque écurie et le tracé du circuit (positions et vitesse le long du tour le plus rapide, 2 requêtes de plus à OpenF1). Quand OpenF1 n'a pas les positions d'une course (Monaco 2026), le tracé vient du même circuit, une autre saison, et le tableau de bord le dit. Une colonne ajoutée plus tard, comme la couleur des écuries, arrive dans une base existante par `ALTER TABLE`, sans rien supprimer.
 
 ```mermaid
 flowchart LR
     A["OpenF1<br/>API publique"] --> B[("Cache<br/>data/raw/")]
     B --> C["Socle<br/>ingestion, nettoyage,<br/>météo, classement, contrôles"]
-    C --> D[("data/paddock.db<br/>46 Grands Prix")]
+    C --> D[("data/paddock.db<br/>47 Grands Prix")]
     D -- "copie des courses étudiées" --> E["Moteur de stratégie"]
     D -- "copie de la saison" --> F["Risque d'undercut"]
     D -- "copie de la course affichée" --> G["Tableau de bord"]
@@ -81,7 +81,7 @@ flowchart LR
 
 **Une seule commande** (`python -m paddock`), un seul paquet Python, un seul environnement et une seule suite de tests.
 
-**Deux nettoyages des tours, gardés après mesure.** L'usure des pneus a son propre nettoyage, plus fin que celui du socle. Il mesure le trafic par l'écart réel sur la ligne, retardataires compris, au lieu de l'écart au classement. Il retire aussi les tours annulés pour limites de piste et les tours sous la pluie d'après la météo, et il cherche les tours aberrants dans le relais plutôt que sur toute la course. Avant de choisir, j'ai comparé les deux sur les 46 courses chargées (`scripts/comparer_nettoyages.py`, résultats dans `docs/nettoyages/`) :
+**Deux nettoyages des tours, gardés après mesure.** L'usure des pneus a son propre nettoyage, plus fin que celui du socle. Il mesure le trafic par l'écart réel sur la ligne, retardataires compris, au lieu de l'écart au classement. Il retire aussi les tours annulés pour limites de piste et les tours sous la pluie d'après la météo, et il cherche les tours aberrants dans le relais plutôt que sur toute la course. Avant de choisir, j'ai comparé les deux sur les 47 courses chargées (`scripts/comparer_nettoyages.py`, résultats dans `docs/nettoyages/`) :
 - ils gardent les mêmes tours à 79 % ; celui de l'usure des pneus en garde moins (43 % des tours contre 52 %), surtout à cause du trafic mesuré sur la ligne ;
 - avec le même modèle, les pentes de dégradation diffèrent de 0,0065 s/tour en valeur médiane, moins que leur erreur standard médiane (0,009) ; sur les quatre courses publiées du moteur de stratégie, l'écart va jusqu'à 0,014 s/tour, et les intervalles se recouvrent toujours ;
 - les six écarts de plus de deux erreurs standard viennent presque tous de courses mouillées ou mêlées (Spa et Silverstone 2025, Kuala Lumpur 2026), où c'est la sélection de l'usure des pneus qui donne des pentes absurdes (−0,51 s/tour sur le dur à Spa) ;
@@ -106,7 +106,8 @@ Avant : 3 bases, 5 caches (157 Mo au total, avec des doublons), 5 environnements
 
 - **Un cache n'est pas une vérité figée.** En fusionnant les caches, j'ai trouvé deux versions des relais pour quatre courses. OpenF1 avait corrigé l'âge au départ de 5 relais (des pneus déjà utilisés, comptés comme neufs) entre le 28 et le 29 octobre 2026. Le moteur de stratégie avait téléchargé ses données juste avant. Un cache unique ne garde qu'une version : j'ai pris la corrigée, régénéré les résultats du moteur et mis à jour les chiffres de sa page. Aucune conclusion ne change. Sans la fusion, je ne l'aurais jamais vu.
 - **Comparer les résultats à l'octet près rend le travail de fond sûr.** Les cinq projets se régénéraient déjà à l'identique depuis leur cache, figures comprises. Ça m'a permis de déplacer beaucoup de code en sachant exactement quand un chiffre bougeait, et pourquoi.
-- **Les libellés d'OpenF1 changent d'une saison à l'autre.** En 2026, la direction de course écrit « VSC DEPLOYED » au lieu de « VIRTUAL SAFETY CAR DEPLOYED ». Le code prenait donc chaque VSC pour une safety car, qui restait ouverte jusqu'au message de rentrée suivant : 4 725 tours de 2026 passaient pour des tours sous safety car, contre 1 748 en réalité (plus 1 101 sous VSC). Rien ne plantait. Je l'ai vu en lançant l'undercut sur 2026, qui ne trouvait aucune VSC dans toute la saison. 2025 n'est pas touchée : ses données sont identiques ligne à ligne après le correctif.
+- **Les libellés d'OpenF1 changent d'une saison à l'autre.** En 2026, la direction de course écrit « VSC DEPLOYED » au lieu de « VIRTUAL SAFETY CAR DEPLOYED ». Le code prenait donc chaque VSC pour une safety car, qui restait ouverte jusqu'au message de rentrée suivant : 4 725 tours de 2026 passaient pour des tours sous safety car, contre 1 429 en réalité (plus 1 101 sous VSC et 150 sous drapeau rouge). Rien ne plantait. Je l'ai vu en lançant l'undercut sur 2026, qui ne trouvait aucune VSC dans toute la saison. 2025 n'est pas touchée : ses données sont identiques ligne à ligne après le correctif. Le drapeau rouge a changé aussi : en 2026, il n'est plus qu'un message, « RED FLAG - RACE SUSPENDED ». Quatre interruptions (Monaco, Zandvoort, Monza, Mexico) passaient pour des safety cars ou des jaunes. À Mexico, la safety car restait même ouverte longtemps après la reprise, ce qui écartait 58 tours propres.
+- **Un relais d'OpenF1 n'est pas toujours un train de pneus.** Quand la safety car fait passer le peloton par la voie des stands, OpenF1 ouvre un nouveau relais à chaque tour. J'ai réuni 103 relais d'un tour avec leur voisin, sur 10 courses, quand la gomme est la même et que l'âge se suit ou qu'aucun passage aux stands ne les sépare. Les vrais relais d'un tour, sous drapeau rouge par exemple, restent.
 - **Le plus gros reste à faire, c'est l'hypothèse « une saison par analyse ».** La copie par analyse la contourne proprement, mais une étude qui compare Monza 2024 et Monza 2025 demandera de revoir les requêtes.
 
 ## Limites
@@ -116,6 +117,7 @@ Avant : 3 bases, 5 caches (157 Mo au total, avec des doublons), 5 environnements
 - **Les graphiques sont mis en page pour les courses publiées.** Sur d'autres courses, ils s'adaptent au nombre de circuits, mais je ne les ai vérifiés à l'œil que sur 2026.
 - **Deux nettoyages des tours coexistent, par choix.** Celui du socle (moteur de stratégie, undercut, tableau de bord) et celui de l'usure des pneus. L'écart mesuré est plus petit que l'incertitude des pentes, sauf sur les courses mouillées (voir plus haut). Le socle garde donc les tours annulés pour limites de piste et ne lit pas la pluie dans la météo.
 - **La carte et l'usure des pneus ne passent pas par la base.** Elles lisent OpenF1 directement, avec le même cache. La carte travaille sur une séance de qualification, que la base ne charge pas.
+- **Les relais d'OpenF1 restent imparfaits.** 66 arrêts sur 1 391 n'ont pas de changement de relais en face, surtout à Kuala Lumpur 2026 (19) et Miami 2025 (15) : l'âge des pneus peut y être faux après l'arrêt. Certains morceaux de plusieurs tours, à Monaco et Bakou 2026, ne sont pas réunis non plus.
 - **Les données d'OpenF1 peuvent changer.** Comme on l'a vu avec les relais corrigés, un nouveau téléchargement peut déplacer légèrement des résultats. À l'inverse, le cache garde la version téléchargée : une course chargée le lendemain de sa date ne reçoit pas les corrections faites ensuite par OpenF1. `charger --rafraichir` retélécharge les courses choisies, met le cache à jour et dit combien de réponses ont changé. Une réponse vide ne remplace jamais une réponse pleine, et une erreur laisse le cache et la base comme avant. Sur Lusail 2026, rafraîchi le 3 décembre, OpenF1 n'avait rien corrigé.
 - **Le carburant au départ est une hypothèse, différente selon la saison.** 100 kg en 2025, comme dans les projets d'origine, et 70 kg en 2026, brûlés à débit constant à 0,03 s par kg. Pour 2026, le règlement technique (Issue 17, article C5.2.3) ne fixe plus de quantité, seulement un débit d'énergie de 3000 MJ/h, environ 70 % de la limite de 2025 (100 kg/h, soit environ 4300 MJ/h). Les 70 kg sont donc une estimation, pas une valeur réglementaire. Nos données vont dans ce sens sans trancher : sur les 17 circuits estimés les deux années, les temps baissent en moyenne de 0,45 s de moins au fil de la course en 2026 (intervalle à 90 % de −0,03 à +0,91 s), là où 30 kg de moins donneraient environ 0,9 s. Cette hypothèse pèse sur les pentes à carburant fixé (moteur de stratégie, tableau de bord), pas sur l'undercut, dont la tendance estimée absorbe la correction. `FUEL_START_KG` dans `.env` impose une même valeur à toutes les saisons.
 
@@ -141,7 +143,7 @@ python -m paddock pneus       # usure des pneus (Hongrie, Norris contre Piastri)
 python -m paddock carte       # carte de vitesse (Monza, qualifications)
 python -m paddock tableau     # tableau de bord sur http://localhost:8501
 
-pytest                        # 126 tests ; 8 demandent la base locale et sont sautés sans elle
+pytest                        # 146 tests ; 8 demandent la base locale et sont sautés sans elle
 ```
 
 La première commande charge les 24 courses de 2025 sans la télémétrie. La seconde recharge les cinq courses dont les analyses ont besoin, avec la télémétrie de chaque pilote sur son tour le plus rapide. Le premier chargement télécharge environ 300 réponses d'OpenF1. À cause de la limite de débit de l'API (environ 2 s par requête), il faut compter une dizaine de minutes. Les lancements suivants lisent le cache dans `data/raw/` : recharger toute la saison prend alors une dizaine de secondes. Pendant une session de F1 en direct, OpenF1 refuse les requêtes anonymes, même sur les courses passées (erreur 401, « Live F1 session in progress ») : il faut relancer le chargement après la fin de la session.
@@ -172,7 +174,7 @@ python -m paddock charger --saison 2026 --courses Lusail --rafraichir  # retél�
 
 Les noms de courses sont les noms courts d'OpenF1 (`circuit_short_name`). Le chargement affiche sa progression course par course, avec une estimation du temps restant. Une course dont les données sont incomplètes est signalée et passée, sans arrêter les autres. Une course pas encore terminée est passée avant tout téléchargement : le cache garderait sinon ses réponses vides pour toujours.
 
-La saison 2026 est chargée sans la télémétrie : 22 courses en 7 minutes, le 30 novembre 2026. Abou Dhabi (6 décembre) n'avait pas encore eu lieu. Pour Bahreïn et Djeddah, OpenF1 connaît les pilotes mais n'a ni tours ni classement (erreur 404). Ces erreurs ne sont pas mises en cache : relancer `python -m paddock charger --saison 2026 --courses Sakhir Jeddah "Yas Marina Circuit"` suffira si les données apparaissent.
+La saison 2026 est chargée sans la télémétrie : 22 courses en 7 minutes, le 30 novembre 2026, puis Abou Dhabi le 27 décembre. Pour Bahreïn et Djeddah, OpenF1 connaît les pilotes mais n'a ni tours ni classement (erreur 404). Ces erreurs ne sont pas mises en cache : relancer `python -m paddock charger --saison 2026 --courses Sakhir Jeddah` suffira si les données apparaissent.
 
 Les analyses lisent ensuite ce qui est dans la base : l'undercut prend toutes les courses de sa saison, le moteur de stratégie prend les courses qu'on lui donne (variables `F1_SEASON` et `F1_CIRCUITS` dans `.env`), et le tableau de bord propose toutes les courses chargées, saison par saison.
 

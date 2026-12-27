@@ -203,7 +203,7 @@ La barre latérale propose toutes les courses de la base : on choisit la saison,
 
 Le tableau de bord a un thème clair et un thème sombre, au choix dans le menu ⋮ → Settings (par défaut, celui du système). Les couleurs des graphiques pensées pour le fond clair passent à leur équivalent sombre (`SOMBRE` dans `ui.py`). Les tests ne passent que par le thème clair.
 
-Sur les 46 courses chargées (24 en 2025, 22 en 2026), chaque page s'ouvre sans erreur (test `test_app.py`). Quand un modèle ne tient pas, la page affiche « données insuffisantes » avec la raison. Par exemple : la pluie à Melbourne, à Silverstone et à Spa en 2025 ; trop peu d'arrêts sous drapeau vert à Zandvoort 2025, ou à Monza et Las Vegas 2026, où presque tous les arrêts ont eu lieu sous safety car ou sous VSC ; Miami 2025, où les données OpenF1 commencent au 25e tour.
+Sur les 47 courses chargées (24 en 2025, 23 en 2026), chaque page s'ouvre sans erreur (test `test_app.py`). Quand un modèle ne tient pas, la page affiche « données insuffisantes » avec la raison. Par exemple : la pluie à Melbourne, à Silverstone et à Spa en 2025 ; trop peu d'arrêts sous drapeau vert à Zandvoort 2025, ou à Monza et Las Vegas 2026, où presque tous les arrêts ont eu lieu sous safety car ou sous VSC ; Miami 2025, où les données OpenF1 commencent au 25e tour.
 
 Sans la base Paddock, `pytest` saute 7 tests du tableau : les pages sur les vraies courses et la cohérence avec le moteur de stratégie. Les autres tournent sur une course fictive construite à la main dans `tests/tableau/conftest.py`.
 
