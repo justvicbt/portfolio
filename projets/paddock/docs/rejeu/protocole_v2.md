@@ -2,6 +2,8 @@
 
 Écrit le 27 décembre 2026, avant tout téléchargement des saisons 2023 et 2024. Le moteur v2 est figé au commit `eec8b58`, ses paramètres au commit `7b63368`. **Rien de 2023 ni de 2024 n'est téléchargé tant que Victor n'a pas accepté ce texte.**
 
+Le même jour, Victor a accepté le téléchargement et le contrôle des données, pas encore le lancement. Quatre points ont été ajoutés avant le téléchargement : la limite sur `stop_duration`, le repli sur `pit_duration`, la taille minimale et la couverture sans les VSC seules. Il a aussi décidé de laisser le défaut des VSC décrit plus bas.
+
 ## La question
 
 La [version 1](protocole.md) prévoit mieux que ses deux repères, mais ses intervalles à 80 % ne contiennent que 71 % des temps réels, et elle semble exagérer les gains. La version 2 corrige-t-elle ces défauts sur des courses qu'elle n'a jamais vues, sans prévoir moins bien ?
@@ -40,6 +42,12 @@ Même sur les données de son réglage, la version 2 ne passerait pas tout : 74 
 - Toutes les courses de 2023 et 2024 que donne OpenF1, chargées dans une **base à part**, `data/paddock_2023_2024.db`. Aucune analyse publiée ne bouge, et le programme de validation refuse toute autre saison.
 - Mêmes règles d'éligibilité qu'en version 1 : course solide, fragile ou indisponible. Une perte aux stands manquante vient du même circuit, l'autre saison de cette base.
 - Mêmes cas : tous les changements de pneus avec tour d'entrée et tour de sortie sous drapeau vert. Aucun cas n'est retiré à cause de son résultat.
+- **Taille minimale : 400 cas à 10 tours et 25 courses.** En dessous, la validation n'est pas lancée sans en reparler avec Victor.
+- **Durée dans la voie des stands.** Si `lane_duration` manque, elle est lue dans `pit_duration`, qui désigne la même chose : les deux sont égales sur tous les passages de 2025 et 2026. OpenF1 annonce la suppression de ce champ pour la fin de 2026. Sa présence est vérifiée dès le premier téléchargement, et les réponses brutes sont gardées dans `data/raw/`.
+
+**Une limite connue avant de charger.** OpenF1 ne donne la durée d'immobilisation, `stop_duration`, qu'à partir d'Austin 2024. Avant, quand le peloton traverse la voie des stands derrière la safety car, la règle des pneus inconnus ne peut pas distinguer un arrêt d'un simple passage : elle suppose un simple passage. Un vrai arrêt absent des relais lui échappe alors, et le pilote garde de faux pneus. La règle ne change pas.
+- En effaçant `stop_duration` des réponses de 2025 et 2026 puis en rejouant le chargement, elle laisse passer 31 tours, dans 2 courses : Melbourne 2025 (10) et Kuala Lumpur 2026 (21). En partant de la base, où les relais sont déjà réunis, le compte est de 61 tours dans 3 courses, avec Monaco 2026.
+- Pour 2023 et 2024, le contrôle publie par course le nombre de passages concernés.
 
 ### Le contrôle, avant tout calcul d'erreur
 
@@ -86,7 +94,7 @@ Les deux versions sont évaluées sur les mêmes cas, avec les mêmes repères e
 
 OpenF1 oublie parfois un passage : à Melbourne en 2026, Stroll a un tour de 1 168 s sans aucun passage enregistré. Un tour sous drapeau vert ou jaune compte donc aussi comme passage long s'il dépasse le tour propre médian d'au moins 2 fois cette durée médiane.
 
-**La couverture par situation**, publiée sans verdict : course solide ou fragile, avec ou sans neutralisation, et leurs croisements. VSC seule et safety car sont séparées.
+**La couverture par situation**, publiée sans verdict : course solide ou fragile, avec ou sans neutralisation, et leurs croisements. VSC seule et safety car sont séparées. La couverture « sans les VSC seules » est publiée aussi : elle vaut 77 % [73 ; 80] pour la version 2 sur 2025 et 2026 (656 cas). C2 se juge sur tous les cas.
 
 ## Règles d'exécution
 
