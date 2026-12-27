@@ -1,0 +1,11 @@
+mesure,valeur,bas_90,haut_90
+duels,8145,,
+depassements,1101,,
+observes_sur_attendus,1.0086,0.926839,1.08612
+brier_modele,0.0774458,0.0664701,0.088791
+brier_taux_constant,0.11716,0.103953,0.130481
+brier_seuil_fixe,0.165746,0.14289,0.190323
+log_modele,0.260802,0.226777,0.295901
+log_taux_constant,0.397202,0.363718,0.43105
+brier_modele_moins_taux_constant,-0.0397142,-0.0478336,-0.0322279
+brier_modele_moins_seuil_fixe,-0.0883,-0.109019,-0.0697764

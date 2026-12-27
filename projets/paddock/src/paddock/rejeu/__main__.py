@@ -1,0 +1,109 @@
+"""Rejeu d'une course avec d'autres arrêts, rivaux inchangés.
+
+    python -m paddock rejeu --saison 2025 --courses Suzuka --pilote NOR --arrets 18
+    python -m paddock rejeu --saison 2025 --courses Suzuka --pilote NOR --arrets 15 35 --gommes MEDIUM HARD HARD
+    python -m paddock rejeu calibrer     # paramètres communs et cas de Suzuka, dans docs/rejeu/results/
+
+--arrets : le dernier tour de chaque train. Sans --gommes, les gommes de la vraie course, dans le même ordre.
+"""
+import argparse
+import sys
+
+import numpy as np
+import pandas as pd
+
+from paddock.socle.db import get_engine, read_sql
+
+from .calibration import RESULTATS, SEED, Prete, calibrer, preparer, transversaux
+from .moteur import Parametres, Pilote, central, places, refus, rejouer, tirer
+
+TIRAGES = 1000
+SUZUKA = (2025, "Suzuka", "NOR", (15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25))
+
+
+def ouvrir(saison: int, circuit: str, resultats=RESULTATS) -> tuple[Prete, Parametres]:
+    """Course prête et ses paramètres ; ValueError si elle n'est pas rejouable."""
+    engine = get_engine()
+    sk = read_sql(engine, "SELECT session_key FROM sessions WHERE year = :y AND circuit = :c", y=saison, c=circuit)
+    if sk.empty:
+        raise ValueError(f"{circuit} {saison} n'est pas dans la base")
+    t = pd.read_csv(resultats / "parametres.csv").set_index("session_key").loc[int(sk.iloc[0, 0])]
+    p = preparer(engine, int(sk.iloc[0, 0]), t["air"])
+    if p.niveau == "indisponible":
+        raise ValueError(f"{p.course.nom} n'est pas rejouable : {p.raison}")
+    return p, Parametres(p.modele, p.pertes, p.part_entree, transversaux(t))
+
+
+def plan_choisi(reel, arrets: list[int], gommes: list[str] | None = None) -> list[tuple[int, str, int]]:
+    """Un train garde l'âge de départ du vrai train de même rang et de même gomme ; sinon il est neuf."""
+    if gommes is None and len(arrets) != len(reel) - 1:
+        raise ValueError(f"le pilote s'est arrêté {len(reel) - 1} fois : donner --gommes pour changer ce nombre")
+    gommes = gommes or [p[1] for p in reel]
+    if len(gommes) != len(arrets) + 1:
+        raise ValueError("il faut une gomme de plus que d'arrêts")
+    ages = [reel[i][2] if i < len(reel) and reel[i][1] == g else 0 for i, g in enumerate(gommes)]
+    return list(zip([1] + [a + 1 for a in arrets], gommes, ages))
+
+
+def scenario(pilote: Pilote, par: Parametres, plan, tirages: int = TIRAGES) -> dict:
+    """Gain (s) et place à l'arrivée : scénario central, puis tirages."""
+    n_r, n_t = len(pilote.rivaux), pilote.course.n_tours
+    reel = pilote.T[pilote.fin]
+    centre = rejouer(pilote, par, plan, central(par, n_r, n_t))[:, -1]
+    fins = rejouer(pilote, par, plan, tirer(par, n_r, n_t, tirages, np.random.default_rng(SEED)))[:, -1]
+    rangs, (bas, haut) = places(pilote, fins), np.percentile(reel - fins, [10, 90])
+    return {"arrets": " ".join(str(p[0] - 1) for p in plan[1:]), "gain_central_s": float(reel - centre[0]),
+            "place_centrale": int(places(pilote, centre)[0]), "gain_median_s": float(np.median(reel - fins)),
+            "gain_bas_80": float(bas), "gain_haut_80": float(haut),
+            **{f"part_place_{r}": float((rangs == r).mean()) for r in (1, 2, 3)},
+            "part_place_4_ou_plus": float((rangs >= 4).mean())}
+
+
+def reference(resultats=RESULTATS) -> pd.DataFrame:
+    """Le cas de référence : Norris à Suzuka 2025, arrêt déplacé."""
+    saison, circuit, nom, tours = SUZUKA
+    p, par = ouvrir(saison, circuit, resultats)
+    pilote = Pilote(p.course, nom, p.modele, par.autres.air)
+    return pd.DataFrame([scenario(pilote, par, plan_choisi(pilote.plan, [n])) for n in tours])
+
+
+def main() -> None:
+    if sys.argv[1:2] == ["calibrer"]:
+        calibrer()
+        t = reference()
+        t.to_csv(RESULTATS / "suzuka_2025_NOR.csv", index=False, float_format="%.4g")
+        print(t.round(2).to_string(index=False))
+        return
+    a = argparse.ArgumentParser(prog="python -m paddock rejeu", description=__doc__,
+                                formatter_class=argparse.RawDescriptionHelpFormatter)
+    a.add_argument("--saison", type=int, required=True)
+    a.add_argument("--courses", required=True, metavar="CIRCUIT")
+    a.add_argument("--pilote", required=True)
+    a.add_argument("--arrets", type=int, nargs="+", required=True)
+    a.add_argument("--gommes", nargs="+")
+    o = a.parse_args()
+    try:
+        p, par = ouvrir(o.saison, o.courses)
+        if o.pilote not in p.course.pilotes:
+            raise ValueError(f"{o.pilote} n'a pas couru à {p.course.nom}")
+        if o.pilote in p.course.raisons:
+            raise ValueError(f"{o.pilote} n'est pas modifiable : {p.course.raisons[o.pilote]}")
+        pilote = Pilote(p.course, o.pilote, p.modele, par.autres.air)
+        plan = plan_choisi(pilote.plan, o.arrets, o.gommes)
+        if raison := refus(p.course, plan, p.modele.gommes):
+            raise ValueError(f"plan refusé : {raison}")
+    except ValueError as exc:
+        sys.exit(str(exc))
+    r = scenario(pilote, par, plan)
+    place = places(pilote, pilote.T[[pilote.fin]])[0]
+    print(f"{p.course.nom}, {o.pilote} (confiance : {p.niveau}{f', {p.raison}' if p.raison else ''})")
+    print(f"Réel : {' - '.join(f'{g} (tour {d}, âge {n})' for d, g, n in pilote.plan)}, {place}e en piste, avant pénalités")
+    print(f"Si les autres n'avaient rien changé, arrêt au tour {r['arrets'].replace(' ', ' puis ')} :")
+    print(f"  gain entre {r['gain_bas_80']:+.1f} et {r['gain_haut_80']:+.1f} s (80 % des simulations), "
+          f"scénario central {r['gain_central_s']:+.1f} s")
+    print("  place : " + ", ".join(f"{k}e {r[f'part_place_{k}']:.0%}" for k in (1, 2, 3))
+          + f", 4e ou plus {r['part_place_4_ou_plus']:.0%}")
+
+
+if __name__ == "__main__":
+    main()
