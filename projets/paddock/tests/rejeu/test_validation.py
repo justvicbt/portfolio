@@ -5,7 +5,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from paddock.rejeu.calibration import Prete
+from paddock.rejeu.calibration import RESULTATS, Prete
 from paddock.rejeu.modele import estimer
 from paddock.rejeu.moteur import pertes_aux_stands
 from paddock.rejeu.validation import (Bootstrap, cas_de_course, gains_des_autres, prevoir, resumer, resumer_undercuts,
@@ -169,3 +169,11 @@ def test_le_verdict_se_recalcule_depuis_le_fichier_cas_par_cas(tmp_path):
     relu = pd.read_csv(tmp_path / "cas.csv")
     for nom, t in resumer(f).items():
         pd.testing.assert_frame_equal(resumer(relu)[nom], t, atol=1e-3, check_dtype=False)
+
+
+def test_le_verdict_publie_vient_du_fichier_cas_par_cas_publie():
+    """Sans relancer la validation : ses tableaux se recalculent depuis ses cas."""
+    tables = resumer(pd.read_csv(RESULTATS / "validation_cas.csv"))
+    for nom in ("validation_verdict", "validation_dosage"):
+        publie = pd.read_csv(RESULTATS / f"{nom}.csv")
+        pd.testing.assert_frame_equal(tables[nom], publie, rtol=2e-3, check_dtype=False)
