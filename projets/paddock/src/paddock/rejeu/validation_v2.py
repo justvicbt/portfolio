@@ -59,7 +59,7 @@ def comparer(cas: pd.DataFrame) -> dict[str, pd.DataFrame]:
         solide = d["niveau"] == "solide"
         for nom, g in (("tous", d), ("solide", d[solide]), ("fragile", d[~solide]), ("sans neutralisation", d[~neutre]),
                        ("avec neutralisation", d[neutre]), ("dont VSC seule", d[vsc]),
-                       ("dont safety car ou drapeau rouge", d[neutre & ~vsc]), ("solide, sans neutralisation", d[solide & ~neutre]),
+                       ("dont safety car ou drapeau rouge", d[neutre & ~vsc]), ("sans les VSC seules", d[~vsc]), ("solide, sans neutralisation", d[solide & ~neutre]),
                        ("solide, avec neutralisation", d[solide & neutre]), ("fragile, sans neutralisation", d[~solide & ~neutre]),
                        ("fragile, avec neutralisation", d[~solide & neutre])):
             if len(g):

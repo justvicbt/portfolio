@@ -176,7 +176,7 @@ def _deux_versions(e1, e2):
     for h in (3, 10):
         for a, b in (("temps_moteur", "temps_v2"), ("place_moteur", "place_v2"), ("bas", "bas_v2"), ("haut", "haut_v2")):
             f[f"{b}_{h}"] = g[f"{a}_{h}"]
-        f[f"passage_long_{h}"], f[f"vsc_seule_{h}"] = np.arange(len(f)) < 5, False
+        f[f"passage_long_{h}"], f[f"vsc_seule_{h}"] = np.arange(len(f)) < 5, np.arange(len(f)) < 30
     return f
 
 
@@ -194,6 +194,7 @@ def test_comparer_juge_chaque_version_sur_ses_propres_previsions():
     assert c1[1] == "non remplie" and c1[2] == "remplie"
     d = t["dosage"].set_index(["version", "perimetre"])["cas"]
     assert d[1, "tous"] == 200 and d[2, "sans passage long"] == 195
+    assert t["situations"].set_index(["version", "situation"]).loc[(2, "sans les VSC seules"), "cas"] == 170
     assert vue(f, 1) is f and vue(f, 2)["temps_moteur_10"].equals(f["temps_v2_10"])
 
 
