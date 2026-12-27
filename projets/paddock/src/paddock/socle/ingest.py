@@ -127,7 +127,10 @@ def ingest_race(engine: Engine, year: int, circuit: str, rules: CleaningRules = 
     stints = stints.drop_duplicates(["driver_number", "stint_number"]).astype(
         {"lap_start": int, "lap_end": int, "tyre_age_at_start": int})
 
-    pits = pd.DataFrame(raw["pit"], columns=["driver_number", "lap_number", "lane_duration", "stop_duration"])
+    pits = pd.DataFrame(raw["pit"], columns=["driver_number", "lap_number", "lane_duration", "stop_duration", "pit_duration"])
+    # pit_duration est l'ancien nom de lane_duration, seul présent dans certaines réponses.
+    ancien = pits.pop("pit_duration")
+    pits["lane_duration"] = pits["lane_duration"].where(pits["lane_duration"].notna(), ancien)
     pits = pits[pits["driver_number"].isin(known)].drop_duplicates(["driver_number", "lap_number"])
 
     rc = pd.DataFrame(raw["race_control"])

@@ -116,3 +116,13 @@ def test_tours_apres_un_arret_absent_des_relais_ecartes_sans_gomme_ni_age(monkey
     assert tours["is_clean"].tolist() == [1, 0, 0, 0, 0]
     assert tours["compound"].tolist() == ["HARD", "HARD", None, None, None]
     assert tours["tyre_age"].isna().tolist() == [False, False, True, True, True]
+
+
+def test_duree_dans_la_voie_des_stands_lue_sous_son_ancien_nom(monkeypatch, reponses):
+    """Avant de s'appeler lane_duration, le champ s'appelait pit_duration ; stop_duration n'existe pas avant Austin 2024."""
+    reponses["pit"] = [{"driver_number": 1, "lap_number": 2, "pit_duration": 21.5},
+                       {"driver_number": 2, "lap_number": 3, "pit_duration": 30.0, "lane_duration": 22.0}]
+    engine = _charger(monkeypatch, reponses)
+    lus = read_sql(engine, "SELECT driver_number, lane_duration_s, stop_duration_s FROM pit_stops ORDER BY driver_number")
+    assert lus["lane_duration_s"].tolist() == [21.5, 22.0]
+    assert lus["stop_duration_s"].isna().all()
