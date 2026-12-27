@@ -11,6 +11,7 @@ from paddock.socle.cleaning import (
     mark_clean,
     neutralisation_windows,
     tours_aux_pneus_inconnus,
+    vrai_depart,
 )
 from paddock.socle.config import CleaningRules, FuelModel
 
@@ -304,3 +305,28 @@ def test_fuel_correction_is_larger_early_in_the_race():
     assert corr[0] == pytest.approx(90 - 2.97)
     assert corr[1] == pytest.approx(90 - 0.03)
     assert fuel_corrected(90.0, 10, 50, FuelModel(100, 0.0)) == pytest.approx(90.0)
+
+
+@pytest.mark.parametrize("message", ["RED FLAG", "RED FLAG - RACE SUSPENDED"])
+def test_tour_1_date_du_nouveau_depart_remis_au_vrai_depart(message):
+    """Suzuka et Monaco 2024 : drapeau rouge au tour 1, et OpenF1 fait commencer ce tour à la reprise."""
+    messages = rc([(0, "SessionStatus", None, None, None, "SESSION STARTED"),
+                   (42, "Flag", "RED" if message == "RED FLAG" else None, None, None, message),
+                   (1700, "SessionStatus", None, None, None, "SESSION STARTED")]).assign(lap_number=[1, 1, 2])
+    tours = laps_every_100s(3).assign(date_start=[at(1700), at(130), at(1840)])
+    corriges = tours.assign(date_start=vrai_depart(tours, messages))
+    assert corriges["date_start"].tolist() == [at(0), at(130), at(1840)]
+    fenetres = neutralisation_windows(messages)
+    assert assign_track_status(tours, fenetres).tolist()[:2] == ["GREEN", "RED"]
+    assert assign_track_status(corriges, fenetres).tolist() == ["RED", "RED", "GREEN"]
+
+
+def test_tour_1_inchange_quand_le_drapeau_rouge_vient_plus_tard():
+    messages = rc([(0, "SessionStatus", None, None, None, "SESSION STARTED"),
+                   (150, "Flag", "RED", None, None, "RED FLAG"),
+                   (1700, "SessionStatus", None, None, None, "SESSION STARTED")]).assign(lap_number=[1, 2, 3])
+    tours = laps_every_100s(3)
+    abandon = laps_every_100s(1).assign(date_start=at(1700))     # Verstappen, Zandvoort 2026
+    pd.testing.assert_series_equal(vrai_depart(abandon, messages), abandon["date_start"])
+    pd.testing.assert_series_equal(vrai_depart(tours, messages), tours["date_start"])
+    pd.testing.assert_series_equal(vrai_depart(tours, messages.iloc[:1]), tours["date_start"])

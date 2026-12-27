@@ -12,6 +12,7 @@ from .cleaning import (
     mark_clean,
     neutralisation_windows,
     tours_aux_pneus_inconnus,
+    vrai_depart,
 )
 from .db import supprimer_course
 
@@ -53,6 +54,7 @@ def build_laps(raw_laps, bruts, pits, rc, intervals, rules: CleaningRules) -> tu
         "duration_sector_3": "s3_s", "st_speed": "speed_trap_kmh",
     })
     laps["date_start"] = _dt(laps["date_start"])
+    laps["date_start"] = vrai_depart(laps, rc)
     laps["is_pit_out_lap"] = laps["is_pit_out_lap"].fillna(False).astype(int)
     laps["sortie_brute"] = laps["is_pit_out_lap"] == 1
 

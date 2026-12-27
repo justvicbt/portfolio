@@ -85,6 +85,20 @@ def neutralisation_windows(rc: pd.DataFrame, rules: CleaningRules = CleaningRule
     return pd.DataFrame(windows, columns=["start", "end", "status"])
 
 
+def vrai_depart(laps: pd.DataFrame, rc: pd.DataFrame) -> pd.Series:
+    """Début de chaque tour, le premier étant remis au vrai départ après un drapeau rouge au tour 1.
+
+    OpenF1 fait alors commencer ce tour à la reprise, une demi-heure trop tard (Suzuka et Monaco 2024) : il ne passait pas
+    pour un tour sous drapeau rouge. Un drapeau rouge plus tardif ne change rien, même pour un abandon au tour 1."""
+    message = rc["message"].str.upper()
+    departs = rc.loc[message == "SESSION STARTED", "date"]
+    rouges = rc.loc[[ouvre_rouge(f, m) and n == 1 for f, m, n in zip(rc["flag"], message, rc["lap_number"])], "date"]
+    if departs.empty or rouges.empty:
+        return laps["date_start"]
+    faux = (laps["lap_number"] == 1) & (laps["date_start"] > rouges.min()) & (departs.min() < rouges.min())
+    return laps["date_start"].mask(faux, departs.min())
+
+
 def assign_track_status(laps: pd.DataFrame, windows: pd.DataFrame) -> pd.Series:
     """État de piste le plus grave rencontré pendant chaque tour (chevauchement temporel)."""
     laps = laps.sort_values(["driver_number", "lap_number"])
