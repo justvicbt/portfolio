@@ -119,7 +119,7 @@ Avant : 3 bases, 5 caches (157 Mo au total, avec des doublons), 5 environnements
 - **La carte et l'usure des pneus ne passent pas par la base.** Elles lisent OpenF1 directement, avec le même cache. La carte travaille sur une séance de qualification, que la base ne charge pas.
 - **Les relais d'OpenF1 restent imparfaits.** 66 arrêts sur 1 391 n'ont pas de changement de relais en face, surtout à Kuala Lumpur 2026 (19) et Miami 2025 (15) : l'âge des pneus peut y être faux après l'arrêt. Certains morceaux de plusieurs tours, à Monaco et Bakou 2026, ne sont pas réunis non plus.
 - **Les données d'OpenF1 peuvent changer.** Comme on l'a vu avec les relais corrigés, un nouveau téléchargement peut déplacer légèrement des résultats. À l'inverse, le cache garde la version téléchargée : une course chargée le lendemain de sa date ne reçoit pas les corrections faites ensuite par OpenF1. `charger --rafraichir` retélécharge les courses choisies, met le cache à jour et dit combien de réponses ont changé. Une réponse vide ne remplace jamais une réponse pleine, et une erreur laisse le cache et la base comme avant. Sur Lusail 2026, rafraîchi le 3 décembre, OpenF1 n'avait rien corrigé.
-- **Le carburant au départ est une hypothèse, différente selon la saison.** 100 kg en 2025, comme dans les projets d'origine, et 70 kg en 2026, brûlés à débit constant à 0,03 s par kg. Pour 2026, le règlement technique (Issue 17, article C5.2.3) ne fixe plus de quantité, seulement un débit d'énergie de 3000 MJ/h, environ 70 % de la limite de 2025 (100 kg/h, soit environ 4300 MJ/h). Les 70 kg sont donc une estimation, pas une valeur réglementaire. Nos données vont dans ce sens sans trancher : sur les 17 circuits estimés les deux années, les temps baissent en moyenne de 0,45 s de moins au fil de la course en 2026 (intervalle à 90 % de −0,03 à +0,91 s), là où 30 kg de moins donneraient environ 0,9 s. Cette hypothèse pèse sur les pentes à carburant fixé (moteur de stratégie, tableau de bord), pas sur l'undercut, dont la tendance estimée absorbe la correction. `FUEL_START_KG` dans `.env` impose une même valeur à toutes les saisons.
+- **Le carburant au départ est une hypothèse, différente selon la saison.** 100 kg en 2025, comme dans les projets d'origine, et 70 kg en 2026, brûlés à débit constant à 0,03 s par kg. Pour 2026, le règlement technique (Issue 17, article C5.2.3) ne fixe plus de quantité, seulement un débit d'énergie de 3000 MJ/h, environ 70 % de la limite de 2025 (100 kg/h, soit environ 4300 MJ/h). Les 70 kg sont donc une estimation, pas une valeur réglementaire. Nos données vont dans ce sens : sur les 15 circuits secs et estimables les deux années, les temps baissent en moyenne de 0,58 s de moins au fil de la course en 2026 (intervalle à 90 % de +0,22 à +0,95 s, `scripts/comparer_tendance_saisons.py`), là où 30 kg de moins donneraient environ 0,9 s. Ce n'est pas une preuve : les voitures ont changé aussi. J'avais d'abord écrit 0,45 s, en comptant Interlagos 2026, courue en partie en pneus pluie, où la tendance mesure aussi le séchage de la piste. Cette hypothèse pèse sur les pentes à carburant fixé (moteur de stratégie, tableau de bord), pas sur l'undercut, dont la tendance estimée absorbe la correction. `FUEL_START_KG` dans `.env` impose une même valeur à toutes les saisons.
 
 ## Lancer le projet
 
@@ -201,9 +201,10 @@ projets/paddock/
 │   ├── carte/            # carte de vitesse
 │   └── tableau/          # tableau de bord Streamlit
 ├── tests/                # une suite par module, plus le socle
-├── scripts/              # comparer_nettoyages.py, valider_undercut_saison.py (2026 avec les paramètres de 2025)
+├── scripts/              # comparer_nettoyages.py, comparer_tendance_saisons.py, valider_undercut_saison.py (2026 avec les paramètres de 2025)
 ├── docs/<module>/        # la page de chaque module, ses figures et ses résultats CSV
 ├── docs/nettoyages/      # résultats de la comparaison des nettoyages
+├── docs/tendances/       # baisse des temps au fil de la course, 2025 contre 2026
 └── data/                 # cache OpenF1 et bases (non versionnés, régénérables)
 ```
 
