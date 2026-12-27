@@ -15,6 +15,7 @@ RATIO_RELANCE = 1.2
 RATIO_LENT = 1.07            # au-delà, un tour n'est plus représentatif (même seuil que le socle)
 MIN_ARRETS = 5
 PART_PLUIE = 0.05
+LIBERATION = r"LAPPED CARS? .*OVERTAKE"
 RATIO_REPARATION = 2         # fois la durée médiane dans la voie des stands
 STATUTS = {"DNF": "abandon", "DSQ": "disqualifié", "DNS": "n'a pas pris le départ"}
 
@@ -124,7 +125,7 @@ def _passages_longs(passages: pd.DataFrame, laps: pd.DataFrame) -> frozenset:
 
 def _liberations(messages: pd.DataFrame, t0: pd.Timestamp) -> tuple[float, ...]:
     """Heures des messages « LAPPED CARS MAY NOW OVERTAKE THE SAFETY CAR », en secondes depuis le départ."""
-    m = messages[messages["message"].str.upper().str.contains(r"LAPPED CARS? .*OVERTAKE", regex=True, na=False)]
+    m = messages[messages["message"].str.upper().str.contains(LIBERATION, regex=True, na=False)]
     return tuple((pd.to_datetime(m["date"], utc=True, format="ISO8601") - t0).dt.total_seconds())
 
 
