@@ -6,11 +6,12 @@ import streamlit as st
 from paddock.tableau import ui
 from paddock.tableau.analysis import negative_slopes, stint_slopes
 from paddock.tableau.config import MIN_LAPS, MIN_STINT_LAPS, MIN_STINTS, db_path
+from paddock.tableau.data import relais_affiches
 
 race, lap = ui.sidebar()
 sk = int(race["session_key"])
 laps = ui.load("race_laps", sk)
-stints = ui.load("stints", sk)
+stints = relais_affiches(ui.load("stints", sk), laps)
 results = ui.load("results", sk)
 clean = ui.load("clean_laps", sk)
 
@@ -27,11 +28,15 @@ for compound, g in stints.groupby("compound"):
         marker=dict(color=ui.COMPOUND_COLOR.get(compound, "#898781"), line=dict(color="white", width=2)),
         name=ui.COMPOUND_LABEL.get(compound, compound),
         customdata=g[["stint_number", "lap_start", "lap_end", "tyre_age_at_start"]],
-        hovertemplate="%{y}, relais %{customdata[0]}<br>tours %{customdata[1]} à %{customdata[2]}"
-                      "<br>âge au départ : %{customdata[3]} tours<extra></extra>"))
+        hovertemplate="%{y}, tours %{customdata[1]} à %{customdata[2]}<br>" + (
+            "pneus inconnus" if compound == "UNKNOWN" else
+            "relais %{customdata[0]}<br>âge au départ : %{customdata[3]} tours") + "<extra></extra>"))
 fig.update_yaxes(categoryorder="array", categoryarray=order[::-1], title=None)
 fig.update_xaxes(title="Tour", range=[0.5, int(race["total_laps"]) + 0.5])
 ui.show(ui.style(fig, height=max(380, 22 * len(order)), barmode="overlay"))
+if (stints["compound"] == "UNKNOWN").any():
+    st.caption("Inconnu : OpenF1 ne donne pas les vrais pneus de ces tours (arrêt absent de ses relais, ou relais mal "
+               "daté). Ils ne servent à aucune estimation.")
 
 st.subheader("Rythme d'un pilote")
 driver = st.selectbox("Pilote", order, key="pace_driver")

@@ -11,7 +11,7 @@ race, lap = ui.sidebar()
 sk = int(race["session_key"])
 laps = ui.load("race_laps", sk)
 results = ui.load("results", sk)
-pits = ui.load("pit_stops", sk)
+pits = ui.load("arrets", sk)
 windows = ui.load("neutralisations", sk, laps)
 
 st.title("Duel")

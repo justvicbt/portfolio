@@ -17,6 +17,11 @@ st.caption("Rejeu à partir des données OpenF1 de la course. Positions et écar
            "de passage sur la ligne.")
 
 
+def compte(w: pd.DataFrame) -> str:
+    n = w["status"].value_counts()
+    return ", ".join(f"{n[k]} {nom}" for k, nom in (("SC", "SC"), ("VSC", "VSC"), ("RED", "drapeau rouge")) if k in n) or "aucune"
+
+
 def resume() -> list[tuple[str, str, str, str | None]]:
     """La course entière, indépendamment du tour courant : vainqueur, écart, neutralisations, stratégie."""
     out = []
@@ -34,9 +39,7 @@ def resume() -> list[tuple[str, str, str, str | None]]:
         if len(st_w):
             gommes = " → ".join(ui.COMPOUND_LABEL.get(c, c) for c in st_w["compound"])
             out.append(("Stratégie du vainqueur", gommes, plural(len(st_w) - 1, "arrêt"), None))
-    n = windows["status"].value_counts()
-    neutres = ", ".join(f"{n[k]} {nom}" for k, nom in (("SC", "SC"), ("VSC", "VSC"), ("RED", "drapeau rouge")) if k in n)
-    out.append(("Neutralisations", neutres or "aucune", "sur toute la course", None))
+    out.append(("Neutralisations", compte(windows), "sur toute la course", None))
     return out
 
 
@@ -70,18 +73,20 @@ c1.metric("Tour courant", f"{lap} / {int(race['total_laps'])}")
 leader = now.iloc[0]["driver"] if len(now) else "inconnu"
 c2.metric("En tête à la fin du tour", leader)
 past = windows[windows["lap_from"] <= lap]
-c3.metric("Neutralisations jusqu'ici", f"{(past['status'] == 'SC').sum()} SC, {(past['status'] == 'VSC').sum()} VSC")
+c3.metric("Neutralisations jusqu'ici", len(past), compte(past), delta_color="off")
 temp = now["track_temp_c"].dropna()
 rain = now["rain"].dropna()
 c4.metric("Piste à ce tour", f"{ui.fmt(temp.median(), 1, '°C')}" if len(temp) else "non mesurée",
           "pluie signalée" if len(rain) and rain.max() == 1 else "pas de pluie signalée", delta_color="off")
 
 st.subheader(f"Classement à la fin du tour {lap}")
-pits = ui.load("pit_stops", sk)
+arrets = ui.load("arrets", sk)
 table = now[["position", "driver", "team", "gap_to_leader_s", "compound", "tyre_age"]].copy()
 table["interval_s"] = table["gap_to_leader_s"].diff()
-table["arrets"] = table["driver"].map(pits[pits["lap_number"] <= lap].groupby("driver").size()).fillna(0).astype(int)
-table["compound"] = table["compound"].map(ui.COMPOUND_LABEL)
+faits = arrets[arrets["lap_number"] <= lap].groupby("driver").size()
+incertains = set(laps.loc[(laps["lap_number"] <= lap) & laps["compound"].isna() & laps["lap_time_s"].notna(), "driver"])
+table["arrets"] = [f"{faits.get(d, 0)}{' ?' if d in incertains else ''}" for d in table["driver"]]
+table["compound"] = table["compound"].fillna("UNKNOWN").map(ui.COMPOUND_LABEL)
 table["position"] = table["position"].astype("Int64")
 table["tyre_age"] = table["tyre_age"].astype("Int64")
 # Texte plutôt que nombre : virgule décimale, et un tiret pour le leader (pas de voiture devant).
@@ -97,7 +102,8 @@ st.dataframe(
         "compound": "Pneu", "tyre_age": "Âge du pneu (tours)", "arrets": "Arrêts",
     })
 st.caption("Un pilote doublé apparaît avec un écart supérieur à un tour. Les pilotes qui ont abandonné "
-           "avant ce tour ne figurent plus dans le tableau.")
+           "avant ce tour ne figurent plus dans le tableau. Arrêts : changements de pneus, pas les simples passages dans la "
+           "voie des stands ; « ? » si OpenF1 ne donne pas les pneus de tous ses tours.")
 
 finish_order = results["driver"].tolist() or now["driver"].tolist()
 chosen = st.multiselect("Pilotes à mettre en avant (3 au plus)", finish_order, default=finish_order[:2],

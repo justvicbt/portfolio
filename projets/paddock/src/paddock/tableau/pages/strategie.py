@@ -14,7 +14,7 @@ race, lap = ui.sidebar()
 sk, circuit = int(race["session_key"]), race["circuit"]
 path = str(db_path())
 laps = ui.load("race_laps", sk)
-pits = ui.load("pit_stops", sk)
+pits = ui.load("arrets", sk)
 results = ui.load("results", sk)
 
 st.title("Stratégie")
