@@ -1,7 +1,14 @@
-"""Chargement d'une course : garde-fous avant tout téléchargement."""
+"""Chargement d'une course : garde-fous avant tout téléchargement, puis une course factice de bout en bout."""
+import pandas as pd
 import pytest
+from sqlalchemy import create_engine
 
-from paddock.socle import ingest
+from paddock import charger
+from paddock.socle import ingest, openf1
+from paddock.socle.db import create_schema, read_sql
+
+T0 = pd.Timestamp("2026-05-03T13:00:00Z")
+TOURS = 6
 
 
 def test_future_race_is_refused_before_any_download(monkeypatch):
@@ -10,3 +17,53 @@ def test_future_race_is_refused_before_any_download(monkeypatch):
     monkeypatch.setattr(ingest.openf1, "get", lambda *a, **k: pytest.fail("aucun téléchargement attendu"))
     with pytest.raises(ValueError, match="pas encore terminée"):
         ingest.ingest_race(None, 2999, "Yas Marina Circuit")
+
+
+def _date(s):
+    return (T0 + pd.Timedelta(seconds=s)).isoformat()
+
+
+@pytest.fixture
+def reponses():
+    """Réponses d'OpenF1 pour 2 pilotes et 6 tours de 90 s ; le vainqueur a un tour de rentrée sans chrono."""
+    pilotes = {1: "AAA", 2: "BBB"}
+    tours = [{"driver_number": d, "lap_number": n, "date_start": _date(90 * (n - 1) + d), "is_pit_out_lap": False,
+              "lap_duration": 90.0 if n <= TOURS else None, "duration_sector_1": 30.0, "duration_sector_2": 30.0,
+              "duration_sector_3": 30.0, "st_speed": 300}
+             for d in pilotes for n in range(1, TOURS + (2 if d == 1 else 1))]
+    return {
+        "sessions": [{"session_key": 1, "meeting_key": 1, "year": 2026, "circuit_short_name": "Test",
+                      "country_name": "Test", "date_start": _date(0), "date_end": _date(7200)}],
+        "drivers": [{"driver_number": d, "name_acronym": a, "full_name": a, "team_name": "Test", "team_colour": "FFFFFF"}
+                    for d, a in pilotes.items()],
+        "laps": tours,
+        "stints": [{"driver_number": d, "stint_number": 1, "compound": "HARD", "lap_start": 1, "lap_end": TOURS,
+                    "tyre_age_at_start": 0} for d in pilotes],
+        "pit": [],
+        "race_control": [{"date": _date(0), "lap_number": 1, "category": "SessionStatus", "flag": None, "scope": None,
+                          "sector": None, "message": "SESSION STARTED"}],
+        "intervals": [{"date": _date(1), "driver_number": 1, "interval": 0}],
+        "weather": [],
+        "session_result": [{"driver_number": d, "position": d, "number_of_laps": TOURS, "points": 0.0, "dnf": False,
+                            "dns": False, "dsq": False} for d in pilotes],
+        "car_data": [], "location": [],
+    }
+
+
+def _charger(monkeypatch, reponses):
+    monkeypatch.setattr(openf1, "get", lambda endpoint, **k: reponses[endpoint])
+    engine = create_engine("sqlite://")
+    create_schema(engine)
+    charger.charger_course(engine, 2026, "Test", telemetrie=False)
+    return engine
+
+
+def test_nombre_de_tours_du_classement_et_non_du_tour_de_rentree(monkeypatch, reponses):
+    engine = _charger(monkeypatch, reponses)
+    assert read_sql(engine, "SELECT MAX(lap_number) AS n FROM laps")["n"].item() == TOURS + 1
+    assert read_sql(engine, "SELECT total_laps FROM sessions")["total_laps"].item() == TOURS
+
+
+def test_nombre_de_tours_des_donnees_sans_classement(monkeypatch, reponses):
+    engine = _charger(monkeypatch, reponses | {"session_result": []})
+    assert read_sql(engine, "SELECT total_laps FROM sessions")["total_laps"].item() == TOURS + 1

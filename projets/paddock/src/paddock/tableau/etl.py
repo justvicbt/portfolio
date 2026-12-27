@@ -56,6 +56,9 @@ def transform_and_load(engine, session_key: int, raw_weather: list[dict], raw_re
         weather.assign(session_key=session_key, date=_iso(weather["date"])).to_sql(
             "weather", conn, if_exists="append", index=False)
         results.assign(session_key=session_key).to_sql("results", conn, if_exists="append", index=False)
+        # Le vainqueur a parfois un tour de rentrée dans les données : le classement donne la vraie distance.
+        conn.execute(text("UPDATE sessions SET total_laps = COALESCE((SELECT NULLIF(MAX(number_of_laps), 0) FROM results "
+                          "WHERE session_key = :sk), total_laps) WHERE session_key = :sk"), {"sk": session_key})
         cond.assign(session_key=session_key, lap_end=_iso(cond["lap_end"])).to_sql(
             "lap_conditions", conn, if_exists="append", index=False)
         pd.DataFrame(checks).assign(session_key=session_key).to_sql("etl_checks", conn, if_exists="append",
