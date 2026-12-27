@@ -79,3 +79,17 @@ def test_relais_fantome_n_ajoute_ni_relais_ni_tour_de_sortie(monkeypatch, repons
     assert tours["stint_number"].tolist() == [1] * TOURS
     assert tours["tyre_age"].tolist() == list(range(TOURS))
     assert tours["is_pit_out_lap"].sum() == 0
+
+
+@pytest.mark.parametrize("circuit_2025, attendu", [("Test", [(1.0, 2.0, 300.0, 2025)]), ("Autre", [])])
+def test_trace_absent_repris_du_meme_circuit_l_autre_saison(monkeypatch, reponses, circuit_2025, attendu):
+    monkeypatch.setattr(openf1, "get", lambda endpoint, **k: reponses[endpoint])
+    engine = create_engine("sqlite://")
+    create_schema(engine)
+    with engine.begin() as conn:
+        conn.exec_driver_sql("INSERT INTO sessions VALUES (9, 9, 2025, ?, 'X', '2025-05-04', 50)", (circuit_2025,))
+        conn.exec_driver_sql("INSERT INTO circuit_trace (session_key, sample_idx, x, y, speed_kmh) VALUES (9, 0, 1, 2, 300)")
+    stats = charger.charger_course(engine, 2026, "Test", telemetrie=False)
+    trace = read_sql(engine, "SELECT x, y, speed_kmh, repris_de FROM circuit_trace WHERE session_key = 1")
+    assert list(trace.itertuples(index=False, name=None)) == attendu
+    assert stats["trace"].startswith("reprise de 2025" if attendu else "impossible")

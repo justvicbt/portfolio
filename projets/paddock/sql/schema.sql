@@ -181,6 +181,7 @@ CREATE TABLE IF NOT EXISTS circuit_trace (
     x           REAL    NOT NULL,
     y           REAL    NOT NULL,
     speed_kmh   REAL,
+    repris_de   INTEGER,                          -- saison d'origine si le tracé vient d'une autre course du circuit
     PRIMARY KEY (session_key, sample_idx)
 );
 

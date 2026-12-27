@@ -12,7 +12,7 @@ TABLES = ("sessions", "drivers", "stints", "pit_stops", "race_control", "laps", 
           "weather", "results", "lap_conditions", "etl_checks", "circuit_trace")
 
 # Colonnes ajoutées après coup : le schéma ne fait jamais de DROP, une base existante les reçoit par ALTER TABLE.
-COLONNES_AJOUTEES = {"drivers": {"team_colour": "TEXT"}}
+COLONNES_AJOUTEES = {"drivers": {"team_colour": "TEXT"}, "circuit_trace": {"repris_de": "INTEGER"}}
 
 
 def _engine(url: str, **kwargs) -> Engine:

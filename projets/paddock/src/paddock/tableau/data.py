@@ -41,7 +41,7 @@ def team_colours(engine, sk: int) -> dict:
 
 def circuit_trace(engine, sk: int) -> pd.DataFrame:
     """Tracé du tour le plus rapide (positions OpenF1 et vitesse), vide si la course n'en a pas."""
-    return read_sql(engine, "SELECT x, y, speed_kmh FROM circuit_trace WHERE session_key = :sk ORDER BY sample_idx",
+    return read_sql(engine, "SELECT x, y, speed_kmh, repris_de FROM circuit_trace WHERE session_key = :sk ORDER BY sample_idx",
                     sk=sk)
 
 

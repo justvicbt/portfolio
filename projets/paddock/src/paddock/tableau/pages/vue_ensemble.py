@@ -60,7 +60,9 @@ with droite:
         fig.update_xaxes(visible=False)
         fig.update_yaxes(visible=False, scaleanchor="x")
         ui.show(ui.style(fig, height=300, title="Le circuit, coloré par la vitesse"))
-        st.caption("Tour le plus rapide de la course, positions OpenF1 non géoréférencées.")
+        repris = trace["repris_de"].iloc[0]
+        st.caption("Tour le plus rapide de la course, positions OpenF1 non géoréférencées." if pd.isna(repris) else
+                   f"OpenF1 n'a pas les positions de cette course : tracé et vitesse du tour le plus rapide de {repris:.0f}.")
 
 now = laps[laps["lap_number"] == lap].sort_values("position")
 c1, c2, c3, c4 = st.columns(4)
