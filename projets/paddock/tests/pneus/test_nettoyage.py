@@ -201,3 +201,15 @@ def test_pneus_inconnus_apres_un_arret_absent_des_relais():
     assert df["retrait"].tolist() == ["tour 1", "", "entrée aux stands", "sortie des stands", "âge inconnu",
                                       "entrée aux stands", "sortie des stands", ""]
     assert df["gomme"].isna().tolist() == df["age_pneus"].isna().tolist() == [False] * 3 + [True] * 3 + [False] * 2
+
+
+def test_tour_de_rentree_du_vainqueur_ignore():
+    # Spa et Lusail 2026 : sans ce filtre, le duel est refusé car le vainqueur a un tour sans temps.
+    brut = {"drivers": [{"driver_number": 1, "name_acronym": "AAA"}],
+            "laps": [{"driver_number": 1, "lap_number": n, "date_start": _t(80 * n), "lap_duration": 80.0 if n < 4 else None,
+                      "is_pit_out_lap": False} for n in range(1, 5)],
+            "stints": [{"driver_number": 1, "compound": "HARD", "tyre_age_at_start": 0, "stint_number": 1,
+                        "lap_start": 1, "lap_end": 3}],
+            "pit": [], "intervals": [], "weather": [],
+            "session_result": [{"driver_number": 1, "position": 1, "number_of_laps": 3}]}
+    assert tours_de_base(brut)["tour"].tolist() == [1, 2, 3]

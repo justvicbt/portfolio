@@ -25,7 +25,9 @@ def telecharger(annee: int, circuit: str) -> dict:
 
 def tours_de_base(brut: dict) -> pd.DataFrame:
     """Tours avec pneus, écarts, météo et état de la piste, avant les filtres (qui dépendent des seuils)."""
-    df = construire_tours(brut["laps"], brut["stints"], brut["pit"], brut["drivers"])
+    total = nombre_de_tours(brut)
+    laps = [t for t in brut["laps"] if t["lap_number"] <= total]   # sans le tour de rentrée du vainqueur
+    df = construire_tours(laps, brut["stints"], brut["pit"], brut["drivers"])
     df = ecart_physique(df)
     df = ecart_openf1(df, brut["intervals"])
     df = ajouter_meteo(df, brut["weather"])

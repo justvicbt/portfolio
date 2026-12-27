@@ -37,6 +37,14 @@ def find_race(year: int, circuit: str) -> dict:
     return races[0]
 
 
+def distance_officielle(sk: int) -> int | None:
+    """Nombre de tours du classement ; None si OpenF1 ne l'a pas (l'enrichissement le signalera)."""
+    try:
+        return max((r["number_of_laps"] or 0 for r in openf1.get("session_result", session_key=sk)), default=0) or None
+    except (openf1.requests.RequestException, RuntimeError):
+        return None
+
+
 def build_laps(raw_laps, bruts, pits, rc, intervals, rules: CleaningRules) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Tours nettoyés et relais réunis ; bruts : relais tels qu'OpenF1 les découpe."""
     stints = fusionner_relais_fantomes(bruts, pits)
@@ -111,8 +119,11 @@ def ingest_race(engine: Engine, year: int, circuit: str, rules: CleaningRules = 
     stints["compound"] = stints["compound"].fillna("UNKNOWN").str.upper()
     stints["tyre_age_at_start"] = stints["tyre_age_at_start"].fillna(0)
     raw_laps = [lap for lap in raw["laps"] if lap["driver_number"] in known and lap.get("date_start")]
-    total_laps = max(lap["lap_number"] for lap in raw_laps)
-    stints["lap_end"] = stints["lap_end"].fillna(total_laps)
+    # Le vainqueur a parfois un tour de rentrée dans les données, au-delà de la distance de course.
+    total_laps = distance_officielle(sk) or max(lap["lap_number"] for lap in raw_laps)
+    raw_laps = [lap for lap in raw_laps if lap["lap_number"] <= total_laps]
+    stints = stints[stints["lap_start"] <= total_laps]
+    stints["lap_end"] = stints["lap_end"].fillna(total_laps).clip(upper=total_laps)
     stints = stints.drop_duplicates(["driver_number", "stint_number"]).astype(
         {"lap_start": int, "lap_end": int, "tyre_age_at_start": int})
 

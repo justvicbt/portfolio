@@ -58,10 +58,22 @@ def _charger(monkeypatch, reponses):
     return engine
 
 
-def test_nombre_de_tours_du_classement_et_non_du_tour_de_rentree(monkeypatch, reponses):
+def test_tour_de_rentree_du_vainqueur_retire(monkeypatch, reponses):
+    # Spa 2026, Antonelli : OpenF1 ajoute même un relais pour ce tour.
+    reponses["stints"].append({"driver_number": 1, "stint_number": 2, "compound": "SOFT", "lap_start": TOURS + 1,
+                               "lap_end": TOURS + 1, "tyre_age_at_start": 3})
     engine = _charger(monkeypatch, reponses)
-    assert read_sql(engine, "SELECT MAX(lap_number) AS n FROM laps")["n"].item() == TOURS + 1
+    assert read_sql(engine, "SELECT MAX(lap_number) AS n FROM laps")["n"].item() == TOURS
+    assert read_sql(engine, "SELECT MAX(lap_end) AS n FROM stints")["n"].item() == TOURS
     assert read_sql(engine, "SELECT total_laps FROM sessions")["total_laps"].item() == TOURS
+
+
+def test_dernier_tour_inacheve_d_un_abandon_garde(monkeypatch, reponses):
+    reponses["laps"] = [t for t in reponses["laps"] if t["driver_number"] == 1 or t["lap_number"] <= 4]
+    reponses["laps"][-1]["lap_duration"] = None
+    reponses["session_result"][1] |= {"number_of_laps": 3, "dnf": True, "position": None}
+    engine = _charger(monkeypatch, reponses)
+    assert read_sql(engine, "SELECT MAX(lap_number) AS n FROM laps WHERE driver_number = 2")["n"].item() == 4
 
 
 def test_nombre_de_tours_des_donnees_sans_classement(monkeypatch, reponses):
