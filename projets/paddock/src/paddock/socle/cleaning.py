@@ -118,10 +118,12 @@ def fusionner_relais_fantomes(stints: pd.DataFrame, pits: pd.DataFrame) -> pd.Da
 
 def tours_aux_pneus_inconnus(laps: pd.DataFrame, bruts: pd.DataFrame, stints: pd.DataFrame,
                              pits: pd.DataFrame) -> pd.Series:
-    """Tours qui suivent un arrêt absent des relais d'OpenF1 (bruts), jusqu'au prochain relais fiable de stints (réunis).
+    """Tours dont OpenF1 ne donne pas les vrais pneus, jusqu'au prochain relais fiable de stints (relais réunis) :
+    après un arrêt absent des relais d'origine (bruts), ou dès le début d'un relais qui n'est pas fiable.
 
     laps porte track_status et sortie_brute (tour de sortie signalé par OpenF1). Un relais est fiable s'il commence
-    par un passage aux stands ou un tour de sortie : à Miami 2025, 12 relais commencent 4 à 8 tours après l'arrêt."""
+    par un passage aux stands ou un tour de sortie. Sinon il est mal daté : 4 à 8 tours trop tard à Miami 2025, dès le
+    tour 2 à Spa 2025, où le plateau roule encore en intermédiaires."""
     etat = laps.set_index(["driver_number", "lap_number"])["track_status"].to_dict()
     sorties = set(map(tuple, laps.loc[laps["sortie_brute"], ["driver_number", "lap_number"]].to_numpy()))
     debuts = set(zip(bruts["driver_number"], bruts["lap_start"]))
@@ -132,7 +134,13 @@ def tours_aux_pneus_inconnus(laps: pd.DataFrame, bruts: pd.DataFrame, stints: pd
         proches = sans_duree[sans_duree["lap_number"].between(n - 1, n + 1)]
         return proches["driver_number"].nunique() >= (laps["lap_number"] == n).sum() / 2
 
-    inconnus = pd.Series(False, index=laps.index)
+    fiables, douteux = {}, []
+    for d, relais in stints.groupby("driver_number")["lap_start"]:
+        for s in sorted(relais)[1:]:
+            if passages.isdisjoint({(d, s - 1), (d, s)}) and sorties.isdisjoint({(d, s), (d, s + 1)}):
+                douteux.append((d, s))
+            else:
+                fiables.setdefault(d, []).append(s)
     for p in pits.itertuples():
         d, n = p.driver_number, p.lap_number
         if not debuts.isdisjoint({(d, n), (d, n + 1)}):
@@ -141,9 +149,12 @@ def tours_aux_pneus_inconnus(laps: pd.DataFrame, bruts: pd.DataFrame, stints: pd
         if pd.isna(p.stop_duration) and (n == 1 or etat.get((d, n)) == "RED"
                                          or (etat.get((d, n)) == "SC" and peloton(n))):
             continue
-        fiables = [s for s in stints.loc[stints["driver_number"] == d, "lap_start"] if s > n + 1 and not (
-            passages.isdisjoint({(d, s - 1), (d, s)}) and sorties.isdisjoint({(d, s), (d, s + 1)}))]
-        inconnus |= (laps["driver_number"] == d) & (laps["lap_number"] > n) & (laps["lap_number"] < min(fiables, default=np.inf))
+        douteux.append((d, n + 1))
+
+    inconnus = pd.Series(False, index=laps.index)
+    for d, debut in douteux:
+        fin = min((s for s in fiables.get(d, []) if s > debut), default=np.inf)
+        inconnus |= (laps["driver_number"] == d) & (laps["lap_number"] >= debut) & (laps["lap_number"] < fin)
     return inconnus
 
 

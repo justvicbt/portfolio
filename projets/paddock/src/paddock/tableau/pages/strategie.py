@@ -164,7 +164,7 @@ if table.empty:
                     "le rival, sous drapeau vert")
 else:
     old = table["attacker_compound"].iloc[0]
-    new = td.new if td.new != old else next(c for c in cp.compounds if c != old)
+    new = td.new if td.new != old else next((c for c in cp.compounds if c != old), old)
     res = simulate(path, sk, attacker, rival, lap, table, new)
     fig = go.Figure(go.Scatter(
         x=res["stop_lap"], y=res["p_success"], mode="markers+lines", name="P(réussite)",

@@ -221,6 +221,16 @@ def test_relais_suivant_fiable_seulement_avec_une_trace_d_arret(debut, sorties, 
     assert _inconnus(relais, [(26, 2.7)], 57, sorties=sorties) == list(attendu)
 
 
+@pytest.mark.parametrize("relais, passage, tours, attendu", [
+    # Spa 2025, Norris : dur annoncé dès le tour 2, alors qu'il roule en intermédiaires jusqu'à l'arrêt du tour 13.
+    ([("INTERMEDIATE", 1, 1, 0), ("HARD", 2, 13, 0), ("HARD", 14, 44, 0)], (13, 3.5), 44, range(2, 14)),
+    # Abou Dhabi 2026, Lawson : medium annoncé dès le tour 2, un seul arrêt au tour 22.
+    ([("SOFT", 1, 1, 0), ("MEDIUM", 2, 58, 0)], (22, 2.2), 58, range(2, 59)),
+])
+def test_relais_sans_trace_d_arret_a_son_debut(relais, passage, tours, attendu):
+    assert _inconnus(relais, [passage], tours) == list(attendu)
+
+
 @pytest.mark.parametrize("passage, etats, autres", [
     ((1, None), {}, []),                                              # tour 1 sans durée
     ((20, None), {20: "RED"}, []),                                    # voie des stands sous drapeau rouge
