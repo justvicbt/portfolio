@@ -4,7 +4,7 @@ Pour chaque arrêt sous drapeau vert, le moteur et deux repères prévoient l'he
 plus tard, à partir d'une copie de la course où tout ce qu'il a fait à partir du tour d'entrée est vide.
 """
 from concurrent.futures import ProcessPoolExecutor
-from dataclasses import replace
+from dataclasses import dataclass, replace
 
 import numpy as np
 import pandas as pd
@@ -17,6 +17,7 @@ from .course import MIN_ARRETS, NEUTRE, RATIO_LENT, Course
 from .modele import estimer, tours_normaux
 from .moteur import (MIN_REFERENCE, TOURS_REFERENCE, Parametres, Pilote, Transversaux, central, etat_pneu,
                      pertes_aux_stands, places, rejouer, tirer)
+from .moteur_v2 import Apriori, ParametresV2, ramener, rejouer_v2, tirer_v2
 
 HORIZONS = (3, 10)
 VERDICT = 10                 # tours : horizon du critère de réussite
@@ -74,16 +75,36 @@ def _parametres(p: Prete, trans: Transversaux, course: Course, sans: tuple[str, 
     return Parametres(mod, pertes, part, trans)
 
 
-def prevoir(p: Prete, trans: Transversaux, pilote: str, tour: int) -> dict:
-    """Prévisions à chaque horizon pour l'arrêt du tour d'entrée tour. ValueError : pourquoi le cas n'est pas évaluable."""
+@dataclass
+class Version2:
+    """Réglage de la version 2 pour une course (calibration_v2.py)."""
+    apriori: Apriori
+    tau: float
+    sigma_file: float
+    largeur: float
+
+
+def parametres_v2(par: Parametres, v2: Version2, course: Course, sans: tuple[str, ...], reprise: bool) -> ParametresV2:
+    """Mêmes données que la version 1, avec les gommes ramenées vers les autres courses."""
+    mod = ramener(par.modele, course, v2.apriori)
+    pertes, part = (par.pertes, par.part_entree) if reprise else pertes_aux_stands(course, mod, par.autres.air, sans=sans)
+    return ParametresV2(mod, pertes, part, replace(par.autres, tau=v2.tau), v2.sigma_file, v2.largeur)
+
+
+def prevoir(p: Prete, trans: Transversaux, pilote: str, tour: int, v2: Version2 | None = None) -> dict:
+    """Prévisions à chaque horizon pour l'arrêt du tour d'entrée tour. ValueError : pourquoi le cas n'est pas évaluable.
+    v2 ajoute les prévisions de la version 2, avec les mêmes tirages que la version 1 et ceux de la file en plus."""
     course, n_tours = vider(p.course, {pilote: tour - 1}), p.course.n_tours
     par = _parametres(p, trans, course, (pilote,))
     fin = min(tour + max(HORIZONS), n_tours)
     moteur = Pilote(course, pilote, par.modele, trans.air, coupe=tour - 1, fin=fin)
     n_rivaux = len(moteur.rivaux)
-    tirages = tirer(par, n_rivaux, n_tours, TIRAGES,
-                    np.random.default_rng([SEED, course.session_key, course.col(pilote), tour]))
-    T = rejouer(moteur, par, moteur.plan, tirages)
+    graine = [SEED, course.session_key, course.col(pilote), tour]
+    T = rejouer(moteur, par, moteur.plan, tirer(par, n_rivaux, n_tours, TIRAGES, np.random.default_rng(graine)))
+    if v2:
+        par2 = parametres_v2(par, v2, course, (pilote,), "reprise" in (p.raison or ""))
+        moteur2 = Pilote(course, pilote, par2.modele, trans.air, coupe=tour - 1, fin=fin)
+        T2 = rejouer_v2(moteur2, par2, moteur2.plan, tirer_v2(par2, n_rivaux, n_tours, TIRAGES, np.random.default_rng(graine)))
 
     # Repères : le même calcul, sans pneus, sans air sale et sans duels.
     plat = replace(par, modele=replace(par.modele, m=np.zeros_like(par.modele.m)), autres=replace(trans, air=0.0))
@@ -104,10 +125,13 @@ def prevoir(p: Prete, trans: Transversaux, pilote: str, tour: int) -> dict:
             out[f"temps_{nom}_{h}"] = float(np.median(t))
             out[f"place_{nom}_{h}"] = float(np.median(places(moteur, t, n)))
         out[f"bas_{h}"], out[f"haut_{h}"] = np.percentile(T[:, n], [10, 90])
+        if v2:
+            out[f"temps_v2_{h}"], out[f"place_v2_{h}"] = float(np.median(T2[:, n])), float(np.median(places(moteur2, T2[:, n], n)))
+            out[f"bas_v2_{h}"], out[f"haut_v2_{h}"] = np.percentile(T2[:, n], [10, 90])
     return out
 
 
-def cas_de_course(p: Prete, trans: Transversaux) -> list[dict]:
+def cas_de_course(p: Prete, trans: Transversaux, v2: Version2 | None = None) -> list[dict]:
     """Un dictionnaire par arrêt sous drapeau vert, évaluable ou non (motif)."""
     c, lignes = p.course, []
     normal = tours_normaux(c)
@@ -120,7 +144,7 @@ def cas_de_course(p: Prete, trans: Transversaux) -> list[dict]:
                  "gomme_retiree": avant[0], "age_retire": avant[1], "gomme_montee": apres[0], "motif": ""}
             lignes.append(r)
             try:
-                r |= prevoir(p, trans, d, n)
+                r |= prevoir(p, trans, d, n, v2)
             except ValueError as exc:
                 r["motif"] = str(exc)
                 continue
@@ -129,6 +153,9 @@ def cas_de_course(p: Prete, trans: Transversaux) -> list[dict]:
                 suite = range(n + 1, min(n + h, c.n_tours) + 1)
                 r[f"neutralisation_{h}"] = bool(np.isin(c.etat[list(suite), j], [*NEUTRE, "VSC"]).any())
                 r[f"autre_arret_{h}"] = any(n < m <= n + h for m in c.arrets(d))
+                if v2:
+                    r[f"vsc_seule_{h}"] = r[f"neutralisation_{h}"] and not np.isin(c.etat[list(suite), j], NEUTRE).any()
+                    r[f"passage_long_{h}"] = any(p == d and n <= m <= n + h for p, m in c.passages_longs)
                 courus = [k for k in (*utiles, n, *suite) if np.isfinite(c.T[k, j])]
                 r[f"pneus_inconnus_{h}"] = any(c.gomme[k, j] is None for k in courus)
                 if n + h <= c.n_tours and np.isfinite(c.T[n + h, j]):

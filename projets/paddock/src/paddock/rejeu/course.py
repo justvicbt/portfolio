@@ -39,6 +39,8 @@ class Course:
     classes: set[str]            # pilotes à l'arrivée, ni abandon ni disqualification
     propres: pd.DataFrame = field(repr=False)      # tours propres, sans correction de carburant
     pluie: float = 0.0
+    liberations: tuple[float, ...] = ()   # messages autorisant les retardataires à reprendre leur tour, en secondes
+    passages_longs: frozenset = frozenset()   # (pilote, tour) : passage aux stands de plus de 2 fois la durée médiane
 
     @property
     def nom(self) -> str:
@@ -107,6 +109,25 @@ def _reparations(passages: pd.DataFrame) -> set[str]:
     return set(p.loc[p["duree"] > RATIO_REPARATION * p["duree"].median(), "driver"])
 
 
+def _passages_longs(passages: pd.DataFrame, laps: pd.DataFrame) -> frozenset:
+    """Passages de plus de 2 fois la durée médiane dans la voie des stands, hors drapeau rouge.
+
+    OpenF1 en oublie (Stroll, Melbourne 2026 : un tour de 1 168 s sans passage). Un tour en course libre qui dépasse
+    d'autant le tour propre médian compte donc aussi."""
+    p = passages[passages["etat"] != "RED"]
+    seuil = RATIO_REPARATION * p["duree"].median()
+    libres = laps[laps["track_status"].isin(["GREEN", "YELLOW"]) & (laps["lap_number"] > 1)]
+    lents = libres[libres["lap_time_s"] > laps.loc[laps["is_clean"] == 1, "lap_time_s"].median() + seuil]
+    return frozenset(map(tuple, p.loc[p["duree"] > seuil, ["driver", "lap_number"]].to_numpy())
+                     ) | frozenset(map(tuple, lents[["driver", "lap_number"]].to_numpy()))
+
+
+def _liberations(messages: pd.DataFrame, t0: pd.Timestamp) -> tuple[float, ...]:
+    """Heures des messages « LAPPED CARS MAY NOW OVERTAKE THE SAFETY CAR », en secondes depuis le départ."""
+    m = messages[messages["message"].str.upper().str.contains(r"LAPPED CARS? .*OVERTAKE", regex=True, na=False)]
+    return tuple((pd.to_datetime(m["date"], utc=True, format="ISO8601") - t0).dt.total_seconds())
+
+
 def charger(engine, session_key: int) -> Course:
     sk = int(session_key)
     s = read_sql(engine, "SELECT circuit, year, total_laps FROM sessions WHERE session_key = :k", k=sk).iloc[0]
@@ -134,11 +155,12 @@ def charger(engine, session_key: int) -> Course:
     T = grille((laps["lap_end"] - t0).dt.total_seconds())
     duree = np.full_like(T, np.nan)
     duree[2:] = np.diff(T[1:], axis=0)
-    reparations = _reparations(read_sql(engine, """
-        SELECT d.acronym AS driver, p.lane_duration_s AS duree, l.track_status AS etat
+    passages = read_sql(engine, """
+        SELECT d.acronym AS driver, p.lap_number, p.lane_duration_s AS duree, l.track_status AS etat
         FROM pit_stops p JOIN drivers d USING (session_key, driver_number)
         LEFT JOIN laps l USING (session_key, driver_number, lap_number)
-        WHERE p.session_key = :k AND p.lane_duration_s IS NOT NULL""", k=sk))
+        WHERE p.session_key = :k AND p.lane_duration_s IS NOT NULL""", k=sk)
+    reparations = _reparations(passages)
     plans, raisons = {}, {}
     for d, g in laps.groupby("driver"):
         connu = g.dropna(subset=["stint_number", "compound"])
@@ -158,4 +180,7 @@ def charger(engine, session_key: int) -> Course:
         stands=grille((laps["is_pit_in_lap"] == 1) | (laps["is_pit_out_lap"] == 1), False, bool),
         plans=plans, raisons=raisons, classes=set(res.index[res["status"] == "FINISHED"]),
         propres=clean[clean["session_key"] == sk].copy(),
-        pluie=float(laps["compound"].isin(["INTERMEDIATE", "WET"]).mean()))
+        pluie=float(laps["compound"].isin(["INTERMEDIATE", "WET"]).mean()),
+        liberations=_liberations(read_sql(engine, "SELECT date, message FROM race_control WHERE session_key = :k "
+                                                  "ORDER BY msg_id", k=sk), t0),
+        passages_longs=_passages_longs(passages, laps))

@@ -112,6 +112,7 @@ class Pilote:
         self.TT, self.stands = course.T[:, autres], course.stands[:, autres]
         self.passages = np.sort(self.TT[np.isfinite(self.TT)])
         self.lents = tours_lents(course)[:, autres]
+        self.tour_vert = float(np.nanmedian(np.where(course.propre, course.duree, np.nan)[:, autres]))
         self.attendu = (rythme_attendu(course, mod) if attendu is None else attendu)[:, autres]
         self.changements = np.zeros_like(self.TT, dtype=bool)
         for i, d in enumerate(self.rivaux):
@@ -232,9 +233,11 @@ def refus(course: Course, plan: list[tuple[int, str, int]], gommes: list[str]) -
     return None
 
 
-def rejouer(p: Pilote, par: Parametres, plan, tir: Tirages, forcer: bool = False, duels: bool = True) -> np.ndarray:
+def rejouer(p: Pilote, par: Parametres, plan, tir: Tirages, forcer: bool = False, duels: bool = True,
+            file=None) -> np.ndarray:
     """Heures de passage [tirage, tour] avec le plan choisi. forcer : tout recalculer, même le plan réel.
-    duels=False : on dépasse librement (repère de la validation)."""
+    duels=False : on dépasse librement (repère de la validation). file : la file derrière la safety car de la version 2
+    (moteur_v2.py) ; par défaut, celle de la version 1."""
     fin, n_tir = p.fin, len(tir.m)
     entrees = {q[0] - 1 for q in plan[1:]}
     T = np.tile(p.T[:fin + 1], (n_tir, 1))
@@ -255,7 +258,9 @@ def rejouer(p: Pilote, par: Parametres, plan, tir: Tirages, forcer: bool = False
         fenetre = next((f for f in p.fenetres if f[0] <= n <= f[1]), None)
         if fenetre:
             entree = t if fenetre[0] == n else np.full(n_tir, p.T[fenetre[0] - 1])
-            for x in range(n, min(fenetre[1], fin) + 1):
+            if file:
+                T[:, n:fenetre[1] + 1] = file(p, par, tir, fenetre[0], min(fenetre[1], fin), entree, entrees, plan)[:, n - fenetre[0]:]
+            for x in range(n, min(fenetre[1], fin) + 1) if not file else ():
                 T[:, x] = _dans_la_file(p, par, tir, fenetre[0], x, entree, entrees, plan)
             t, n = T[:, min(fenetre[1], fin)].copy(), fenetre[1] + 1
             if lutte:
