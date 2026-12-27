@@ -150,6 +150,12 @@ def test_relais_fantomes_reunis_quand_l_age_se_suit():
         (1, "MEDIUM", 1, 11, 3), (2, "HARD", 12, 36, 0), (3, "HARD", 37, 70, 0)]
 
 
+def test_morceaux_de_plusieurs_tours_reunis_quand_l_age_se_suit():
+    # Bakou 2026, Sainz : le peloton passe par la voie des stands au tour 36, sans changer de pneus.
+    relais = _relais(("MEDIUM", 1, 30, 0), ("SOFT", 31, 36, 4), ("SOFT", 37, 51, 10))
+    assert _fusion(relais, [30, 36]) == [(1, "MEDIUM", 1, 30, 0), (2, "SOFT", 31, 51, 4)]
+
+
 def test_relais_fantome_reuni_quand_aucun_arret_ne_le_justifie():
     # Las Vegas 2025, Russell : l'âge repart de zéro au tour 19 sans passage aux stands.
     relais = _relais(("MEDIUM", 1, 17, 0), ("HARD", 18, 18, 0), ("HARD", 19, 50, 0))
@@ -161,6 +167,15 @@ def test_relais_fantome_reuni_malgre_un_numero_manquant():
     relais = _relais(("INTERMEDIATE", 2, 2, 2), ("INTERMEDIATE", 3, 3, 3), ("MEDIUM", 4, 43, 0))
     relais["stint_number"] = [2, 4, 6]
     assert _fusion(relais, [2, 3]) == [(2, "INTERMEDIATE", 2, 3, 2), (5, "MEDIUM", 4, 43, 0)]
+
+
+@pytest.mark.parametrize("relais, passages", [      # Melbourne 2026 : vrais changements sans passage enregistré
+    ([("MEDIUM", 1, 17, 0), ("HARD", 18, 32, 0), ("HARD", 33, 57, 0)], [18]),                       # Bortoleto
+    ([("HARD", 11, 25, 0), ("SOFT", 26, 33, 0), ("SOFT", 34, 38, 0), ("SOFT", 39, 43, 0)], [11, 18]),  # Stroll
+    ([("HARD", 1, 8, 0), ("HARD", 9, 45, 9), ("SOFT", 46, 56, 0)], [46]),                           # Colapinto
+])
+def test_vrais_changements_sans_passage_enregistre_gardes(relais, passages):
+    assert _fusion(_relais(*relais), passages) == [(i, *r) for i, r in enumerate(relais, 1)]
 
 
 @pytest.mark.parametrize("relais, passages", [

@@ -101,7 +101,7 @@ def assign_track_status(laps: pd.DataFrame, windows: pd.DataFrame) -> pd.Series:
 
 
 def fusionner_relais_fantomes(stints: pd.DataFrame, pits: pd.DataFrame) -> pd.DataFrame:
-    """Réunit un relais d'un tour et son voisin de même gomme si l'âge se suit, ou sans passage aux stands entre eux."""
+    """Réunit deux relais voisins de même gomme si l'âge se suit, ou si l'un ne dure qu'un tour sans passage aux stands."""
     s = stints.sort_values(["driver_number", "stint_number"])
     avant = s.groupby("driver_number")[["compound", "lap_start", "lap_end", "tyre_age_at_start"]].shift(1)
     un_tour = (s["lap_start"] == s["lap_end"]) | (avant["lap_start"] == avant["lap_end"])
@@ -110,7 +110,7 @@ def fusionner_relais_fantomes(stints: pd.DataFrame, pits: pd.DataFrame) -> pd.Da
     passages = set(zip(pits["driver_number"], pits["lap_number"]))
     sans_passage = np.array([passages.isdisjoint({(d, n - 1), (d, n)})
                              for d, n in zip(s["driver_number"], s["lap_start"])], dtype=bool)
-    fantome = (s["compound"] == avant["compound"]) & un_tour & (age_suit | sans_passage)
+    fantome = (s["compound"] == avant["compound"]) & (age_suit | (un_tour & sans_passage))
     s["lap_end"] = s.groupby((~fantome).cumsum())["lap_end"].transform("last")
     s["stint_number"] -= fantome.astype(int).groupby(s["driver_number"]).cumsum()
     return s[~fantome].reindex(stints.index[~fantome.reindex(stints.index)])
