@@ -16,7 +16,7 @@ from paddock.socle.ingest import valid_stint
 
 from .calibration import RESULTATS, preparer, transversaux
 from .calibration_v2 import lire_v2
-from .course import LIBERATION
+from .course import LIBERATION, NEUTRE
 from .modele import rythme_attendu
 from .moteur import Parametres, Pilote, central, etat_pneu, rejouer
 from .moteur_v2 import rejouer_v2, tirer_v2
@@ -108,6 +108,10 @@ def evaluables(p, trans, v2) -> list[dict]:
                 continue
             for h in HORIZONS:
                 r[f"cas_{h}"] = n + h <= c.n_tours and bool(np.isfinite(c.T[n + h, j]))
+                etats = set(c.etat[n + 1:min(n + h, c.n_tours) + 1, j])
+                r[f"neutralisation_{h}"] = bool(etats & {*NEUTRE, "VSC"})
+                r[f"vsc_seule_{h}"] = "VSC" in etats and not etats & set(NEUTRE)
+                r[f"passage_long_{h}"] = any(q == d and n <= m <= n + h for q, m in c.passages_longs)
     return lignes
 
 

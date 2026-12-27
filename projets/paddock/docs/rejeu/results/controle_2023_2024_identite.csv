@@ -1,0 +1,510 @@
+annee,circuit,pilote,ecart_v1_s,ecart_v2_s
+2023,Catalunya,ALB,0,0
+2023,Catalunya,ALO,0,0
+2023,Catalunya,BOT,0,0
+2023,Catalunya,DEV,0,0
+2023,Catalunya,GAS,0,0
+2023,Catalunya,HAM,0,0
+2023,Catalunya,HUL,0,0
+2023,Catalunya,MAG,0,0
+2023,Catalunya,NOR,0,0
+2023,Catalunya,OCO,0,0
+2023,Catalunya,PER,0,0
+2023,Catalunya,PIA,0,0
+2023,Catalunya,RUS,0,0
+2023,Catalunya,SAI,0,0
+2023,Catalunya,STR,0,0
+2023,Catalunya,TSU,0,0
+2023,Catalunya,VER,0,0
+2023,Catalunya,ZHO,0,0
+2023,Montreal,ALB,0,0
+2023,Montreal,ALO,0,0
+2023,Montreal,BOT,0,0
+2023,Montreal,DEV,0,0
+2023,Montreal,HAM,0,0
+2023,Montreal,HUL,0,0
+2023,Montreal,LEC,0,0
+2023,Montreal,MAG,0,0
+2023,Montreal,NOR,0,0
+2023,Montreal,OCO,0,0
+2023,Montreal,PIA,0,0
+2023,Montreal,SAI,0,0
+2023,Montreal,STR,0,0
+2023,Montreal,VER,0,0
+2023,Montreal,ZHO,0,0
+2023,Spielberg,ALB,0,0
+2023,Spielberg,ALO,0,0
+2023,Spielberg,BOT,0,0
+2023,Spielberg,GAS,0,0
+2023,Spielberg,HAM,0,0
+2023,Spielberg,LEC,0,0
+2023,Spielberg,NOR,0,0
+2023,Spielberg,OCO,0,0
+2023,Spielberg,PER,0,0
+2023,Spielberg,PIA,0,0
+2023,Spielberg,RUS,0,0
+2023,Spielberg,SAI,0,0
+2023,Spielberg,SAR,0,0
+2023,Spielberg,STR,0,0
+2023,Spielberg,TSU,0,0
+2023,Spielberg,ZHO,0,0
+2023,Silverstone,ALB,0,0
+2023,Silverstone,ALO,0,0
+2023,Silverstone,BOT,0,0
+2023,Silverstone,DEV,0,0
+2023,Silverstone,HAM,0,0
+2023,Silverstone,HUL,0,0
+2023,Silverstone,LEC,0,0
+2023,Silverstone,NOR,0,0
+2023,Silverstone,PER,0,0
+2023,Silverstone,PIA,0,0
+2023,Silverstone,RUS,0,0
+2023,Silverstone,SAI,0,0
+2023,Silverstone,SAR,0,0
+2023,Silverstone,STR,0,0
+2023,Silverstone,TSU,0,0
+2023,Silverstone,VER,0,0
+2023,Silverstone,ZHO,0,0
+2023,Hungaroring,ALB,0,0
+2023,Hungaroring,ALO,0,0
+2023,Hungaroring,BOT,0,0
+2023,Hungaroring,HAM,0,0
+2023,Hungaroring,HUL,0,0
+2023,Hungaroring,LEC,0,0
+2023,Hungaroring,MAG,0,0
+2023,Hungaroring,NOR,0,0
+2023,Hungaroring,PER,0,0
+2023,Hungaroring,PIA,0,0
+2023,Hungaroring,RIC,0,0
+2023,Hungaroring,RUS,0,0
+2023,Hungaroring,VER,0,0
+2023,Hungaroring,ZHO,0,0
+2023,Spa-Francorchamps,ALB,0,0
+2023,Spa-Francorchamps,ALO,0,0
+2023,Spa-Francorchamps,BOT,0,0
+2023,Spa-Francorchamps,GAS,0,0
+2023,Spa-Francorchamps,HAM,0,0
+2023,Spa-Francorchamps,LEC,0,0
+2023,Spa-Francorchamps,MAG,0,0
+2023,Spa-Francorchamps,OCO,0,0
+2023,Spa-Francorchamps,PER,0,0
+2023,Spa-Francorchamps,RIC,0,0
+2023,Spa-Francorchamps,RUS,0,0
+2023,Spa-Francorchamps,SAR,0,0
+2023,Spa-Francorchamps,STR,0,0
+2023,Spa-Francorchamps,TSU,0,0
+2023,Spa-Francorchamps,VER,0,0
+2023,Spa-Francorchamps,ZHO,0,0
+2023,Monza,ALB,0,0
+2023,Monza,ALO,0,0
+2023,Monza,BOT,0,0
+2023,Monza,GAS,0,0
+2023,Monza,HAM,0,0
+2023,Monza,LAW,0,0
+2023,Monza,LEC,0,0
+2023,Monza,NOR,0,0
+2023,Monza,PER,0,0
+2023,Monza,PIA,0,0
+2023,Monza,RUS,0,0
+2023,Monza,SAI,0,0
+2023,Monza,SAR,0,0
+2023,Monza,STR,0,0
+2023,Monza,VER,0,0
+2023,Monza,ZHO,0,0
+2023,Singapore,ALB,0,0
+2023,Singapore,GAS,0,0
+2023,Singapore,HAM,0,0
+2023,Singapore,HUL,0,0
+2023,Singapore,LAW,0,0
+2023,Singapore,NOR,0,0
+2023,Singapore,PER,0,0
+2023,Singapore,PIA,0,0
+2023,Singapore,SAI,0,0
+2023,Singapore,VER,0,0
+2023,Suzuka,GAS,0,0
+2023,Suzuka,HAM,0,0
+2023,Suzuka,LEC,0,0
+2023,Suzuka,MAG,0,0
+2023,Suzuka,NOR,0,0
+2023,Suzuka,OCO,0,0
+2023,Suzuka,PIA,0,0
+2023,Suzuka,RUS,0,0
+2023,Suzuka,SAI,0,0
+2023,Suzuka,VER,0,0
+2023,Lusail,ALB,0,0
+2023,Lusail,ALO,0,0
+2023,Lusail,GAS,0,0
+2023,Lusail,HUL,0,0
+2023,Lusail,LEC,0,0
+2023,Lusail,NOR,0,0
+2023,Lusail,OCO,0,0
+2023,Lusail,PIA,0,0
+2023,Lusail,STR,0,0
+2023,Lusail,TSU,0,0
+2023,Lusail,VER,0,0
+2023,Austin,ALB,0,0
+2023,Austin,BOT,0,0
+2023,Austin,GAS,0,0
+2023,Austin,HAM,0,0
+2023,Austin,LEC,0,0
+2023,Austin,NOR,0,0
+2023,Austin,PER,0,0
+2023,Austin,RUS,0,0
+2023,Austin,SAI,0,0
+2023,Austin,SAR,0,0
+2023,Austin,VER,0,0
+2023,Austin,ZHO,0,0
+2023,Mexico City,ALB,0,0
+2023,Mexico City,BOT,0,0
+2023,Mexico City,GAS,0,0
+2023,Mexico City,HAM,0,0
+2023,Mexico City,HUL,0,0
+2023,Mexico City,LEC,0,0
+2023,Mexico City,OCO,0,0
+2023,Mexico City,PIA,0,0
+2023,Mexico City,RIC,0,0
+2023,Mexico City,RUS,0,0
+2023,Mexico City,SAI,0,0
+2023,Mexico City,TSU,0,0
+2023,Mexico City,VER,0,0
+2023,Mexico City,ZHO,0,0
+2023,Interlagos,ALO,0,0
+2023,Interlagos,GAS,0,0
+2023,Interlagos,HAM,0,0
+2023,Interlagos,HUL,0,0
+2023,Interlagos,NOR,0,0
+2023,Interlagos,OCO,0,0
+2023,Interlagos,PER,0,0
+2023,Interlagos,SAI,0,0
+2023,Interlagos,SAR,0,0
+2023,Interlagos,STR,0,0
+2023,Interlagos,TSU,0,0
+2023,Interlagos,VER,0,0
+2023,Las Vegas,ALB,0,0
+2023,Las Vegas,ALO,0,0
+2023,Las Vegas,BOT,0,0
+2023,Las Vegas,GAS,0,0
+2023,Las Vegas,HAM,0,0
+2023,Las Vegas,LEC,0,0
+2023,Las Vegas,MAG,0,0
+2023,Las Vegas,OCO,0,0
+2023,Las Vegas,PER,0,0
+2023,Las Vegas,PIA,0,0
+2023,Las Vegas,RIC,0,0
+2023,Las Vegas,RUS,0,0
+2023,Las Vegas,SAI,0,0
+2023,Las Vegas,SAR,0,0
+2023,Las Vegas,VER,0,0
+2023,Las Vegas,ZHO,0,0
+2023,Yas Marina Circuit,ALB,0,0
+2023,Yas Marina Circuit,ALO,0,0
+2023,Yas Marina Circuit,BOT,0,0
+2023,Yas Marina Circuit,GAS,0,0
+2023,Yas Marina Circuit,HAM,0,0
+2023,Yas Marina Circuit,HUL,0,0
+2023,Yas Marina Circuit,LEC,0,0
+2023,Yas Marina Circuit,MAG,0,0
+2023,Yas Marina Circuit,NOR,0,0
+2023,Yas Marina Circuit,OCO,0,0
+2023,Yas Marina Circuit,PER,0,0
+2023,Yas Marina Circuit,PIA,0,0
+2023,Yas Marina Circuit,RIC,0,0
+2023,Yas Marina Circuit,RUS,0,0
+2023,Yas Marina Circuit,SAR,0,0
+2023,Yas Marina Circuit,STR,0,0
+2023,Yas Marina Circuit,TSU,0,0
+2023,Yas Marina Circuit,VER,0,0
+2023,Yas Marina Circuit,ZHO,0,0
+2024,Sakhir,ALB,0,0
+2024,Sakhir,ALO,0,0
+2024,Sakhir,GAS,0,0
+2024,Sakhir,HAM,0,0
+2024,Sakhir,HUL,0,0
+2024,Sakhir,LEC,0,0
+2024,Sakhir,MAG,0,0
+2024,Sakhir,NOR,0,0
+2024,Sakhir,OCO,0,0
+2024,Sakhir,PER,0,0
+2024,Sakhir,PIA,0,0
+2024,Sakhir,RIC,0,0
+2024,Sakhir,RUS,0,0
+2024,Sakhir,SAI,0,0
+2024,Sakhir,SAR,0,0
+2024,Sakhir,STR,0,0
+2024,Sakhir,TSU,0,0
+2024,Sakhir,VER,0,0
+2024,Sakhir,ZHO,0,0
+2024,Melbourne,ALB,0,0
+2024,Melbourne,ALO,0,0
+2024,Melbourne,GAS,0,0
+2024,Melbourne,HUL,0,0
+2024,Melbourne,LEC,0,0
+2024,Melbourne,MAG,0,0
+2024,Melbourne,NOR,0,0
+2024,Melbourne,OCO,0,0
+2024,Melbourne,PER,0,0
+2024,Melbourne,PIA,0,0
+2024,Melbourne,SAI,0,0
+2024,Melbourne,STR,0,0
+2024,Melbourne,TSU,0,0
+2024,Suzuka,ALO,0,0
+2024,Suzuka,BOT,0,0
+2024,Suzuka,GAS,0,0
+2024,Suzuka,HAM,0,0
+2024,Suzuka,HUL,0,0
+2024,Suzuka,LEC,0,0
+2024,Suzuka,MAG,0,0
+2024,Suzuka,NOR,0,0
+2024,Suzuka,OCO,0,0
+2024,Suzuka,PER,0,0
+2024,Suzuka,PIA,0,0
+2024,Suzuka,RUS,0,0
+2024,Suzuka,SAI,0,0
+2024,Suzuka,SAR,0,0
+2024,Suzuka,STR,0,0
+2024,Suzuka,TSU,0,0
+2024,Suzuka,VER,0,0
+2024,Shanghai,ALB,0,0
+2024,Shanghai,GAS,0,0
+2024,Shanghai,HUL,0,0
+2024,Shanghai,LEC,0,0
+2024,Shanghai,MAG,0,0
+2024,Shanghai,NOR,0,0
+2024,Shanghai,OCO,0,0
+2024,Shanghai,PER,0,0
+2024,Shanghai,PIA,0,0
+2024,Shanghai,RUS,0,0
+2024,Shanghai,SAI,0,0
+2024,Shanghai,VER,0,0
+2024,Miami,ALO,0,0
+2024,Miami,GAS,0,0
+2024,Miami,HAM,0,0
+2024,Miami,HUL,0,0
+2024,Miami,LEC,0,0
+2024,Miami,MAG,0,0
+2024,Miami,NOR,0,0
+2024,Miami,OCO,0,0
+2024,Miami,PER,0,0
+2024,Miami,PIA,0,0
+2024,Miami,RIC,0,0
+2024,Miami,RUS,0,0
+2024,Miami,SAI,0,0
+2024,Miami,STR,0,0
+2024,Miami,TSU,0,0
+2024,Miami,VER,0,0
+2024,Imola,BOT,0,0
+2024,Imola,HAM,0,0
+2024,Imola,HUL,0,0
+2024,Imola,LEC,0,0
+2024,Imola,MAG,0,0
+2024,Imola,NOR,0,0
+2024,Imola,OCO,0,0
+2024,Imola,PER,0,0
+2024,Imola,PIA,0,0
+2024,Imola,RIC,0,0
+2024,Imola,RUS,0,0
+2024,Imola,SAI,0,0
+2024,Imola,SAR,0,0
+2024,Imola,STR,0,0
+2024,Imola,TSU,0,0
+2024,Imola,VER,0,0
+2024,Imola,ZHO,0,0
+2024,Catalunya,ALO,0,0
+2024,Catalunya,BOT,0,0
+2024,Catalunya,GAS,0,0
+2024,Catalunya,HAM,0,0
+2024,Catalunya,HUL,0,0
+2024,Catalunya,LEC,0,0
+2024,Catalunya,MAG,0,0
+2024,Catalunya,NOR,0,0
+2024,Catalunya,OCO,0,0
+2024,Catalunya,PER,0,0
+2024,Catalunya,PIA,0,0
+2024,Catalunya,RIC,0,0
+2024,Catalunya,RUS,0,0
+2024,Catalunya,SAI,0,0
+2024,Catalunya,SAR,0,0
+2024,Catalunya,STR,0,0
+2024,Catalunya,TSU,0,0
+2024,Catalunya,VER,0,0
+2024,Catalunya,ZHO,0,0
+2024,Spielberg,ALB,0,0
+2024,Spielberg,BOT,0,0
+2024,Spielberg,GAS,0,0
+2024,Spielberg,HAM,0,0
+2024,Spielberg,HUL,0,0
+2024,Spielberg,LEC,0,0
+2024,Spielberg,MAG,0,0
+2024,Spielberg,OCO,0,0
+2024,Spielberg,PER,0,0
+2024,Spielberg,PIA,0,0
+2024,Spielberg,RIC,0,0
+2024,Spielberg,RUS,0,0
+2024,Spielberg,SAI,0,0
+2024,Spielberg,SAR,0,0
+2024,Spielberg,STR,0,0
+2024,Spielberg,TSU,0,0
+2024,Hungaroring,BOT,0,0
+2024,Hungaroring,HAM,0,0
+2024,Hungaroring,HUL,0,0
+2024,Hungaroring,LEC,0,0
+2024,Hungaroring,NOR,0,0
+2024,Hungaroring,PER,0,0
+2024,Hungaroring,PIA,0,0
+2024,Hungaroring,RIC,0,0
+2024,Hungaroring,RUS,0,0
+2024,Hungaroring,SAI,0,0
+2024,Hungaroring,TSU,0,0
+2024,Hungaroring,VER,0,0
+2024,Hungaroring,ZHO,0,0
+2024,Spa-Francorchamps,ALB,0,0
+2024,Spa-Francorchamps,ALO,0,0
+2024,Spa-Francorchamps,BOT,0,0
+2024,Spa-Francorchamps,GAS,0,0
+2024,Spa-Francorchamps,HAM,0,0
+2024,Spa-Francorchamps,HUL,0,0
+2024,Spa-Francorchamps,LEC,0,0
+2024,Spa-Francorchamps,MAG,0,0
+2024,Spa-Francorchamps,NOR,0,0
+2024,Spa-Francorchamps,OCO,0,0
+2024,Spa-Francorchamps,PIA,0,0
+2024,Spa-Francorchamps,SAI,0,0
+2024,Spa-Francorchamps,SAR,0,0
+2024,Spa-Francorchamps,STR,0,0
+2024,Spa-Francorchamps,TSU,0,0
+2024,Spa-Francorchamps,VER,0,0
+2024,Zandvoort,ALB,0,0
+2024,Zandvoort,ALO,0,0
+2024,Zandvoort,BOT,0,0
+2024,Zandvoort,GAS,0,0
+2024,Zandvoort,HAM,0,0
+2024,Zandvoort,HUL,0,0
+2024,Zandvoort,LEC,0,0
+2024,Zandvoort,NOR,0,0
+2024,Zandvoort,OCO,0,0
+2024,Zandvoort,PER,0,0
+2024,Zandvoort,PIA,0,0
+2024,Zandvoort,RIC,0,0
+2024,Zandvoort,RUS,0,0
+2024,Zandvoort,SAI,0,0
+2024,Zandvoort,SAR,0,0
+2024,Zandvoort,STR,0,0
+2024,Zandvoort,TSU,0,0
+2024,Zandvoort,VER,0,0
+2024,Zandvoort,ZHO,0,0
+2024,Monza,ALB,0,0
+2024,Monza,ALO,0,0
+2024,Monza,BOT,0,0
+2024,Monza,COL,0,0
+2024,Monza,GAS,0,0
+2024,Monza,HAM,0,0
+2024,Monza,HUL,0,0
+2024,Monza,LEC,0,0
+2024,Monza,MAG,0,0
+2024,Monza,NOR,0,0
+2024,Monza,OCO,0,0
+2024,Monza,PER,0,0
+2024,Monza,PIA,0,0
+2024,Monza,RIC,0,0
+2024,Monza,RUS,0,0
+2024,Monza,SAI,0,0
+2024,Monza,VER,0,0
+2024,Monza,ZHO,0,0
+2024,Baku,ALB,0,0
+2024,Baku,ALO,0,0
+2024,Baku,BEA,0,0
+2024,Baku,BOT,0,0
+2024,Baku,COL,0,0
+2024,Baku,HUL,0,0
+2024,Baku,LEC,0,0
+2024,Baku,NOR,0,0
+2024,Baku,PIA,0,0
+2024,Baku,RUS,0,0
+2024,Baku,ZHO,0,0
+2024,Singapore,ALO,0,0
+2024,Singapore,BOT,0,0
+2024,Singapore,COL,0,0
+2024,Singapore,GAS,0,0
+2024,Singapore,HAM,0,0
+2024,Singapore,HUL,0,0
+2024,Singapore,LEC,0,0
+2024,Singapore,NOR,0,0
+2024,Singapore,OCO,0,0
+2024,Singapore,PER,0,0
+2024,Singapore,PIA,0,0
+2024,Singapore,RIC,0,0
+2024,Singapore,RUS,0,0
+2024,Singapore,SAI,0,0
+2024,Singapore,STR,0,0
+2024,Singapore,TSU,0,0
+2024,Singapore,VER,0,0
+2024,Singapore,ZHO,0,0
+2024,Austin,ALB,0,0
+2024,Austin,ALO,0,0
+2024,Austin,BOT,0,0
+2024,Austin,COL,0,0
+2024,Austin,GAS,0,0
+2024,Austin,HUL,0,0
+2024,Austin,LAW,0,0
+2024,Austin,LEC,0,0
+2024,Austin,MAG,0,0
+2024,Austin,NOR,0,0
+2024,Austin,PER,0,0
+2024,Austin,PIA,0,0
+2024,Austin,SAI,0,0
+2024,Austin,STR,0,0
+2024,Austin,TSU,0,0
+2024,Austin,VER,0,0
+2024,Austin,ZHO,0,0
+2024,Mexico City,BOT,0,0
+2024,Mexico City,COL,0,0
+2024,Mexico City,GAS,0,0
+2024,Mexico City,HAM,0,0
+2024,Mexico City,HUL,0,0
+2024,Mexico City,MAG,0,0
+2024,Mexico City,NOR,0,0
+2024,Mexico City,PIA,0,0
+2024,Mexico City,RUS,0,0
+2024,Mexico City,SAI,0,0
+2024,Mexico City,STR,0,0
+2024,Mexico City,VER,0,0
+2024,Mexico City,ZHO,0,0
+2024,Las Vegas,BOT,0,0
+2024,Las Vegas,HAM,0,0
+2024,Las Vegas,HUL,0,0
+2024,Las Vegas,LAW,0,0
+2024,Las Vegas,LEC,0,0
+2024,Las Vegas,MAG,0,0
+2024,Las Vegas,PER,0,0
+2024,Las Vegas,PIA,0,0
+2024,Las Vegas,RUS,0,0
+2024,Las Vegas,SAI,0,0
+2024,Las Vegas,STR,0,0
+2024,Las Vegas,TSU,0,0
+2024,Las Vegas,VER,0,0
+2024,Las Vegas,ZHO,0,0
+2024,Lusail,ALO,0,0
+2024,Lusail,BOT,0,0
+2024,Lusail,GAS,0,0
+2024,Lusail,LEC,0,0
+2024,Lusail,MAG,0,0
+2024,Lusail,PIA,0,0
+2024,Lusail,RUS,0,0
+2024,Lusail,SAI,0,0
+2024,Lusail,VER,0,0
+2024,Lusail,ZHO,0,0
+2024,Yas Marina Circuit,ALB,0,0
+2024,Yas Marina Circuit,ALO,0,0
+2024,Yas Marina Circuit,DOO,0,0
+2024,Yas Marina Circuit,GAS,0,0
+2024,Yas Marina Circuit,HAM,0,0
+2024,Yas Marina Circuit,HUL,0,0
+2024,Yas Marina Circuit,LEC,0,0
+2024,Yas Marina Circuit,NOR,0,0
+2024,Yas Marina Circuit,PIA,0,0
+2024,Yas Marina Circuit,RUS,0,0
+2024,Yas Marina Circuit,SAI,0,0
+2024,Yas Marina Circuit,STR,0,0
+2024,Yas Marina Circuit,TSU,0,0
+2024,Yas Marina Circuit,VER,0,0
+2024,Yas Marina Circuit,ZHO,0,0

@@ -55,7 +55,7 @@ def test_passage_sans_relais_et_tours_propres_qui_suivent(monkeypatch):
 
 
 def test_les_cas_se_comptent_comme_en_validation_mais_sans_prevision(monkeypatch):
-    p = prete(course(ecart_grille=2.0, bruit=0.2, arrets=[18, 19, 20, 33, 36, 38]))
+    p = prete(course(ecart_grille=2.0, bruit=0.2, arrets=[18, 19, 20, 33, 36, 38], neutre={27: "VSC", 30: "SC"}))
     prevus = pd.DataFrame(cas_de_course(p, TRANS, V2))
 
     def interdit(*a, **k):
@@ -67,4 +67,6 @@ def test_les_cas_se_comptent_comme_en_validation_mais_sans_prevision(monkeypatch
     assert comptes["motif"].tolist() == prevus["motif"].tolist()
     for h in (3, 10):
         assert comptes[f"cas_{h}"].tolist() == prevus[f"temps_reel_{h}"].notna().tolist()
+        for nom in ("neutralisation", "vsc_seule", "passage_long"):
+            assert comptes[f"{nom}_{h}"].tolist() == prevus[f"{nom}_{h}"].tolist()
     assert 0 < comptes["cas_10"].sum() < comptes["cas_3"].sum()

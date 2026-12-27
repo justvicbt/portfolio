@@ -1,0 +1,28 @@
+role,category,flag,libelle,2023,2024
+annonce la fin d'une safety car,SafetyCar,,SAFETY CAR IN THIS LAP,9,12
+ferme un drapeau rouge,Flag,GREEN,GREEN LIGHT - PIT EXIT OPEN,31,47
+ferme un drapeau rouge,SessionStatus,,SESSION STARTED,19,27
+ferme une VSC,SafetyCar,,VIRTUAL SAFETY CAR ENDING,6,5
+ignoré,Flag,CHEQUERED,CHEQUERED FLAG,15,24
+ignoré,Other,,ABORTED START,1,1
+ignoré,Other,,ALL CARS MAY OVERTAKE THE SAFETY CAR,3,2
+ignoré,Other,,PIT LANE ENTRY CLOSED,1,1
+ignoré,Other,,PIT LANE ENTRY OPEN,2,1
+ignoré,Other,,RACE WILL RESUME AT #:#,3,3
+ignoré,Other,,RACE WILL RESUME AT #:# - ROLLING START PROCEDURE,1,2
+ignoré,Other,,RACE WILL RESUME AT #:# - STANDING START PROCEDURE,2,2
+ignoré,Other,,RISK OF RAIN FOR THIS SESSION IS #%,1,0
+ignoré,Other,,ROLLING START,0,1
+ignoré,Other,,SAFETY CAR WILL ENTER PITS: ROLLING START PROCEDURE,1,0
+ignoré,Other,,SAFETY CAR WILL USE START/FINISH STRAIGHT,0,1
+ignoré,Other,,STANDING START,0,1
+ignoré,Other,,STANDING START PROCEDURE,1,1
+ignoré,Other,,THE SAFETY CAR WILL STAY OUT FOR # LAPS,1,0
+ignoré,SafetyCar,,SAFETY CAR THROUGH THE PIT LANE,2,1
+ignoré,SessionStatus,,SESSION ABORTED,3,3
+ignoré,SessionStatus,,SESSION FINISHED,16,24
+libère les retardataires,Other,,LAPPED CAR MAY NOW OVERTAKE THE SAFETY CAR: #,0,1
+libère les retardataires,Other,,"LAPPED CARS MAY NOW OVERTAKE THE SAFETY CAR: #, #...",0,1
+ouvre un drapeau rouge,Flag,RED,RED FLAG,3,3
+ouvre une VSC,SafetyCar,,VIRTUAL SAFETY CAR DEPLOYED,8,9
+ouvre une safety car,SafetyCar,,SAFETY CAR DEPLOYED,11,13
