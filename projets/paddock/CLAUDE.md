@@ -1,6 +1,6 @@
 # Paddock
 
-Référence du chantier en cours : `BRIEF_REJEU.md` (mission, décisions, plan par phases).
+Référence du chantier en cours : `BRIEF_REJEU.md` (mission, décisions, plan par phases). C'est un fichier local, comme `prototype_rejeu.py` : tous deux sont exclus de git et ne doivent pas être versionnés.
 
 ## Règles
 
