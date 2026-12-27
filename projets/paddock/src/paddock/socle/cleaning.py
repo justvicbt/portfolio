@@ -116,6 +116,37 @@ def fusionner_relais_fantomes(stints: pd.DataFrame, pits: pd.DataFrame) -> pd.Da
     return s[~fantome].reindex(stints.index[~fantome.reindex(stints.index)])
 
 
+def tours_aux_pneus_inconnus(laps: pd.DataFrame, bruts: pd.DataFrame, stints: pd.DataFrame,
+                             pits: pd.DataFrame) -> pd.Series:
+    """Tours qui suivent un arrêt absent des relais d'OpenF1 (bruts), jusqu'au prochain relais fiable de stints (réunis).
+
+    laps porte track_status et sortie_brute (tour de sortie signalé par OpenF1). Un relais est fiable s'il commence
+    par un passage aux stands ou un tour de sortie : à Miami 2025, 12 relais commencent 4 à 8 tours après l'arrêt."""
+    etat = laps.set_index(["driver_number", "lap_number"])["track_status"].to_dict()
+    sorties = set(map(tuple, laps.loc[laps["sortie_brute"], ["driver_number", "lap_number"]].to_numpy()))
+    debuts = set(zip(bruts["driver_number"], bruts["lap_start"]))
+    passages = set(zip(pits["driver_number"], pits["lap_number"]))
+    sans_duree = pits[pits["stop_duration"].isna()]
+
+    def peloton(n):
+        proches = sans_duree[sans_duree["lap_number"].between(n - 1, n + 1)]
+        return proches["driver_number"].nunique() >= (laps["lap_number"] == n).sum() / 2
+
+    inconnus = pd.Series(False, index=laps.index)
+    for p in pits.itertuples():
+        d, n = p.driver_number, p.lap_number
+        if not debuts.isdisjoint({(d, n), (d, n + 1)}):
+            continue
+        # Une durée absente ne prouve rien, sauf au tour 1, sous drapeau rouge ou quand tout le peloton passe.
+        if pd.isna(p.stop_duration) and (n == 1 or etat.get((d, n)) == "RED"
+                                         or (etat.get((d, n)) == "SC" and peloton(n))):
+            continue
+        fiables = [s for s in stints.loc[stints["driver_number"] == d, "lap_start"] if s > n + 1 and not (
+            passages.isdisjoint({(d, s - 1), (d, s)}) and sorties.isdisjoint({(d, s), (d, s + 1)}))]
+        inconnus |= (laps["driver_number"] == d) & (laps["lap_number"] > n) & (laps["lap_number"] < min(fiables, default=np.inf))
+    return inconnus
+
+
 def attach_tyres(laps: pd.DataFrame, stints: pd.DataFrame) -> pd.DataFrame:
     """Ajoute stint_number, compound et tyre_age (tours déjà effectués par le train)."""
     merged = laps.merge(
@@ -165,6 +196,8 @@ def mark_clean(laps: pd.DataFrame, rules: CleaningRules = CleaningRules()) -> pd
     flag(laps["is_pit_in_lap"] == 1, "pit_in")
     flag(laps["is_pit_out_lap"] == 1, "pit_out")
     flag(laps["track_status"] != "GREEN", "neutralised")
+    if "pneus_inconnus" in laps:
+        flag(laps["pneus_inconnus"], "age_unknown")
     flag(~laps["compound"].isin(DRY_COMPOUNDS), "not_dry")
     flag(laps["gap_ahead_s"] < rules.min_gap_ahead_s, "traffic")
 

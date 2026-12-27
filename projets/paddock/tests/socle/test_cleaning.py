@@ -10,6 +10,7 @@ from paddock.socle.cleaning import (
     gap_ahead,
     mark_clean,
     neutralisation_windows,
+    tours_aux_pneus_inconnus,
 )
 from paddock.socle.config import CleaningRules, FuelModel
 
@@ -185,6 +186,57 @@ def test_vrais_changements_sans_passage_enregistre_gardes(relais, passages):
 ])
 def test_vrais_relais_d_un_tour_gardes(relais, passages):
     assert _fusion(_relais(*relais), passages) == [(i, *r) for i, r in enumerate(relais, 1)]
+
+
+def _inconnus(relais, passages, tours, etats=None, sorties=(), autres_passages=()):
+    """Tours du pilote 1 aux pneus inconnus ; passages (tour, durée). Les pilotes 2 à 4 roulent sans relais."""
+    laps = pd.DataFrame([(d, n) for d in (1, 2, 3, 4) for n in range(1, tours + 1)], columns=["driver_number", "lap_number"])
+    laps["track_status"] = laps["lap_number"].map(etats or {}).fillna("GREEN")
+    laps["sortie_brute"] = [(d == 1) & (n in sorties) for d, n in zip(laps["driver_number"], laps["lap_number"])]
+    pits = pd.DataFrame([(1, *p) for p in passages] + [tuple(p) for p in autres_passages],
+                        columns=["driver_number", "lap_number", "stop_duration"]).astype({"stop_duration": float})
+    bruts = _relais(*relais)
+    masque = tours_aux_pneus_inconnus(laps, bruts, fusionner_relais_fantomes(bruts, pits), pits)
+    assert not masque[laps["driver_number"] != 1].any()
+    return laps.loc[masque, "lap_number"].tolist()
+
+
+@pytest.mark.parametrize("duree", [2.3, None])   # en 2026, la durée d'immobilisation manque parfois
+def test_pneus_inconnus_apres_un_arret_absent_des_relais(duree):
+    # Kuala Lumpur 2026, Leclerc : arrêt au tour 28, au milieu d'un relais ; le relais du tour 44 suit un arrêt.
+    relais = [("SOFT", 10, 43, 3), ("SOFT", 44, 55, 3)]
+    assert _inconnus(relais, [(9, 3.0), (28, duree), (43, 2.7)], 55) == list(range(29, 44))
+
+
+def test_pneus_inconnus_jusqu_a_l_arrivee_sans_nouveau_relais():
+    assert _inconnus([("HARD", 2, 44, 0)], [(28, 2.9)], 44) == list(range(29, 45))
+
+
+@pytest.mark.parametrize("debut, sorties, attendu", [
+    (33, (27,), range(27, 58)),       # Miami 2025, Verstappen : relais daté 7 tours trop tard, sans trace d'arrêt
+    (33, (27, 34), range(27, 33)),    # même relais, avec un tour de sortie signalé par OpenF1 (cas de Melbourne 2026)
+])
+def test_relais_suivant_fiable_seulement_avec_une_trace_d_arret(debut, sorties, attendu):
+    relais = [("MEDIUM", 1, debut - 1, 0), ("HARD", debut, 57, 0)]
+    assert _inconnus(relais, [(26, 2.7)], 57, sorties=sorties) == list(attendu)
+
+
+@pytest.mark.parametrize("passage, etats, autres", [
+    ((1, None), {}, []),                                              # tour 1 sans durée
+    ((20, None), {20: "RED"}, []),                                    # voie des stands sous drapeau rouge
+    ((20, None), {20: "SC", 21: "SC"}, [(2, 20, None), (3, 21, None)]),   # peloton derrière la safety car
+])
+def test_passages_sans_changement_de_pneus(passage, etats, autres):
+    assert _inconnus([("HARD", 1, 40, 0)], [passage], 40, etats, autres_passages=autres) == []
+
+
+def test_pilote_seul_aux_stands_sous_safety_car_compte_comme_un_arret():
+    assert _inconnus([("HARD", 1, 40, 0)], [(20, None)], 40, {20: "SC"}) == list(range(21, 41))
+
+
+def test_pneus_connus_quand_openf1_dit_que_l_age_continue():
+    # Silverstone 2026, Antonelli : 7,5 s d'arrêt, OpenF1 ouvre un relais avec les mêmes pneus.
+    assert _inconnus([("MEDIUM", 36, 43, 0), ("MEDIUM", 44, 52, 8)], [(43, 7.5)], 52) == []
 
 
 def test_gap_ahead_takes_last_value_before_lap_and_ignores_lapped_text():

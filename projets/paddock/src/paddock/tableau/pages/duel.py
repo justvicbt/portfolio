@@ -1,4 +1,5 @@
 """Duel : écart tour par tour entre deux pilotes, cumul, et delta le long du tour le plus rapide."""
+import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
@@ -94,9 +95,9 @@ elif ta.empty or tb.empty:
 else:
     def info(t):
         r = t.iloc[0]
-        lab = ui.COMPOUND_LABEL.get(r["compound"], r["compound"]).lower()
-        return (f"tour {int(r['lap_number'])}, {int(r['lap_time_s'] // 60)}:{r['lap_time_s'] % 60:06.3f}, "
-                f"{lab} de {plural(int(r['tyre_age']), 'tour')}")
+        pneus = "pneus inconnus" if pd.isna(r["tyre_age"]) else \
+            f"{ui.COMPOUND_LABEL.get(r['compound'], r['compound']).lower()} de {plural(int(r['tyre_age']), 'tour')}"
+        return f"tour {int(r['lap_number'])}, {int(r['lap_time_s'] // 60)}:{r['lap_time_s'] % 60:06.3f}, {pneus}"
     st.write(f"{a} : {info(ta)}. {b} : {info(tb)}.")
     delta = telemetry_delta(ta, tb)
     fig = go.Figure(go.Scatter(x=delta["lap_fraction"] * 100, y=delta["delta_s"], mode="lines",

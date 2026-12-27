@@ -26,7 +26,7 @@ def charger_trace(engine, sk: int) -> dict:
     tour = read_sql(engine, """
         SELECT driver_number, date_start, lap_time_s FROM laps
         WHERE session_key = :sk AND lap_time_s IS NOT NULL AND date_start IS NOT NULL
-          AND (exclusion IS NULL OR exclusion = 'traffic')
+          AND (exclusion IS NULL OR exclusion IN ('traffic', 'age_unknown'))
         ORDER BY lap_time_s LIMIT 1""", sk=sk)
     if tour.empty:
         raise ValueError("aucun tour exploitable")

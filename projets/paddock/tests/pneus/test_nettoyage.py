@@ -4,6 +4,7 @@ import pytest
 from .fabrique import T0, tours
 
 from paddock.pneus.config import Carburant, Seuils
+from paddock.pneus.donnees import preparer, tours_de_base
 from paddock.pneus.nettoyage import (ajouter_meteo, ajouter_pneus, construire_tours, corriger_carburant,
                                ecart_openf1, ecart_physique, etat_piste, fenetres_neutralisation, marquer, tableau_retraits, tours_annules)
 
@@ -183,3 +184,20 @@ def test_relais_fantome_reuni_avec_son_voisin():
     df = construire_tours(laps, stints, [], [{"driver_number": 1, "name_acronym": "AAA"}])
     assert df["relais"].tolist() == [1] * 5
     assert df["age_pneus"].tolist() == [0, 1, 2, 3, 4]
+
+
+def test_pneus_inconnus_apres_un_arret_absent_des_relais():
+    relais = {"driver_number": 1, "compound": "HARD", "tyre_age_at_start": 0}
+    brut = {"drivers": [{"driver_number": 1, "name_acronym": "AAA"}],
+            "laps": [{"driver_number": 1, "lap_number": n, "date_start": _t(80 * n), "lap_duration": 80.0,
+                      "is_pit_out_lap": n in (4, 7)} for n in range(1, 9)],
+            "stints": [relais | {"stint_number": 1, "lap_start": 1, "lap_end": 6},
+                       relais | {"stint_number": 2, "lap_start": 7, "lap_end": 8}],
+            "pit": [{"driver_number": 1, "lap_number": 3, "stop_duration": 2.4},
+                    {"driver_number": 1, "lap_number": 6, "stop_duration": 2.5}],
+            "race_control": [], "intervals": [], "weather": [],
+            "session_result": [{"driver_number": 1, "position": 1, "number_of_laps": 8}]}
+    df = preparer(brut, tours_de_base(brut), Seuils())
+    assert df["retrait"].tolist() == ["tour 1", "", "entrée aux stands", "sortie des stands", "âge inconnu",
+                                      "entrée aux stands", "sortie des stands", ""]
+    assert df["gomme"].isna().tolist() == df["age_pneus"].isna().tolist() == [False] * 3 + [True] * 3 + [False] * 2

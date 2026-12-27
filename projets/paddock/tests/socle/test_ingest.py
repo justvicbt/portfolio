@@ -93,3 +93,14 @@ def test_trace_absent_repris_du_meme_circuit_l_autre_saison(monkeypatch, reponse
     trace = read_sql(engine, "SELECT x, y, speed_kmh, repris_de FROM circuit_trace WHERE session_key = 1")
     assert list(trace.itertuples(index=False, name=None)) == attendu
     assert stats["trace"].startswith("reprise de 2025" if attendu else "impossible")
+
+
+def test_tours_apres_un_arret_absent_des_relais_ecartes_sans_gomme_ni_age(monkeypatch, reponses):
+    reponses["pit"] = [{"driver_number": 1, "lap_number": 3, "lane_duration": 22.0, "stop_duration": 2.4}]
+    engine = _charger(monkeypatch, reponses)
+    tours = read_sql(engine, "SELECT lap_number, compound, tyre_age, is_clean, exclusion FROM laps "
+                             "WHERE driver_number = 1 AND lap_number BETWEEN 2 AND 6")
+    assert tours["exclusion"].tolist() == [None, "pit_in", "age_unknown", "age_unknown", "age_unknown"]
+    assert tours["is_clean"].tolist() == [1, 0, 0, 0, 0]
+    assert tours["compound"].tolist() == ["HARD", "HARD", None, None, None]
+    assert tours["tyre_age"].isna().tolist() == [False, False, True, True, True]

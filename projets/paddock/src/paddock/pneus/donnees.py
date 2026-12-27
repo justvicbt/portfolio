@@ -2,8 +2,8 @@ import pandas as pd
 
 from paddock.socle import openf1
 from .config import Seuils
-from .nettoyage import (ajouter_meteo, construire_tours, ecart_openf1, ecart_physique, etat_piste,
-                        fenetres_neutralisation, marquer, tours_annules)
+from .nettoyage import (ajouter_meteo, construire_tours, ecart_openf1, ecart_physique, effacer_pneus_inconnus,
+                        etat_piste, fenetres_neutralisation, marquer, tours_annules)
 
 ENDPOINTS = ("drivers", "laps", "stints", "pit", "race_control", "intervals", "weather", "session_result")
 
@@ -35,6 +35,7 @@ def tours_de_base(brut: dict) -> pd.DataFrame:
 def preparer(brut: dict, base: pd.DataFrame, seuils: Seuils) -> pd.DataFrame:
     df = base.copy()
     df["neutralisation"] = etat_piste(df, fenetres_neutralisation(brut["race_control"], seuils))
+    df = effacer_pneus_inconnus(df, brut["stints"], brut["pit"])
     return marquer(df, tours_annules(brut["race_control"], df), seuils)
 
 

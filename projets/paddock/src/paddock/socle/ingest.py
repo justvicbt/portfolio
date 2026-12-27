@@ -11,6 +11,7 @@ from .cleaning import (
     gap_ahead,
     mark_clean,
     neutralisation_windows,
+    tours_aux_pneus_inconnus,
 )
 from .db import supprimer_course
 
@@ -36,13 +37,16 @@ def find_race(year: int, circuit: str) -> dict:
     return races[0]
 
 
-def build_laps(raw_laps, stints, pits, rc, intervals, rules: CleaningRules) -> pd.DataFrame:
+def build_laps(raw_laps, bruts, pits, rc, intervals, rules: CleaningRules) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Tours nettoyés et relais réunis ; bruts : relais tels qu'OpenF1 les découpe."""
+    stints = fusionner_relais_fantomes(bruts, pits)
     laps = pd.DataFrame(raw_laps).rename(columns={
         "lap_duration": "lap_time_s", "duration_sector_1": "s1_s", "duration_sector_2": "s2_s",
         "duration_sector_3": "s3_s", "st_speed": "speed_trap_kmh",
     })
     laps["date_start"] = _dt(laps["date_start"])
     laps["is_pit_out_lap"] = laps["is_pit_out_lap"].fillna(False).astype(int)
+    laps["sortie_brute"] = laps["is_pit_out_lap"] == 1
 
     laps = attach_tyres(laps, stints)
     # Tour de sortie : signalé par OpenF1 ou premier tour d'un relais (hors départ).
@@ -55,7 +59,9 @@ def build_laps(raw_laps, stints, pits, rc, intervals, rules: CleaningRules) -> p
 
     laps["track_status"] = assign_track_status(laps, neutralisation_windows(rc, rules))
     laps["gap_ahead_s"] = gap_ahead(laps, intervals)
-    return mark_clean(laps, rules)
+    laps["pneus_inconnus"] = tours_aux_pneus_inconnus(laps, bruts, stints, pits)
+    laps.loc[laps["pneus_inconnus"], ["compound", "tyre_age"]] = pd.NA
+    return mark_clean(laps, rules), stints
 
 
 def build_telemetry(lap: pd.Series, car_data: list[dict]) -> pd.DataFrame:
@@ -112,7 +118,6 @@ def ingest_race(engine: Engine, year: int, circuit: str, rules: CleaningRules = 
 
     pits = pd.DataFrame(raw["pit"], columns=["driver_number", "lap_number", "lane_duration", "stop_duration"])
     pits = pits[pits["driver_number"].isin(known)].drop_duplicates(["driver_number", "lap_number"])
-    stints = fusionner_relais_fantomes(stints, pits)
 
     rc = pd.DataFrame(raw["race_control"])
     rc["date"] = _dt(rc["date"])
@@ -121,11 +126,11 @@ def ingest_race(engine: Engine, year: int, circuit: str, rules: CleaningRules = 
     intervals = pd.DataFrame(raw["intervals"])
     intervals["date"] = _dt(intervals["date"])
 
-    laps = build_laps(raw_laps, stints, pits, rc, intervals, rules)
+    laps, stints = build_laps(raw_laps, stints, pits, rc, intervals, rules)
     laps["session_key"] = sk
 
     # Tour le plus rapide seulement ; trafic autorisé, sinon le DRS (ouvert à < 1 s) n'apparaîtrait presque jamais.
-    eligible = laps["exclusion"].isna() | (laps["exclusion"] == "traffic")
+    eligible = laps["exclusion"].isna() | laps["exclusion"].isin(["traffic", "age_unknown"])
     fastest = (laps[eligible & laps["s1_s"].notna() & laps["s2_s"].notna()]
                .sort_values("lap_time_s").drop_duplicates("driver_number"))
     tel_frames = []
