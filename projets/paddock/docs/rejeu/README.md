@@ -63,7 +63,7 @@ L'avantage sur le repère 2 est réel mais mince. Il se voit en 2025 (−0,7 s [
 ### Pourquoi la couverture manque
 
 Sur 739 cas, 213 tombent hors de l'intervalle. Deux causes ressortent des analyses prévues au protocole :
-- **Les neutralisations.** Quand une safety car ou une VSC survient dans les 10 tours, l'intervalle ne contient plus que 50 % des temps réels (123 cas), contre 75 % sinon (616 cas). Derrière la safety car, le moteur donne une heure presque sans marge.
+- **Les neutralisations.** Quand une safety car ou une VSC survient dans les 10 tours, l'intervalle ne contient plus que 50 % des temps réels (123 cas), contre 75 % sinon (616 cas). Derrière la safety car (40 cas, 40 %), le moteur donne une heure presque sans marge. Mais 83 de ces 123 cas sont de simples VSC (55 %) : le pilote y reçoit le tour médian du plateau, alors que chaque voiture subit une durée de VSC différente. Ce second défaut est propre au test : sur le site, le vrai tour du pilote est connu.
 - **Les courses fragiles.** 60 % [47 ; 75], contre 73 % [69 ; 77] pour les courses solides.
 
 ### Les dix plus grosses erreurs
@@ -130,7 +130,7 @@ Sur 66 tentatives évaluées parmi les 68 (deux de Spa 2026 n'ont pas assez d'ar
 
 ## Limites
 
-- **Le moteur n'est pas corrigé.** Le protocole l'interdit après coup. Une version 2 pourrait traiter les retardataires derrière la safety car, élargir les intervalles après une neutralisation et sur les courses fragiles, et resserrer les gains annoncés. Elle n'aurait plus de test propre avant les courses de 2027, puisque j'ai vu ces résultats.
+- **Le moteur n'est pas corrigé.** Le protocole l'interdit après coup. Une version 2 est en préparation : elle traite les tours de retard derrière la safety car, élargit les intervalles et ramène les gommes mal mesurées vers la moyenne des autres courses. Elle ne peut plus être testée sur 2025 et 2026, puisque j'ai vu ces résultats. J'avais écrit ici que seules les courses de 2027 pourraient la valider : c'était faux. OpenF1 couvre aussi 2023 et 2024, que je n'ai jamais chargées. Son [protocole](protocole_v2.md) est écrit avant leur téléchargement.
 - **Le défaut derrière la safety car touche aussi le site**, quand le pilote rejoué change de place dans la file et qu'un tour de retard est en jeu.
 - **Le test n'est pas la situation du site.** Il cache le rythme futur du pilote, que le site connaît. Il porte sur de vrais arrêts, faits au moment choisi par l'équipe, pas sur des arrêts imaginaires.
 - **Les rivaux portent une trace du pilote.** Leur course réelle dépend un peu de ce qu'il a fait.

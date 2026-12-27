@@ -140,3 +140,9 @@ Un test le vérifie : remplacer par du bruit tout ce que le pilote a fait après
 - Ce que valent des rivaux vraiment indépendants. Ils gardent leur course réelle, qui dépend un peu de ce que le pilote a vraiment fait, par exemple quand ils étaient bloqués derrière lui. Une part de la suite passe donc par eux. Le niveau de confiance de la course, solide ou fragile, est aussi celui du site, établi avec tous les pilotes.
 - Si la place à l'arrivée est juste. L'horizon s'arrête à 10 tours, et l'erreur grandit avec la distance.
 - Si le moteur vaut pour un arrêt très éloigné de ceux qu'on a vus. Les vrais arrêts tombent aux moments choisis par les équipes, pas au hasard.
+
+---
+
+*Note du 27 décembre 2026, ajoutée après la validation. Le texte ci-dessus n'a pas été modifié.*
+
+La règle d'exécution 4 dit que seules les courses de 2027 pourront valider une version 2. C'est faux : OpenF1 couvre aussi les saisons 2023 et 2024, qui n'ont jamais été chargées dans Paddock. Elles servent de test à la version 2, selon un protocole écrit avant leur téléchargement : [protocole_v2.md](protocole_v2.md). Les courses de 2027 restent nécessaires pour confirmer le moteur sous la réglementation 2026.
