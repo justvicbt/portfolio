@@ -14,6 +14,15 @@ def est_vsc(msg: str) -> bool:
     return "VIRTUAL" in msg or re.search(r"\bVSC\b", msg) is not None
 
 
+def ouvre_rouge(flag, msg: str) -> bool:
+    """Drapeau RED jusqu'en 2025, seulement « RED FLAG - RACE SUSPENDED » en 2026 (message en majuscules)."""
+    return flag == "RED" or re.match(r"RED FLAG(?! INFRINGEMENT)", msg) is not None
+
+
+def ferme_rouge(flag, msg: str) -> bool:
+    return flag == "GREEN" or msg == "SESSION STARTED"
+
+
 def neutralisation_windows(rc: pd.DataFrame, rules: CleaningRules = CleaningRules()) -> pd.DataFrame:
     """Fenêtres [start, end, status] SC, VSC, rouge et jaune ; SC/VSC prolongés de sc_buffer_s (tour de relance)."""
     rc = rc.sort_values("date")
@@ -40,9 +49,9 @@ def neutralisation_windows(rc: pd.DataFrame, rules: CleaningRules = CleaningRule
                 sc_in_lap = t
             continue
 
-        if flag == "RED":
+        if ouvre_rouge(flag, msg):
             open_red = t
-        elif flag == "GREEN" and open_red is not None:
+        elif ferme_rouge(flag, msg) and open_red is not None:
             windows.append((open_red, t, "RED"))
             open_red = None
 

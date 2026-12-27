@@ -2,7 +2,7 @@ import re
 
 import numpy as np
 import pandas as pd
-from paddock.socle.cleaning import est_vsc
+from paddock.socle.cleaning import est_vsc, ferme_rouge, ouvre_rouge
 
 from .config import GOMMES_SECHES, Carburant, Seuils
 
@@ -122,9 +122,9 @@ def fenetres_neutralisation(rc: list[dict], seuils: Seuils = Seuils()) -> pd.Dat
             elif "IN THIS LAP" in msg:
                 sc_rentre = True
             continue
-        if flag == "RED":
+        if ouvre_rouge(flag, msg):
             rouge = rouge or t
-        elif flag == "GREEN" and rouge is not None:
+        elif ferme_rouge(flag, msg) and rouge is not None:
             fen.append((rouge, t, "ROUGE"))
             rouge = None
         if flag in ("YELLOW", "DOUBLE YELLOW"):

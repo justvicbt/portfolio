@@ -55,6 +55,31 @@ def test_virtual_safety_car_is_not_mistaken_for_safety_car(prefix):
     assert w["status"].tolist() == ["VSC"]
 
 
+@pytest.mark.parametrize("ouverture, fermeture", [
+    (("Flag", "RED", "Track", None, "RED FLAG"),                          # libellés de 2025
+     ("Flag", "GREEN", None, None, "GREEN LIGHT - PIT EXIT OPEN")),
+    (("Other", None, None, None, "RED FLAG - RACE SUSPENDED"),            # libellés de 2026
+     ("SessionStatus", None, None, None, "SESSION STARTED")),
+])
+def test_drapeau_rouge_reconnu_quel_que_soit_le_libelle(ouverture, fermeture):
+    w = neutralisation_windows(rc([
+        (0, "SessionStatus", None, None, None, "SESSION STARTED"),
+        (150, *ouverture),
+        (250, "Flag", "CLEAR", "Track", None, "TRACK CLEAR"),
+        (350, *fermeture),
+    ]))
+    assert w.to_dict("records") == [{"start": at(150), "end": at(350), "status": "RED"}]
+    assert assign_track_status(laps_every_100s(5), w).tolist() == ["GREEN", "RED", "RED", "RED", "GREEN"]
+
+
+@pytest.mark.parametrize("message", [
+    "RED FLAG INFRINGEMENT", "INCIDENT INVOLVING CAR 6 (HAD) NOTED - RED FLAG INFRINGEMENT", "CHEQUERED FLAG"])
+def test_infraction_et_damier_ne_sont_pas_des_drapeaux_rouges(message):
+    w = neutralisation_windows(rc([(100, "Other", None, None, None, message),
+                                   (200, "SessionStatus", None, None, None, "SESSION STARTED")]))
+    assert w.empty
+
+
 def test_sector_yellow_closed_by_matching_sector_clear_or_fallback():
     w = neutralisation_windows(rc([
         (100, "Flag", "YELLOW", "Sector", 7, "YELLOW IN TRACK SECTOR 7"),

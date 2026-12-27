@@ -68,6 +68,14 @@ def test_fenetres_de_neutralisation_et_tour_de_relance(vsc):
     assert list(etat) == ["", "SC", "SC", "SC", "SC", "SC", "", "VSC", "VSC", "", "", "JAUNE", ""]
 
 
+def test_drapeau_rouge_de_2026_sans_drapeau_dans_le_message():
+    f = fenetres_neutralisation([
+        {"date": _t(100), "category": "Other", "message": "RED FLAG - RACE SUSPENDED"},
+        {"date": _t(500), "category": "SessionStatus", "message": "SESSION STARTED"},
+        {"date": _t(600), "category": "Other", "message": "INCIDENT INVOLVING CAR 6 (HAD) NOTED - RED FLAG INFRINGEMENT"}])
+    assert f.to_dict("records") == [{"debut": pd.Timestamp(_t(100)), "fin": pd.Timestamp(_t(500)), "type": "ROUGE"}]
+
+
 def test_tour_annule_par_le_temps_ou_par_l_heure_et_reintegration():
     df = tours([{"tour": n, "numero": 4, "duree": d} for n, d in ((1, 90.0), (2, 82.533), (3, 82.0), (4, 81.9))])
     rc = [{"date": _t(500), "message": "CAR 4 (NOR) TIME 1:22.533 DELETED - TRACK LIMITS AT TURN 7 LAP 3 15:42:20"},
