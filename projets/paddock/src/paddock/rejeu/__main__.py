@@ -3,6 +3,7 @@
     python -m paddock rejeu --saison 2025 --courses Suzuka --pilote NOR --arrets 18
     python -m paddock rejeu --saison 2025 --courses Suzuka --pilote NOR --arrets 15 35 --gommes MEDIUM HARD HARD
     python -m paddock rejeu calibrer     # paramètres communs et cas de Suzuka, dans docs/rejeu/results/
+    python -m paddock rejeu valider      # validation sur les vrais arrêts (docs/rejeu/protocole.md), même dossier
 
 --arrets : le dernier tour de chaque train. Sans --gommes, les gommes de la vraie course, dans le même ordre.
 """
@@ -73,6 +74,10 @@ def main() -> None:
         t = reference()
         t.to_csv(RESULTATS / "suzuka_2025_NOR.csv", index=False, float_format="%.4g")
         print(t.round(2).to_string(index=False))
+        return
+    if sys.argv[1:2] == ["valider"]:
+        from .validation import valider
+        print(valider()["validation_verdict"].round(3).to_string(index=False))
         return
     a = argparse.ArgumentParser(prog="python -m paddock rejeu", description=__doc__,
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
