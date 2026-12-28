@@ -1,7 +1,6 @@
 import { readdirSync, readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { type Cadre, cadrer, drapeau, meilleurCap, niveau, projeter, socle } from '../src/maquette.ts'
-import { lireTrace } from '../src/piste.ts'
 
 const dossier = new URL('../public/donnees/', import.meta.url)
 const courses = readdirSync(dossier).filter((f) => /^\d{4}-/.test(f))
@@ -30,14 +29,29 @@ describe.each(courses)('maquette de %s', (fichier) => {
   })
 
   it('place une voiture au même endroit du tracé que le plan à plat', () => {
-    const plat = lireTrace(trace, 1000, 1000, 0)
+    // Le même tracé à plat, à l'échelle du cadre, chaque segment parcouru à la vitesse moyenne de ses deux bouts.
+    const N = trace.length
+    const moyenne = trace.reduce((t: number, p: number[]) => t + (p[2] ?? 0), 0) / trace.filter((p: number[]) => p[2] !== null).length
+    const etendue = (k: 0 | 1) => Math.max(...trace.map((p: number[]) => p[k])) - Math.min(...trace.map((p: number[]) => p[k]))
+    const echelle = 1000 / Math.max(etendue(0), etendue(1))
+    const durees = trace.map((p: number[], i: number) => {
+      const q = trace[(i + 1) % N]
+      return Math.hypot(q[0] - p[0], q[1] - p[1]) / Math.max(((p[2] ?? moyenne) + (q[2] ?? moyenne)) / 2, 30)
+    })
+    const total = durees.reduce((a: number, b: number) => a + b, 0)
+    const plat = (f: number) => {
+      let [i, reste] = [0, f * total]
+      while (reste > durees[i] && i < N - 1) reste -= durees[i++]
+      const [p, q, part] = [trace[i], trace[(i + 1) % N], reste / (durees[i] || 1)]
+      return { x: (p[0] + part * (q[0] - p[0])) * echelle, y: (p[1] + part * (q[1] - p[1])) * echelle }
+    }
     const vue = { cap: 0, haut: Math.PI / 2 }
     const p = projeter({ ...s, Z: s.Z.map(() => 0) }, vue, cadrer({ ...s, Z: s.Z.map(() => 0) }, vue, { x0: 0, y0: 0, x1: 1000, y1: 1000 }))
     const distances = (point: (f: number) => { x: number; y: number }) => Array.from({ length: 20 }, (_, i) => {
       const [a, b] = [point(i / 20), point(((i + 7) % 20) / 20)]
       return Math.hypot(a.x - b.x, a.y - b.y)
     })
-    const [a, b] = [distances((f) => ({ x: plat.point(f)[0], y: plat.point(f)[1] })), distances(p.point)]
+    const [a, b] = [distances(plat), distances(p.point)]
     a.forEach((d, i) => expect(b[i]).toBeCloseTo(d, 3))
   })
 
@@ -51,6 +65,32 @@ describe.each(courses)('maquette de %s', (fichier) => {
       expect(d.gauche + 110).toBeLessThanOrEqual(fenetre.x1)
       expect(d.tete.y).toBeGreaterThanOrEqual(0)
     }
+  })
+})
+
+describe('le pont de Suzuka', () => {
+  const s = socle(lire('2025-suzuka.json').trace)
+  const dessus = s.temps[s.ponts[0]]
+  // L'autre passage : le point le plus proche du pont, à plat, ailleurs dans le tour.
+  const [p] = s.ponts
+  const autre = s.X.map((x, i) => ({ i, d: Math.abs(i - p) < 40 ? Infinity : Math.hypot(x - s.X[p], s.Y[i] - s.Y[p]) })).reduce((a, b) => (b.d < a.d ? b : a)).i
+  const vue = (cap: number, haut = 0.8) => projeter(s, { cap, haut }, cadrer(s, { cap, haut }, CADRES[0][1]))
+
+  it('ne redessine que les blocs du croisement', () => {
+    expect(s.blocsPont.size).toBeGreaterThan(1)
+    expect(s.blocsPont.size / vue(0).blocs.length).toBeLessThan(0.12)
+    expect(vue(0.6).blocs.filter((b) => b.pont).length).toBe(s.blocsPont.size)
+  })
+  it('sait qui roule dessus et qui passe dessous, à tous les angles', () => {
+    for (let cap = 0; cap < 6.3; cap += 0.2) expect([vue(cap).etage(dessus), vue(cap).etage(s.temps[autre])], String(cap)).toEqual(['pont', 'dessous'])
+  })
+  it("met devant ce qui est sorti du côté de l'œil, et derrière ce qui est de l'autre", () => {
+    const cotes = (cap: number) => [autre - 12, autre + 12].map((i) => vue(cap).etage(s.temps[i]))
+    expect(cotes(0.6).toSorted()).toEqual(['dessous', 'devant'])
+    expect(cotes(0.6 + Math.PI)).toEqual(cotes(0.6).toReversed())
+  })
+  it("n'existe sur aucun autre circuit", () => {
+    for (const f of courses.filter((f) => !f.includes('suzuka'))) expect(socle(lire(f).trace).blocsPont.size, f).toBe(0)
   })
 })
 

@@ -18,7 +18,7 @@ export interface Point { x: number; y: number; echelle: number; loin: number }
 const RECUL = 3.1                 // distance de l'œil au centre ; le circuit va de -1 à 1 sur son plus grand côté
 const DEMI_LARGEUR = 0.024
 const EPAISSEUR = 0.045
-const PONT = { hauteur: 0.085, plat: 0.05, pente: 0.3 }
+const PONT = { hauteur: 0.085, plat: 0.05, pente: 0.3, croisement: 0.24 }   // croisement : ce que le pont peut cacher, vu au plus bas
 const OMBRE = { dx: 0.05, dy: -0.05 }
 const BLOC = 6                    // segments par bloc : les blocs se dessinent du plus loin au plus proche
 const BAS_KMH = 30
@@ -35,6 +35,8 @@ export interface Socle {
   temps: number[]
   /** Points où le tracé passe au-dessus de lui-même. */
   ponts: number[]
+  /** Blocs qui forment ces ponts : on les redessine par-dessus ce qui passe dessous. */
+  blocsPont: Set<number>
 }
 
 const modulo = (a: number, n: number) => ((a % n) + n) % n
@@ -63,13 +65,17 @@ export function socle(points: Points): Socle {
     const r = Math.max(0, 1 - Math.max(0, loin - PONT.plat) / PONT.pente)
     return PONT.hauteur * r * r * (3 - 2 * r)
   })))
+  const blocsPont = new Set(Array.from({ length: Math.ceil(N / BLOC) }, (_, b) => b).filter((b) => ponts.some((p) => {
+    const ecart = Math.abs(longueur[Math.min(b * BLOC + BLOC / 2, N - 1)] - longueur[p])
+    return Math.min(ecart, longueur[N] - ecart) < PONT.croisement
+  })))
   const normales = X.map((_, i) => {
     const [a, b] = [modulo(i - 1, N), (i + 1) % N]
     const [dx, dy] = [X[b] - X[a], Y[b] - Y[a]]
     const l = Math.hypot(dx, dy) || 1
     return [-dy / l, dx / l]
   })
-  return { X, Y, Z, nx: normales.map((n) => n[0]), ny: normales.map((n) => n[1]), temps: cumul.map((t) => t / cumul[N]), ponts }
+  return { X, Y, Z, nx: normales.map((n) => n[0]), ny: normales.map((n) => n[1]), temps: cumul.map((t) => t / cumul[N]), ponts, blocsPont }
 }
 
 /**
@@ -91,9 +97,13 @@ function croisements(X: number[], Y: number[], longueur: number[]): number[] {
   return out
 }
 
+/** Sous le pont ou loin de lui ; dessus ; devant, du côté de l'œil : son mât se dessine alors par-dessus le pont. */
+export type Etage = 'dessous' | 'pont' | 'devant'
+
 export interface Projection {
   /** Du plus loin au plus proche : pour chaque bloc, le flanc puis le dessus. */
-  blocs: { flanc: string; dessus: string }[]
+  blocs: { flanc: string; dessus: string; pont: boolean }[]
+  etage: (fraction: number) => Etage
   ombre: string
   /** Place d'une voiture à cette fraction du tour ; hauteur : au-dessus de la piste. */
   point: (fraction: number, hauteur?: number) => Point
@@ -143,7 +153,7 @@ export function projeter(s: Socle, vue: Vue, camera: Camera): Projection {
   const [ox, oy] = [OMBRE.dx * ca + OMBRE.dy * sa, -OMBRE.dx * sa + OMBRE.dy * ca]
   const bord = (i: number, c: number): [number, number] => [X[i] + c * nx[i] * DEMI_LARGEUR, Y[i] + c * ny[i] * DEMI_LARGEUR]
   let ombre = ''
-  const blocs: { flanc: string; dessus: string; loin: number }[] = []
+  const blocs: { flanc: string; dessus: string; pont: boolean; loin: number }[] = []
   for (let debut = 0; debut < N; debut += BLOC) {
     let [flanc, dessus] = ['', '']
     for (let i = debut; i < Math.min(debut + BLOC, N); i++) {
@@ -157,24 +167,36 @@ export function projeter(s: Socle, vue: Vue, camera: Camera): Projection {
       ombre += quad(sol(g0), sol(g1), sol(d1), sol(d0))
     }
     const m = Math.min(debut + BLOC / 2, N - 1)
-    blocs.push({ flanc, dessus, loin: voir(X[m], Y[m], Z[m]).loin - (Z[m] > PONT.hauteur / 3 ? 0.12 : 0) })
+    blocs.push({ flanc, dessus, pont: s.blocsPont.has(debut / BLOC), loin: voir(X[m], Y[m], Z[m]).loin - (Z[m] > PONT.hauteur / 3 ? 0.12 : 0) })
   }
   blocs.sort((a, b) => b.loin - a.loin)
   const [a, b] = [voir(...bord(0, 1), Z[0]), voir(...bord(0, -1), Z[0])]
+  /** Le point du tracé juste avant cette fraction du tour, et la part du chemin jusqu'au suivant. */
+  const trouver = (fraction: number): [i: number, r: number] => {
+    const vise = modulo(fraction, 1)
+    let [bas, haut] = [0, N - 1]
+    while (bas < haut) {
+      const milieu = (bas + haut + 1) >> 1
+      if (temps[milieu] <= vise) bas = milieu
+      else haut = milieu - 1
+    }
+    return [bas, (vise - temps[bas]) / (temps[bas + 1] - temps[bas] || 1)]
+  }
   return {
     blocs,
     ombre,
     arrivee: `M${lettres(a)}L${lettres(b)}`,
+    etage(fraction) {
+      const [i] = trouver(fraction)
+      if (!s.ponts.length) return 'dessous'
+      if (s.blocsPont.has(Math.floor(i / BLOC))) return 'pont'
+      const p = s.ponts[0]
+      const versOeil = nx[p] * sa + ny[p] * ca < 0 ? 1 : -1
+      return ((X[i] - X[p]) * nx[p] + (Y[i] - Y[p]) * ny[p]) * versOeil > DEMI_LARGEUR ? 'devant' : 'dessous'
+    },
     point(fraction, hauteur = 0) {
-      const vise = modulo(fraction, 1)
-      let [bas, haut] = [0, N - 1]
-      while (bas < haut) {
-        const milieu = (bas + haut + 1) >> 1
-        if (temps[milieu] <= vise) bas = milieu
-        else haut = milieu - 1
-      }
+      const [bas, r] = trouver(fraction)
       const j = (bas + 1) % N
-      const r = (vise - temps[bas]) / (temps[bas + 1] - temps[bas] || 1)
       const entre = (v: number[]) => v[bas] + r * (v[j] - v[bas])
       return voir(entre(X), entre(Y), entre(Z) + hauteur)
     },
