@@ -1,11 +1,18 @@
 import { type ReactNode, useEffect, useState } from 'react'
 
 export const DEPOT = 'https://github.com/justvicbt/portfolio'
+export const LICENCE = 'https://creativecommons.org/licenses/by-nc-sa/4.0/'
 export const PROJET = `${DEPOT}/tree/main/projets/paddock`
 const PAGES = [['/', 'Rejouer'], ['/courses', 'Courses'], ['/fiabilite', 'Fiabilité'], ['/methode', 'Méthode']]
 
+/** Le navigateur cherche l'ancre avant que la page existe : on y va une fois le contenu affiché. */
+export function allerALAncre(): void {
+  document.getElementById(location.hash.slice(1))?.scrollIntoView()
+}
+
 /** En-tête, navigation et pied de page, communs aux quatre pages. outils : la deuxième ligne de l'en-tête. */
 export function Cadre({ page, titre, outils, children }: { page: string; titre?: string; outils?: ReactNode; children: ReactNode }) {
+  useEffect(allerALAncre, [])
   useEffect(() => {
     if (titre) document.title = `${titre}, Paddock`
   }, [titre])
@@ -24,7 +31,12 @@ export function Cadre({ page, titre, outils, children }: { page: string; titre?:
       <main>{children}</main>
       <footer>
         <p>Un projet de Victor Bessaguet. Les autres sont sur <a href={DEPOT}>mon portfolio GitHub</a>.</p>
-        <p>Site non officiel, sans lien avec la Formule 1, sa fédération ni les écuries. Données : OpenF1.</p>
+        {/* Texte demandé aux sites non officiels : formula1.com/en/toolbar/guidelines.html, partie Internet. Ne pas le traduire. */}
+        <p lang="en">
+          This website is unofficial and is not associated in any way with the Formula 1 companies. F1, FORMULA ONE, FORMULA 1, FIA FORMULA ONE WORLD
+          CHAMPIONSHIP, GRAND PRIX and related marks are trade marks of Formula One Licensing B.V.
+        </p>
+        <p>Données : <a href="https://openf1.org">OpenF1</a>, <a href={LICENCE}>CC BY-NC-SA 4.0</a>. <a href="/methode#mentions">Mentions</a>.</p>
       </footer>
     </>
   )

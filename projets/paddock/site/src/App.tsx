@@ -15,7 +15,7 @@ import { deplacer, dessinable, retirer } from './plan.ts'
 import { CopierLien, Reglages } from './Reglages.tsx'
 import { Relais, neutralisations } from './Relais.tsx'
 import { Issues, PanneauReel, PanneauResultat } from './Resultat.tsx'
-import { ETATS, de, entier, famille, majuscule, phrase, rang, sansCodes, secondes, tours as enTours } from './textes.ts'
+import { ETATS, de, entier, famille, majuscule, phrase, phraseRetard, rang, sansCodes, secondes, tours as enTours } from './textes.ts'
 
 /** Adresse et état de l'écran, toujours d'accord. Un nouveau pilote ou une nouvelle course s'ajoute à l'historique. */
 function useAdresse(): [Adresse, (a: Partial<Adresse>) => void] {
@@ -42,15 +42,15 @@ function useAdresse(): [Adresse, (a: Partial<Adresse>) => void] {
 
 export function App() {
   const [adresse, changer] = useAdresse()
-  const { lu: index } = useJson<Index>('/courses/index.json')
-  const { lu: fichier, erreur } = useJson<FichierCourse>(`/courses/${adresse.course}.json`)
+  const { lu: index } = useJson<Index>('/donnees/index.json')
+  const { lu: fichier, erreur } = useJson<FichierCourse>(`/donnees/${adresse.course}.json`)
   const code = fichier && (fichier.pilotes.find((p) => p.code === adresse.pilote) ?? fichier.pilotes.find((p) => p.modifiable) ?? fichier.pilotes[0]).code
   const outils = (
     <>
       <ChoixCourse index={index} valeur={adresse.course} onChange={(course) => changer({ course, pilote: null, plan: null, normal: false })} />
       {fichier && <ChoixPilote fichier={fichier} code={code!} onChange={(pilote) => changer({ pilote, plan: null, normal: false })} />}
       {fichier && (
-        <a className="confiance" href="/fiabilite">
+        <a className="confiance" href="/fiabilite#confiance">
           Confiance : {fichier.confiance.niveau}{fichier.confiance.raison && `, ${fichier.confiance.raison}`}
         </a>
       )}
@@ -123,6 +123,7 @@ function Rejeu({ fichier, code, adresse, onChange }: PropsRejeu) {
             avec l'usure des pneus mesurée <span className="lie">ce jour-là</span>.
           </p>
         )}
+        {resultat && !resultat.gain && <p className="retard">{phraseRetard(resultat)}</p>}
         {resultat && <Issues r={resultat} reelle={reelle!} />}
         <p>{pilote ? situation : `${majuscule(fiche.raison ?? `course non rejouable : ${fichier.confiance.raison}`)}. ${fiche.place ? situation : ''}`}</p>
       </div>

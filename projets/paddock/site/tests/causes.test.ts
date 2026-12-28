@@ -2,7 +2,7 @@ import { expect, test } from 'vitest'
 import {
   type Causes, type Plan, central, echelonner, gain, lireCourse, preparerPilote, rejouer, sansCause, simuler, suivreRates, tirer,
 } from '../src/moteur/index.ts'
-import { fichierCourse, parite } from './lire.ts'
+import { absente, fichierCourse, parite } from './lire.ts'
 
 const somme = (c: Causes) => Object.values(c).reduce((s, x) => s + x, 0)
 const ouvrir = (nom: string, code: string) => preparerPilote(lireCourse(fichierCourse(nom)), code)
@@ -19,12 +19,12 @@ test('la somme des causes est le gain, à chaque simulation de chaque scénario 
   }
 })
 
-test('la moyenne affichée est la somme des causes affichées', () => {
+test.skipIf(absente('2025-suzuka'))('la moyenne affichée est la somme des causes affichées', () => {
   const r = simuler(ouvrir('2025-suzuka', 'NOR'), [[1, 'M', 0], [18, 'H', 0]])
   expect(somme(r.gain!.causes)).toBeCloseTo(r.gain!.moyenne, 6)
 })
 
-test('la part des pneus est celle du modèle, tour par tour', () => {
+test.skipIf(absente('2025-suzuka'))('la part des pneus est celle du modèle, tour par tour', () => {
   const p = ouvrir('2025-suzuka', 'NOR')
   const { moyenne: m } = p.course.par.modele         // [niveau M, niveau H, pente M, pente H, tendance]
   const causes = sansCause()
@@ -37,7 +37,7 @@ test('la part des pneus est celle du modèle, tour par tour', () => {
   expect(causes.rates).toBe(0)
 })
 
-test('un arrêt raté retiré rend ses secondes, et rien d\'autre ne les explique', () => {
+test.skipIf(absente('2026-austin'))('un arrêt raté retiré rend ses secondes, et rien d\'autre ne les explique', () => {
   const p = ouvrir('2026-austin', 'ALO')
   const [[tour, enTrop]] = p.rates
   expect(tour).toBe(42)

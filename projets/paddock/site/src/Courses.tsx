@@ -1,20 +1,14 @@
 import { Cadre } from './Cadre.tsx'
 import { type Index, useJson } from './donnees.ts'
+import { NIVEAUX, type Niveau } from './niveaux.ts'
 import { majuscule, pluriel } from './textes.ts'
-
-const NIVEAUX = {
-  solide: { forme: '●', sens: "l'usure de chaque gomme et la durée des arrêts sont bien mesurées. On peut rejouer." },
-  fragile: { forme: '◐', sens: 'une mesure est incertaine. On peut rejouer, avec des intervalles plus larges.' },
-  indisponible: { forme: '○', sens: 'les mesures ne suffisent pas. La vraie course reste consultable.' },
-}
-type Niveau = keyof typeof NIVEAUX
 
 const mois = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'long', timeZone: 'UTC' })
 const jour = (date: string) => mois.format(new Date(date)).replace(/^1 /, '1er ')
 const adresse = (fichier: string) => `/${fichier.slice(0, 4)}/${fichier.slice(5)}`
 
 export default function Courses() {
-  const { lu, erreur } = useJson<Index>('/courses/index.json')
+  const { lu, erreur } = useJson<Index>('/donnees/index.json')
   const saisons = [...new Set(lu?.courses.map((c) => c.saison))].reverse()
   const compte = (n: Niveau) => lu!.courses.filter((c) => c.niveau === n).length
   return (
@@ -38,7 +32,7 @@ export default function Courses() {
                       <tr key={c.fichier}>
                         <td className="date">{jour(c.date)}</td>
                         <th scope="row"><a href={adresse(c.fichier)}>{c.nom}</a></th>
-                        <td className="niveau"><span aria-hidden="true">{NIVEAUX[c.niveau].forme}</span> {c.niveau}{c.raison && <small>{majuscule(c.raison)}</small>}</td>
+                        <td className="niveau"><span aria-hidden="true">{NIVEAUX[c.niveau].forme}</span> {c.niveau}{[c.raison, c.explication].map((t) => t && <small key={t}>{majuscule(t)}</small>)}</td>
                         <td className="chiffre">{c.modifiables || 'aucun'}</td>
                       </tr>
                     ))}

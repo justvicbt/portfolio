@@ -1,10 +1,14 @@
 import { readFileSync, readdirSync } from 'node:fs'
+import publication from '../publication.json' with { type: 'json' }
 import type { FichierCourse, Hasard, Plan } from '../src/moteur/index.ts'
 
 const lire = (chemin: string) => JSON.parse(readFileSync(new URL(chemin, import.meta.url), 'utf8'))
 
-export const fichiers = readdirSync(new URL('../public/courses/', import.meta.url)).filter((f) => f !== 'index.json').sort()
-export const fichierCourse = (nom: string): FichierCourse => lire(`../public/courses/${nom}.json`)
+export const fichiers = readdirSync(new URL('../public/donnees/', import.meta.url)).filter((f) => f !== 'index.json').sort()
+export const fichierCourse = (nom: string): FichierCourse => lire(`../public/donnees/${nom}.json`)
+/** Avec une sélection dans publication.json, les tests d'une course absente sont sautés et les comptes minimaux ne valent plus. */
+export const toutes = publication.courses === 'toutes'
+export const absente = (...noms: string[]) => !noms.every((n) => fichiers.includes(`${n}.json`))
 export const schema = () => lire('../schemas/course.json')
 
 interface Scenario {

@@ -94,6 +94,7 @@ a:hover { text-decoration-color: currentcolor; }
 
 .reponse { padding: 16px 0; min-height: 122px; }
 .reponse p { margin-top: 6px; color: var(--encre-2); }
+.reponse .retard { color: var(--encre); font-size: 19px; font-weight: 560; }
 .reponse .mode-d-emploi { color: var(--encre); font-size: 17px; }
 .si-sombre { display: none; }
 :root[data-theme='sombre'] .si-sombre { display: inline; }
@@ -277,6 +278,9 @@ a:hover { text-decoration-color: currentcolor; }
 .courbe.vous { stroke: var(--encre); stroke-width: 3; }
 .graduations { grid-column: 1; position: relative; font-size: 13px; color: var(--encre-2); }
 .graduations span { position: absolute; right: 8px; translate: 0 -50%; white-space: nowrap; }
+.debord { position: absolute; translate: -50% 0; padding: 0 4px; font-size: 13px; line-height: 16px; white-space: nowrap; background: var(--fond); pointer-events: none; }
+.debord.haut { top: 0; }
+.debord.bas { bottom: 0; }
 .sortie { position: absolute; translate: -50% 0; padding: 0 3px; font-size: 13px; line-height: 16px; white-space: nowrap; background: var(--fond); color: var(--encre-2); pointer-events: none; }
 .sortie.haut { top: 0; }
 .sortie.bas { bottom: 0; }
@@ -310,6 +314,7 @@ footer p + p { margin-top: 4px; }
   .confiance { font-size: 14px; }
   #pilotes { left: 16px; width: calc(100vw - 32px); }
   #pilotes li button { min-height: 42px; }
+  .reponse .retard { font-size: 17px; }
   .reponse { min-height: 182px; padding: 12px 0; }
   .avis, .reglages, .etats, .actions.seules { padding-left: 0; }
   .reglages thead { display: none; }
@@ -373,6 +378,8 @@ main table:not(.causes, .reglages table) { width: 100%; border-collapse: collaps
 .texte caption { text-align: left; font-weight: 640; padding-bottom: 2px; }
 .texte .chiffre { white-space: nowrap; }
 .defile { overflow-x: auto; }
+.definitions { margin-top: 22px; }
+.definitions .niveaux { margin-top: 6px; font-size: 16px; line-height: 1.45; }
 .dossier { counter-reset: partie; }
 .dossier h2::before { counter-increment: partie; content: counter(partie) '. '; }
 .sommaire { display: block; margin-top: 14px; }
@@ -382,7 +389,7 @@ main table:not(.causes, .reglages table) { width: 100%; border-collapse: collaps
 .sommaire li::before { content: counter(sommaire) '. '; color: var(--encre-2); }
 .sommaire a { padding: 4px 0; color: inherit; text-decoration: underline; text-decoration-color: var(--axe); text-underline-offset: 3px; }
 .sommaire a:hover { background: none; text-decoration-color: currentcolor; }
-section[id] { scroll-margin-top: 12px; }
+[id] { scroll-margin-top: 12px; }
 
 .couvertures { margin-top: 16px; }
 .couvertures figcaption { font-size: 14px; color: var(--encre-2); max-width: 90ch; }
@@ -405,7 +412,7 @@ section[id] { scroll-margin-top: 12px; }
 @media (min-width: 1101px) {
   .dossier { display: grid; grid-template-columns: 220px minmax(0, 860px); gap: 0 56px; max-width: none; }
   .dossier > * { grid-column: 2; }
-  .dossier > .sommaire { grid-area: 1 / 1 / span 7; position: sticky; top: 20px; align-self: start; margin-top: 26px; }
+  .dossier > .sommaire { grid-area: 1 / 1 / span 8; position: sticky; top: 20px; align-self: start; margin-top: 26px; }
   .sommaire ol { display: grid; gap: 8px; }
 }
 

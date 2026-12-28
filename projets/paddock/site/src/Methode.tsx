@@ -1,10 +1,10 @@
-import { Cadre, PROJET } from './Cadre.tsx'
+import { Cadre, DEPOT, LICENCE, PROJET } from './Cadre.tsx'
 import { type Index, useJson } from './donnees.ts'
 import { TIRAGES } from './moteur/resultat.ts'
-import { entier } from './textes.ts'
+import { entier, pluriel } from './textes.ts'
 
 export default function Methode() {
-  const { lu } = useJson<Index>('/courses/index.json')
+  const { lu } = useJson<Index>('/donnees/index.json')
   const saisons = [...new Set(lu?.courses.map((c) => c.saison))]
   return (
     <Cadre page="/methode" titre="Méthode">
@@ -34,7 +34,7 @@ export default function Methode() {
           <p>
             Les temps au tour, les pneus, les arrêts et les messages de la direction de course viennent
             d'<a href="https://openf1.org">OpenF1</a>.
-            {lu && ` Le site couvre ${lu.courses.length} courses de ${saisons.join(' et ')}, dont ${lu.courses.filter((c) => c.modifiables).length} où au moins un pilote est modifiable.`}
+            {lu && ` Le site couvre ${pluriel(lu.courses.length, 'course')} de ${saisons.join(' et ')}, dont ${lu.courses.filter((c) => c.modifiables).length} où au moins un pilote est modifiable.`}
           </p>
           <p>Un pilote n'est pas modifiable s'il a abandonné, si ses pneus sont inconnus ou si son arrêt a été une réparation. La liste des pilotes dit pourquoi.</p>
         </section>
@@ -53,6 +53,19 @@ export default function Methode() {
             <li><a href={`${PROJET}/docs/rejeu/README.md`}>L'étude complète</a>, avec les choix et les erreurs</li>
             <li><a href={`${PROJET}/src/paddock/rejeu`}>Le moteur de référence</a>, en Python</li>
             <li><a href={`${PROJET}/site`}>Le code de ce site</a>, en TypeScript, vérifié contre le moteur Python</li>
+          </ul>
+        </section>
+        <section id="mentions">
+          <h2>Mentions</h2>
+          <ul>
+            <li><strong>Éditeur.</strong> Victor Bessaguet, à titre personnel et sans but commercial.</li>
+            <li><strong>Contact.</strong> Par <a href={`${DEPOT}/issues`}>GitHub</a>.</li>
+            <li><strong>Hébergeur.</strong> Vercel Inc., 440 N Barranca Avenue #4133, Covina, CA 91723, États-Unis, <a href="https://vercel.com">vercel.com</a>.</li>
+            <li>
+              <strong>Données.</strong> <a href="https://openf1.org">OpenF1</a>, sous licence <a href={LICENCE}>CC BY-NC-SA 4.0</a>. Elles ont été nettoyées
+              et réduites à ce que le rejeu utilise. Les fichiers de courses de ce site restent sous la même licence.
+            </li>
+            <li><strong>Vie privée.</strong> Pas de cookie ni de mesure d'audience. Seul le choix du thème est gardé, dans votre navigateur.</li>
           </ul>
         </section>
       </article>

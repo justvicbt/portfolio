@@ -11,6 +11,8 @@ export interface Index {
     niveau: 'solide' | 'fragile' | 'indisponible'
     raison: string | null
     modifiables: number
+    /** Pourquoi si peu de pilotes sont modifiables, dans une course rejouable. */
+    explication: string | null
   }[]
 }
 

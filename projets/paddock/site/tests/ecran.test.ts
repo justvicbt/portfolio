@@ -1,16 +1,19 @@
 import { describe, expect, it, test } from 'vitest'
-import { type Adresse, ecrireAdresse, lireAdresse, lirePlan } from '../src/adresse.ts'
+import { type Adresse, accueil, ecrireAdresse, lireAdresse, lirePlan } from '../src/adresse.ts'
 import { type Plan, type Resultat, arrets, lireCourse, place, preparerPilote, refus, simuler } from '../src/moteur/index.ts'
 import { type Nom, comparables, heures, lireTrace, passages, placerNoms, situer, voiture } from '../src/piste.ts'
 import { ajouter, bornes, changerGomme, deplacer, dessinable } from '../src/plan.ts'
-import { arrondirEnsemble, de, famille, finitAvec, issues, phrase, pourcent, sansCodes, signe } from '../src/textes.ts'
-import { fichierCourse, fichiers, nommer, parite } from './lire.ts'
+import { arrondirEnsemble, de, famille, finitAvec, issues, phrase, phraseRetard, pourcent, sansCodes, signe } from '../src/textes.ts'
+import { absente, fichierCourse, fichiers, nommer, parite } from './lire.ts'
 
 const lire = (chemin: string) => lireAdresse(new URL(chemin, 'http://x'))
 
 describe('adresse', () => {
-  it('ouvre Suzuka 2025 avec Norris par défaut', () => {
-    expect(lire('/')).toEqual({ course: '2025-suzuka', pilote: 'NOR', plan: null, normal: false })
+  it('ouvre Suzuka 2025 avec Norris par défaut, ou la première course publiée', () => {
+    expect(accueil('toutes')).toEqual({ course: '2025-suzuka', pilote: 'NOR' })
+    expect(accueil(['2025-monza', '2025-suzuka'])).toEqual({ course: '2025-suzuka', pilote: 'NOR' })
+    expect(accueil(['2025-monza', '2026-austin'])).toEqual({ course: '2025-monza', pilote: null })
+    expect(fichiers).toContain(`${lire('/').course}.json`)
   })
   it('garde tout le scénario, aller et retour', () => {
     const a: Adresse = { course: '2026-austin', pilote: 'ALO', plan: [[1, 'S', 0], [29, 'M', 0], [42, 'S', 3]], normal: true }
@@ -64,26 +67,35 @@ describe('textes', () => {
     const dire = (places: [number, number][], reelle: number) => phrase('Norris', resultat(places), reelle)
       .replace("Si les autres n'avaient rien changé, Norris aurait ", '').replaceAll('\u00a0', ' ')
     expect(dire([[1, 0.32], [2, 0.33], [3, 0.35]], 2)).toBe('fait mieux que 2e dans 32 % des simulations, et moins bien dans 35 %.')
-    expect(dire([[2, 0.95], [3, 0.05]], 2)).toBe('gardé sa 2e place dans 95 % des simulations.')
-    expect(dire([[7, 0.4], [8, 0.595], [9, 0.005]], 8)).toBe('fait mieux que 8e dans 40 % des simulations.')
-    expect(dire([[7, 0.005], [8, 0.2], [9, 0.795]], 8)).toBe('fait moins bien que 8e dans 80 % des simulations.')
-    expect(dire([[1, 0.01], [6, 0.99]], 1)).toBe('perdu la 1re place dans 99 % des simulations.')
+    expect(dire([[16, 0.04], [17, 0.96]], 17)).toBe('gardé sa 17e place dans 96 % des simulations, et fait mieux dans 4 %.')
+    expect(dire([[2, 0.95], [3, 0.05]], 2)).toBe('gardé sa 2e place dans 95 % des simulations, et fait moins bien dans 5 %.')
+    expect(dire([[1, 0.03], [2, 0.95], [3, 0.02]], 2)).toBe('gardé sa 2e place dans 95 % des simulations, fait mieux dans 3 % et moins bien dans 2 %.')
+    expect(dire([[2, 0.995], [3, 0.005]], 2)).toBe('gardé sa 2e place dans 100 % des simulations.')
+    expect(dire([[7, 0.4], [8, 0.595], [9, 0.005]], 8)).toBe('fait mieux que 8e dans 40 % des simulations, et gardé sa place dans 60 %.')
+    expect(dire([[7, 0.005], [8, 0.2], [9, 0.795]], 8)).toBe('fait moins bien que 8e dans 80 % des simulations, et gardé sa place dans 20 %.')
+    expect(dire([[15, 1]], 16)).toBe('fait mieux que 16e dans 100 % des simulations.')
+    expect(dire([[1, 0.005], [6, 0.995]], 1)).toBe('perdu la 1re place dans 100 % des simulations.')
+    expect(dire([[1, 0.4], [2, 0.6]], 1)).toBe("perdu la 1re place dans 60 % des simulations, et l'aurait gardée dans 40 %.")
     expect(dire([[1, 0.95], [2, 0.05]], 1)).toBe("gardé la 1re place dans 95 % des simulations, et l'aurait perdue dans 5 %.")
-    expect(dire([[1, 1]], 1)).toBe('gardé la 1re place dans 100 % des simulations.')
-    expect(phrase('Norris', resultat([[15, 1]], { simule: 1, part: 0.77 }, null), 8)).toMatch(/aurait fini avec un tour de retard dans 77\u00a0% des simulations\.$/)
   })
-  it("ne cite jamais la seule issue favorable quand l'autre atteint 1 %", () => {
+  it('met le tour perdu sur une deuxième ligne, sans changer la phrase', () => {
+    const r = resultat([[8, 0.26], [15, 0.74]], { simule: 1, part: 0.77 }, null)
+    expect(phrase('Norris', r, 8)).toMatch(/aurait fait moins bien que 8e dans 74\u00a0% des simulations, et gardé sa place dans 26\u00a0%\.$/)
+    expect(phraseRetard(r)).toBe('Il finit avec un tour de retard dans 77\u00a0% des simulations.')
+    expect(phraseRetard(resultat([[8, 1]]))).toBeNull()
+  })
+  it('cite toujours un côté qui atteint 1 %, favorable ou non', () => {
     const verifier = (r: Resultat, reelle: number, ou: string) => {
-      if (!r.gain) return
       const s = phrase('X', r, reelle)
-      const { mieux, moins } = issues(r, reelle)
-      if (/mieux/.test(s)) expect(moins < 0.01 || /moins bien/.test(s), `${ou} : ${s}`).toBe(true)
-      if (/moins bien/.test(s)) expect(mieux < 0.01 || /mieux/.test(s), `${ou} : ${s}`).toBe(true)
-      if (reelle === 1) expect(moins < 0.01 || /perdue?/.test(s), `${ou} : ${s}`).toBe(true)
+      const { mieux, pareil, moins } = issues(r, reelle)
+      const cite = [[mieux, /fait mieux/], [moins, reelle === 1 ? /perdue?/ : /moins bien/]] as const
+      for (const [part, mots] of cite) expect(mots.test(s), `${ou} : ${s}`).toBe(part >= 0.01)
+      if ((mieux < 0.01 || moins < 0.01) && pareil >= 0.01) expect(s, ou).toMatch(/gardée?/)
     }
     for (let k = 0; k <= 200; k++) {                 // tous les partages, au demi-point près
       for (let m = 0; m <= 200 - k; m++) {
-        for (const reelle of [1, 5]) verifier(resultat([[4, reelle === 1 ? 0 : k / 200], [reelle, (200 - k - m) / 200], [6, m / 200]]), reelle, `${k} ${m}`)
+        verifier(resultat([[4, k / 200], [5, (200 - k - m) / 200], [6, m / 200]]), 5, `${k} ${m}`)
+        if (k === 0) verifier(resultat([[1, (200 - m) / 200], [6, m / 200]]), 1, `vainqueur ${m}`)
       }
     }
     for (const c of parite()) {
@@ -108,7 +120,7 @@ describe('textes', () => {
       expect(somme).toBeCloseTo(Math.round(v.reduce((s, x) => s + x, 0) * 10) / 10, 9)
     }
   })
-  it('un tour gagné ou perdu dans une majorité retire les secondes', () => {
+  test.skipIf(absente('2025-montreal'))('un tour gagné ou perdu dans une majorité retire les secondes', () => {
     const p = preparerPilote(lireCourse(fichierCourse('2025-montreal')), 'HUL')
     const r = simuler(p, [[1, 'M', 0], [30, 'H', 1]])
     expect(r.gain).toBeNull()
@@ -118,9 +130,8 @@ describe('textes', () => {
 })
 
 describe('circuit', () => {
-  const f = fichierCourse('2025-suzuka')
-  const nor = f.pilotes.find((p) => p.code === 'NOR')!
-  it('place une voiture entre deux passages, et la dit aux stands pendant un arrêt', () => {
+  test.skipIf(absente('2025-suzuka'))('place une voiture entre deux passages, et la dit aux stands pendant un arrêt', () => {
+    const nor = fichierCourse('2025-suzuka').pilotes.find((p) => p.code === 'NOR')!
     const v = voiture(heures(nor), passages(nor), nor.etat_piste)
     expect([...v.entrees]).toEqual([21])
     expect(situer(v, (v.T[9] + v.T[10]) / 2)).toEqual({ fraction: 0.5, auxStands: false })

@@ -1,7 +1,8 @@
-import type { ReactNode } from 'react'
-import { Cadre, PROJET } from './Cadre.tsx'
+import { type ReactNode, useEffect } from 'react'
+import { Cadre, PROJET, allerALAncre } from './Cadre.tsx'
 import { useJson } from './donnees.ts'
 import { CENTIEMES, type Condition, type Fiabilite as Mesures, compter, ecart, enPourcent, entre, lire, mesurer, passe } from './mesures.ts'
+import { NIVEAUX, type Niveau } from './niveaux.ts'
 import { decimal, enLettres, majuscule, pluriel, secondes } from './textes.ts'
 
 /** Aucun chiffre n'est écrit ici : tous viennent de fiabilite.json, et tests/fiabilite.test.tsx le vérifie. */
@@ -30,6 +31,7 @@ const CHANGEMENTS = [
 ]
 
 export function Dossier({ f }: { f: Mesures }) {
+  useEffect(allerALAncre, [])
   const { regles, validation: v, version_1: v1 } = f
   const [vues, anciennes] = [v.conditions['2'], v.conditions['1']]
   const [c1, c2, c4] = [lire(vues, 'C1'), lire(vues, 'C2'), lire(vues, 'C4')]
@@ -71,6 +73,13 @@ export function Dossier({ f }: { f: Mesures }) {
         les {enLettres(vues.length)} conditions écrites avant le test, dont une de justesse. Cette page montre aussi où il se trompe.
       </p>
       <nav className="sommaire" aria-label="Parties du dossier"><ol>{PARTIES.map(([id, nom]) => <li key={id}><a href={`#${id}`}>{nom}</a></li>)}</ol></nav>
+
+      <div id="confiance" className="definitions">
+        <p>Le reste de cette page juge le moteur. Chaque course a en plus son propre niveau de confiance :</p>
+        <dl className="niveaux">
+          {(Object.keys(NIVEAUX) as Niveau[]).map((n) => <div key={n}><dt><span aria-hidden="true">{NIVEAUX[n].forme}</span> {majuscule(n)} :</dt><dd>{NIVEAUX[n].sens}</dd></div>)}
+        </dl>
+      </div>
 
       <Partie id="question">
         <p className="cle">Un pilote vient de changer de pneus. Où sera-t-il {regles.horizon} tours plus tard ?</p>

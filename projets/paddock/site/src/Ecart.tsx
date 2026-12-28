@@ -2,7 +2,7 @@ import type { PointerEvent } from 'react'
 import type { FichierCourse, Resultat } from './moteur/index.ts'
 import { comparables, heures, passages } from './piste.ts'
 import { Axe, Reperes } from './Relais.tsx'
-import { famille, rang, secondes } from './textes.ts'
+import { famille, rang, secondes, signe } from './textes.ts'
 
 interface Props {
   fichier: FichierCourse
@@ -41,8 +41,9 @@ function sorties(v: number[], min: number, max: number): { haut: boolean; milieu
 }
 
 /**
- * Écart avec un rival à la fin de chaque tour : au-dessus de zéro, le pilote est devant. L'échelle ne tient compte que des tours
- * comparables : quand l'un s'est arrêté et pas l'autre, la courbe sort du cadre et un repère le dit.
+ * Écart avec un rival à la fin de chaque tour : au-dessus de zéro, le pilote est devant. L'échelle ne tient compte que des deux
+ * traits, aux tours comparables : quand l'un s'est arrêté et pas l'autre, le trait sort du cadre et un repère le dit. La zone
+ * des simulations est coupée au bord du cadre, avec la valeur qu'elle atteint.
  */
 export function Ecart({ fichier, code, rival, r, arrets, tour, onRival, onTour }: Props) {
   const { tours } = fichier.course
@@ -53,16 +54,23 @@ export function Ecart({ fichier, code, rival, r, arrets, tour, onRival, onTour }
   const reel = devant(heures(fiche(code)))
   const [vous, haut, bas] = r ? [devant(r.milieu), devant(r.bande.bas), devant(r.bande.haut)] : [[], [], []]
   const siens = passages(fiche(rival))
-  const lus = (v: number[], arretsDuPilote: Iterable<number>) => {
-    const ok = comparables(arretsDuPilote, siens, tours)
-    return v.filter((s, n) => ok[n] && Number.isFinite(s))
-  }
-  const valeurs = [...lus(reel, passages(fiche(code))), ...[vous, haut, bas].flatMap((v) => lus(v, arrets ?? []))]
+  const lus = (v: number[], ok: boolean[]) => v.flatMap((s, n) => (ok[n] && Number.isFinite(s) ? [{ s, n }] : []))
+  const egaux = comparables(arrets ?? [], siens, tours)
+  const valeurs = [...lus(reel, comparables(passages(fiche(code)), siens, tours)), ...lus(vous, egaux)].map(({ s }) => s)
   const [min, max] = [Math.min(...valeurs, -ECHELLE_MIN_S), Math.max(...valeurs, ECHELLE_MIN_S)]
   const marge = ((max - min) * MARGE) / (100 - 2 * MARGE)
   // Deux repères trop proches n'en font qu'un.
   const reperes = [reel, vous].flatMap((v) => sorties(v, min - marge, max + marge)).sort((a, b) => a.milieu - b.milieu)
     .filter((s, i, t) => !t.slice(0, i).some((q) => q.haut === s.haut && s.milieu - q.milieu < tours * 0.14))
+  /** Où la zone sort du cadre : la valeur la plus lointaine, écrite au tour le plus loin d'un repère d'arrêt du même bord. */
+  const debords = [{ enHaut: true, v: haut }, { enHaut: false, v: bas }].flatMap(({ enHaut, v }) => {
+    const dehors = lus(v, egaux).filter(({ s }) => (enHaut ? s > max + marge : s < min - marge))
+    if (!dehors.length) return []
+    const libre = (n: number) => Math.min(...reperes.filter((r) => r.haut === enHaut).map((r) => Math.abs(r.milieu - n)))
+    const extreme = dehors.reduce((a, b) => (Math.abs(b.s) > Math.abs(a.s) ? b : a))
+    const ou = libre(extreme.n) > tours * 0.3 ? extreme : dehors.reduce((a, b) => (libre(b.n) > libre(a.n) ? b : a))
+    return [{ haut: enHaut, s: extreme.s, x: Math.min(Math.max(ou.n / tours, 0.2), 0.8) }]
+  })
   const y = (s: number) => MARGE + ((max - s) / (max - min)) * (100 - 2 * MARGE)
   const ligne = (v: number[]) => v.map((s, n) => (Number.isFinite(s) ? `${Number.isFinite(v[n - 1]) ? 'L' : 'M'}${n} ${y(s).toFixed(2)}` : '')).join('')
   const connus = haut.map((_, n) => n).filter((n) => Number.isFinite(haut[n]) && Number.isFinite(bas[n]))
@@ -110,15 +118,21 @@ export function Ecart({ fichier, code, rival, r, arrets, tour, onRival, onTour }
             <span key={`${s.haut} ${s.milieu}`} className={`sortie ${s.haut ? 'haut' : 'bas'}`} aria-hidden="true"
               style={{ left: `${Math.min(Math.max((s.milieu / tours) * 100, 4), 96)}%` }}>{s.haut ? '▲' : '▼'} arrêt</span>
           ))}
+          {debords.map(({ haut: enHaut, s, x }) => (
+            <span key={String(enHaut)} className={`debord ${enHaut ? 'haut' : 'bas'}`} aria-hidden="true" style={{ left: `${x * 100}%` }}>
+              zone jusqu'à {signe(s)}&nbsp;s
+            </span>
+          ))}
           {[true, false].map((cote) => {
-            const pris = (de: number, a: number) => reperes.some((s) => s.haut === cote && s.milieu / tours > de && s.milieu / tours < a)
-            const place = !pris(0, 0.35) ? 'gauche' : !pris(0.65, 1) ? 'droite' : null
+            const occupes = [...reperes.map((s) => ({ haut: s.haut, x: s.milieu / tours })), ...debords].filter((s) => s.haut === cote)
+            const pris = (de: number, a: number) => occupes.some(({ x }) => x > de && x < a)
+            const place = !pris(0, 0.45) ? 'gauche' : !pris(0.55, 1) ? 'droite' : null
             return place && <span key={String(cote)} className={`sens ${cote ? 'haut' : 'bas'} ${place}`}>{nom(code)} {cote ? 'devant' : 'derrière'}</span>
           })}
         </div>
         <Axe tours={tours} />
       </div>
-      {r && <p className="legende">Trait épais : la simulation du milieu, aussi montrée sur le circuit. Zone grise : 80 % des simulations.</p>}
+      {r && <p className="legende">Trait épais : la simulation du milieu, aussi montrée sur le circuit. Zone grise : 80 % des simulations{debords.length > 0 && ', coupée au bord du cadre'}.</p>}
       {reperes.length > 0 && <p className="legende">« arrêt » : l'un des deux s'est arrêté et pas encore l'autre. La courbe sort alors du cadre.</p>}
     </section>
   )

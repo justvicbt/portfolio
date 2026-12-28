@@ -2,7 +2,7 @@ import { describe, expect, it, test } from 'vitest'
 import {
   type Course, central, echelonner, lireCourse, place, preparerPilote, refus, rejouer, simuler, suivreRates, toursCourus,
 } from '../src/moteur/index.ts'
-import { type Mesure, distributions, fichierCourse, fichiers, nommer, parite } from './lire.ts'
+import { type Mesure, distributions, fichierCourse, fichiers, nommer, parite, toutes } from './lire.ts'
 
 const ECART_MAX_S = 1e-3
 const cas = parite()
@@ -31,7 +31,7 @@ describe('mêmes heures que Python', () => {
       expect(place(p, a)).toBe(c.attendus[i].place)
     })
   })
-  test('chaque situation est couverte', () => {
+  test.skipIf(!toutes)('chaque situation est couverte', () => {
     const situations = ['safety car', 'VSC', 'drapeau rouge', 'tours de retard', 'trafic', 'pénalité déplacée', 'arrêt raté',
       'arrêt raté neutralisé', 'arrêt normal', 'tour perdu ou gagné', 'arrêt ajouté', 'arrêt supprimé', 'arrêt déplacé']
     for (const s of situations) expect(cas.filter((c) => c.situations.includes(s)).length).toBeGreaterThanOrEqual(5)
@@ -57,7 +57,7 @@ test('le vrai plan, recalculé en entier, redonne la course de chaque pilote mod
       n++
     }
   }
-  expect(n).toBeGreaterThan(500)
+  expect(n).toBeGreaterThan(toutes ? 500 : 0)
 })
 
 describe('mêmes distributions que Python sur 1 000 tirages', () => {

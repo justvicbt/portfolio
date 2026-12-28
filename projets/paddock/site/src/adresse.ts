@@ -1,3 +1,4 @@
+import publication from '../publication.json' with { type: 'json' }
 import type { Gomme, Plan, Train } from './moteur/index.ts'
 
 /** Le scénario affiché, entier dans l'adresse : /2025/suzuka?pilote=NOR&plan=M1-H18 */
@@ -10,7 +11,11 @@ export interface Adresse {
   normal: boolean
 }
 
-const ACCUEIL = { course: '2025-suzuka', pilote: 'NOR' }
+const SUZUKA = { course: '2025-suzuka', pilote: 'NOR' }
+/** Suzuka si elle est publiée, sinon la première course de site/publication.json. */
+export const accueil = (courses: string | string[]): { course: string; pilote: string | null } =>
+  typeof courses === 'string' || courses.includes(SUZUKA.course) ? SUZUKA : { course: courses[0], pilote: null }
+const ACCUEIL = accueil(publication.courses)
 /** Gomme, premier tour, puis l'âge du train s'il n'est pas neuf. */
 const TRAIN = /^([SMHIW])(\d{1,2})(?:a(\d{1,2}))?$/
 

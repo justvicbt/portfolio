@@ -57,8 +57,7 @@ export function finitAvec(simule: number, reel: number): string {
   return `avec ${tours(simule)} de retard${reel ? ` au lieu ${de(tours(reel))}` : ''}`
 }
 
-/** « 1re place », « 2e place ». */
-const laPlace = (n: number) => `${n === 1 ? '1re' : `${n}e`} place`
+const laPlace = (n: number) => `${n}e place`
 
 /** Part des simulations où il finit mieux, pareil ou moins bien que dans la vraie course. */
 export function issues(r: Pick<Resultat, 'places'>, reelle: number) {
@@ -72,20 +71,29 @@ const PART_CITEE = 0.01
 const PART_GARDE = 0.9
 
 /** La réponse, en une phrase, toujours avec les deux côtés. reelle : sa place dans la vraie course. */
-export function phrase(nom: string, r: Resultat, reelle: number): string {
+export function phrase(nom: string, r: Pick<Resultat, 'places'>, reelle: number): string {
   const debut = `Si les autres n'avaient rien changé, ${nom} aurait`
-  if (!r.gain) return `${debut} fini ${finitAvec(r.retard.simule, r.retard.reel)} dans ${pourcent(r.retard.part)} des simulations.`
   const { mieux, pareil, moins } = issues(r, reelle)
-  const [citeMieux, citeMoins] = [mieux >= PART_CITEE, moins >= PART_CITEE]
+  const garde = pareil >= PART_GARDE
+  /** « , et … dans 4 % », ou rien si la part ne se cite pas. */
+  const suite = (part: number, texte: string) => (part >= PART_CITEE ? `, et ${texte} dans ${pourcent(part)}` : '')
   if (reelle === 1) {
-    if (pareil < PART_GARDE) return `${debut} perdu la 1re place dans ${pourcent(moins)} des simulations.`
-    return `${debut} gardé la 1re place dans ${pourcent(pareil)} des simulations${citeMoins ? `, et l'aurait perdue dans ${pourcent(moins)}` : ''}.`
+    return garde ? `${debut} gardé la 1re place dans ${pourcent(pareil)} des simulations${suite(moins, "l'aurait perdue")}.`
+      : `${debut} perdu la 1re place dans ${pourcent(moins)} des simulations${suite(pareil, "l'aurait gardée")}.`
   }
-  if (pareil >= PART_GARDE || (!citeMieux && !citeMoins)) return `${debut} gardé sa ${laPlace(reelle)} dans ${pourcent(pareil)} des simulations.`
-  if (!citeMoins) return `${debut} fait mieux que ${rang(reelle)} dans ${pourcent(mieux)} des simulations.`
-  if (!citeMieux) return `${debut} fait moins bien que ${rang(reelle)} dans ${pourcent(moins)} des simulations.`
+  if (garde) {
+    const deux = mieux >= PART_CITEE && moins >= PART_CITEE
+    const reste = deux ? `, fait mieux dans ${pourcent(mieux)} et moins bien dans ${pourcent(moins)}` : suite(mieux, 'fait mieux') || suite(moins, 'fait moins bien')
+    return `${debut} gardé sa ${laPlace(reelle)} dans ${pourcent(pareil)} des simulations${reste}.`
+  }
+  if (moins < PART_CITEE) return `${debut} fait mieux que ${rang(reelle)} dans ${pourcent(mieux)} des simulations${suite(pareil, 'gardé sa place')}.`
+  if (mieux < PART_CITEE) return `${debut} fait moins bien que ${rang(reelle)} dans ${pourcent(moins)} des simulations${suite(pareil, 'gardé sa place')}.`
   return `${debut} fait mieux que ${rang(reelle)} dans ${pourcent(mieux)} des simulations, et moins bien dans ${pourcent(moins)}.`
 }
+
+/** Le tour perdu ou repris, quand c'est le cas de la majorité des simulations. */
+export const phraseRetard = ({ gain, retard }: Pick<Resultat, 'gain' | 'retard'>) =>
+  (gain ? null : `Il finit ${finitAvec(retard.simule, retard.reel)} dans ${pourcent(retard.part)} des simulations.`)
 
 /** Arrondit des parts au dixième sans changer leur somme arrondie : ce qui est affiché s'additionne. */
 export function arrondirEnsemble(parts: number[]): number[] {
