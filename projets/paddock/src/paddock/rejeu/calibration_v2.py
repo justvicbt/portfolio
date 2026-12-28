@@ -22,8 +22,9 @@ from .calibration import (COEFFICIENTS, MIN_TOURS_TRAIN, RESULTATS, Prete, _prep
                           transversaux)
 from .course import NEUTRE, PART_PLUIE
 from .modele import Modele, estimer
+from .moteur import Parametres
 from .moteur_v2 import PARAMETRES, Apriori, attendre
-from .validation import VERDICT, Version2, cas_de_course
+from .validation import VERDICT, Version2, cas_de_course, parametres_v2
 
 GRILLE_FILE = np.arange(0.5, 15.1, 0.5)
 TIRAGES_FILE = 400
@@ -220,3 +221,13 @@ def lire_v2(ligne: pd.Series, niveau: str) -> Version2:
             Apriori(ligne[[f"moyenne_{n}" for n in PARAMETRES]].to_numpy(float),
                     ligne[[f"dispersion_{n}" for n in PARAMETRES]].to_numpy(float)),
             float(ligne[f"tau_{niveau}"]), float(ligne[f"sigma_file_{niveau}"]), float(ligne[f"largeur_{niveau}"]))
+
+
+def parametrer(p: Prete, resultats=RESULTATS, version: int = 2) -> Parametres:
+    """Paramètres d'une course rejouable de 2025 ou 2026, à partir des CSV versionnés."""
+    t = pd.read_csv(resultats / "parametres.csv").set_index("session_key").loc[p.course.session_key]
+    par = Parametres(p.modele, p.pertes, p.part_entree, transversaux(t))
+    if version == 1:
+        return par
+    reglage = pd.read_csv(resultats / "parametres_v2.csv").set_index("session_key").loc[p.course.session_key]
+    return parametres_v2(par, lire_v2(reglage, p.niveau), p.course, (), "reprise" in (p.raison or ""))

@@ -21,11 +21,10 @@ import pandas as pd
 
 from paddock.socle.db import get_engine, read_sql
 
-from .calibration import RESULTATS, SEED, Prete, calibrer, preparer, transversaux
-from .calibration_v2 import lire_v2
+from .calibration import RESULTATS, SEED, Prete, calibrer, preparer
+from .calibration_v2 import parametrer
 from .moteur import Parametres, Pilote, central, places, refus, rejouer, tirer
 from .moteur_v2 import ParametresV2, arriver_v2, central_v2, tirer_v2
-from .validation import parametres_v2
 
 TIRAGES = 1000
 SUZUKA = (2025, "Suzuka", "NOR", (15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25))
@@ -41,11 +40,7 @@ def ouvrir(saison: int, circuit: str, resultats=RESULTATS, version: int = 1) -> 
     p = preparer(engine, int(sk.iloc[0, 0]), t["air"])
     if p.niveau == "indisponible":
         raise ValueError(f"{p.course.nom} n'est pas rejouable : {p.raison}")
-    par = Parametres(p.modele, p.pertes, p.part_entree, transversaux(t))
-    if version == 2:
-        reglage = pd.read_csv(resultats / "parametres_v2.csv").set_index("session_key").loc[p.course.session_key]
-        par = parametres_v2(par, lire_v2(reglage, p.niveau), p.course, (), "reprise" in (p.raison or ""))
-    return p, par
+    return p, parametrer(p, resultats, version)
 
 
 def plan_choisi(reel, arrets: list[int], gommes: list[str] | None = None) -> list[tuple[int, str, int]]:

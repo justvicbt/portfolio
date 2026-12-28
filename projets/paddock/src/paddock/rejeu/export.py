@@ -1,0 +1,231 @@
+"""Fichiers du site : une course par fichier, un index et la page Fiabilité.
+
+    python -m paddock exporter       # saisons 2025 et 2026, dans site/public/
+
+Un fichier de course suffit à rejouer la course sans la base : heures de passage, état de la piste, pneus, gommes ramenées,
+pertes aux stands et réglages de la version 2. lire() en refait les objets du moteur Python ; site/src/moteur en est le
+portage. Le format est décrit par site/schemas/course.json.
+"""
+import json
+import re
+import subprocess
+from concurrent.futures import ProcessPoolExecutor
+from datetime import date
+from itertools import groupby
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+from paddock.socle.config import ROOT
+from paddock.socle.db import get_engine, read_sql
+from paddock.tableau.data import circuit_trace
+
+from .calibration import RESULTATS, preparer
+from .calibration_v2 import parametrer
+from .classement import classer
+from .course import Course
+from .modele import Modele
+from .moteur import Transversaux
+from .moteur_v2 import ParametresV2
+
+SAISONS = (2025, 2026)
+SITE = ROOT / "site" / "public"
+GOMMES = {"SOFT": "S", "MEDIUM": "M", "HARD": "H", "INTERMEDIATE": "I", "WET": "W"}
+ETATS = {"": ".", "GREEN": "G", "YELLOW": "Y", "VSC": "V", "SC": "S", "RED": "R"}
+# OpenF1 place Kuala Lumpur à Bahreïn : le nom vient donc du circuit, pas du pays.
+NOMS = {"Melbourne": "Australie", "Shanghai": "Chine", "Suzuka": "Japon", "Sakhir": "Bahreïn", "Jeddah": "Arabie saoudite",
+        "Miami": "Miami", "Imola": "Émilie-Romagne", "Monte Carlo": "Monaco", "Catalunya": "Barcelone", "Montreal": "Canada",
+        "Spielberg": "Autriche", "Silverstone": "Grande-Bretagne", "Spa-Francorchamps": "Belgique", "Hungaroring": "Hongrie",
+        "Zandvoort": "Pays-Bas", "Monza": "Italie", "Madring": "Espagne", "Baku": "Azerbaïdjan", "Kuala Lumpur": "Malaisie",
+        "Singapore": "Singapour", "Austin": "États-Unis", "Mexico City": "Mexique", "Interlagos": "Brésil",
+        "Las Vegas": "Las Vegas", "Lusail": "Qatar", "Yas Marina Circuit": "Abou Dhabi"}
+
+
+def nom_de_fichier(annee: int, circuit: str) -> str:
+    return f"{annee}-{re.sub(r'[^a-z0-9]+', '-', circuit.lower())}"
+
+
+def _relais(course: Course, j: int, n: int) -> list:
+    """Pneus relevés tour par tour, réunis tant que la gomme est la même et que l'âge se suit ; null : pneus inconnus."""
+    tours = [(k, GOMMES.get(course.gomme[k, j]), None if np.isnan(course.age[k, j]) else int(course.age[k, j])) for k in range(1, n + 1)]
+    out = []
+    for _, g in groupby(tours, key=lambda t: (t[1], None if t[2] is None else t[2] - t[0])):
+        out.append(list(next(g)))
+    return out
+
+
+def _pilote(course: Course, mod: Modele | None, d: str, identite: pd.Series, calculee: dict, causes: dict) -> dict:
+    j = course.col(d)
+    vus = np.flatnonzero(course.etat[:, j] != "")
+    n = int(vus.max(initial=0))
+    raison = course.raisons.get(d)
+    if raison is None and mod is not None and any(p[1] not in mod.gommes for p in course.plans[d]):
+        raison = "une gomme de son plan n'a pas de pente estimée"
+    officielle = course.places.get(d)
+    return {
+        "code": d, "nom": identite["full_name"], "ecurie": identite["team"], "couleur": identite["team_colour"],
+        "place": officielle, "classe": d in course.classes,
+        "ecart_classement": {"calculee": calculee[d], "cause": causes.get(d) or None} if calculee.get(d, officielle) != officielle else None,
+        "modifiable": mod is not None and raison is None, "raison": raison,
+        "niveau": None if mod is None else mod.niveaux.get(d),
+        "passages": [None if np.isnan(t) else round(float(t), 3) for t in course.T[1:n + 1, j]],
+        "etat_piste": "".join(ETATS[e] for e in course.etat[1:n + 1, j]),
+        "stands": "".join("01"[int(x)] for x in course.stands[1:n + 1, j]),
+        "propres": "".join("01"[int(x)] for x in course.propre[1:n + 1, j]),
+        "plan": [[int(debut), GOMMES.get(g), int(age)] for debut, g, age in course.plans[d]],
+        "pneus": _relais(course, j, n),
+        "penalites": [list(p) for p in course.penalites.get(d, ())]}
+
+
+def en_json(engine, session_key: int) -> dict:
+    s = read_sql(engine, "SELECT year, circuit, date_start FROM sessions WHERE session_key = :k", k=session_key).iloc[0]
+    air = pd.read_csv(RESULTATS / "parametres.csv").set_index("session_key").loc[session_key, "air"]
+    p = preparer(engine, session_key, air)
+    c, rejouable = p.course, p.niveau != "indisponible"
+    par = parametrer(p) if rejouable else None
+    mod = par.modele if par else None
+    identites = read_sql(engine, "SELECT acronym, full_name, team, team_colour FROM drivers WHERE session_key = :k",
+                         k=session_key).set_index("acronym")
+    classement = classer(c)
+    # La place recalculée se compare au rang parmi les pilotes classés, que la place officielle redonne sauf exception.
+    calculee = {r.pilote: int(r.officielle if r.calculee == r.rang_officiel else r.calculee) for r in classement.itertuples()}
+    lus = pd.read_csv(RESULTATS / "classements.csv", keep_default_na=False)
+    lus = lus[(lus["annee"] == c.annee) & (lus["circuit"] == c.circuit)]
+    causes = dict(zip(lus["pilote"], lus["cause"]))
+    out = {
+        "version": 1,
+        "course": {"saison": c.annee, "circuit": c.circuit, "nom": NOMS.get(c.circuit, c.circuit), "tours": c.n_tours,
+                   "date": s["date_start"][:10], "trains_min": 3 if (c.circuit, c.annee) == ("Monte Carlo", 2025) else 2},
+        "confiance": {"niveau": p.niveau, "raison": p.raison},
+        "modele": None, "stands": None, "saison": None,
+        "liberations": list(c.liberations),
+        "pilotes": [_pilote(c, mod, d, identites.loc[d], calculee, causes)
+                    for d in sorted(c.pilotes, key=lambda d: (c.places.get(d, 99), d))],
+        "trace": [[round(x), round(y), None if pd.isna(v) else round(v)]
+                  for x, y, v in circuit_trace(engine, session_key)[["x", "y", "speed_kmh"]].itertuples(index=False)],
+        "source": "OpenF1"}
+    if par:
+        i, a = np.ix_(mod.estimes, mod.estimes), par.autres
+        out |= {
+            "modele": {"gommes": [GOMMES[g] for g in mod.gommes], "moyenne": mod.m.tolist(), "estimes": mod.estimes,
+                       "covariance": mod.covariance[i].tolist(),
+                       "age_max": {GOMMES[g]: int(np.nanmax(c.age[c.gomme == g])) for g in mod.gommes},
+                       "tau": a.tau, "sigma_file": par.sigma_file, "largeur": par.largeur},
+            "stands": {"pertes": par.pertes.tolist(), "part_entree": par.part_entree},
+            "saison": {"air_sale": a.air, "ratio_sc": a.ratio_sc, "ratio_vsc": a.ratio_vsc,
+                       "depassement": {"moyenne": a.duel.tolist(), "covariance": a.duel_cov.tolist()}}}
+    return out
+
+
+def lire(f: dict) -> tuple[Course, ParametresV2 | None]:
+    """Le contraire de en_json : de quoi rejouer la course avec le moteur Python, sans la base."""
+    gommes, etats = {v: k for k, v in GOMMES.items()}, {v: k for k, v in ETATS.items()}
+    pilotes = sorted(f["pilotes"], key=lambda p: p["code"])
+    n, forme = f["course"]["tours"], (f["course"]["tours"] + 1, len(pilotes))
+    T, age = np.full(forme, np.nan), np.full(forme, np.nan)
+    etat, gomme = np.full(forme, "", object), np.full(forme, None, object)
+    stands, propre = np.zeros(forme, bool), np.zeros(forme, bool)
+    for j, p in enumerate(pilotes):
+        fin = len(p["passages"])
+        T[1:fin + 1, j] = [np.nan if t is None else t for t in p["passages"]]
+        etat[1:fin + 1, j] = [etats[e] for e in p["etat_piste"]]
+        stands[1:fin + 1, j], propre[1:fin + 1, j] = ([x == "1" for x in p[cle]] for cle in ("stands", "propres"))
+        for (debut, g, a), suivant in zip(p["pneus"], [r[0] for r in p["pneus"][1:]] + [fin + 1]):
+            gomme[debut:suivant, j] = gommes.get(g)
+            age[debut:suivant, j] = np.nan if a is None else a + np.arange(suivant - debut)
+    duree = np.full(forme, np.nan)
+    duree[2:] = np.diff(T[1:], axis=0)
+    c = Course(
+        0, f["course"]["circuit"], f["course"]["saison"], n, [p["code"] for p in pilotes], T, duree, etat, gomme, age, propre, stands,
+        plans={p["code"]: [(d, gommes.get(g), a) for d, g, a in p["plan"]] for p in pilotes},
+        raisons={p["code"]: p["raison"] for p in pilotes if p["raison"]}, classes={p["code"] for p in pilotes if p["classe"]},
+        propres=pd.DataFrame(), liberations=tuple(f["liberations"]),
+        penalites={p["code"]: tuple(map(tuple, p["penalites"])) for p in pilotes if p["penalites"]},
+        places={p["code"]: p["place"] for p in pilotes if p["place"]})
+    if f["modele"] is None:
+        return c, None
+    m, s, a = f["modele"], f["stands"], f["saison"]
+    V = np.zeros((len(m["moyenne"]),) * 2)
+    V[np.ix_(m["estimes"], m["estimes"])] = m["covariance"]
+    mod = Modele([gommes[g] for g in m["gommes"]], np.array(m["moyenne"]), V, m["estimes"], 0.0,
+                 {p["code"]: p["niveau"] for p in pilotes if p["niveau"] is not None}, np.array([]))
+    duel = a["depassement"]
+    return c, ParametresV2(mod, np.array(s["pertes"]), s["part_entree"],
+                           Transversaux(a["air_sale"], a["ratio_sc"], a["ratio_vsc"], m["tau"], np.array(duel["moyenne"]),
+                                        np.array(duel["covariance"])), m["sigma_file"], m["largeur"])
+
+
+def _table(nom: str, **choix) -> list[dict]:
+    """Lignes d'un CSV du module, telles quelles ; les cases vides deviennent null."""
+    t = pd.read_csv(RESULTATS / f"{nom}.csv")
+    for colonne, valeur in choix.items():
+        t = t[t[colonne] == valeur].drop(columns=colonne)
+    return json.loads(t.to_json(orient="records", force_ascii=False))
+
+
+def fiabilite() -> dict:
+    """La page Fiabilité : tout vient des CSV versionnés, l'affichage suit les règles de docs/rejeu/protocole_v2.md."""
+    choix = _table("v2_validation_choix", horizon=10)[0]
+    version = int(choix["version_du_site"].split()[-1])
+    conditions = {c["condition"]: c for c in _table("v2_validation_verdict", version=version)}
+    dosage = {d["perimetre"]: d for d in _table("v2_validation_dosage", version=version)}["sans passage long"]
+    remplie = {k: c["resultat"] in ("remplie", "apport démontré") for k, c in conditions.items()}
+    cas = pd.read_csv(RESULTATS / "v2_validation_cas.csv").dropna(subset=["temps_reel_10"])
+    cas["erreur_s"] = (cas["temps_v2_10"] - cas["temps_reel_10"]).round(1)
+    pires = cas.loc[cas["erreur_s"].abs().sort_values(ascending=False, kind="stable").index[:10],
+                    ["annee", "circuit", "pilote", "tour_entree", "erreur_s"]]
+    return {
+        "version": 1,
+        "affichage": {"moteur": version, "gain_en_secondes": remplie["C1"] and conditions["C4"]["bas_95"] <= 0, "place": remplie["C3"],
+                      "intervalle": 0.8 if remplie["C2"] else conditions["C2"]["valeur"],
+                      "couverture_mesuree": conditions["C2"]["valeur"], "apport_du_modele": conditions["C4"]["resultat"],
+                      "gains_exageres": dosage["haut_95"] < 1},
+        "validation": {"saisons": [2023, 2024], "conditions": {v: _table("v2_validation_verdict", version=v) for v in (1, 2)},
+                       "choix": choix, "mesures": _table("v2_validation_mesures", version=version),
+                       "situations": _table("v2_validation_situations", version=version),
+                       "dosage": _table("v2_validation_dosage", version=version),
+                       "sans_spa_2023": _table("v2_validation_sans_spa_conditions", version=version),
+                       "courses": _table("v2_validation_courses", version=version),
+                       "pires_cas": json.loads(pires.to_json(orient="records", force_ascii=False))},
+        "reglage": {"saisons": list(SAISONS), "conditions": _table("v2_reglage_verdict", version=version),
+                    "situations": _table("v2_reglage_situations", version=version)},
+        "donnees": {"penalites": _table("penalites"), "classements": _table("classements")}}
+
+
+def ecrire(chemin: Path, contenu: dict) -> int:
+    texte = json.dumps(contenu, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
+    chemin.write_text(texte + "\n")
+    return len(texte.encode())
+
+
+def _exporter(args) -> dict:
+    session_key, sortie = args
+    f = en_json(get_engine(), session_key)
+    nom = nom_de_fichier(f["course"]["saison"], f["course"]["circuit"])
+    taille = ecrire(sortie / "courses" / f"{nom}.json", f)
+    return {"fichier": nom, **{k: f["course"][k] for k in ("saison", "circuit", "nom", "date", "tours")}, **f["confiance"],
+            "modifiables": sum(p["modifiable"] for p in f["pilotes"]), "octets": taille}
+
+
+def exporter(sortie: Path = SITE) -> pd.DataFrame:
+    (sortie / "courses").mkdir(parents=True, exist_ok=True)
+    sessions = read_sql(get_engine(), "SELECT session_key FROM sessions WHERE year BETWEEN :a AND :b ORDER BY date_start",
+                        a=min(SAISONS), b=max(SAISONS))["session_key"]
+    with ProcessPoolExecutor() as pool:
+        t = pd.DataFrame(pool.map(_exporter, [(int(k), sortie) for k in sessions]))
+    commit = subprocess.run(["git", "log", "-1", "--format=%h", "--", "src/paddock"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    courses = json.loads(t.drop(columns="octets").to_json(orient="records", force_ascii=False))
+    ecrire(sortie / "courses" / "index.json", {"version": 1, "genere_le": date.today().isoformat(), "commit": commit, "courses": courses})
+    ecrire(sortie / "fiabilite.json", fiabilite())
+    return t
+
+
+def main() -> None:
+    t = exporter()
+    print(t.drop(columns=["raison", "nom"]).to_string(index=False))
+    print(f"{len(t)} courses, {t['octets'].sum() / 1000:.0f} Ko en tout, la plus lourde {t['octets'].max() / 1000:.1f} Ko")
+
+
+if __name__ == "__main__":
+    main()

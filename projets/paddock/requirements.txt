@@ -9,6 +9,8 @@ SQLAlchemy==2.1.6
 statsmodels==0.15.0
 # Utilisé directement (intervalles de Student) ; déjà installé par statsmodels
 scipy==1.18.1
+# Format des fichiers du site ; déjà installé par streamlit
+jsonschema==4.26.0
 plotly==7.1.0
 streamlit==1.66.1
 # Dépendance indirecte (statsmodels -> formulaic) : version stable figée au lieu de la préversion 2.5.2rc1
