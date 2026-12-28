@@ -41,6 +41,11 @@ NOMS = {"Melbourne": "Australie", "Shanghai": "Chine", "Suzuka": "Japon", "Sakhi
         "Singapore": "Singapour", "Austin": "États-Unis", "Mexico City": "Mexique", "Interlagos": "Brésil",
         "Las Vegas": "Las Vegas", "Lusail": "Qatar", "Yas Marina Circuit": "Abou Dhabi"}
 
+# Raisons du moteur, dites aux visiteurs sans vocabulaire de statistique.
+EN_CLAIR = {"l'usure d'une gomme au moins n'est pas significative": "l'usure d'une gomme au moins est mal mesurée",
+            "une gomme semble rajeunir (pente négative)": "une gomme semble rajeunir en roulant",
+            "l'usure des pneus n'est pas estimable": "l'usure des pneus n'a pas pu être mesurée"}
+
 
 def nom_de_fichier(annee: int, circuit: str) -> str:
     return f"{annee}-{re.sub(r'[^a-z0-9]+', '-', circuit.lower())}"
@@ -61,7 +66,7 @@ def _pilote(course: Course, mod: Modele | None, d: str, identite: pd.Series, cal
     n = int(vus.max(initial=0))
     raison = course.raisons.get(d)
     if raison is None and mod is not None and any(p[1] not in mod.gommes for p in course.plans[d]):
-        raison = "une gomme de son plan n'a pas de pente estimée"
+        raison = "l'usure d'une de ses gommes n'a pas pu être mesurée"
     officielle = course.places.get(d)
     return {
         "code": d, "nom": identite["full_name"], "ecurie": identite["team"], "couleur": identite["team_colour"],
@@ -96,7 +101,7 @@ def en_json(engine, session_key: int) -> dict:
         "version": 1,
         "course": {"saison": c.annee, "circuit": c.circuit, "nom": NOMS.get(c.circuit, c.circuit), "tours": c.n_tours,
                    "date": s["date_start"][:10], "trains_min": 3 if (c.circuit, c.annee) == ("Monte Carlo", 2025) else 2},
-        "confiance": {"niveau": p.niveau, "raison": p.raison},
+        "confiance": {"niveau": p.niveau, "raison": EN_CLAIR.get(p.raison, p.raison)},
         "modele": None, "stands": None, "saison": None,
         "liberations": list(c.liberations),
         "pilotes": [_pilote(c, mod, d, identites.loc[d], calculee, causes)
