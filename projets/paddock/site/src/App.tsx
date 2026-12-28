@@ -58,7 +58,12 @@ export function App() {
   )
   return (
     <Cadre page="/" outils={outils}>
-      {erreur && <h1 className="attente">Cette course n'est pas disponible. Choisissez-en une autre dans la liste.</h1>}
+      {erreur && (
+        <>
+          <h1 className="attente">Cette course n'est pas disponible. Choisissez-en une autre dans la liste.</h1>
+          <p><a href="/">Revenir à l'accueil</a></p>
+        </>
+      )}
       {!fichier && !erreur && <h1 className="attente">Lecture de la course</h1>}
       {fichier && <Rejeu key={`${adresse.course} ${code}`} fichier={fichier} code={code!} adresse={adresse} onChange={changer} />}
     </Cadre>

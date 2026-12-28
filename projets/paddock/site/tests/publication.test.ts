@@ -3,6 +3,7 @@ import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'no
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterAll, describe, expect, it, test } from 'vitest'
+import { estRejouer } from '../src/adresse.ts'
 import vercel from '../vercel.json' with { type: 'json' }
 
 const site = (chemin: string) => new URL(`../${chemin}`, import.meta.url)
@@ -15,6 +16,18 @@ describe('adresses servies par Vercel', () => {
   it('chaque page a son adresse, un fichier absent reste absent', () => {
     for (const url of ['/2025/suzuka', '/2026/yas-marina-circuit', '/courses', '/fiabilite', '/methode']) expect(servie(url), url).toBe(true)
     for (const url of ['/donnees/2031-nulle-part.json', '/assets/x.js', '/2025', '/fiabilite.json', '/partage.png']) expect(servie(url), url).toBe(false)
+  })
+  it("l'écran Rejouer et Vercel reconnaissent les mêmes courses ; le reste est la page 404", () => {
+    for (const url of ['/2025/suzuka', '/2027/algarve-international-circuit']) expect([servie(url), estRejouer(url)], url).toEqual([true, true])
+    for (const url of ['/nimporte', '/2025', '/2025/suzuka/tour', '/Courses']) expect([servie(url), estRejouer(url)], url).toEqual([false, false])
+    expect(estRejouer('/')).toBe(true)
+  })
+  it('seuls les fichiers dont le nom change à chaque version restent un an en cache', () => {
+    const [{ source, headers }] = vercel.headers
+    expect(vercel.headers.length).toBe(1)
+    expect(headers).toEqual([{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }])
+    for (const url of ['/assets/index-ByYCEduo.js', '/assets/police.woff2']) expect(url).toMatch(new RegExp(`^${source}$`))
+    for (const url of ['/', '/donnees/index.json', '/fiabilite.json', '/partage.png']) expect(url).not.toMatch(new RegExp(`^${source}$`))
   })
   it("aucune page ne porte le nom d'un fichier ou d'un dossier public, que Vercel servirait à sa place", () => {
     for (const page of ['courses', 'fiabilite', 'methode', '2025', '2026']) expect(existsSync(site(`public/${page}`)), page).toBe(false)

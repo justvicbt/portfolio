@@ -6,9 +6,9 @@
     "node": "24.x"
   },
   "scripts": {
-    "build": "vite build",
-    "ouvrir": "vite build && vite preview --port 4173 --strictPort",
-    "telephone": "vite build && vite preview --port 4173 --strictPort --host",
+    "build": "vite build && cp dist/index.html dist/404.html",
+    "ouvrir": "npm run build && vite preview --port 4173 --strictPort",
+    "telephone": "npm run build && vite preview --port 4173 --strictPort --host",
     "types": "tsc",
     "test": "vitest run",
     "mesurer": "node tests/mesurer.ts"
