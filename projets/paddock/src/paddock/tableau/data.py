@@ -41,7 +41,7 @@ def team_colours(engine, sk: int) -> dict:
 
 def circuit_trace(engine, sk: int) -> pd.DataFrame:
     """Tracé du tour le plus rapide (positions OpenF1 et vitesse), vide si la course n'en a pas."""
-    return read_sql(engine, "SELECT x, y, speed_kmh FROM circuit_trace WHERE session_key = :sk ORDER BY sample_idx",
+    return read_sql(engine, "SELECT x, y, speed_kmh, repris_de FROM circuit_trace WHERE session_key = :sk ORDER BY sample_idx",
                     sk=sk)
 
 
@@ -71,18 +71,49 @@ def neutralisations(engine, sk: int, laps: pd.DataFrame) -> pd.DataFrame:
     return w
 
 
-def pit_stops(engine, sk: int) -> pd.DataFrame:
-    return read_sql(engine, """
-        SELECT d.acronym AS driver, p.lap_number, p.lane_duration_s, p.stop_duration_s
-        FROM pit_stops p JOIN drivers d ON d.session_key = p.session_key AND d.driver_number = p.driver_number
-        WHERE p.session_key = :sk ORDER BY p.lap_number""", sk=sk)
-
-
 def stints(engine, sk: int) -> pd.DataFrame:
     return read_sql(engine, """
         SELECT d.acronym AS driver, s.stint_number, s.compound, s.lap_start, s.lap_end, s.tyre_age_at_start
         FROM stints s JOIN drivers d ON d.session_key = s.session_key AND d.driver_number = s.driver_number
         WHERE s.session_key = :sk ORDER BY d.acronym, s.stint_number""", sk=sk)
+
+
+def arrets(engine, sk: int) -> pd.DataFrame:
+    """Changements de pneus, au dernier tour de l'ancien train : un passage dans la voie des stands n'en est pas un.
+
+    Un relais qui commence en pneus inconnus ne compte pas (à Spa 2025, OpenF1 en invente un au tour 2). Un passage
+    après lequel les pneus deviennent inconnus compte (arrêt absent des relais d'OpenF1, ou daté trop tard)."""
+    return read_sql(engine, """
+        SELECT d.acronym AS driver, a.lap_number FROM (
+            SELECT s.session_key, s.driver_number, s.lap_start - 1 AS lap_number
+            FROM stints s LEFT JOIN laps l ON l.session_key = s.session_key AND l.driver_number = s.driver_number
+                                          AND l.lap_number = s.lap_start
+            WHERE s.stint_number > 1 AND (l.compound IS NOT NULL OR l.lap_number IS NULL)
+            UNION
+            SELECT p.session_key, p.driver_number, p.lap_number
+            FROM pit_stops p JOIN laps l ON l.session_key = p.session_key AND l.driver_number = p.driver_number
+                                        AND l.lap_number = p.lap_number + 1
+            WHERE l.compound IS NULL
+        ) a JOIN drivers d ON d.session_key = a.session_key AND d.driver_number = a.driver_number
+        WHERE a.session_key = :sk ORDER BY a.lap_number, d.acronym""", sk=sk)
+
+
+def relais_affiches(stints: pd.DataFrame, laps: pd.DataFrame) -> pd.DataFrame:
+    """Relais à dessiner : les tours dont les pneus sont inconnus forment des morceaux à part (UNKNOWN, sans âge)."""
+    # Le dernier tour d'un abandon, inachevé, n'a pas de relais chez OpenF1 : ce n'est pas un pneu inconnu.
+    dernier = laps["lap_number"] == laps.groupby("driver")["lap_number"].transform("max")
+    laps = laps[~(dernier & laps["lap_time_s"].isna() & laps["compound"].isna())]
+    s = stints.loc[stints.index.repeat(stints["lap_end"] - stints["lap_start"] + 1)]
+    s = s.assign(lap_number=s["lap_start"] + s.groupby(["driver", "stint_number"]).cumcount())
+    t = s.merge(laps[["driver", "lap_number", "compound"]].assign(couru=True), on=["driver", "lap_number"],
+                how="outer", suffixes=("", "_tour")).sort_values(["driver", "lap_number"])
+    t["compound"] = t["compound"].mask(t["couru"].notna() & t["compound_tour"].isna(), "UNKNOWN").fillna("UNKNOWN")
+    t["age"] = (t["tyre_age_at_start"] + t["lap_number"] - t["lap_start"]).mask(t["compound"] == "UNKNOWN")
+    cle = t["driver"] + t["stint_number"].mask(t["compound"] == "UNKNOWN").astype(str) + t["compound"]
+    morceau = (cle != cle.shift()).cumsum()
+    return t.groupby(morceau).agg(driver=("driver", "first"), stint_number=("stint_number", "first"),
+                                  compound=("compound", "first"), lap_start=("lap_number", "min"),
+                                  lap_end=("lap_number", "max"), tyre_age_at_start=("age", "first")).reset_index(drop=True)
 
 
 def telemetry(engine, sk: int) -> pd.DataFrame:

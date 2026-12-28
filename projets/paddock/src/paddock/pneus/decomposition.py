@@ -39,7 +39,7 @@ def composantes_pilote(x: pd.DataFrame, m: ModeleNiveaux) -> dict:
     p = m.p
     x = x[x["tour"] >= 2]
     if not x["gomme"].isin(m.gommes).all():
-        sans = ", ".join(sorted(set(x["gomme"].dropna()) - set(m.gommes)))
+        sans = ", ".join(sorted(set(x["gomme"].dropna()) - set(m.gommes))) or "pneus inconnus"
         raise ValueError(f"{x['pilote'].iloc[0]} a roulé en {sans}, sans pente estimable (pluie ou trop peu de tours "
                          "propres) : la décomposition est impossible, essayez d'autres --pilotes.")
     if m.variante in ("pilote", "tendance"):

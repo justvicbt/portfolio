@@ -4,8 +4,9 @@ import pytest
 from .fabrique import T0, tours
 
 from paddock.pneus.config import Carburant, Seuils
-from paddock.pneus.nettoyage import (ajouter_meteo, ajouter_pneus, corriger_carburant, ecart_openf1, ecart_physique,
-                               etat_piste, fenetres_neutralisation, marquer, tableau_retraits, tours_annules)
+from paddock.pneus.donnees import preparer, tours_de_base
+from paddock.pneus.nettoyage import (ajouter_meteo, ajouter_pneus, construire_tours, corriger_carburant,
+                               ecart_openf1, ecart_physique, etat_piste, fenetres_neutralisation, marquer, tableau_retraits, tours_annules)
 
 
 def _t(s):
@@ -66,6 +67,23 @@ def test_fenetres_de_neutralisation_et_tour_de_relance(vsc):
     etat = etat_piste(df, f)
     # Tours de 80 s : la VSC (600 à 680 s) touche les tours 8 et 9, le jaune (900 à 960 s) le seul tour 12.
     assert list(etat) == ["", "SC", "SC", "SC", "SC", "SC", "", "VSC", "VSC", "", "", "JAUNE", ""]
+
+
+def test_drapeau_rouge_de_2026_sans_drapeau_dans_le_message():
+    f = fenetres_neutralisation([
+        {"date": _t(100), "category": "Other", "message": "RED FLAG - RACE SUSPENDED"},
+        {"date": _t(500), "category": "SessionStatus", "message": "SESSION STARTED"},
+        {"date": _t(600), "category": "Other", "message": "INCIDENT INVOLVING CAR 6 (HAD) NOTED - RED FLAG INFRINGEMENT"}])
+    assert f.to_dict("records") == [{"debut": pd.Timestamp(_t(100)), "fin": pd.Timestamp(_t(500)), "type": "ROUGE"}]
+
+
+def test_drapeau_rouge_met_fin_a_la_safety_car():
+    f = fenetres_neutralisation([
+        {"date": _t(100), "category": "SafetyCar", "message": "SAFETY CAR DEPLOYED"},
+        {"date": _t(200), "category": "Other", "message": "RED FLAG - RACE SUSPENDED"},
+        {"date": _t(500), "category": "SessionStatus", "message": "SESSION STARTED"}])
+    assert [((d.debut - T0).total_seconds(), (d.fin - T0).total_seconds(), d.type) for d in f.itertuples()] == [
+        (100, 200, "SC"), (200, 500, "ROUGE")]
 
 
 def test_tour_annule_par_le_temps_ou_par_l_heure_et_reintegration():
@@ -156,3 +174,42 @@ def test_relais_sans_niveau_estime_refuse_clairement():
     m = ModeleNiveaux("relais", ["MEDIUM"], ["relais:ANT-2", "pente:MEDIUM"], np.array([88.0, 0.05]))
     with pytest.raises(ValueError, match="ANT-1"):
         composantes_pilote(x, m)
+
+
+def test_relais_fantome_reuni_avec_son_voisin():
+    laps = [{"driver_number": 1, "lap_number": n, "date_start": _t(80 * n), "lap_duration": 80.0, "is_pit_out_lap": False}
+            for n in range(1, 6)]
+    relais = {"driver_number": 1, "compound": "HARD", "tyre_age_at_start": 0}
+    stints = [relais | {"stint_number": 1, "lap_start": 1, "lap_end": 1}, relais | {"stint_number": 2, "lap_start": 2, "lap_end": 5}]
+    df = construire_tours(laps, stints, [], [{"driver_number": 1, "name_acronym": "AAA"}])
+    assert df["relais"].tolist() == [1] * 5
+    assert df["age_pneus"].tolist() == [0, 1, 2, 3, 4]
+
+
+def test_pneus_inconnus_apres_un_arret_absent_des_relais():
+    relais = {"driver_number": 1, "compound": "HARD", "tyre_age_at_start": 0}
+    brut = {"drivers": [{"driver_number": 1, "name_acronym": "AAA"}],
+            "laps": [{"driver_number": 1, "lap_number": n, "date_start": _t(80 * n), "lap_duration": 80.0,
+                      "is_pit_out_lap": n in (4, 7)} for n in range(1, 9)],
+            "stints": [relais | {"stint_number": 1, "lap_start": 1, "lap_end": 6},
+                       relais | {"stint_number": 2, "lap_start": 7, "lap_end": 8}],
+            "pit": [{"driver_number": 1, "lap_number": 3, "stop_duration": 2.4},
+                    {"driver_number": 1, "lap_number": 6, "stop_duration": 2.5}],
+            "race_control": [], "intervals": [], "weather": [],
+            "session_result": [{"driver_number": 1, "position": 1, "number_of_laps": 8}]}
+    df = preparer(brut, tours_de_base(brut), Seuils())
+    assert df["retrait"].tolist() == ["tour 1", "", "entrée aux stands", "sortie des stands", "âge inconnu",
+                                      "entrée aux stands", "sortie des stands", ""]
+    assert df["gomme"].isna().tolist() == df["age_pneus"].isna().tolist() == [False] * 3 + [True] * 3 + [False] * 2
+
+
+def test_tour_de_rentree_du_vainqueur_ignore():
+    # Spa et Lusail 2026 : sans ce filtre, le duel est refusé car le vainqueur a un tour sans temps.
+    brut = {"drivers": [{"driver_number": 1, "name_acronym": "AAA"}],
+            "laps": [{"driver_number": 1, "lap_number": n, "date_start": _t(80 * n), "lap_duration": 80.0 if n < 4 else None,
+                      "is_pit_out_lap": False} for n in range(1, 5)],
+            "stints": [{"driver_number": 1, "compound": "HARD", "tyre_age_at_start": 0, "stint_number": 1,
+                        "lap_start": 1, "lap_end": 3}],
+            "pit": [], "intervals": [], "weather": [],
+            "session_result": [{"driver_number": 1, "position": 1, "number_of_laps": 3}]}
+    assert tours_de_base(brut)["tour"].tolist() == [1, 2, 3]

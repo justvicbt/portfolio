@@ -33,10 +33,10 @@ Miami,LAW,28,VSC,12.5,19.08,0.6548,True
 Miami,HAM,28,VSC,10.64,19.08,0.5576,True
 Miami,RUS,29,VSC,18.23,19.08,0.9553,True
 Miami,PIA,29,VSC,16.88,19.08,0.8847,True
-Monte Carlo,BOR,1,VSC,53.12,20.82,2.552,False
-Monte Carlo,GAS,1,VSC,18.99,20.82,0.9124,False
-Monte Carlo,TSU,1,VSC,17.21,20.82,0.8268,False
-Monte Carlo,BEA,1,VSC,48.29,20.82,2.32,False
+Monte Carlo,BOR,1,VSC,53.12,20.53,2.587,False
+Monte Carlo,GAS,1,VSC,18.99,20.53,0.9252,False
+Monte Carlo,TSU,1,VSC,17.21,20.53,0.8383,False
+Monte Carlo,BEA,1,VSC,48.29,20.53,2.352,False
 Sakhir,NOR,32,SC,9.663,23.2,0.4166,True
 Sakhir,BOR,32,SC,25.91,23.2,1.117,True
 Sakhir,ANT,32,SC,17.5,23.2,0.7545,True

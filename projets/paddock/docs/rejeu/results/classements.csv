@@ -1,0 +1,46 @@
+annee,circuit,pilote,officielle,rang_officiel,calculee,cause
+2025,Melbourne,ANT,4,4,5,pénalité de 5 s annulée après l'arrivée
+2025,Melbourne,ALB,5,5,4,décalé par ANT
+2025,Singapore,ALO,7,7,8,décalé par HAM
+2025,Singapore,HAM,8,8,7,5 s ajoutées après l'arrivée
+2026,Miami,HAM,6,6,7,décalé par LEC
+2026,Miami,COL,7,7,8,décalé par LEC
+2026,Miami,LEC,8,8,6,20 s ajoutées après l'arrivée
+2026,Monte Carlo,ALO,10,10,11,décalé par PER
+2026,Monte Carlo,BOR,11,11,12,décalé par PER
+2026,Monte Carlo,RUS,12,12,13,décalé par PER
+2026,Monte Carlo,HUL,13,13,14,décalé par PER
+2026,Monte Carlo,COL,14,14,15,décalé par PER
+2026,Monte Carlo,PER,15,15,10,10 s ajoutées après l'arrivée
+2026,Catalunya,LAW,8,8,9,décalé par COL
+2026,Catalunya,LIN,9,9,10,décalé par COL
+2026,Catalunya,COL,10,10,8,"sanction probable après enquête (yellow flag infringement), sans écart officiel pour la chiffrer"
+2026,Silverstone,BEA,12,12,13,décalé par SAI
+2026,Silverstone,OCO,13,13,14,décalé par SAI
+2026,Silverstone,PER,14,14,15,décalé par SAI
+2026,Silverstone,ANT,15,15,16,décalé par SAI
+2026,Silverstone,BOT,16,16,17,décalé par SAI
+2026,Silverstone,SAI,17,17,12,"1 tour de moins au classement officiel, après enquête (safety car infringement)"
+2026,Baku,RUS,1,1,2,"0,003 s entre RUS et VER dans nos heures, 0,196 s à l'officiel"
+2026,Baku,VER,2,2,1,"0,003 s entre RUS et VER dans nos heures, 0,196 s à l'officiel"
+2026,Baku,PIA,13,13,14,décalé par BOR
+2026,Baku,PER,14,14,15,décalé par BOR
+2026,Baku,BOR,15,15,13,10 s ajoutées après l'arrivée
+2026,Singapore,BOT,19,18,18,"ALB : abandon, mais classé devant"
+2026,Mexico City,LAW,7,7,9,"décalé par PIA, COL"
+2026,Mexico City,BOR,8,8,11,"décalé par PIA, COL, GAS"
+2026,Mexico City,HAD,9,9,12,"décalé par PIA, COL, GAS"
+2026,Mexico City,HIR,10,10,13,"décalé par PIA, COL, GAS"
+2026,Mexico City,ALB,11,11,14,"décalé par PIA, COL, GAS"
+2026,Mexico City,SAI,12,12,15,"décalé par PIA, COL, GAS"
+2026,Mexico City,PIA,13,13,7,10 s ajoutées après l'arrivée
+2026,Mexico City,HUL,14,14,16,"décalé par COL, GAS"
+2026,Mexico City,COL,15,15,8,10 s ajoutées après l'arrivée
+2026,Mexico City,PER,16,16,17,décalé par GAS
+2026,Mexico City,GAS,17,17,10,30 s ajoutées après l'arrivée
+2026,Interlagos,LAW,7,7,8,décalé par LEC
+2026,Interlagos,LEC,8,8,7,5 s ajoutées après l'arrivée
+2026,Las Vegas,LAW,14,14,15,décalé par HAD
+2026,Las Vegas,HAD,15,15,14,10 s ajoutées après l'arrivée
+2026,Yas Marina Circuit,RUS,4,4,5,décalé par NOR
+2026,Yas Marina Circuit,NOR,5,5,4,5 s ajoutées après l'arrivée

@@ -7,9 +7,12 @@ from .cleaning import (
     CleaningRules,
     assign_track_status,
     attach_tyres,
+    fusionner_relais_fantomes,
     gap_ahead,
     mark_clean,
     neutralisation_windows,
+    tours_aux_pneus_inconnus,
+    vrai_depart,
 )
 from .db import supprimer_course
 
@@ -35,13 +38,25 @@ def find_race(year: int, circuit: str) -> dict:
     return races[0]
 
 
-def build_laps(raw_laps, stints, pits, rc, intervals, rules: CleaningRules) -> pd.DataFrame:
+def distance_officielle(sk: int) -> int | None:
+    """Nombre de tours du classement ; None si OpenF1 ne l'a pas (l'enrichissement le signalera)."""
+    try:
+        return max((r["number_of_laps"] or 0 for r in openf1.get("session_result", session_key=sk)), default=0) or None
+    except (openf1.requests.RequestException, RuntimeError):
+        return None
+
+
+def build_laps(raw_laps, bruts, pits, rc, intervals, rules: CleaningRules) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Tours nettoyés et relais réunis ; bruts : relais tels qu'OpenF1 les découpe."""
+    stints = fusionner_relais_fantomes(bruts, pits)
     laps = pd.DataFrame(raw_laps).rename(columns={
         "lap_duration": "lap_time_s", "duration_sector_1": "s1_s", "duration_sector_2": "s2_s",
         "duration_sector_3": "s3_s", "st_speed": "speed_trap_kmh",
     })
     laps["date_start"] = _dt(laps["date_start"])
+    laps["date_start"] = vrai_depart(laps, rc)
     laps["is_pit_out_lap"] = laps["is_pit_out_lap"].fillna(False).astype(int)
+    laps["sortie_brute"] = laps["is_pit_out_lap"] == 1
 
     laps = attach_tyres(laps, stints)
     # Tour de sortie : signalé par OpenF1 ou premier tour d'un relais (hors départ).
@@ -54,7 +69,9 @@ def build_laps(raw_laps, stints, pits, rc, intervals, rules: CleaningRules) -> p
 
     laps["track_status"] = assign_track_status(laps, neutralisation_windows(rc, rules))
     laps["gap_ahead_s"] = gap_ahead(laps, intervals)
-    return mark_clean(laps, rules)
+    laps["pneus_inconnus"] = tours_aux_pneus_inconnus(laps, bruts, stints, pits)
+    laps.loc[laps["pneus_inconnus"], ["compound", "tyre_age"]] = pd.NA
+    return mark_clean(laps, rules), stints
 
 
 def build_telemetry(lap: pd.Series, car_data: list[dict]) -> pd.DataFrame:
@@ -104,12 +121,18 @@ def ingest_race(engine: Engine, year: int, circuit: str, rules: CleaningRules = 
     stints["compound"] = stints["compound"].fillna("UNKNOWN").str.upper()
     stints["tyre_age_at_start"] = stints["tyre_age_at_start"].fillna(0)
     raw_laps = [lap for lap in raw["laps"] if lap["driver_number"] in known and lap.get("date_start")]
-    total_laps = max(lap["lap_number"] for lap in raw_laps)
-    stints["lap_end"] = stints["lap_end"].fillna(total_laps)
+    # Le vainqueur a parfois un tour de rentrée dans les données, au-delà de la distance de course.
+    total_laps = distance_officielle(sk) or max(lap["lap_number"] for lap in raw_laps)
+    raw_laps = [lap for lap in raw_laps if lap["lap_number"] <= total_laps]
+    stints = stints[stints["lap_start"] <= total_laps]
+    stints["lap_end"] = stints["lap_end"].fillna(total_laps).clip(upper=total_laps)
     stints = stints.drop_duplicates(["driver_number", "stint_number"]).astype(
         {"lap_start": int, "lap_end": int, "tyre_age_at_start": int})
 
-    pits = pd.DataFrame(raw["pit"], columns=["driver_number", "lap_number", "lane_duration", "stop_duration"])
+    pits = pd.DataFrame(raw["pit"], columns=["driver_number", "lap_number", "lane_duration", "stop_duration", "pit_duration"])
+    # pit_duration est l'ancien nom de lane_duration, seul présent dans certaines réponses.
+    ancien = pits.pop("pit_duration")
+    pits["lane_duration"] = pits["lane_duration"].where(pits["lane_duration"].notna(), ancien)
     pits = pits[pits["driver_number"].isin(known)].drop_duplicates(["driver_number", "lap_number"])
 
     rc = pd.DataFrame(raw["race_control"])
@@ -119,11 +142,11 @@ def ingest_race(engine: Engine, year: int, circuit: str, rules: CleaningRules = 
     intervals = pd.DataFrame(raw["intervals"])
     intervals["date"] = _dt(intervals["date"])
 
-    laps = build_laps(raw_laps, stints, pits, rc, intervals, rules)
+    laps, stints = build_laps(raw_laps, stints, pits, rc, intervals, rules)
     laps["session_key"] = sk
 
     # Tour le plus rapide seulement ; trafic autorisé, sinon le DRS (ouvert à < 1 s) n'apparaîtrait presque jamais.
-    eligible = laps["exclusion"].isna() | (laps["exclusion"] == "traffic")
+    eligible = laps["exclusion"].isna() | laps["exclusion"].isin(["traffic", "age_unknown"])
     fastest = (laps[eligible & laps["s1_s"].notna() & laps["s2_s"].notna()]
                .sort_values("lap_time_s").drop_duplicates("driver_number"))
     tel_frames = []

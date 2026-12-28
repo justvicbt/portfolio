@@ -5,6 +5,8 @@
   undercut   risque d'un undercut, Monte Carlo sur la saison
   pneus      usure des pneus sur une course, duel de deux pilotes
   carte      carte de vitesse d'un tour de qualification
+  rejeu      rejoue une course avec d'autres arrêts (--saison 2025 --courses Suzuka --pilote NOR --arrets 18)
+  exporter   écrit les fichiers du site : une course par fichier, l'index et la page Fiabilité
   tableau    tableau de bord Streamlit (rejeu des courses)
 """
 import importlib
@@ -12,7 +14,8 @@ import sys
 
 COMMANDES = {"charger": "paddock.charger", "strategie": "paddock.strategie.__main__",
              "undercut": "paddock.undercut.__main__", "pneus": "paddock.pneus.__main__",
-             "carte": "paddock.carte.__main__", "tableau": "paddock.tableau.__main__"}
+             "carte": "paddock.carte.__main__", "tableau": "paddock.tableau.__main__",
+             "rejeu": "paddock.rejeu.__main__", "exporter": "paddock.rejeu.export"}
 
 
 def main() -> None:

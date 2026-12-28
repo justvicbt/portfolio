@@ -26,7 +26,7 @@ def charger_trace(engine, sk: int) -> dict:
     tour = read_sql(engine, """
         SELECT driver_number, date_start, lap_time_s FROM laps
         WHERE session_key = :sk AND lap_time_s IS NOT NULL AND date_start IS NOT NULL
-          AND (exclusion IS NULL OR exclusion = 'traffic')
+          AND (exclusion IS NULL OR exclusion IN ('traffic', 'age_unknown'))
         ORDER BY lap_time_s LIMIT 1""", sk=sk)
     if tour.empty:
         raise ValueError("aucun tour exploitable")
@@ -44,6 +44,23 @@ def charger_trace(engine, sk: int) -> dict:
     return {"trace_points": len(trace)}
 
 
+def reprendre_trace(engine, sk: int) -> int | None:
+    """Tracé du même circuit dans la saison la plus proche ; renvoie cette saison, ou None s'il n'y en a pas."""
+    with engine.begin() as conn:
+        source = conn.execute(text("""
+            SELECT s.session_key, s.year FROM sessions s JOIN sessions c ON c.circuit = s.circuit
+            WHERE c.session_key = :sk AND s.session_key <> :sk AND EXISTS (
+                SELECT 1 FROM circuit_trace t WHERE t.session_key = s.session_key AND t.repris_de IS NULL)
+            ORDER BY ABS(s.year - c.year), s.year DESC LIMIT 1"""), {"sk": sk}).first()
+        if source is None:
+            return None
+        conn.execute(text("""
+            INSERT INTO circuit_trace (session_key, sample_idx, x, y, speed_kmh, repris_de)
+            SELECT :sk, sample_idx, x, y, speed_kmh, :annee FROM circuit_trace WHERE session_key = :source"""),
+                     {"sk": sk, "annee": source.year, "source": source.session_key})
+    return source.year
+
+
 def charger_course(engine, annee: int, circuit: str, telemetrie: bool = True) -> dict:
     """Course (socle) puis enrichissement (météo, classement, contrôles) ; sans enrichissement, la course reste."""
     rejets: list[dict] = []
@@ -56,8 +73,10 @@ def charger_course(engine, annee: int, circuit: str, telemetrie: bool = True) ->
         stats["enrichissement"] = f"impossible ({type(exc).__name__}: {str(exc).splitlines()[0]})"
     try:
         stats |= charger_trace(engine, sk)
-    except Exception as exc:   # pas de carte du circuit : la course reste utilisable
-        stats["trace"] = f"impossible ({type(exc).__name__}: {str(exc).splitlines()[0]})"
+    except Exception as exc:   # pas de positions : tracé d'une autre saison, sinon la course reste utilisable sans
+        annee_source = reprendre_trace(engine, sk)
+        stats["trace"] = (f"reprise de {annee_source}" if annee_source else "impossible") \
+            + f" ({type(exc).__name__}: {str(exc).splitlines()[0]})"
     stats["relais_retires"] = len(rejets)
     return stats
 

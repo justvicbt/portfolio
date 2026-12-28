@@ -2,8 +2,8 @@ import pandas as pd
 
 from paddock.socle import openf1
 from .config import Seuils
-from .nettoyage import (ajouter_meteo, construire_tours, ecart_openf1, ecart_physique, etat_piste,
-                        fenetres_neutralisation, marquer, tours_annules)
+from .nettoyage import (ajouter_meteo, construire_tours, ecart_openf1, ecart_physique, effacer_pneus_inconnus,
+                        etat_piste, fenetres_neutralisation, marquer, tours_annules)
 
 ENDPOINTS = ("drivers", "laps", "stints", "pit", "race_control", "intervals", "weather", "session_result")
 
@@ -25,7 +25,9 @@ def telecharger(annee: int, circuit: str) -> dict:
 
 def tours_de_base(brut: dict) -> pd.DataFrame:
     """Tours avec pneus, écarts, météo et état de la piste, avant les filtres (qui dépendent des seuils)."""
-    df = construire_tours(brut["laps"], brut["stints"], brut["pit"], brut["drivers"])
+    total = nombre_de_tours(brut)
+    laps = [t for t in brut["laps"] if t["lap_number"] <= total]   # sans le tour de rentrée du vainqueur
+    df = construire_tours(laps, brut["stints"], brut["pit"], brut["drivers"])
     df = ecart_physique(df)
     df = ecart_openf1(df, brut["intervals"])
     df = ajouter_meteo(df, brut["weather"])
@@ -35,6 +37,7 @@ def tours_de_base(brut: dict) -> pd.DataFrame:
 def preparer(brut: dict, base: pd.DataFrame, seuils: Seuils) -> pd.DataFrame:
     df = base.copy()
     df["neutralisation"] = etat_piste(df, fenetres_neutralisation(brut["race_control"], seuils))
+    df = effacer_pneus_inconnus(df, brut["stints"], brut["pit"])
     return marquer(df, tours_annules(brut["race_control"], df), seuils)
 
 

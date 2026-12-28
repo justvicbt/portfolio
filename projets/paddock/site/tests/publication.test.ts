@@ -1,0 +1,64 @@
+import { execFileSync } from 'node:child_process'
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { afterAll, describe, expect, it, test } from 'vitest'
+import vercel from '../vercel.json' with { type: 'json' }
+
+const site = (chemin: string) => new URL(`../${chemin}`, import.meta.url)
+
+describe('adresses servies par Vercel', () => {
+  // La syntaxe de Vercel est celle de path-to-regexp : un nom, avec un motif entre parenthèses s'il est restreint.
+  const motifs = vercel.rewrites.map(({ source }) =>
+    new RegExp(`^${source.replace(/:\w+(\([^)]*\))?/g, (_, motif: string | undefined) => motif ?? '([^/]+)')}$`))
+  const servie = (url: string) => motifs.some((m) => m.test(url))
+  it('chaque page a son adresse, un fichier absent reste absent', () => {
+    for (const url of ['/2025/suzuka', '/2026/yas-marina-circuit', '/courses', '/fiabilite', '/methode']) expect(servie(url), url).toBe(true)
+    for (const url of ['/donnees/2031-nulle-part.json', '/assets/x.js', '/2025', '/fiabilite.json', '/partage.png']) expect(servie(url), url).toBe(false)
+  })
+  it("aucune page ne porte le nom d'un fichier ou d'un dossier public, que Vercel servirait à sa place", () => {
+    for (const page of ['courses', 'fiabilite', 'methode', '2025', '2026']) expect(existsSync(site(`public/${page}`)), page).toBe(false)
+  })
+})
+
+describe('construction ignorée seulement si site/ est inchangé', () => {
+  const depot = mkdtempSync(join(tmpdir(), 'paddock-'))
+  afterAll(() => rmSync(depot, { recursive: true }))
+  const git = (...args: string[]) => execFileSync('git', ['-C', depot, '-c', 'user.name=x', '-c', 'user.email=x@x', ...args], { encoding: 'utf8' }).trim()
+  const commit = (fichier: string) => {
+    writeFileSync(join(depot, fichier), String(Math.random()))
+    git('add', '.')
+    git('commit', '-qm', fichier)
+    return git('rev-parse', 'HEAD')
+  }
+  /** 0 : Vercel ignore la construction. 1 : il construit. */
+  const code = (precedent?: string) => {
+    try {
+      execFileSync('sh', ['-c', vercel.ignoreCommand], { cwd: join(depot, 'site'), stdio: 'ignore', env: { PATH: process.env.PATH, ...(precedent === undefined ? {} : { VERCEL_GIT_PREVIOUS_SHA: precedent }) } })
+      return 0
+    } catch (e) {
+      return (e as { status: number }).status
+    }
+  }
+  it('compare avec le dernier déploiement, et construit en cas de doute', () => {
+    git('init', '-q')
+    execFileSync('mkdir', [join(depot, 'site')])
+    const premier = commit('site/a')
+    commit('ailleurs')
+    expect(code(premier)).toBe(0)
+    expect(code('')).toBe(1)                                          // premier déploiement
+    expect(code()).toBe(1)                                            // variables de Vercel non exposées
+    expect(code('0123456789012345678901234567890123456789')).toBe(1)  // plus ancien que les dix commits clonés
+    commit('site/b')
+    commit('ailleurs')
+    expect(code(premier)).toBe(1)                                     // site/ a changé avant le dernier commit
+  })
+})
+
+test("l'image de partage existe, à la taille annoncée", () => {
+  const html = readFileSync(site('index.html'), 'utf8')
+  const lire = (nom: string) => new RegExp(`property="${nom}" content="([^"]+)"`).exec(html)![1]
+  const png = readFileSync(site(`public${new URL(lire('og:image')).pathname}`))
+  expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([Number(lire('og:image:width')), Number(lire('og:image:height'))])
+  expect(new URL(lire('og:image')).origin + '/').toBe(lire('og:url'))
+})

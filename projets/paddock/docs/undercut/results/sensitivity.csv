@@ -1,73 +1,73 @@
 circuit,factor,level,p_success,p_success_ref,cvar5_gain_s,cvar5_gain_ref_s
-Sakhir,Variabilité des arrêts (fixe / x2),low,0.2333,0.4072,-2.924,-13.13
-Sakhir,Variabilité des arrêts (fixe / x2),high,0.4435,0.4072,-25.35,-13.13
-Sakhir,Probabilité de SC/VSC (0 / x2),low,0.4171,0.4072,-12,-13.13
-Sakhir,Probabilité de SC/VSC (0 / x2),high,0.3986,0.4072,-13.94,-13.13
-Sakhir,Perte aux stands sous SC (13 % / 101 % de la normale),low,0.4026,0.4072,-16.55,-13.13
-Sakhir,Perte aux stands sous SC (13 % / 101 % de la normale),high,0.4113,0.4072,-12.03,-13.13
-Sakhir,Air sale à la sortie (0 / x2),low,0.4298,0.4072,-13.03,-13.13
-Sakhir,Air sale à la sortie (0 / x2),high,0.3884,0.4072,-13.23,-13.13
-Sakhir,Pente du pneu usé (bas / haut de l'IC 95 %),low,0.3604,0.4072,-13.36,-13.13
-Sakhir,Pente du pneu usé (bas / haut de l'IC 95 %),high,0.4567,0.4072,-12.89,-13.13
-Sakhir,Gain du pneu neuf (bas / haut de l'IC 95 %),low,0.3449,0.4072,-13.44,-13.13
-Sakhir,Gain du pneu neuf (bas / haut de l'IC 95 %),high,0.4758,0.4072,-12.81,-13.13
-Sakhir,Bruit tour par tour (0 / x2),low,0.4012,0.4072,-13.13,-13.13
-Sakhir,Bruit tour par tour (0 / x2),high,0.4178,0.4072,-13.15,-13.13
-Sakhir,Évolution de la piste (0 / x3),low,0.4072,0.4072,-13.13,-13.13
-Sakhir,Évolution de la piste (0 / x3),high,0.4072,0.4072,-13.13,-13.13
-Sakhir,"Rythme de l'attaquant (0,2 s/tour plus lent / plus rapide)",low,0.3146,0.4072,-13.64,-13.13
-Sakhir,"Rythme de l'attaquant (0,2 s/tour plus lent / plus rapide)",high,0.5113,0.4072,-12.61,-13.13
-Catalunya,Variabilité des arrêts (fixe / x2),low,0.2849,0.4157,-3.116,-9.372
-Catalunya,Variabilité des arrêts (fixe / x2),high,0.4497,0.4157,-17.86,-9.372
-Catalunya,Probabilité de SC/VSC (0 / x2),low,0.426,0.4157,-8.188,-9.372
-Catalunya,Probabilité de SC/VSC (0 / x2),high,0.4037,0.4157,-10.31,-9.372
-Catalunya,Perte aux stands sous SC (13 % / 101 % de la normale),low,0.4106,0.4157,-12.88,-9.372
-Catalunya,Perte aux stands sous SC (13 % / 101 % de la normale),high,0.4209,0.4157,-8.234,-9.372
-Catalunya,Air sale à la sortie (0 / x2),low,0.4214,0.4157,-9.345,-9.372
-Catalunya,Air sale à la sortie (0 / x2),high,0.4102,0.4157,-9.4,-9.372
-Catalunya,Pente du pneu usé (bas / haut de l'IC 95 %),low,0.3697,0.4157,-9.623,-9.372
-Catalunya,Pente du pneu usé (bas / haut de l'IC 95 %),high,0.4672,0.4157,-9.123,-9.372
-Catalunya,Gain du pneu neuf (bas / haut de l'IC 95 %),low,0.371,0.4157,-9.617,-9.372
-Catalunya,Gain du pneu neuf (bas / haut de l'IC 95 %),high,0.4659,0.4157,-9.129,-9.372
-Catalunya,Bruit tour par tour (0 / x2),low,0.4042,0.4157,-9.317,-9.372
-Catalunya,Bruit tour par tour (0 / x2),high,0.4275,0.4157,-9.516,-9.372
-Catalunya,Évolution de la piste (0 / x3),low,0.4157,0.4157,-9.372,-9.372
-Catalunya,Évolution de la piste (0 / x3),high,0.4157,0.4157,-9.372,-9.372
-Catalunya,"Rythme de l'attaquant (0,2 s/tour plus lent / plus rapide)",low,0.3281,0.4157,-9.895,-9.372
-Catalunya,"Rythme de l'attaquant (0,2 s/tour plus lent / plus rapide)",high,0.512,0.4157,-8.853,-9.372
-Hungaroring,Variabilité des arrêts (fixe / x2),low,0.3027,0.4287,-3.109,-10.7
-Hungaroring,Variabilité des arrêts (fixe / x2),high,0.4553,0.4287,-20.93,-10.7
-Hungaroring,Probabilité de SC/VSC (0 / x2),low,0.4377,0.4287,-9.931,-10.7
-Hungaroring,Probabilité de SC/VSC (0 / x2),high,0.4184,0.4287,-11.41,-10.7
-Hungaroring,Perte aux stands sous SC (13 % / 101 % de la normale),low,0.4234,0.4287,-13.67,-10.7
-Hungaroring,Perte aux stands sous SC (13 % / 101 % de la normale),high,0.4338,0.4287,-9.966,-10.7
-Hungaroring,Air sale à la sortie (0 / x2),low,0.4379,0.4287,-10.64,-10.7
-Hungaroring,Air sale à la sortie (0 / x2),high,0.42,0.4287,-10.76,-10.7
-Hungaroring,Pente du pneu usé (bas / haut de l'IC 95 %),low,0.3908,0.4287,-10.91,-10.7
-Hungaroring,Pente du pneu usé (bas / haut de l'IC 95 %),high,0.4642,0.4287,-10.49,-10.7
-Hungaroring,Gain du pneu neuf (bas / haut de l'IC 95 %),low,0.375,0.4287,-11,-10.7
-Hungaroring,Gain du pneu neuf (bas / haut de l'IC 95 %),high,0.4824,0.4287,-10.4,-10.7
-Hungaroring,Bruit tour par tour (0 / x2),low,0.4046,0.4287,-10.58,-10.7
-Hungaroring,Bruit tour par tour (0 / x2),high,0.4379,0.4287,-10.97,-10.7
-Hungaroring,Évolution de la piste (0 / x3),low,0.4287,0.4287,-10.7,-10.7
-Hungaroring,Évolution de la piste (0 / x3),high,0.4287,0.4287,-10.7,-10.7
-Hungaroring,"Rythme de l'attaquant (0,2 s/tour plus lent / plus rapide)",low,0.3435,0.4287,-11.23,-10.7
-Hungaroring,"Rythme de l'attaquant (0,2 s/tour plus lent / plus rapide)",high,0.5162,0.4287,-10.16,-10.7
-Monza,Variabilité des arrêts (fixe / x2),low,0.02265,0.2893,-3.29,-14.38
-Monza,Variabilité des arrêts (fixe / x2),high,0.362,0.2893,-28.15,-14.38
+Sakhir,Variabilité des arrêts (fixe / x2),low,0.2324,0.4068,-2.927,-13.13
+Sakhir,Variabilité des arrêts (fixe / x2),high,0.4434,0.4068,-25.36,-13.13
+Sakhir,Probabilité de SC/VSC (0 / x2),low,0.4166,0.4068,-12,-13.13
+Sakhir,Probabilité de SC/VSC (0 / x2),high,0.3982,0.4068,-13.94,-13.13
+Sakhir,Perte aux stands sous SC (13 % / 101 % de la normale),low,0.4021,0.4068,-16.55,-13.13
+Sakhir,Perte aux stands sous SC (13 % / 101 % de la normale),high,0.4108,0.4068,-12.04,-13.13
+Sakhir,Air sale à la sortie (0 / x2),low,0.4298,0.4068,-13.03,-13.13
+Sakhir,Air sale à la sortie (0 / x2),high,0.3878,0.4068,-13.23,-13.13
+Sakhir,Pente du pneu usé (bas / haut de l'IC 95 %),low,0.3601,0.4068,-13.36,-13.13
+Sakhir,Pente du pneu usé (bas / haut de l'IC 95 %),high,0.4562,0.4068,-12.9,-13.13
+Sakhir,Gain du pneu neuf (bas / haut de l'IC 95 %),low,0.3448,0.4068,-13.45,-13.13
+Sakhir,Gain du pneu neuf (bas / haut de l'IC 95 %),high,0.4753,0.4068,-12.81,-13.13
+Sakhir,Bruit tour par tour (0 / x2),low,0.4008,0.4068,-13.13,-13.13
+Sakhir,Bruit tour par tour (0 / x2),high,0.4177,0.4068,-13.15,-13.13
+Sakhir,Évolution de la piste (0 / x3),low,0.4068,0.4068,-13.13,-13.13
+Sakhir,Évolution de la piste (0 / x3),high,0.4068,0.4068,-13.13,-13.13
+Sakhir,"Rythme de l'attaquant (0,2 s/tour plus lent / plus rapide)",low,0.314,0.4068,-13.64,-13.13
+Sakhir,"Rythme de l'attaquant (0,2 s/tour plus lent / plus rapide)",high,0.5108,0.4068,-12.62,-13.13
+Catalunya,Variabilité des arrêts (fixe / x2),low,0.2846,0.4155,-3.117,-9.373
+Catalunya,Variabilité des arrêts (fixe / x2),high,0.4497,0.4155,-17.86,-9.373
+Catalunya,Probabilité de SC/VSC (0 / x2),low,0.4259,0.4155,-8.189,-9.373
+Catalunya,Probabilité de SC/VSC (0 / x2),high,0.4035,0.4155,-10.31,-9.373
+Catalunya,Perte aux stands sous SC (13 % / 101 % de la normale),low,0.4104,0.4155,-12.88,-9.373
+Catalunya,Perte aux stands sous SC (13 % / 101 % de la normale),high,0.4207,0.4155,-8.234,-9.373
+Catalunya,Air sale à la sortie (0 / x2),low,0.4214,0.4155,-9.345,-9.373
+Catalunya,Air sale à la sortie (0 / x2),high,0.4101,0.4155,-9.401,-9.373
+Catalunya,Pente du pneu usé (bas / haut de l'IC 95 %),low,0.3697,0.4155,-9.624,-9.373
+Catalunya,Pente du pneu usé (bas / haut de l'IC 95 %),high,0.4671,0.4155,-9.124,-9.373
+Catalunya,Gain du pneu neuf (bas / haut de l'IC 95 %),low,0.3709,0.4155,-9.618,-9.373
+Catalunya,Gain du pneu neuf (bas / haut de l'IC 95 %),high,0.4658,0.4155,-9.13,-9.373
+Catalunya,Bruit tour par tour (0 / x2),low,0.4042,0.4155,-9.318,-9.373
+Catalunya,Bruit tour par tour (0 / x2),high,0.4274,0.4155,-9.517,-9.373
+Catalunya,Évolution de la piste (0 / x3),low,0.4155,0.4155,-9.373,-9.373
+Catalunya,Évolution de la piste (0 / x3),high,0.4155,0.4155,-9.373,-9.373
+Catalunya,"Rythme de l'attaquant (0,2 s/tour plus lent / plus rapide)",low,0.3281,0.4155,-9.895,-9.373
+Catalunya,"Rythme de l'attaquant (0,2 s/tour plus lent / plus rapide)",high,0.512,0.4155,-8.854,-9.373
+Hungaroring,Variabilité des arrêts (fixe / x2),low,0.3022,0.4286,-3.111,-10.7
+Hungaroring,Variabilité des arrêts (fixe / x2),high,0.4553,0.4286,-20.93,-10.7
+Hungaroring,Probabilité de SC/VSC (0 / x2),low,0.4377,0.4286,-9.932,-10.7
+Hungaroring,Probabilité de SC/VSC (0 / x2),high,0.4184,0.4286,-11.41,-10.7
+Hungaroring,Perte aux stands sous SC (13 % / 101 % de la normale),low,0.4234,0.4286,-13.67,-10.7
+Hungaroring,Perte aux stands sous SC (13 % / 101 % de la normale),high,0.4338,0.4286,-9.967,-10.7
+Hungaroring,Air sale à la sortie (0 / x2),low,0.4379,0.4286,-10.64,-10.7
+Hungaroring,Air sale à la sortie (0 / x2),high,0.4197,0.4286,-10.76,-10.7
+Hungaroring,Pente du pneu usé (bas / haut de l'IC 95 %),low,0.3905,0.4286,-10.91,-10.7
+Hungaroring,Pente du pneu usé (bas / haut de l'IC 95 %),high,0.4639,0.4286,-10.49,-10.7
+Hungaroring,Gain du pneu neuf (bas / haut de l'IC 95 %),low,0.375,0.4286,-11,-10.7
+Hungaroring,Gain du pneu neuf (bas / haut de l'IC 95 %),high,0.4821,0.4286,-10.4,-10.7
+Hungaroring,Bruit tour par tour (0 / x2),low,0.4043,0.4286,-10.58,-10.7
+Hungaroring,Bruit tour par tour (0 / x2),high,0.4378,0.4286,-10.97,-10.7
+Hungaroring,Évolution de la piste (0 / x3),low,0.4286,0.4286,-10.7,-10.7
+Hungaroring,Évolution de la piste (0 / x3),high,0.4286,0.4286,-10.7,-10.7
+Hungaroring,"Rythme de l'attaquant (0,2 s/tour plus lent / plus rapide)",low,0.3432,0.4286,-11.23,-10.7
+Hungaroring,"Rythme de l'attaquant (0,2 s/tour plus lent / plus rapide)",high,0.5161,0.4286,-10.17,-10.7
+Monza,Variabilité des arrêts (fixe / x2),low,0.02255,0.2893,-3.292,-14.38
+Monza,Variabilité des arrêts (fixe / x2),high,0.3618,0.2893,-28.15,-14.38
 Monza,Probabilité de SC/VSC (0 / x2),low,0.2948,0.2893,-13.7,-14.38
-Monza,Probabilité de SC/VSC (0 / x2),high,0.2833,0.2893,-14.96,-14.38
+Monza,Probabilité de SC/VSC (0 / x2),high,0.2833,0.2893,-14.97,-14.38
 Monza,Perte aux stands sous SC (13 % / 101 % de la normale),low,0.2847,0.2893,-17.4,-14.38
-Monza,Perte aux stands sous SC (13 % / 101 % de la normale),high,0.2928,0.2893,-13.72,-14.38
+Monza,Perte aux stands sous SC (13 % / 101 % de la normale),high,0.2927,0.2893,-13.72,-14.38
 Monza,Air sale à la sortie (0 / x2),low,0.3036,0.2893,-14.3,-14.38
-Monza,Air sale à la sortie (0 / x2),high,0.2798,0.2893,-14.47,-14.38
-Monza,Pente du pneu usé (bas / haut de l'IC 95 %),low,0.265,0.2893,-14.55,-14.38
-Monza,Pente du pneu usé (bas / haut de l'IC 95 %),high,0.3216,0.2893,-14.21,-14.38
-Monza,Gain du pneu neuf (bas / haut de l'IC 95 %),low,0.2693,0.2893,-14.52,-14.38
-Monza,Gain du pneu neuf (bas / haut de l'IC 95 %),high,0.3151,0.2893,-14.24,-14.38
-Monza,Bruit tour par tour (0 / x2),low,0.2804,0.2893,-14.37,-14.38
-Monza,Bruit tour par tour (0 / x2),high,0.3211,0.2893,-14.42,-14.38
+Monza,Air sale à la sortie (0 / x2),high,0.2794,0.2893,-14.47,-14.38
+Monza,Pente du pneu usé (bas / haut de l'IC 95 %),low,0.2648,0.2893,-14.55,-14.38
+Monza,Pente du pneu usé (bas / haut de l'IC 95 %),high,0.3212,0.2893,-14.21,-14.38
+Monza,Gain du pneu neuf (bas / haut de l'IC 95 %),low,0.2691,0.2893,-14.52,-14.38
+Monza,Gain du pneu neuf (bas / haut de l'IC 95 %),high,0.3149,0.2893,-14.24,-14.38
+Monza,Bruit tour par tour (0 / x2),low,0.2802,0.2893,-14.37,-14.38
+Monza,Bruit tour par tour (0 / x2),high,0.3205,0.2893,-14.43,-14.38
 Monza,Évolution de la piste (0 / x3),low,0.2893,0.2893,-14.38,-14.38
 Monza,Évolution de la piste (0 / x3),high,0.2893,0.2893,-14.38,-14.38
-Monza,"Rythme de l'attaquant (0,2 s/tour plus lent / plus rapide)",low,0.2241,0.2893,-14.93,-14.38
-Monza,"Rythme de l'attaquant (0,2 s/tour plus lent / plus rapide)",high,0.3974,0.2893,-13.83,-14.38
+Monza,"Rythme de l'attaquant (0,2 s/tour plus lent / plus rapide)",low,0.2239,0.2893,-14.94,-14.38
+Monza,"Rythme de l'attaquant (0,2 s/tour plus lent / plus rapide)",high,0.3972,0.2893,-13.83,-14.38

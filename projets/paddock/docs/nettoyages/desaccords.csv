@@ -1,13 +1,14 @@
 exclusion,motif_pneus,tours,year,circuit
-gardé,aberrant,7,2025,Melbourne
-gardé,gardé,26,2025,Melbourne
+age_unknown,âge inconnu,4,2025,Melbourne
+gardé,aberrant,4,2025,Melbourne
+gardé,gardé,25,2025,Melbourne
 gardé,pluie,22,2025,Melbourne
 gardé,tour annulé,1,2025,Melbourne
 gardé,trafic,2,2025,Melbourne
 lap1,tour 1,20,2025,Melbourne
 neutralised,drapeau jaune,17,2025,Melbourne
 neutralised,neutralisation,246,2025,Melbourne
-no_time,sans temps,4,2025,Melbourne
+no_time,sans temps,3,2025,Melbourne
 not_dry,gomme pluie ou inconnue,267,2025,Melbourne
 not_dry,pluie,168,2025,Melbourne
 not_dry,tour annulé,4,2025,Melbourne
@@ -67,21 +68,20 @@ traffic,aberrant,22,2025,Jeddah
 traffic,gardé,4,2025,Jeddah
 traffic,tour annulé,5,2025,Jeddah
 traffic,trafic,214,2025,Jeddah
-gardé,aberrant,14,2025,Miami
-gardé,gardé,326,2025,Miami
-gardé,pluie,9,2025,Miami
-gardé,trafic,20,2025,Miami
+age_unknown,pluie,12,2025,Miami
+age_unknown,tour annulé,1,2025,Miami
+age_unknown,âge inconnu,333,2025,Miami
+gardé,aberrant,2,2025,Miami
+gardé,gardé,77,2025,Miami
+gardé,trafic,4,2025,Miami
 neutralised,neutralisation,47,2025,Miami
 no_time,sans temps,3,2025,Miami
-outlier,aberrant,1,2025,Miami
-outlier,tour annulé,1,2025,Miami
 pit_in,entrée aux stands,12,2025,Miami
 pit_out,neutralisation,12,2025,Miami
 pit_out,sortie des stands,14,2025,Miami
 traffic,aberrant,1,2025,Miami
 traffic,gardé,1,2025,Miami
-traffic,pluie,3,2025,Miami
-traffic,trafic,76,2025,Miami
+traffic,trafic,21,2025,Miami
 gardé,aberrant,15,2025,Imola
 gardé,gardé,427,2025,Imola
 gardé,tour annulé,1,2025,Imola
@@ -96,8 +96,9 @@ traffic,aberrant,28,2025,Imola
 traffic,gardé,5,2025,Imola
 traffic,tour annulé,2,2025,Imola
 traffic,trafic,394,2025,Imola
+age_unknown,âge inconnu,4,2025,Monte Carlo
 gardé,aberrant,90,2025,Monte Carlo
-gardé,gardé,458,2025,Monte Carlo
+gardé,gardé,454,2025,Monte Carlo
 gardé,tour annulé,5,2025,Monte Carlo
 gardé,trafic,115,2025,Monte Carlo
 lap1,tour 1,20,2025,Monte Carlo
@@ -172,24 +173,20 @@ pit_in,entrée aux stands,35,2025,Silverstone
 pit_out,sortie des stands,35,2025,Silverstone
 traffic,aberrant,4,2025,Silverstone
 traffic,trafic,28,2025,Silverstone
-gardé,aberrant,22,2025,Spa-Francorchamps
-gardé,gardé,361,2025,Spa-Francorchamps
+age_unknown,tour annulé,8,2025,Spa-Francorchamps
+age_unknown,âge inconnu,264,2025,Spa-Francorchamps
+gardé,aberrant,18,2025,Spa-Francorchamps
+gardé,gardé,310,2025,Spa-Francorchamps
 gardé,tour annulé,2,2025,Spa-Francorchamps
-gardé,trafic,20,2025,Spa-Francorchamps
+gardé,trafic,11,2025,Spa-Francorchamps
 lap1,tour 1,20,2025,Spa-Francorchamps
-outlier,aberrant,32,2025,Spa-Francorchamps
-outlier,gardé,27,2025,Spa-Francorchamps
-outlier,tour annulé,2,2025,Spa-Francorchamps
-outlier,trafic,5,2025,Spa-Francorchamps
 pit_in,entrée aux stands,26,2025,Spa-Francorchamps
-pit_out,aberrant,9,2025,Spa-Francorchamps
-pit_out,gardé,4,2025,Spa-Francorchamps
 pit_out,sortie des stands,26,2025,Spa-Francorchamps
-pit_out,trafic,7,2025,Spa-Francorchamps
-traffic,aberrant,79,2025,Spa-Francorchamps
-traffic,gardé,5,2025,Spa-Francorchamps
-traffic,tour annulé,10,2025,Spa-Francorchamps
-traffic,trafic,222,2025,Spa-Francorchamps
+pit_out,âge inconnu,20,2025,Spa-Francorchamps
+traffic,aberrant,11,2025,Spa-Francorchamps
+traffic,gardé,4,2025,Spa-Francorchamps
+traffic,tour annulé,4,2025,Spa-Francorchamps
+traffic,trafic,155,2025,Spa-Francorchamps
 gardé,aberrant,28,2025,Hungaroring
 gardé,gardé,678,2025,Hungaroring
 gardé,tour annulé,8,2025,Hungaroring
@@ -302,13 +299,12 @@ traffic,tour annulé,1,2025,Interlagos
 traffic,trafic,328,2025,Interlagos
 gardé,aberrant,5,2025,Las Vegas
 gardé,gardé,489,2025,Las Vegas
-gardé,trafic,46,2025,Las Vegas
+gardé,trafic,47,2025,Las Vegas
 lap1,tour 1,20,2025,Las Vegas
 neutralised,neutralisation,68,2025,Las Vegas
 no_time,sans temps,2,2025,Las Vegas
 pit_in,entrée aux stands,21,2025,Las Vegas
 pit_out,sortie des stands,22,2025,Las Vegas
-pit_out,trafic,1,2025,Las Vegas
 traffic,aberrant,8,2025,Las Vegas
 traffic,gardé,10,2025,Las Vegas
 traffic,trafic,196,2025,Las Vegas
@@ -337,23 +333,24 @@ traffic,aberrant,11,2025,Yas Marina Circuit
 traffic,gardé,9,2025,Yas Marina Circuit
 traffic,tour annulé,24,2025,Yas Marina Circuit
 traffic,trafic,404,2025,Yas Marina Circuit
-gardé,aberrant,47,2026,Melbourne
-gardé,gardé,452,2026,Melbourne
-gardé,tour annulé,2,2026,Melbourne
-gardé,trafic,87,2026,Melbourne
+age_unknown,tour annulé,1,2026,Melbourne
+age_unknown,âge inconnu,71,2026,Melbourne
+gardé,aberrant,40,2026,Melbourne
+gardé,gardé,412,2026,Melbourne
+gardé,tour annulé,1,2026,Melbourne
+gardé,trafic,81,2026,Melbourne
 lap1,tour 1,20,2026,Melbourne
 neutralised,drapeau jaune,2,2026,Melbourne
-neutralised,neutralisation,97,2026,Melbourne
+neutralised,neutralisation,98,2026,Melbourne
 no_time,sans temps,3,2026,Melbourne
-outlier,aberrant,1,2026,Melbourne
 pit_in,entrée aux stands,25,2026,Melbourne
 pit_out,aberrant,7,2026,Melbourne
-pit_out,neutralisation,8,2026,Melbourne
+pit_out,neutralisation,7,2026,Melbourne
 pit_out,sortie des stands,31,2026,Melbourne
-traffic,aberrant,24,2026,Melbourne
+traffic,aberrant,20,2026,Melbourne
 traffic,gardé,2,2026,Melbourne
 traffic,tour annulé,3,2026,Melbourne
-traffic,trafic,195,2026,Melbourne
+traffic,trafic,182,2026,Melbourne
 gardé,aberrant,16,2026,Shanghai
 gardé,gardé,386,2026,Shanghai
 gardé,trafic,60,2026,Shanghai
@@ -414,8 +411,8 @@ traffic,aberrant,30,2026,Montreal
 traffic,gardé,3,2026,Montreal
 traffic,tour annulé,10,2026,Montreal
 traffic,trafic,150,2026,Montreal
-gardé,aberrant,68,2026,Monte Carlo
-gardé,gardé,657,2026,Monte Carlo
+gardé,aberrant,69,2026,Monte Carlo
+gardé,gardé,656,2026,Monte Carlo
 gardé,tour annulé,22,2026,Monte Carlo
 gardé,trafic,105,2026,Monte Carlo
 lap1,tour 1,22,2026,Monte Carlo
@@ -427,25 +424,26 @@ outlier,tour annulé,1,2026,Monte Carlo
 outlier,trafic,1,2026,Monte Carlo
 pit_in,entrée aux stands,83,2026,Monte Carlo
 pit_out,sortie des stands,71,2026,Monte Carlo
-traffic,aberrant,62,2026,Monte Carlo
+traffic,aberrant,63,2026,Monte Carlo
 traffic,gardé,3,2026,Monte Carlo
 traffic,tour annulé,6,2026,Monte Carlo
-traffic,trafic,244,2026,Monte Carlo
-gardé,aberrant,45,2026,Catalunya
-gardé,gardé,572,2026,Catalunya
+traffic,trafic,243,2026,Monte Carlo
+age_unknown,âge inconnu,27,2026,Catalunya
+gardé,aberrant,44,2026,Catalunya
+gardé,gardé,560,2026,Catalunya
 gardé,tour annulé,11,2026,Catalunya
-gardé,trafic,145,2026,Catalunya
+gardé,trafic,141,2026,Catalunya
 lap1,tour 1,22,2026,Catalunya
 neutralised,drapeau jaune,6,2026,Catalunya
 neutralised,neutralisation,88,2026,Catalunya
 no_time,sans temps,7,2026,Catalunya
 pit_in,entrée aux stands,48,2026,Catalunya
 pit_out,sortie des stands,48,2026,Catalunya
-pit_out,trafic,1,2026,Catalunya
+pit_out,âge inconnu,1,2026,Catalunya
 traffic,aberrant,13,2026,Catalunya
 traffic,gardé,14,2026,Catalunya
 traffic,tour annulé,3,2026,Catalunya
-traffic,trafic,218,2026,Catalunya
+traffic,trafic,208,2026,Catalunya
 gardé,aberrant,50,2026,Spielberg
 gardé,gardé,643,2026,Spielberg
 gardé,tour annulé,6,2026,Spielberg
@@ -483,25 +481,25 @@ gardé,trafic,45,2026,Spa-Francorchamps
 lap1,tour 1,22,2026,Spa-Francorchamps
 neutralised,drapeau jaune,21,2026,Spa-Francorchamps
 neutralised,neutralisation,117,2026,Spa-Francorchamps
-no_time,sans temps,3,2026,Spa-Francorchamps
+no_time,sans temps,2,2026,Spa-Francorchamps
 outlier,aberrant,1,2026,Spa-Francorchamps
 pit_in,entrée aux stands,23,2026,Spa-Francorchamps
 pit_out,sortie des stands,27,2026,Spa-Francorchamps
 traffic,aberrant,14,2026,Spa-Francorchamps
 traffic,gardé,5,2026,Spa-Francorchamps
 traffic,trafic,223,2026,Spa-Francorchamps
-gardé,aberrant,62,2026,Hungaroring
-gardé,gardé,697,2026,Hungaroring
+age_unknown,âge inconnu,21,2026,Hungaroring
+gardé,aberrant,57,2026,Hungaroring
+gardé,gardé,685,2026,Hungaroring
 gardé,tour annulé,9,2026,Hungaroring
-gardé,trafic,156,2026,Hungaroring
+gardé,trafic,152,2026,Hungaroring
 lap1,tour 1,22,2026,Hungaroring
 neutralised,drapeau jaune,44,2026,Hungaroring
 neutralised,neutralisation,23,2026,Hungaroring
 no_time,sans temps,3,2026,Hungaroring
 pit_in,entrée aux stands,45,2026,Hungaroring
-pit_out,aberrant,1,2026,Hungaroring
 pit_out,sortie des stands,45,2026,Hungaroring
-traffic,aberrant,28,2026,Hungaroring
+traffic,aberrant,29,2026,Hungaroring
 traffic,gardé,10,2026,Hungaroring
 traffic,tour annulé,5,2026,Hungaroring
 traffic,trafic,282,2026,Hungaroring
@@ -570,48 +568,50 @@ traffic,aberrant,21,2026,Baku
 traffic,gardé,2,2026,Baku
 traffic,tour annulé,2,2026,Baku
 traffic,trafic,300,2026,Baku
-gardé,aberrant,27,2026,Kuala Lumpur
-gardé,gardé,286,2026,Kuala Lumpur
-gardé,tour annulé,5,2026,Kuala Lumpur
-gardé,trafic,39,2026,Kuala Lumpur
+age_unknown,tour annulé,3,2026,Kuala Lumpur
+age_unknown,âge inconnu,216,2026,Kuala Lumpur
+gardé,aberrant,17,2026,Kuala Lumpur
+gardé,gardé,200,2026,Kuala Lumpur
+gardé,tour annulé,4,2026,Kuala Lumpur
+gardé,trafic,26,2026,Kuala Lumpur
 lap1,tour 1,22,2026,Kuala Lumpur
-neutralised,drapeau jaune,99,2026,Kuala Lumpur
+neutralised,drapeau jaune,100,2026,Kuala Lumpur
 neutralised,neutralisation,228,2026,Kuala Lumpur
 no_time,sans temps,3,2026,Kuala Lumpur
 not_dry,gomme pluie ou inconnue,4,2026,Kuala Lumpur
-outlier,aberrant,7,2026,Kuala Lumpur
-outlier,gardé,18,2026,Kuala Lumpur
-outlier,tour annulé,2,2026,Kuala Lumpur
-outlier,trafic,2,2026,Kuala Lumpur
+outlier,aberrant,2,2026,Kuala Lumpur
+outlier,gardé,8,2026,Kuala Lumpur
 pit_in,entrée aux stands,72,2026,Kuala Lumpur
-pit_out,aberrant,3,2026,Kuala Lumpur
-pit_out,drapeau jaune,14,2026,Kuala Lumpur
+pit_out,drapeau jaune,13,2026,Kuala Lumpur
 pit_out,sortie des stands,72,2026,Kuala Lumpur
 pit_out,tour annulé,1,2026,Kuala Lumpur
-pit_out,trafic,4,2026,Kuala Lumpur
-traffic,aberrant,48,2026,Kuala Lumpur
+pit_out,âge inconnu,5,2026,Kuala Lumpur
+traffic,aberrant,23,2026,Kuala Lumpur
 traffic,gardé,7,2026,Kuala Lumpur
 traffic,tour annulé,1,2026,Kuala Lumpur
-traffic,trafic,181,2026,Kuala Lumpur
-gardé,aberrant,63,2026,Singapore
-gardé,gardé,615,2026,Singapore
-gardé,tour annulé,18,2026,Singapore
-gardé,trafic,78,2026,Singapore
+traffic,trafic,118,2026,Kuala Lumpur
+age_unknown,tour annulé,4,2026,Singapore
+age_unknown,âge inconnu,128,2026,Singapore
+gardé,aberrant,53,2026,Singapore
+gardé,gardé,549,2026,Singapore
+gardé,tour annulé,15,2026,Singapore
+gardé,trafic,66,2026,Singapore
 lap1,tour 1,22,2026,Singapore
 neutralised,drapeau jaune,32,2026,Singapore
 neutralised,neutralisation,74,2026,Singapore
 no_time,sans temps,4,2026,Singapore
 pit_in,entrée aux stands,25,2026,Singapore
 pit_out,sortie des stands,25,2026,Singapore
-pit_out,trafic,3,2026,Singapore
-traffic,aberrant,27,2026,Singapore
-traffic,gardé,6,2026,Singapore
-traffic,tour annulé,7,2026,Singapore
-traffic,trafic,241,2026,Singapore
-gardé,aberrant,29,2026,Austin
-gardé,gardé,590,2026,Austin
+pit_out,âge inconnu,3,2026,Singapore
+traffic,aberrant,26,2026,Singapore
+traffic,gardé,4,2026,Singapore
+traffic,tour annulé,6,2026,Singapore
+traffic,trafic,204,2026,Singapore
+age_unknown,âge inconnu,32,2026,Austin
+gardé,aberrant,27,2026,Austin
+gardé,gardé,571,2026,Austin
 gardé,tour annulé,18,2026,Austin
-gardé,trafic,93,2026,Austin
+gardé,trafic,90,2026,Austin
 lap1,tour 1,22,2026,Austin
 neutralised,drapeau jaune,73,2026,Austin
 neutralised,neutralisation,75,2026,Austin
@@ -619,48 +619,53 @@ no_time,sans temps,3,2026,Austin
 pit_in,entrée aux stands,32,2026,Austin
 pit_out,neutralisation,1,2026,Austin
 pit_out,sortie des stands,32,2026,Austin
-traffic,aberrant,10,2026,Austin
-traffic,gardé,13,2026,Austin
+traffic,aberrant,9,2026,Austin
+traffic,gardé,12,2026,Austin
 traffic,tour annulé,4,2026,Austin
-traffic,trafic,171,2026,Austin
-gardé,aberrant,12,2026,Mexico City
-gardé,gardé,466,2026,Mexico City
+traffic,trafic,165,2026,Austin
+age_unknown,tour annulé,1,2026,Mexico City
+age_unknown,âge inconnu,63,2026,Mexico City
+gardé,aberrant,13,2026,Mexico City
+gardé,gardé,484,2026,Mexico City
 gardé,tour annulé,6,2026,Mexico City
-gardé,trafic,58,2026,Mexico City
+gardé,trafic,60,2026,Mexico City
 lap1,tour 1,22,2026,Mexico City
-neutralised,drapeau jaune,32,2026,Mexico City
-neutralised,neutralisation,350,2026,Mexico City
+neutralised,drapeau jaune,54,2026,Mexico City
+neutralised,neutralisation,133,2026,Mexico City
 no_time,sans temps,5,2026,Mexico City
 not_dry,tour annulé,1,2026,Mexico City
 pit_in,entrée aux stands,58,2026,Mexico City
 pit_out,sortie des stands,47,2026,Mexico City
-pit_out,trafic,2,2026,Mexico City
-traffic,aberrant,10,2026,Mexico City
+pit_out,trafic,1,2026,Mexico City
+pit_out,âge inconnu,1,2026,Mexico City
+traffic,aberrant,20,2026,Mexico City
 traffic,gardé,2,2026,Mexico City
-traffic,tour annulé,3,2026,Mexico City
-traffic,trafic,295,2026,Mexico City
-gardé,aberrant,66,2026,Interlagos
-gardé,gardé,418,2026,Interlagos
+traffic,tour annulé,4,2026,Mexico City
+traffic,trafic,394,2026,Mexico City
+age_unknown,âge inconnu,17,2026,Interlagos
+gardé,aberrant,65,2026,Interlagos
+gardé,gardé,413,2026,Interlagos
 gardé,tour annulé,3,2026,Interlagos
-gardé,trafic,120,2026,Interlagos
+gardé,trafic,119,2026,Interlagos
 lap1,tour 1,22,2026,Interlagos
 neutralised,drapeau jaune,61,2026,Interlagos
 no_time,sans temps,1,2026,Interlagos
 not_dry,gomme pluie ou inconnue,428,2026,Interlagos
 not_dry,pluie,9,2026,Interlagos
 not_dry,tour annulé,2,2026,Interlagos
-outlier,aberrant,13,2026,Interlagos
-outlier,gardé,4,2026,Interlagos
+outlier,aberrant,12,2026,Interlagos
+outlier,gardé,1,2026,Interlagos
 outlier,tour annulé,3,2026,Interlagos
 pit_in,entrée aux stands,58,2026,Interlagos
 pit_out,sortie des stands,58,2026,Interlagos
-pit_out,trafic,1,2026,Interlagos
-traffic,aberrant,23,2026,Interlagos
+pit_out,âge inconnu,1,2026,Interlagos
+traffic,aberrant,22,2026,Interlagos
 traffic,gardé,5,2026,Interlagos
 traffic,tour annulé,3,2026,Interlagos
-traffic,trafic,139,2026,Interlagos
+traffic,trafic,134,2026,Interlagos
+age_unknown,âge inconnu,36,2026,Las Vegas
 gardé,aberrant,11,2026,Las Vegas
-gardé,gardé,199,2026,Las Vegas
+gardé,gardé,174,2026,Las Vegas
 gardé,tour annulé,3,2026,Las Vegas
 gardé,trafic,48,2026,Las Vegas
 lap1,tour 1,21,2026,Las Vegas
@@ -668,19 +673,19 @@ neutralised,drapeau jaune,44,2026,Las Vegas
 neutralised,neutralisation,112,2026,Las Vegas
 no_time,sans temps,3,2026,Las Vegas
 pit_in,entrée aux stands,23,2026,Las Vegas
-pit_out,gardé,1,2026,Las Vegas
 pit_out,sortie des stands,21,2026,Las Vegas
-traffic,aberrant,39,2026,Las Vegas
+pit_out,âge inconnu,1,2026,Las Vegas
+traffic,aberrant,38,2026,Las Vegas
 traffic,gardé,3,2026,Las Vegas
 traffic,tour annulé,6,2026,Las Vegas
-traffic,trafic,454,2026,Las Vegas
+traffic,trafic,444,2026,Las Vegas
 gardé,aberrant,43,2026,Lusail
-gardé,gardé,589,2026,Lusail
+gardé,gardé,590,2026,Lusail
 gardé,tour annulé,10,2026,Lusail
-gardé,trafic,109,2026,Lusail
+gardé,trafic,108,2026,Lusail
 lap1,tour 1,22,2026,Lusail
 neutralised,neutralisation,20,2026,Lusail
-no_time,sans temps,4,2026,Lusail
+no_time,sans temps,3,2026,Lusail
 outlier,aberrant,2,2026,Lusail
 outlier,tour annulé,1,2026,Lusail
 pit_in,entrée aux stands,41,2026,Lusail
@@ -688,3 +693,20 @@ pit_out,sortie des stands,41,2026,Lusail
 traffic,aberrant,18,2026,Lusail
 traffic,gardé,10,2026,Lusail
 traffic,trafic,225,2026,Lusail
+age_unknown,tour annulé,3,2026,Yas Marina Circuit
+age_unknown,âge inconnu,49,2026,Yas Marina Circuit
+gardé,aberrant,24,2026,Yas Marina Circuit
+gardé,gardé,494,2026,Yas Marina Circuit
+gardé,tour annulé,21,2026,Yas Marina Circuit
+gardé,trafic,106,2026,Yas Marina Circuit
+lap1,tour 1,22,2026,Yas Marina Circuit
+neutralised,drapeau jaune,1,2026,Yas Marina Circuit
+neutralised,neutralisation,46,2026,Yas Marina Circuit
+no_time,sans temps,2,2026,Yas Marina Circuit
+pit_in,entrée aux stands,36,2026,Yas Marina Circuit
+pit_out,neutralisation,1,2026,Yas Marina Circuit
+pit_out,sortie des stands,36,2026,Yas Marina Circuit
+traffic,aberrant,8,2026,Yas Marina Circuit
+traffic,gardé,6,2026,Yas Marina Circuit
+traffic,tour annulé,13,2026,Yas Marina Circuit
+traffic,trafic,289,2026,Yas Marina Circuit

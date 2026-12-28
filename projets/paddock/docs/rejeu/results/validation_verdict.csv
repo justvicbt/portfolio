@@ -1,0 +1,5 @@
+condition,mesure,cas,valeur,bas_95,haut_95,resultat
+C1,"erreur absolue en secondes, moteur moins repère 1",739,-6.122,-6.999,-5.207,remplie
+C2,part des temps réels dans l'intervalle à 80 %,739,0.7118,0.6667,0.7538,non remplie
+C3,"erreur absolue en places, moteur moins repère 1",739,-1.026,-1.231,-0.8225,remplie
+C4,"erreur absolue en secondes, moteur moins repère 2",732,-0.5148,-0.8875,-0.1587,apport démontré

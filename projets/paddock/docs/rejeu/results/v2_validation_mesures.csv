@@ -1,0 +1,97 @@
+horizon,prevision,unite,mesure,cas,valeur,bas_95,haut_95,version
+3,moteur,secondes,erreur absolue médiane,853,1.571,1.445,1.724,1
+3,moteur,secondes,erreur absolue moyenne,853,2.581,2.229,3.008,1
+3,moteur,secondes,biais médian,853,0.281,0.07809,0.5581,1
+3,moteur,places,erreur absolue médiane,853,0,0,0,1
+3,moteur,places,erreur absolue moyenne,853,0.415,0.3231,0.5447,1
+3,moteur,places,biais médian,853,0,0,0,1
+3,repere1,secondes,erreur absolue médiane,853,4.265,3.924,4.543,1
+3,repere1,secondes,erreur absolue moyenne,853,4.719,4.294,5.227,1
+3,repere1,secondes,biais médian,853,4.028,3.673,4.386,1
+3,repere1,places,erreur absolue médiane,853,1,0,1,1
+3,repere1,places,erreur absolue moyenne,853,0.8429,0.7253,0.9957,1
+3,repere1,places,biais médian,853,0,0,1,1
+3,repere2,secondes,erreur absolue médiane,850,1.949,1.742,2.108,1
+3,repere2,secondes,erreur absolue moyenne,850,2.807,2.454,3.216,1
+3,repere2,secondes,biais médian,850,1.291,1.204,1.456,1
+3,repere2,places,erreur absolue médiane,850,0,0,0,1
+3,repere2,places,erreur absolue moyenne,850,0.4424,0.3651,0.5476,1
+3,repere2,places,biais médian,850,0,0,0,1
+3,moteur,part,couverture de l'intervalle à 80 %,853,0.7186,0.6834,0.7503,1
+3,moteur,secondes,largeur médiane de l'intervalle,853,5.42,4.947,6.09,1
+3,moteur moins repere1,secondes,différence moyenne d'erreur absolue,853,-2.138,-2.446,-1.82,1
+3,moteur moins repere2,secondes,différence moyenne d'erreur absolue,850,-0.2482,-0.345,-0.1502,1
+3,moteur moins repere1,places,différence moyenne d'erreur absolue,853,-0.4279,-0.51,-0.3456,1
+3,moteur moins repere2,places,différence moyenne d'erreur absolue,850,-0.02941,-0.06738,0.01344,1
+10,moteur,secondes,erreur absolue médiane,839,2.987,2.577,3.464,1
+10,moteur,secondes,erreur absolue moyenne,839,4.364,3.869,4.945,1
+10,moteur,secondes,biais médian,839,0.9306,0.4947,1.435,1
+10,moteur,places,erreur absolue médiane,839,0,0,0,1
+10,moteur,places,erreur absolue moyenne,839,0.7426,0.5898,0.926,1
+10,moteur,places,biais médian,839,0,0,0,1
+10,repere1,secondes,erreur absolue médiane,839,12.23,11.39,13.06,1
+10,repere1,secondes,erreur absolue moyenne,839,12.74,11.72,13.74,1
+10,repere1,secondes,biais médian,839,12.08,11.19,12.95,1
+10,repere1,places,erreur absolue médiane,839,2,2,2,1
+10,repere1,places,erreur absolue moyenne,839,2.118,1.902,2.334,1
+10,repere1,places,biais médian,839,2,2,2,1
+10,repere2,secondes,erreur absolue médiane,836,3.656,3.414,4.186,1
+10,repere2,secondes,erreur absolue moyenne,836,5.115,4.462,5.868,1
+10,repere2,secondes,biais médian,836,1.107,0.6364,1.503,1
+10,repere2,places,erreur absolue médiane,836,0,0,1,1
+10,repere2,places,erreur absolue moyenne,836,0.8301,0.6764,1.015,1
+10,repere2,places,biais médian,836,0,0,0,1
+10,moteur,part,couverture de l'intervalle à 80 %,839,0.7497,0.7067,0.7893,1
+10,moteur,secondes,largeur médiane de l'intervalle,839,11.16,10.66,11.81,1
+10,moteur moins repere1,secondes,différence moyenne d'erreur absolue,839,-8.373,-9.295,-7.403,1
+10,moteur moins repere2,secondes,différence moyenne d'erreur absolue,836,-0.7405,-1.067,-0.3917,1
+10,moteur moins repere1,places,différence moyenne d'erreur absolue,839,-1.375,-1.559,-1.194,1
+10,moteur moins repere2,places,différence moyenne d'erreur absolue,836,-0.08732,-0.1805,0.00351,1
+3,moteur,secondes,erreur absolue médiane,853,1.55,1.423,1.718,2
+3,moteur,secondes,erreur absolue moyenne,853,2.561,2.205,2.986,2
+3,moteur,secondes,biais médian,853,0.2995,0.114,0.5837,2
+3,moteur,places,erreur absolue médiane,853,0,0,0,2
+3,moteur,places,erreur absolue moyenne,853,0.4103,0.3148,0.5448,2
+3,moteur,places,biais médian,853,0,0,0,2
+3,repere1,secondes,erreur absolue médiane,853,4.265,3.924,4.543,2
+3,repere1,secondes,erreur absolue moyenne,853,4.719,4.294,5.227,2
+3,repere1,secondes,biais médian,853,4.028,3.673,4.386,2
+3,repere1,places,erreur absolue médiane,853,1,0,1,2
+3,repere1,places,erreur absolue moyenne,853,0.8429,0.7253,0.9957,2
+3,repere1,places,biais médian,853,0,0,1,2
+3,repere2,secondes,erreur absolue médiane,850,1.949,1.742,2.108,2
+3,repere2,secondes,erreur absolue moyenne,850,2.807,2.454,3.216,2
+3,repere2,secondes,biais médian,850,1.291,1.204,1.456,2
+3,repere2,places,erreur absolue médiane,850,0,0,0,2
+3,repere2,places,erreur absolue moyenne,850,0.4424,0.3651,0.5476,2
+3,repere2,places,biais médian,850,0,0,0,2
+3,moteur,part,couverture de l'intervalle à 80 %,853,0.728,0.6874,0.7635,2
+3,moteur,secondes,largeur médiane de l'intervalle,853,5.423,4.945,6.126,2
+3,moteur moins repere1,secondes,différence moyenne d'erreur absolue,853,-2.158,-2.442,-1.867,2
+3,moteur moins repere2,secondes,différence moyenne d'erreur absolue,850,-0.2665,-0.3659,-0.1537,2
+3,moteur moins repere1,places,différence moyenne d'erreur absolue,853,-0.4326,-0.5161,-0.352,2
+3,moteur moins repere2,places,différence moyenne d'erreur absolue,850,-0.03412,-0.07079,0.009804,2
+10,moteur,secondes,erreur absolue médiane,839,2.888,2.537,3.221,2
+10,moteur,secondes,erreur absolue moyenne,839,4.308,3.802,4.904,2
+10,moteur,secondes,biais médian,839,1.206,0.6108,1.608,2
+10,moteur,places,erreur absolue médiane,839,0,0,0,2
+10,moteur,places,erreur absolue moyenne,839,0.7175,0.5693,0.8988,2
+10,moteur,places,biais médian,839,0,0,0,2
+10,repere1,secondes,erreur absolue médiane,839,12.23,11.39,13.06,2
+10,repere1,secondes,erreur absolue moyenne,839,12.74,11.72,13.74,2
+10,repere1,secondes,biais médian,839,12.08,11.19,12.95,2
+10,repere1,places,erreur absolue médiane,839,2,2,2,2
+10,repere1,places,erreur absolue moyenne,839,2.118,1.902,2.334,2
+10,repere1,places,biais médian,839,2,2,2,2
+10,repere2,secondes,erreur absolue médiane,836,3.656,3.414,4.186,2
+10,repere2,secondes,erreur absolue moyenne,836,5.115,4.462,5.868,2
+10,repere2,secondes,biais médian,836,1.107,0.6364,1.503,2
+10,repere2,places,erreur absolue médiane,836,0,0,1,2
+10,repere2,places,erreur absolue moyenne,836,0.8301,0.6764,1.015,2
+10,repere2,places,biais médian,836,0,0,0,2
+10,moteur,part,couverture de l'intervalle à 80 %,839,0.7712,0.727,0.8124,2
+10,moteur,secondes,largeur médiane de l'intervalle,839,11.31,10.83,11.95,2
+10,moteur moins repere1,secondes,différence moyenne d'erreur absolue,839,-8.429,-9.305,-7.487,2
+10,moteur moins repere2,secondes,différence moyenne d'erreur absolue,836,-0.7947,-1.092,-0.4796,2
+10,moteur moins repere1,places,différence moyenne d'erreur absolue,839,-1.4,-1.582,-1.223,2
+10,moteur moins repere2,places,différence moyenne d'erreur absolue,836,-0.1112,-0.1986,-0.02553,2

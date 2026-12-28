@@ -56,7 +56,7 @@ def season_params_from_p2(results_dir=P2_RESULTS) -> SeasonParams:
     ratios = pd.read_csv(results_dir / "neutralised_pit_losses.csv")
     ratios = ratios[ratios["kept"].astype(str) == "True"]
 
-    def events(name):   # "13 SC / 1421 tours"
+    def events(name):   # "13 SC / 1420 tours"
         m = re.match(r"(\d+) \w+ / (\d+) tours", table.loc[name, "detail"])
         return int(m.group(1)), int(m.group(2))
 

@@ -1,0 +1,93 @@
+annee,circuit,pilote,secondes,heure_sanction_s,tour_purge,raison_ecarte,fin_du_tour_purge_s,arret_s,arret_median_s,voie_s,voie_mediane_s,confirmee
+2025,Melbourne,ANT,5,6087.03,,,,,,,,
+2025,Melbourne,BOR,5,4614.03,44,abandon,4759.81,9.3,2.8,26.214,16.15,True
+2025,Shanghai,DOO,10,4843.3,,,,,,,,
+2025,Sakhir,DOO,5,5957.83,,,,,,,,
+2025,Sakhir,LAW,5,4155.83,,,,,,,,
+2025,Sakhir,LAW,10,5405.83,,,,,,,,
+2025,Sakhir,NOR,5,661.827,10,,990.763,7.7,2.8,29.822,24.7965,True
+2025,Sakhir,SAI,10,4406.83,44,abandon,4524.57,15.1,2.8,37.116,24.7965,True
+2025,Jeddah,LAW,10,3743.55,,,,,,,,
+2025,Jeddah,VER,5,450.551,21,,2155.58,8.3,3.1,26.03,20.827,True
+2025,Miami,TSU,5,672.537,,des tours manquent dans les données,,,,,,
+2025,Catalunya,BEA,10,5212.41,,,,,,,,
+2025,Catalunya,VER,10,5640.41,,,,,,,,
+2025,Montreal,STR,10,3715.36,51,,4009.25,13.3,2.6,34.742,18.2,True
+2025,Spielberg,COL,5,4078.92,,,,,,,,
+2025,Spielberg,TSU,10,2425.92,60,,4433.99,13.6,2.5,32.643,21.678,True
+2025,Silverstone,PIA,10,3072.39,43,,4983.89,14.6,2.6,40.28,28.917,True
+2025,Silverstone,TSU,10,3321.39,41,,4875.19,,2.6,40.1,28.917,True
+2025,Hungaroring,GAS,10,5467.96,,,,,,,,
+2025,Hungaroring,HUL,5,719.961,41,,3443.31,,2.6,28.7,21.5,True
+2025,Hungaroring,LEC,5,5634.96,,,,,,,,
+2025,Zandvoort,ANT,10,4474.94,,,,,,,,
+2025,Zandvoort,ANT,5,4953.94,,,,,,,,
+2025,Zandvoort,SAI,10,2603.94,51,,4117.24,15.3,2.9,30.34,18.0145,True
+2025,Monza,ANT,5,4357.19,,,,,,,,
+2025,Monza,BEA,10,3817.2,,,,,,,,
+2025,Monza,OCO,5,720.195,51,,4296.13,8.6,2.9,30.754,24.916,True
+2025,Baku,ALB,10,2226.38,,,,,,,,
+2025,Baku,ALO,5,689.384,21,,2481.55,8.2,2.5,25.768,20.669,True
+2025,Baku,PIA,5,664.384,,abandon,,,,,,
+2025,Mexico City,HAM,10,1247.12,23,,1922.41,13.5,2.8,33.308,22.647,True
+2025,Mexico City,SAI,5,2207.12,46,abandon,3862.07,,2.8,30.5,22.647,True
+2025,Interlagos,HAM,5,2292.92,32,abandon,2654.28,9.8,2.5,30.752,23.49,True
+2025,Interlagos,PIA,10,1372.92,38,,3061.89,13.5,2.5,34.644,23.49,True
+2025,Interlagos,TSU,10,1066.92,24,,2031.62,13.3,2.5,34.185,23.49,True
+2025,Interlagos,TSU,10,2670.92,47,,3790.03,13,2.5,33.841,23.49,True
+2025,Las Vegas,ALB,5,1960.52,34,abandon,3437.19,9.9,3.05,29.308,21.638,True
+2025,Las Vegas,ANT,5,1443.52,,,,,,,,
+2025,Lusail,OCO,5,704.828,8,,773.661,8.3,3.1,34.006,28.942,True
+2025,Lusail,STR,5,2480.83,49,abandon,4468.8,10.1,3.1,35.671,28.942,True
+2025,Yas Marina Circuit,ALB,5,3397.42,,,,,,,,
+2025,Yas Marina Circuit,BEA,5,5680.42,,,,,,,,
+2025,Yas Marina Circuit,GAS,5,4077.42,,,,,,,,
+2025,Yas Marina Circuit,LAW,5,1185.42,21,,1921.36,8.9,2.5,28.369,21.799,True
+2025,Yas Marina Circuit,STR,5,5336.42,,,,,,,,
+2025,Yas Marina Circuit,TSU,5,2590.42,32,,2906.33,7.9,2.5,27.041,21.799,True
+2026,Shanghai,OCO,10,3687.17,46,un arrêt bien plus long qu'un changement de pneus,4748.71,26.9,3.15,47.067,23.39,True
+2026,Montreal,BOR,5,5271.25,,,,,,,,
+2026,Montreal,BOT,5,3668.25,49,,4138.85,9.5,3.2,31.102,25.3995,True
+2026,Montreal,HAD,10,3419.25,52,un passage aux stands sans changement de pneus,4115.87,,3.2,34.7,25.3995,True
+2026,Montreal,HUL,5,955.246,20,,1640.71,9,3.2,31.024,25.3995,True
+2026,Montreal,PIA,10,1728.25,51,un passage aux stands sans changement de pneus,4141.06,14.4,3.2,36.103,25.3995,True
+2026,Monte Carlo,COL,5,3275.1,,,,,,,,
+2026,Monte Carlo,GAS,5,4014.1,,,,,,,,
+2026,Monte Carlo,GAS,5,5595.1,,,,,,,,
+2026,Monte Carlo,HAM,5,2561.1,60,,4693.61,8.6,4.15,31.227,25.1375,True
+2026,Monte Carlo,HUL,10,8708.1,,,,,,,,
+2026,Monte Carlo,PIA,5,4239.1,59,,4693,,4.15,31.4,25.1375,True
+2026,Monte Carlo,RUS,5,2906.1,60,un passage aux stands sans changement de pneus,4777.57,5.5,4.15,35.258,25.1375,True
+2026,Monte Carlo,STR,5,4149.1,,abandon,,,,,,
+2026,Spielberg,ALO,5,3006.27,49,,3764.85,,2.6,28.7,21.561,True
+2026,Silverstone,ALB,10,460.946,14,abandon,1453.39,14.7,3.2,41.291,29.584,True
+2026,Silverstone,ANT,5,4383.95,,un passage aux stands sans changement de pneus,,,,,,
+2026,Silverstone,HAM,5,654.946,23,,2190.68,8.8,3.2,34.864,29.584,True
+2026,Silverstone,STR,5,3559.95,46,,4626.61,18.8,3.2,46.234,29.584,True
+2026,Silverstone,STR,5,3758.95,46,,4626.61,18.8,3.2,46.234,29.584,True
+2026,Silverstone,STR,5,3957.95,46,,4626.61,18.8,3.2,46.234,29.584,True
+2026,Spa-Francorchamps,HAM,5,1158.93,20,,2430.03,10.6,3.55,32.201,24.7365,True
+2026,Hungaroring,BEA,5,4937.64,,,,,,,,
+2026,Hungaroring,HAM,5,5588.64,,,,,,,,
+2026,Hungaroring,SAI,5,3779.64,43,,3825.03,9.2,2.7,28.658,22.015,True
+2026,Zandvoort,COL,10,7111.43,,un passage aux stands sans changement de pneus,,,,,,
+2026,Zandvoort,LAW,10,7261.43,,,,,,,,
+2026,Zandvoort,SAI,10,7394.43,,,,,,,,
+2026,Monza,PER,5,4713.06,,,,,,,,
+2026,Madring,GAS,5,5973.75,,,,,,,,
+2026,Madring,SAI,5,2034.75,23,abandon,2427.23,17.9,2.8,46.367,31.483,True
+2026,Baku,COL,10,6414.29,,abandon,,,,,,
+2026,Kuala Lumpur,BOR,10,2529.89,44,pneus inconnus sur une partie de la course,5166.36,2.3,2.7,27.704,28.277,False
+2026,Austin,BEA,10,1895.29,22,abandon,2313.72,13.5,2.8,34.744,24.2265,True
+2026,Austin,RUS,5,826.294,22,,2253.97,8.4,2.8,29.761,24.2265,True
+2026,Mexico City,LEC,5,1020.49,27,,2247.78,8.7,4.35,28.706,27.943,True
+2026,Mexico City,PER,5,5746.49,59,un passage aux stands sans changement de pneus,7396.19,,4.35,29.8,27.943,False
+2026,Mexico City,RUS,10,1078.49,33,,2751.7,13.8,4.35,33.926,27.943,True
+2026,Interlagos,ALB,5,3403.14,42,,3488.69,9.2,3.1,30.721,24.4605,True
+2026,Interlagos,HUL,10,4244.14,61,,4933.12,14.4,3.1,35.299,24.4605,True
+2026,Las Vegas,HAM,10,1662.88,20,,2056.89,13.6,3.4,32.472,22.599,True
+2026,Las Vegas,LEC,10,4464.88,,,,,,,,
+2026,Yas Marina Circuit,ALB,5,3881.56,42,,3913.05,9.3,2.85,28.18,22.0065,True
+2026,Yas Marina Circuit,GAS,5,605.564,16,,1479.38,8.8,2.85,27.97,22.0065,True
+2026,Yas Marina Circuit,LAW,5,3650.56,,pneus inconnus sur une partie de la course,,,,,,
+2026,Yas Marina Circuit,STR,5,1702.56,23,,2150.75,8.1,2.85,27.294,22.0065,True

@@ -1,0 +1,5 @@
+etape,cas,erreur_moyenne_s,moins_v1_s,moins_v1_bas_95,moins_v1_haut_95,couverture,couverture_bas_95,couverture_haut_95,couverture_avec_neutralisation,couverture_fragile_sans_neutralisation,dosage_sans_passage_long,dosage_bas_95,dosage_haut_95
+version 1,739,7.601,0,0,0,0.7118,0.6667,0.7538,0.5041,0.617,0.6023,0.4033,0.8147
+1. file avec tours de retard,739,7.312,-0.2884,-0.6165,-0.04531,0.7185,0.6735,0.7603,0.5366,0.6277,0.8218,0.6941,0.9183
+2. et incertitude,739,7.312,-0.2884,-0.6196,-0.04072,0.7442,0.7056,0.7822,0.5772,0.7766,0.8207,0.691,0.919
+3. et gommes ramenées,739,7.234,-0.3667,-0.7454,-0.09418,0.7415,0.7024,0.7803,0.561,0.7766,0.8703,0.7436,0.986

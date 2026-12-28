@@ -2,12 +2,13 @@ import re
 
 import numpy as np
 import pandas as pd
-from paddock.socle.cleaning import est_vsc
+from paddock.socle.cleaning import (est_vsc, ferme_rouge, fusionner_relais_fantomes, ouvre_rouge,
+                                    tours_aux_pneus_inconnus)
 
 from .config import GOMMES_SECHES, Carburant, Seuils
 
 ORDRE_RETRAITS = ("tour 1", "sans temps", "entrée aux stands", "sortie des stands", "neutralisation",
-                  "drapeau jaune", "tour annulé", "pluie", "gomme pluie ou inconnue", "aberrant")
+                  "drapeau jaune", "tour annulé", "pluie", "âge inconnu", "gomme pluie ou inconnue", "aberrant")
 GRAVITE = {"JAUNE": 1, "VSC": 2, "SC": 3, "ROUGE": 4}
 
 
@@ -32,7 +33,14 @@ def construire_tours(laps: list[dict], stints: list[dict], pit: list[dict], driv
     df["fin"] = suivant.fillna(df["debut"] + pd.to_timedelta(df["duree"], unit="s"))
     entrees = {(p["driver_number"], p["lap_number"]) for p in pit if p.get("lap_number") is not None}
     df["entree_stands"] = [(n, t) in entrees for n, t in zip(df["numero"], df["tour"])]
-    return ajouter_pneus(df, pd.DataFrame(stints))
+    return ajouter_pneus(df, fusionner_relais_fantomes(*relais_et_passages(stints, pit)))
+
+
+def relais_et_passages(stints: list[dict], pit: list[dict]) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Relais d'OpenF1, sans ceux qui finissent avant de commencer, et passages aux stands."""
+    st = pd.DataFrame(stints)
+    return (st[~(st["lap_end"] < st["lap_start"])],
+            pd.DataFrame(pit, columns=["driver_number", "lap_number", "stop_duration"]))
 
 
 def ajouter_pneus(df: pd.DataFrame, stints: pd.DataFrame) -> pd.DataFrame:
@@ -48,6 +56,17 @@ def ajouter_pneus(df: pd.DataFrame, stints: pd.DataFrame) -> pd.DataFrame:
     df["gomme"] = m["compound"].reindex(df.index)
     df["age_pneus"] = (m["tyre_age_at_start"] + m["tour"] - m["lap_start"]).reindex(df.index).astype("Int64")
     return df
+
+
+def effacer_pneus_inconnus(df: pd.DataFrame, stints: list[dict], pit: list[dict]) -> pd.DataFrame:
+    """Gomme et âge vides après un arrêt absent des relais d'OpenF1 (même règle que le socle)."""
+    bruts, passages = relais_et_passages(stints, pit)
+    laps = pd.DataFrame({"driver_number": df["numero"], "lap_number": df["tour"], "sortie_brute": df["sortie_stands"],
+                         "track_status": df["neutralisation"].replace("ROUGE", "RED")})
+    inconnus = tours_aux_pneus_inconnus(laps, bruts, fusionner_relais_fantomes(bruts, passages), passages)
+    out = df.assign(pneus_inconnus=inconnus)
+    out.loc[inconnus, ["gomme", "age_pneus"]] = pd.NA
+    return out
 
 
 def ecart_physique(df: pd.DataFrame) -> pd.DataFrame:
@@ -122,9 +141,12 @@ def fenetres_neutralisation(rc: list[dict], seuils: Seuils = Seuils()) -> pd.Dat
             elif "IN THIS LAP" in msg:
                 sc_rentre = True
             continue
-        if flag == "RED":
+        if ouvre_rouge(flag, msg):
             rouge = rouge or t
-        elif flag == "GREEN" and rouge is not None:
+            if sc is not None:   # la course s'arrête, la safety car aussi
+                fen.append((sc, t, "SC"))
+                sc, sc_rentre = None, False
+        elif ferme_rouge(flag, msg) and rouge is not None:
             fen.append((rouge, t, "ROUGE"))
             rouge = None
         if flag in ("YELLOW", "DOUBLE YELLOW"):
@@ -220,6 +242,8 @@ def marquer(df: pd.DataFrame, annules: set, seuils: Seuils = Seuils()) -> pd.Dat
         retirer(pd.Series([(n, t) in annules for n, t in zip(out["numero"], out["tour"])], index=out.index),
                 "tour annulé")
     retirer(out["pluie"], "pluie")
+    if "pneus_inconnus" in out:
+        retirer(out["pneus_inconnus"], "âge inconnu")
     retirer(~out["gomme"].isin(GOMMES_SECHES), "gomme pluie ou inconnue")
     out["retrait"] = motif
     out["aberrant"] = aberrants(out, seuils)

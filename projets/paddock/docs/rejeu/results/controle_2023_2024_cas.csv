@@ -1,0 +1,927 @@
+annee,circuit,niveau,pilote,tour_entree,motif,gomme_retiree,gomme_montee,cas_3,neutralisation_3,vsc_seule_3,passage_long_3,cas_10,neutralisation_10,vsc_seule_10,passage_long_10
+2023,Catalunya,solide,ALB,16,,SOFT,HARD,True,False,False,False,True,False,False,False
+2023,Catalunya,solide,ALB,37,,HARD,MEDIUM,True,False,False,False,True,False,False,False
+2023,Catalunya,solide,ALO,19,,SOFT,SOFT,True,False,False,False,True,False,False,False
+2023,Catalunya,solide,ALO,44,,SOFT,HARD,True,False,False,False,True,False,False,False
+2023,Catalunya,solide,BOT,5,,SOFT,HARD,True,False,False,False,True,False,False,False
+2023,Catalunya,solide,BOT,39,,HARD,HARD,True,False,False,False,True,False,False,False
+2023,Catalunya,solide,DEV,9,,SOFT,HARD,True,False,False,False,True,False,False,False
+2023,Catalunya,solide,DEV,38,,HARD,MEDIUM,True,False,False,False,True,False,False,False
+2023,Catalunya,solide,GAS,19,,SOFT,MEDIUM,True,False,False,False,True,False,False,False
+2023,Catalunya,solide,GAS,39,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2023,Catalunya,solide,HAM,24,,SOFT,MEDIUM,True,False,False,False,True,False,False,False
+2023,Catalunya,solide,HAM,50,,MEDIUM,SOFT,True,False,False,False,True,False,False,False
+2023,Catalunya,solide,HUL,8,,SOFT,MEDIUM,True,False,False,False,True,False,False,False
+2023,Catalunya,solide,HUL,26,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2023,Catalunya,solide,HUL,43,,HARD,MEDIUM,True,False,False,False,True,False,False,False
+2023,Catalunya,solide,LEC,16,,HARD,SOFT,True,False,False,False,True,False,False,False
+2023,Catalunya,solide,LEC,41,,SOFT,HARD,True,False,False,False,True,False,False,False
+2023,Catalunya,solide,MAG,10,,SOFT,MEDIUM,True,False,False,False,True,False,False,False
+2023,Catalunya,solide,MAG,24,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2023,Catalunya,solide,MAG,42,,HARD,MEDIUM,True,False,False,False,True,False,False,False
+2023,Catalunya,solide,NOR,1,zero-size array to reduction operation maximum which has no identity,SOFT,HARD,,,,,,,,
+2023,Catalunya,solide,NOR,22,,HARD,MEDIUM,True,False,False,False,True,False,False,False
+2023,Catalunya,solide,NOR,50,,MEDIUM,SOFT,True,False,False,False,True,False,False,False
+2023,Catalunya,solide,OCO,13,,SOFT,MEDIUM,True,False,False,False,True,False,False,False
+2023,Catalunya,solide,OCO,35,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2023,Catalunya,solide,PER,27,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2023,Catalunya,solide,PER,50,,HARD,SOFT,True,False,False,False,True,False,False,False
+2023,Catalunya,solide,PIA,17,,SOFT,HARD,True,False,False,False,True,False,False,False
+2023,Catalunya,solide,PIA,39,,HARD,MEDIUM,True,False,False,False,True,False,False,False
+2023,Catalunya,solide,RUS,25,,SOFT,MEDIUM,True,False,False,False,True,False,False,False
+2023,Catalunya,solide,RUS,45,,MEDIUM,SOFT,True,False,False,False,True,False,False,False
+2023,Catalunya,solide,SAI,15,,SOFT,MEDIUM,True,False,False,False,True,False,False,False
+2023,Catalunya,solide,SAI,41,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2023,Catalunya,solide,SAR,17,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2023,Catalunya,solide,SAR,36,,HARD,HARD,True,False,False,False,True,False,False,False
+2023,Catalunya,solide,STR,14,,SOFT,SOFT,True,False,False,False,True,False,False,False
+2023,Catalunya,solide,STR,34,,SOFT,HARD,True,False,False,False,True,False,False,False
+2023,Catalunya,solide,TSU,10,,SOFT,HARD,True,False,False,False,True,False,False,False
+2023,Catalunya,solide,TSU,34,,HARD,MEDIUM,True,False,False,False,True,False,False,False
+2023,Catalunya,solide,VER,26,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2023,Catalunya,solide,VER,52,,HARD,SOFT,True,False,False,False,True,False,False,False
+2023,Catalunya,solide,ZHO,9,,SOFT,HARD,True,False,False,False,True,False,False,False
+2023,Catalunya,solide,ZHO,36,,HARD,HARD,True,False,False,False,True,False,False,False
+2023,Montreal,solide,ALO,41,,HARD,HARD,True,False,False,False,True,False,False,False
+2023,Montreal,solide,DEV,50,,HARD,HARD,True,False,False,False,True,False,False,False
+2023,Montreal,solide,GAS,10,une gomme de son plan n'a pas de pente estimée,SOFT,HARD,,,,,,,,
+2023,Montreal,solide,HAM,40,,HARD,MEDIUM,True,False,False,False,True,False,False,False
+2023,Montreal,solide,HUL,31,,HARD,HARD,True,False,False,False,True,False,False,False
+2023,Montreal,solide,LEC,39,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2023,Montreal,solide,MAG,53,,MEDIUM,MEDIUM,True,False,False,False,True,False,False,False
+2023,Montreal,solide,PER,37,,HARD,MEDIUM,True,False,False,False,True,False,False,False
+2023,Montreal,solide,PER,68,une gomme de son plan n'a pas de pente estimée,MEDIUM,SOFT,,,,,,,,
+2023,Montreal,solide,PIA,37,,HARD,HARD,True,False,False,False,True,False,False,False
+2023,Montreal,solide,SAI,38,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2023,Montreal,solide,VER,42,,HARD,MEDIUM,True,False,False,False,True,False,False,False
+2023,Montreal,solide,ZHO,32,,HARD,HARD,True,False,False,False,True,False,False,False
+2023,Spielberg,solide,ALB,41,,HARD,HARD,True,False,False,False,True,False,False,False
+2023,Spielberg,solide,ALO,44,,MEDIUM,MEDIUM,True,False,False,False,True,False,False,False
+2023,Spielberg,solide,BOT,21,,HARD,MEDIUM,True,False,False,False,True,False,False,False
+2023,Spielberg,solide,BOT,40,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2023,Spielberg,solide,DEV,37,,HARD,MEDIUM,True,False,False,False,True,False,False,False
+2023,Spielberg,solide,GAS,44,,HARD,MEDIUM,True,False,False,False,True,False,False,False
+2023,Spielberg,solide,HAM,42,,HARD,MEDIUM,True,False,False,False,True,False,False,False
+2023,Spielberg,solide,HUL,11,,MEDIUM,HARD,False,True,True,False,False,True,True,False
+2023,Spielberg,solide,LEC,47,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2023,Spielberg,solide,MAG,34,,HARD,HARD,True,False,False,False,True,False,False,False
+2023,Spielberg,solide,NOR,41,,HARD,HARD,True,False,False,False,True,False,False,False
+2023,Spielberg,solide,OCO,40,,HARD,HARD,True,False,False,False,True,False,False,False
+2023,Spielberg,solide,PER,25,,MEDIUM,MEDIUM,True,False,False,False,True,False,False,False
+2023,Spielberg,solide,PER,50,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2023,Spielberg,solide,PIA,22,,HARD,HARD,True,False,False,False,True,False,False,False
+2023,Spielberg,solide,PIA,41,,HARD,MEDIUM,True,False,False,False,True,False,False,False
+2023,Spielberg,solide,RUS,41,,HARD,MEDIUM,True,False,False,False,True,False,False,False
+2023,Spielberg,solide,SAI,45,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2023,Spielberg,solide,SAR,43,,HARD,HARD,True,False,False,False,True,False,False,False
+2023,Spielberg,solide,STR,36,,HARD,HARD,True,False,False,False,True,False,False,False
+2023,Spielberg,solide,STR,54,,HARD,MEDIUM,True,False,False,False,True,False,False,False
+2023,Spielberg,solide,TSU,23,,HARD,HARD,True,False,False,False,True,False,False,False
+2023,Spielberg,solide,TSU,43,,HARD,MEDIUM,True,False,False,False,True,False,False,False
+2023,Spielberg,solide,VER,24,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2023,Spielberg,solide,VER,49,,HARD,MEDIUM,True,False,False,False,True,False,False,False
+2023,Spielberg,solide,VER,69,une gomme de son plan n'a pas de pente estimée,MEDIUM,SOFT,,,,,,,,
+2023,Spielberg,solide,ZHO,8,,MEDIUM,HARD,True,False,False,False,True,True,True,False
+2023,Spielberg,solide,ZHO,38,,HARD,HARD,True,False,False,False,True,False,False,False
+2023,Silverstone,fragile,DEV,27,,SOFT,MEDIUM,True,False,False,False,True,True,False,False
+2023,Silverstone,fragile,HUL,7,,HARD,MEDIUM,True,False,False,False,True,False,False,False
+2023,Silverstone,fragile,LEC,18,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2023,Silverstone,fragile,PER,28,,MEDIUM,SOFT,True,False,False,False,True,True,False,False
+2023,Silverstone,fragile,PIA,29,,MEDIUM,HARD,True,True,True,False,True,True,False,False
+2023,Silverstone,fragile,RUS,28,,SOFT,MEDIUM,True,False,False,False,True,True,False,False
+2023,Silverstone,fragile,SAI,26,,MEDIUM,HARD,True,False,False,False,True,True,False,False
+2023,Silverstone,fragile,SAR,29,,MEDIUM,SOFT,True,True,True,False,True,True,False,False
+2023,Silverstone,fragile,TSU,14,,SOFT,HARD,True,False,False,False,True,False,False,False
+2023,Silverstone,fragile,ZHO,24,,MEDIUM,HARD,True,False,False,False,True,True,False,False
+2023,Hungaroring,solide,ALB,8,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2023,Hungaroring,solide,ALB,31,,HARD,HARD,True,False,False,False,True,False,False,False
+2023,Hungaroring,solide,ALO,20,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2023,Hungaroring,solide,ALO,43,,HARD,HARD,True,False,False,False,True,False,False,False
+2023,Hungaroring,solide,BOT,9,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2023,Hungaroring,solide,BOT,40,,HARD,HARD,True,False,False,False,True,False,False,False
+2023,Hungaroring,solide,HAM,16,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2023,Hungaroring,solide,HAM,49,,HARD,MEDIUM,True,False,False,False,True,False,False,False
+2023,Hungaroring,solide,HUL,16,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2023,Hungaroring,solide,HUL,38,,HARD,HARD,True,False,False,False,True,False,False,False
+2023,Hungaroring,solide,LEC,17,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2023,Hungaroring,solide,LEC,43,,HARD,HARD,True,False,False,False,True,False,False,False
+2023,Hungaroring,solide,MAG,14,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2023,Hungaroring,solide,MAG,41,,HARD,HARD,True,False,False,False,True,False,False,False
+2023,Hungaroring,solide,NOR,17,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2023,Hungaroring,solide,NOR,44,,HARD,MEDIUM,True,False,False,False,True,False,False,False
+2023,Hungaroring,solide,PER,24,,HARD,MEDIUM,True,False,False,False,True,False,False,False
+2023,Hungaroring,solide,PER,42,,MEDIUM,MEDIUM,True,False,False,False,True,False,False,False
+2023,Hungaroring,solide,PIA,18,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2023,Hungaroring,solide,PIA,42,,HARD,MEDIUM,True,False,False,False,True,False,False,False
+2023,Hungaroring,solide,RIC,18,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2023,Hungaroring,solide,RIC,29,,HARD,MEDIUM,True,False,False,False,True,False,False,False
+2023,Hungaroring,solide,RUS,28,,HARD,MEDIUM,True,False,False,False,True,False,False,False
+2023,Hungaroring,solide,RUS,46,,MEDIUM,MEDIUM,True,False,False,False,True,False,False,False
+2023,Hungaroring,solide,SAI,15,une gomme de son plan n'a pas de pente estimée,SOFT,HARD,,,,,,,,
+2023,Hungaroring,solide,SAI,44,,HARD,HARD,True,False,False,False,True,False,False,False
+2023,Hungaroring,solide,SAR,13,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2023,Hungaroring,solide,SAR,34,,HARD,HARD,True,False,False,False,True,False,False,False
+2023,Hungaroring,solide,STR,9,une gomme de son plan n'a pas de pente estimée,SOFT,HARD,,,,,,,,
+2023,Hungaroring,solide,STR,34,,HARD,HARD,True,False,False,False,True,False,False,False
+2023,Hungaroring,solide,TSU,9,une gomme de son plan n'a pas de pente estimée,SOFT,HARD,,,,,,,,
+2023,Hungaroring,solide,TSU,44,,HARD,MEDIUM,True,False,False,False,True,False,False,False
+2023,Hungaroring,solide,VER,23,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2023,Hungaroring,solide,VER,51,,HARD,MEDIUM,True,False,False,False,True,False,False,False
+2023,Hungaroring,solide,ZHO,10,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2023,Hungaroring,solide,ZHO,38,,HARD,HARD,True,False,False,False,True,False,False,False
+2023,Spa-Francorchamps,solide,ALB,7,,SOFT,MEDIUM,True,False,False,False,True,False,False,False
+2023,Spa-Francorchamps,solide,ALB,23,,MEDIUM,MEDIUM,True,False,False,False,True,False,False,False
+2023,Spa-Francorchamps,solide,ALB,33,,MEDIUM,SOFT,True,False,False,False,True,False,False,False
+2023,Spa-Francorchamps,solide,ALO,10,,MEDIUM,MEDIUM,True,False,False,False,True,False,False,False
+2023,Spa-Francorchamps,solide,ALO,29,,MEDIUM,SOFT,True,False,False,False,True,False,False,False
+2023,Spa-Francorchamps,solide,BOT,6,,SOFT,MEDIUM,True,False,False,False,True,False,False,False
+2023,Spa-Francorchamps,solide,BOT,24,,MEDIUM,MEDIUM,True,False,False,False,True,False,False,False
+2023,Spa-Francorchamps,solide,GAS,23,,SOFT,MEDIUM,True,False,False,False,True,False,False,False
+2023,Spa-Francorchamps,solide,HAM,12,,SOFT,MEDIUM,True,False,False,False,True,False,False,False
+2023,Spa-Francorchamps,solide,HAM,27,,MEDIUM,SOFT,True,False,False,False,True,False,False,False
+2023,Spa-Francorchamps,solide,HAM,42,,SOFT,MEDIUM,False,False,False,False,False,False,False,False
+2023,Spa-Francorchamps,solide,HUL,12,,MEDIUM,SOFT,True,False,False,False,True,False,False,False
+2023,Spa-Francorchamps,solide,HUL,24,,SOFT,SOFT,True,False,False,False,True,False,False,False
+2023,Spa-Francorchamps,solide,LEC,13,,SOFT,MEDIUM,True,False,False,False,True,False,False,False
+2023,Spa-Francorchamps,solide,LEC,28,,MEDIUM,SOFT,True,False,False,False,True,False,False,False
+2023,Spa-Francorchamps,solide,MAG,5,,SOFT,MEDIUM,True,False,False,False,True,False,False,False
+2023,Spa-Francorchamps,solide,MAG,25,,MEDIUM,MEDIUM,True,False,False,False,True,False,False,False
+2023,Spa-Francorchamps,solide,NOR,5,une gomme de son plan n'a pas de pente estimée,MEDIUM,HARD,,,,,,,,
+2023,Spa-Francorchamps,solide,NOR,17,une gomme de son plan n'a pas de pente estimée,HARD,SOFT,,,,,,,,
+2023,Spa-Francorchamps,solide,OCO,6,,SOFT,MEDIUM,True,False,False,False,True,False,False,False
+2023,Spa-Francorchamps,solide,OCO,25,,MEDIUM,SOFT,True,False,False,False,True,False,False,False
+2023,Spa-Francorchamps,solide,PER,13,,SOFT,MEDIUM,True,False,False,False,True,False,False,False
+2023,Spa-Francorchamps,solide,PER,29,,MEDIUM,SOFT,True,False,False,False,True,False,False,False
+2023,Spa-Francorchamps,solide,RIC,5,,SOFT,MEDIUM,True,False,False,False,True,False,False,False
+2023,Spa-Francorchamps,solide,RIC,22,,MEDIUM,MEDIUM,True,False,False,False,True,False,False,False
+2023,Spa-Francorchamps,solide,RUS,22,,MEDIUM,SOFT,True,False,False,False,True,False,False,False
+2023,Spa-Francorchamps,solide,SAI,7,,SOFT,MEDIUM,True,False,False,False,True,False,False,False
+2023,Spa-Francorchamps,solide,SAR,8,,SOFT,MEDIUM,True,False,False,False,True,False,False,False
+2023,Spa-Francorchamps,solide,SAR,24,,MEDIUM,MEDIUM,True,False,False,False,True,False,False,False
+2023,Spa-Francorchamps,solide,SAR,34,,MEDIUM,SOFT,True,False,False,False,True,False,False,False
+2023,Spa-Francorchamps,solide,STR,20,,MEDIUM,SOFT,True,False,False,False,True,False,False,False
+2023,Spa-Francorchamps,solide,TSU,9,,MEDIUM,MEDIUM,True,False,False,False,True,False,False,False
+2023,Spa-Francorchamps,solide,TSU,24,,MEDIUM,SOFT,True,False,False,False,True,False,False,False
+2023,Spa-Francorchamps,solide,VER,14,,SOFT,MEDIUM,True,False,False,False,True,False,False,False
+2023,Spa-Francorchamps,solide,VER,30,,MEDIUM,SOFT,True,False,False,False,True,False,False,False
+2023,Spa-Francorchamps,solide,ZHO,7,,SOFT,MEDIUM,True,False,False,False,True,False,False,False
+2023,Spa-Francorchamps,solide,ZHO,25,,MEDIUM,SOFT,True,False,False,False,True,False,False,False
+2023,Monza,solide,ALB,15,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2023,Monza,solide,ALO,21,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2023,Monza,solide,BOT,25,,HARD,MEDIUM,True,False,False,False,True,False,False,False
+2023,Monza,solide,GAS,10,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2023,Monza,solide,GAS,31,,HARD,MEDIUM,True,False,False,False,True,False,False,False
+2023,Monza,solide,HAM,27,,HARD,MEDIUM,True,False,False,False,True,False,False,False
+2023,Monza,solide,HUL,14,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2023,Monza,solide,HUL,39,,HARD,MEDIUM,True,False,False,False,True,False,False,False
+2023,Monza,solide,LAW,13,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2023,Monza,solide,LAW,33,,HARD,MEDIUM,True,False,False,False,True,False,False,False
+2023,Monza,solide,LEC,20,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2023,Monza,solide,MAG,12,,HARD,MEDIUM,True,False,False,False,True,False,False,False
+2023,Monza,solide,MAG,33,,MEDIUM,MEDIUM,True,False,False,False,True,False,False,False
+2023,Monza,solide,NOR,22,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2023,Monza,solide,OCO,24,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2023,Monza,solide,PER,21,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2023,Monza,solide,PIA,23,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2023,Monza,solide,PIA,41,,HARD,MEDIUM,True,False,False,False,False,False,False,False
+2023,Monza,solide,RUS,19,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2023,Monza,solide,SAI,19,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2023,Monza,solide,SAR,14,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2023,Monza,solide,STR,20,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2023,Monza,solide,VER,20,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2023,Monza,solide,ZHO,11,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2023,Monza,solide,ZHO,33,,HARD,MEDIUM,True,False,False,False,True,False,False,False
+2023,Singapore,fragile,BOT,40,,HARD,MEDIUM,True,True,True,False,True,True,True,False
+2023,Singapore,fragile,PER,39,,HARD,MEDIUM,True,False,False,False,True,True,True,False
+2023,Singapore,fragile,VER,40,,HARD,MEDIUM,True,True,True,False,True,True,True,False
+2023,Suzuka,solide,ALO,25,,HARD,HARD,True,False,False,False,True,False,False,False
+2023,Suzuka,solide,BOT,6,une gomme de son plan n'a pas de pente estimée,SOFT,HARD,,,,,,,,
+2023,Suzuka,solide,GAS,18,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2023,Suzuka,solide,GAS,34,,HARD,HARD,True,False,False,False,True,False,False,False
+2023,Suzuka,solide,HAM,16,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2023,Suzuka,solide,HAM,34,,HARD,HARD,True,False,False,False,True,False,False,False
+2023,Suzuka,solide,HUL,8,une gomme de son plan n'a pas de pente estimée,SOFT,MEDIUM,,,,,,,,
+2023,Suzuka,solide,HUL,21,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2023,Suzuka,solide,HUL,37,,HARD,MEDIUM,True,False,False,False,True,False,False,False
+2023,Suzuka,solide,LAW,10,une gomme de son plan n'a pas de pente estimée,SOFT,MEDIUM,,,,,,,,
+2023,Suzuka,solide,LAW,25,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2023,Suzuka,solide,LEC,17,,MEDIUM,MEDIUM,True,False,False,False,True,False,False,False
+2023,Suzuka,solide,LEC,34,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2023,Suzuka,solide,MAG,31,,HARD,HARD,True,False,False,False,True,False,False,False
+2023,Suzuka,solide,NOR,17,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2023,Suzuka,solide,NOR,36,,HARD,HARD,True,False,False,False,True,False,False,False
+2023,Suzuka,solide,OCO,28,,HARD,HARD,True,False,False,False,True,False,False,False
+2023,Suzuka,solide,PER,14,une gomme de son plan n'a pas de pente estimée,SOFT,SOFT,,,,,,,,
+2023,Suzuka,solide,PIA,35,,HARD,HARD,True,False,False,False,True,False,False,False
+2023,Suzuka,solide,RUS,24,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2023,Suzuka,solide,SAI,18,,MEDIUM,MEDIUM,True,False,False,False,True,False,False,False
+2023,Suzuka,solide,SAI,38,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2023,Suzuka,solide,SAR,5,trop peu de tours connus avant l'arrêt,MEDIUM,MEDIUM,,,,,,,,
+2023,Suzuka,solide,SAR,21,,MEDIUM,HARD,False,False,False,False,False,False,False,False
+2023,Suzuka,solide,TSU,9,une gomme de son plan n'a pas de pente estimée,SOFT,MEDIUM,,,,,,,,
+2023,Suzuka,solide,TSU,30,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2023,Suzuka,solide,VER,16,,MEDIUM,MEDIUM,True,False,False,False,True,False,False,False
+2023,Suzuka,solide,VER,37,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2023,Suzuka,solide,ZHO,10,une gomme de son plan n'a pas de pente estimée,SOFT,SOFT,,,,,,,,
+2023,Suzuka,solide,ZHO,29,une gomme de son plan n'a pas de pente estimée,SOFT,HARD,,,,,,,,
+2023,Lusail,solide,ALB,18,,MEDIUM,MEDIUM,True,False,False,False,True,False,False,False
+2023,Lusail,solide,ALB,44,,HARD,HARD,True,False,False,False,True,False,False,False
+2023,Lusail,solide,ALO,11,,MEDIUM,MEDIUM,True,False,False,False,True,False,False,False
+2023,Lusail,solide,ALO,26,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2023,Lusail,solide,ALO,44,,HARD,MEDIUM,True,False,False,False,True,False,False,False
+2023,Lusail,solide,BOT,21,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2023,Lusail,solide,GAS,11,,MEDIUM,MEDIUM,True,False,False,False,True,False,False,False
+2023,Lusail,solide,GAS,26,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2023,Lusail,solide,GAS,44,,HARD,MEDIUM,True,False,False,False,True,False,False,False
+2023,Lusail,solide,HUL,13,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2023,Lusail,solide,HUL,27,,HARD,MEDIUM,True,False,False,False,True,False,False,False
+2023,Lusail,solide,LAW,21,,HARD,HARD,True,False,False,False,True,False,False,False
+2023,Lusail,solide,LEC,12,,MEDIUM,MEDIUM,True,False,False,False,True,False,False,False
+2023,Lusail,solide,LEC,25,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2023,Lusail,solide,LEC,43,,HARD,MEDIUM,True,False,False,False,True,False,False,False
+2023,Lusail,solide,MAG,21,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2023,Lusail,solide,NOR,13,,MEDIUM,MEDIUM,True,False,False,False,True,False,False,False
+2023,Lusail,solide,NOR,27,,MEDIUM,MEDIUM,True,False,False,False,True,False,False,False
+2023,Lusail,solide,NOR,44,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2023,Lusail,solide,OCO,10,,MEDIUM,MEDIUM,True,False,False,False,True,False,False,False
+2023,Lusail,solide,OCO,25,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2023,Lusail,solide,OCO,43,,HARD,MEDIUM,True,False,False,False,True,False,False,False
+2023,Lusail,solide,PER,17,,HARD,MEDIUM,True,False,False,False,True,False,False,False
+2023,Lusail,solide,PER,31,,MEDIUM,MEDIUM,True,False,False,False,True,False,False,False
+2023,Lusail,solide,PER,43,,MEDIUM,MEDIUM,True,False,False,False,True,False,False,False
+2023,Lusail,solide,PIA,12,,MEDIUM,MEDIUM,True,False,False,False,True,False,False,False
+2023,Lusail,solide,PIA,25,,MEDIUM,MEDIUM,True,False,False,False,True,False,False,False
+2023,Lusail,solide,PIA,43,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2023,Lusail,solide,RUS,14,,MEDIUM,MEDIUM,True,False,False,False,True,False,False,False
+2023,Lusail,solide,RUS,50,une gomme de son plan n'a pas de pente estimée,HARD,SOFT,,,,,,,,
+2023,Lusail,solide,SAR,13,,MEDIUM,MEDIUM,True,False,False,False,True,False,False,False
+2023,Lusail,solide,SAR,26,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2023,Lusail,solide,STR,21,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2023,Lusail,solide,TSU,9,,MEDIUM,MEDIUM,True,False,False,False,True,False,False,False
+2023,Lusail,solide,TSU,22,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2023,Lusail,solide,VER,17,,MEDIUM,MEDIUM,True,False,False,False,True,False,False,False
+2023,Lusail,solide,VER,34,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2023,Lusail,solide,VER,51,,HARD,MEDIUM,True,False,False,False,False,False,False,False
+2023,Lusail,solide,ZHO,18,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2023,Lusail,solide,ZHO,35,,HARD,HARD,True,False,False,False,True,False,False,False
+2023,Lusail,solide,ZHO,52,une gomme de son plan n'a pas de pente estimée,HARD,SOFT,,,,,,,,
+2023,Austin,solide,ALB,10,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2023,Austin,solide,ALB,29,,HARD,MEDIUM,True,False,False,False,True,False,False,False
+2023,Austin,solide,ALO,19,,MEDIUM,MEDIUM,True,False,False,False,True,False,False,False
+2023,Austin,solide,ALO,42,,MEDIUM,HARD,True,False,False,False,False,False,False,False
+2023,Austin,solide,BOT,10,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2023,Austin,solide,BOT,28,,HARD,HARD,True,False,False,False,True,False,False,False
+2023,Austin,solide,GAS,18,,MEDIUM,MEDIUM,True,False,False,False,True,False,False,False
+2023,Austin,solide,GAS,37,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2023,Austin,solide,HAM,20,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2023,Austin,solide,HAM,38,,HARD,MEDIUM,True,False,False,False,True,False,False,False
+2023,Austin,solide,HUL,19,,HARD,MEDIUM,True,False,False,False,True,False,False,False
+2023,Austin,solide,HUL,34,,MEDIUM,MEDIUM,True,False,False,False,True,False,False,False
+2023,Austin,solide,LEC,23,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2023,Austin,solide,MAG,10,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2023,Austin,solide,MAG,29,,HARD,MEDIUM,True,False,False,False,True,False,False,False
+2023,Austin,solide,NOR,17,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2023,Austin,solide,NOR,34,,HARD,HARD,True,False,False,False,True,False,False,False
+2023,Austin,solide,PER,17,,MEDIUM,MEDIUM,True,False,False,False,True,False,False,False
+2023,Austin,solide,PER,37,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2023,Austin,solide,RIC,22,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2023,Austin,solide,RIC,47,une gomme de son plan n'a pas de pente estimée,HARD,SOFT,,,,,,,,
+2023,Austin,solide,RUS,21,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2023,Austin,solide,RUS,39,,HARD,MEDIUM,True,False,False,False,True,False,False,False
+2023,Austin,solide,SAI,17,,MEDIUM,MEDIUM,True,False,False,False,True,False,False,False
+2023,Austin,solide,SAI,35,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2023,Austin,solide,SAR,11,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2023,Austin,solide,SAR,32,,HARD,MEDIUM,True,False,False,False,True,False,False,False
+2023,Austin,solide,STR,20,,HARD,MEDIUM,True,False,False,False,True,False,False,False
+2023,Austin,solide,STR,40,,MEDIUM,MEDIUM,True,False,False,False,True,False,False,False
+2023,Austin,solide,TSU,17,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2023,Austin,solide,TSU,34,,HARD,MEDIUM,True,False,False,False,True,False,False,False
+2023,Austin,solide,TSU,54,une gomme de son plan n'a pas de pente estimée,MEDIUM,SOFT,,,,,,,,
+2023,Austin,solide,VER,16,,MEDIUM,MEDIUM,True,False,False,False,True,False,False,False
+2023,Austin,solide,VER,35,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2023,Austin,solide,ZHO,9,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2023,Austin,solide,ZHO,27,,HARD,HARD,True,False,False,False,True,False,False,False
+2023,Mexico City,solide,ALO,29,,MEDIUM,HARD,True,True,False,False,True,True,False,False
+2023,Mexico City,solide,GAS,28,,MEDIUM,HARD,True,False,False,False,True,True,False,False
+2023,Mexico City,solide,HAM,24,,MEDIUM,HARD,True,False,False,False,True,True,False,False
+2023,Mexico City,solide,HUL,23,,MEDIUM,HARD,True,False,False,False,True,True,False,False
+2023,Mexico City,solide,LEC,31,,MEDIUM,HARD,True,True,False,False,True,True,False,False
+2023,Mexico City,solide,MAG,23,,MEDIUM,HARD,True,False,False,False,False,True,False,False
+2023,Mexico City,solide,NOR,11,une gomme de son plan n'a pas de pente estimée,SOFT,HARD,,,,,,,,
+2023,Mexico City,solide,PIA,25,,MEDIUM,HARD,True,False,False,False,True,True,False,False
+2023,Mexico City,solide,RIC,27,,MEDIUM,HARD,True,False,False,False,True,True,False,False
+2023,Mexico City,solide,RUS,26,,MEDIUM,HARD,True,False,False,False,True,True,False,False
+2023,Mexico City,solide,SAI,30,,MEDIUM,HARD,True,True,False,False,True,True,False,False
+2023,Mexico City,solide,SAR,22,,MEDIUM,HARD,True,False,False,False,True,True,False,False
+2023,Mexico City,solide,STR,30,,MEDIUM,HARD,True,True,False,False,True,True,False,False
+2023,Mexico City,solide,TSU,9,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2023,Mexico City,solide,VER,19,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2023,Mexico City,solide,ZHO,21,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2023,Interlagos,solide,ALO,25,,SOFT,MEDIUM,True,False,False,False,True,False,False,False
+2023,Interlagos,solide,ALO,47,,MEDIUM,SOFT,True,False,False,False,True,False,False,False
+2023,Interlagos,solide,BOT,18,,SOFT,MEDIUM,True,False,False,False,True,False,False,False
+2023,Interlagos,solide,GAS,26,,SOFT,MEDIUM,True,False,False,False,True,False,False,False
+2023,Interlagos,solide,GAS,46,,MEDIUM,SOFT,True,False,False,False,True,False,False,False
+2023,Interlagos,solide,HAM,18,,SOFT,MEDIUM,True,False,False,False,True,False,False,False
+2023,Interlagos,solide,HAM,46,,MEDIUM,SOFT,True,False,False,False,True,False,False,False
+2023,Interlagos,solide,HUL,21,,SOFT,SOFT,True,False,False,False,True,False,False,False
+2023,Interlagos,solide,HUL,46,,SOFT,SOFT,True,False,False,False,True,False,False,False
+2023,Interlagos,solide,NOR,27,,SOFT,MEDIUM,True,False,False,False,True,False,False,False
+2023,Interlagos,solide,NOR,59,,MEDIUM,SOFT,True,False,False,False,True,False,False,False
+2023,Interlagos,solide,OCO,14,,SOFT,MEDIUM,True,False,False,False,True,False,False,False
+2023,Interlagos,solide,OCO,31,,MEDIUM,SOFT,True,False,False,False,True,False,False,False
+2023,Interlagos,solide,OCO,51,,SOFT,SOFT,True,False,False,False,True,False,False,False
+2023,Interlagos,solide,PER,20,,SOFT,MEDIUM,True,False,False,False,True,False,False,False
+2023,Interlagos,solide,PER,46,,MEDIUM,SOFT,True,False,False,False,True,False,False,False
+2023,Interlagos,solide,PIA,24,,MEDIUM,SOFT,True,False,False,False,True,False,False,False
+2023,Interlagos,solide,PIA,52,,SOFT,SOFT,True,False,False,False,True,False,False,False
+2023,Interlagos,solide,RIC,26,,SOFT,MEDIUM,True,False,False,False,True,False,False,False
+2023,Interlagos,solide,RIC,55,,MEDIUM,SOFT,True,False,False,False,True,False,False,False
+2023,Interlagos,solide,RUS,19,,SOFT,MEDIUM,True,False,False,False,True,False,False,False
+2023,Interlagos,solide,RUS,45,,MEDIUM,SOFT,True,False,False,False,True,False,False,False
+2023,Interlagos,solide,SAI,26,,SOFT,MEDIUM,True,False,False,False,True,False,False,False
+2023,Interlagos,solide,SAI,51,,MEDIUM,SOFT,True,False,False,False,True,False,False,False
+2023,Interlagos,solide,SAR,17,,SOFT,SOFT,True,False,False,False,True,False,False,False
+2023,Interlagos,solide,SAR,44,,SOFT,SOFT,True,False,False,False,True,False,False,False
+2023,Interlagos,solide,STR,22,,SOFT,MEDIUM,True,False,False,False,True,False,False,False
+2023,Interlagos,solide,STR,52,,MEDIUM,SOFT,True,False,False,False,True,False,False,False
+2023,Interlagos,solide,TSU,26,,SOFT,MEDIUM,True,False,False,False,True,False,False,False
+2023,Interlagos,solide,TSU,55,,MEDIUM,SOFT,True,False,False,False,True,False,False,False
+2023,Interlagos,solide,VER,27,,SOFT,MEDIUM,True,False,False,False,True,False,False,False
+2023,Interlagos,solide,VER,56,,MEDIUM,SOFT,True,False,False,False,True,False,False,False
+2023,Interlagos,solide,ZHO,15,,SOFT,MEDIUM,True,False,False,False,False,False,False,False
+2023,Las Vegas,fragile,ALB,16,,MEDIUM,HARD,True,False,False,False,True,True,False,False
+2023,Las Vegas,fragile,BOT,24,,HARD,MEDIUM,True,True,False,False,True,True,False,False
+2023,Las Vegas,fragile,GAS,17,,MEDIUM,HARD,True,False,False,False,True,True,False,False
+2023,Las Vegas,fragile,HAM,17,,HARD,MEDIUM,True,False,False,False,True,True,False,False
+2023,Las Vegas,fragile,HUL,12,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2023,Las Vegas,fragile,LEC,21,,MEDIUM,HARD,True,False,False,False,True,True,False,False
+2023,Las Vegas,fragile,PIA,16,,HARD,HARD,True,False,False,False,True,True,False,False
+2023,Las Vegas,fragile,PIA,43,,HARD,MEDIUM,True,False,False,False,False,False,False,False
+2023,Las Vegas,fragile,RIC,17,,MEDIUM,HARD,True,False,False,False,True,True,False,False
+2023,Las Vegas,fragile,RUS,15,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2023,Las Vegas,fragile,SAR,15,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2023,Las Vegas,fragile,TSU,10,une gomme de son plan n'a pas de pente estimée,SOFT,MEDIUM,,,,,,,,
+2023,Las Vegas,fragile,TSU,21,,MEDIUM,HARD,True,False,False,False,True,True,False,False
+2023,Las Vegas,fragile,VER,16,,MEDIUM,HARD,True,False,False,False,True,True,False,False
+2023,Yas Marina Circuit,solide,ALB,16,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2023,Yas Marina Circuit,solide,ALB,43,,HARD,HARD,True,False,False,False,True,False,False,False
+2023,Yas Marina Circuit,solide,ALO,12,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2023,Yas Marina Circuit,solide,ALO,36,,HARD,HARD,True,False,False,False,True,False,False,False
+2023,Yas Marina Circuit,solide,BOT,29,,HARD,MEDIUM,True,False,False,False,True,False,False,False
+2023,Yas Marina Circuit,solide,GAS,17,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2023,Yas Marina Circuit,solide,GAS,32,,HARD,HARD,True,False,False,False,True,False,False,False
+2023,Yas Marina Circuit,solide,HAM,15,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2023,Yas Marina Circuit,solide,HAM,35,,HARD,HARD,True,False,False,False,True,False,False,False
+2023,Yas Marina Circuit,solide,HUL,13,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2023,Yas Marina Circuit,solide,HUL,33,,HARD,HARD,True,False,False,False,True,False,False,False
+2023,Yas Marina Circuit,solide,LEC,17,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2023,Yas Marina Circuit,solide,LEC,35,,HARD,HARD,True,False,False,False,True,False,False,False
+2023,Yas Marina Circuit,solide,MAG,5,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2023,Yas Marina Circuit,solide,MAG,22,,HARD,HARD,True,False,False,False,True,False,False,False
+2023,Yas Marina Circuit,solide,NOR,14,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2023,Yas Marina Circuit,solide,NOR,33,,HARD,HARD,True,False,False,False,True,False,False,False
+2023,Yas Marina Circuit,solide,OCO,15,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2023,Yas Marina Circuit,solide,PER,17,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2023,Yas Marina Circuit,solide,PER,42,,HARD,HARD,True,False,False,False,True,False,False,False
+2023,Yas Marina Circuit,solide,PIA,13,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2023,Yas Marina Circuit,solide,PIA,36,,HARD,HARD,True,False,False,False,True,False,False,False
+2023,Yas Marina Circuit,solide,RIC,7,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2023,Yas Marina Circuit,solide,RIC,31,,HARD,HARD,True,False,False,False,True,False,False,False
+2023,Yas Marina Circuit,solide,RUS,14,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2023,Yas Marina Circuit,solide,RUS,34,,HARD,HARD,True,False,False,False,True,False,False,False
+2023,Yas Marina Circuit,solide,SAI,23,,HARD,HARD,True,False,False,False,True,False,False,False
+2023,Yas Marina Circuit,solide,SAI,56,une gomme de son plan n'a pas de pente estimée,HARD,SOFT,,,,,,,,
+2023,Yas Marina Circuit,solide,SAR,15,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2023,Yas Marina Circuit,solide,SAR,41,,HARD,HARD,True,False,False,False,True,False,False,False
+2023,Yas Marina Circuit,solide,STR,22,,HARD,HARD,True,False,False,False,True,False,False,False
+2023,Yas Marina Circuit,solide,STR,42,,HARD,MEDIUM,True,False,False,False,True,False,False,False
+2023,Yas Marina Circuit,solide,TSU,22,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2023,Yas Marina Circuit,solide,VER,16,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2023,Yas Marina Circuit,solide,VER,43,,HARD,HARD,True,False,False,False,True,False,False,False
+2023,Yas Marina Circuit,solide,ZHO,13,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2023,Yas Marina Circuit,solide,ZHO,37,,HARD,MEDIUM,True,False,False,False,True,False,False,False
+2024,Sakhir,solide,ALB,15,,SOFT,HARD,True,False,False,False,True,False,False,False
+2024,Sakhir,solide,ALB,36,,HARD,HARD,True,False,False,False,True,False,False,False
+2024,Sakhir,solide,ALO,15,,SOFT,HARD,True,False,False,False,True,False,False,False
+2024,Sakhir,solide,ALO,41,,HARD,HARD,True,False,False,False,True,False,False,False
+2024,Sakhir,solide,BOT,12,,SOFT,HARD,True,False,False,False,True,False,False,False
+2024,Sakhir,solide,BOT,30,,HARD,HARD,True,False,False,True,True,False,False,True
+2024,Sakhir,solide,GAS,12,,SOFT,HARD,True,False,False,False,True,False,False,False
+2024,Sakhir,solide,GAS,31,,HARD,HARD,True,False,False,False,True,False,False,False
+2024,Sakhir,solide,GAS,43,,HARD,SOFT,True,False,False,False,True,False,False,False
+2024,Sakhir,solide,HAM,12,,SOFT,HARD,True,False,False,False,True,False,False,False
+2024,Sakhir,solide,HAM,33,,HARD,HARD,True,False,False,False,True,False,False,False
+2024,Sakhir,solide,HUL,20,,HARD,HARD,True,False,False,False,True,False,False,False
+2024,Sakhir,solide,HUL,41,,HARD,SOFT,True,False,False,False,True,False,False,False
+2024,Sakhir,solide,LEC,11,,SOFT,HARD,True,False,False,False,True,False,False,False
+2024,Sakhir,solide,LEC,34,,HARD,HARD,True,False,False,False,True,False,False,False
+2024,Sakhir,solide,MAG,11,,SOFT,HARD,True,False,False,False,True,False,False,False
+2024,Sakhir,solide,MAG,32,,HARD,HARD,True,False,False,False,True,False,False,False
+2024,Sakhir,solide,NOR,13,,SOFT,HARD,True,False,False,False,True,False,False,False
+2024,Sakhir,solide,NOR,33,,HARD,HARD,True,False,False,False,True,False,False,False
+2024,Sakhir,solide,OCO,30,,HARD,HARD,True,False,False,False,True,False,False,False
+2024,Sakhir,solide,PER,12,,SOFT,HARD,True,False,False,False,True,False,False,False
+2024,Sakhir,solide,PER,36,,HARD,SOFT,True,False,False,False,True,False,False,False
+2024,Sakhir,solide,PIA,12,,SOFT,HARD,True,False,False,False,True,False,False,False
+2024,Sakhir,solide,PIA,34,,HARD,HARD,True,False,False,False,True,False,False,False
+2024,Sakhir,solide,RIC,13,,SOFT,HARD,True,False,False,False,True,False,False,False
+2024,Sakhir,solide,RIC,35,,HARD,SOFT,True,False,False,False,True,False,False,False
+2024,Sakhir,solide,RUS,11,,SOFT,HARD,True,False,False,False,True,False,False,False
+2024,Sakhir,solide,RUS,31,,HARD,HARD,True,False,False,False,True,False,False,False
+2024,Sakhir,solide,SAI,14,,SOFT,HARD,True,False,False,False,True,False,False,False
+2024,Sakhir,solide,SAI,35,,HARD,HARD,True,False,False,False,True,False,False,False
+2024,Sakhir,solide,SAR,28,,HARD,HARD,True,False,False,False,True,False,False,False
+2024,Sakhir,solide,SAR,40,,HARD,SOFT,True,False,False,False,True,False,False,False
+2024,Sakhir,solide,STR,27,,HARD,HARD,True,False,False,False,True,False,False,False
+2024,Sakhir,solide,TSU,14,,SOFT,HARD,True,False,False,False,True,False,False,False
+2024,Sakhir,solide,TSU,34,,HARD,HARD,True,False,False,False,True,False,False,False
+2024,Sakhir,solide,VER,17,,SOFT,HARD,True,False,False,False,True,False,False,False
+2024,Sakhir,solide,VER,37,,HARD,SOFT,True,False,False,False,True,False,False,False
+2024,Sakhir,solide,ZHO,28,,HARD,HARD,True,False,False,False,True,False,False,False
+2024,Melbourne,solide,ALB,6,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Melbourne,solide,ALB,27,,HARD,HARD,True,False,False,False,True,False,False,False
+2024,Melbourne,solide,ALO,41,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Melbourne,solide,BOT,8,,MEDIUM,HARD,True,False,False,True,True,True,True,True
+2024,Melbourne,solide,BOT,36,,HARD,HARD,True,False,False,False,True,False,False,False
+2024,Melbourne,solide,GAS,41,,HARD,HARD,True,False,False,False,True,False,False,False
+2024,Melbourne,solide,HAM,7,une gomme de son plan n'a pas de pente estimée,SOFT,HARD,,,,,,,,
+2024,Melbourne,solide,HUL,35,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Melbourne,solide,LEC,9,,MEDIUM,HARD,True,False,False,False,True,True,True,False
+2024,Melbourne,solide,LEC,34,,HARD,HARD,True,False,False,False,True,False,False,False
+2024,Melbourne,solide,MAG,7,,MEDIUM,HARD,True,False,False,False,True,True,True,False
+2024,Melbourne,solide,MAG,33,,HARD,HARD,True,False,False,False,True,False,False,False
+2024,Melbourne,solide,NOR,14,,MEDIUM,HARD,True,True,True,False,True,True,True,False
+2024,Melbourne,solide,NOR,40,,HARD,HARD,True,False,False,False,True,False,False,False
+2024,Melbourne,solide,OCO,9,,MEDIUM,HARD,True,False,False,False,True,True,True,False
+2024,Melbourne,solide,OCO,42,,HARD,HARD,True,False,False,False,True,False,False,False
+2024,Melbourne,solide,PER,14,,MEDIUM,HARD,True,True,True,False,True,True,True,False
+2024,Melbourne,solide,PER,35,,HARD,HARD,True,False,False,False,True,False,False,False
+2024,Melbourne,solide,PIA,9,,MEDIUM,HARD,True,False,False,False,True,True,True,False
+2024,Melbourne,solide,PIA,39,,HARD,HARD,True,False,False,False,True,False,False,False
+2024,Melbourne,solide,RIC,5,une gomme de son plan n'a pas de pente estimée,SOFT,HARD,,,,,,,,
+2024,Melbourne,solide,RIC,29,,HARD,HARD,True,False,False,False,True,False,False,False
+2024,Melbourne,solide,RUS,8,,MEDIUM,HARD,True,False,False,False,True,True,True,False
+2024,Melbourne,solide,RUS,45,,HARD,HARD,True,False,False,False,True,False,False,False
+2024,Melbourne,solide,SAI,41,,HARD,HARD,True,False,False,False,True,False,False,False
+2024,Melbourne,solide,STR,8,,MEDIUM,HARD,True,False,False,False,True,True,True,False
+2024,Melbourne,solide,STR,37,,HARD,HARD,True,False,False,False,True,False,False,False
+2024,Melbourne,solide,TSU,9,,MEDIUM,HARD,True,False,False,False,True,True,True,False
+2024,Melbourne,solide,TSU,36,,HARD,HARD,True,False,False,False,True,False,False,False
+2024,Melbourne,solide,ZHO,6,une gomme de son plan n'a pas de pente estimée,SOFT,HARD,,,,,,,,
+2024,Melbourne,solide,ZHO,35,,HARD,HARD,True,False,False,True,True,False,False,True
+2024,Suzuka,solide,ALO,13,une gomme de son plan n'a pas de pente estimée,SOFT,MEDIUM,,,,,,,,
+2024,Suzuka,solide,ALO,33,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Suzuka,solide,BOT,6,trop peu de tours connus avant l'arrêt,SOFT,HARD,,,,,,,,
+2024,Suzuka,solide,BOT,22,,HARD,HARD,True,False,False,False,True,False,False,False
+2024,Suzuka,solide,GAS,16,,HARD,MEDIUM,True,False,False,False,True,False,False,False
+2024,Suzuka,solide,GAS,32,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Suzuka,solide,HAM,23,,HARD,HARD,True,False,False,False,True,False,False,False
+2024,Suzuka,solide,HAM,39,,HARD,MEDIUM,True,False,False,False,True,False,False,False
+2024,Suzuka,solide,HUL,5,trop peu de tours connus avant l'arrêt,SOFT,HARD,,,,,,,,
+2024,Suzuka,solide,HUL,33,,HARD,HARD,True,False,False,False,True,False,False,False
+2024,Suzuka,solide,LEC,26,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Suzuka,solide,MAG,22,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Suzuka,solide,NOR,11,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Suzuka,solide,NOR,26,,HARD,HARD,True,False,False,False,True,False,False,False
+2024,Suzuka,solide,OCO,19,,HARD,HARD,True,False,False,False,True,False,False,False
+2024,Suzuka,solide,OCO,33,,HARD,MEDIUM,True,False,False,False,True,False,False,False
+2024,Suzuka,solide,PER,15,,MEDIUM,MEDIUM,True,False,False,False,True,False,False,False
+2024,Suzuka,solide,PER,33,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Suzuka,solide,PIA,12,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Suzuka,solide,PIA,32,,HARD,HARD,True,False,False,False,True,False,False,False
+2024,Suzuka,solide,RUS,22,,HARD,HARD,True,False,False,False,True,False,False,False
+2024,Suzuka,solide,RUS,37,,HARD,MEDIUM,True,False,False,False,True,False,False,False
+2024,Suzuka,solide,SAI,15,,MEDIUM,MEDIUM,True,False,False,False,True,False,False,False
+2024,Suzuka,solide,SAI,36,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Suzuka,solide,SAR,22,,HARD,HARD,True,False,False,False,True,False,False,False
+2024,Suzuka,solide,SAR,34,une gomme de son plan n'a pas de pente estimée,HARD,MEDIUM,,,,,,,,
+2024,Suzuka,solide,STR,12,une gomme de son plan n'a pas de pente estimée,SOFT,MEDIUM,,,,,,,,
+2024,Suzuka,solide,STR,22,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Suzuka,solide,STR,34,une gomme de son plan n'a pas de pente estimée,HARD,SOFT,,,,,,,,
+2024,Suzuka,solide,TSU,7,,SOFT,HARD,True,False,False,False,True,False,False,False
+2024,Suzuka,solide,TSU,22,,HARD,HARD,True,False,False,False,True,False,False,False
+2024,Suzuka,solide,VER,16,,MEDIUM,MEDIUM,True,False,False,False,True,False,False,False
+2024,Suzuka,solide,VER,34,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Suzuka,solide,ZHO,7,,SOFT,HARD,True,False,False,False,False,False,False,False
+2024,Shanghai,solide,ALB,9,,MEDIUM,MEDIUM,True,False,False,False,True,False,False,False
+2024,Shanghai,solide,ALO,11,,MEDIUM,HARD,True,False,False,False,True,True,True,False
+2024,Shanghai,solide,ALO,43,une gomme de son plan n'a pas de pente estimée,SOFT,MEDIUM,,,,,,,,
+2024,Shanghai,solide,BOT,9,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Shanghai,solide,GAS,11,,MEDIUM,HARD,True,False,False,False,True,True,True,False
+2024,Shanghai,solide,GAS,38,,HARD,MEDIUM,True,False,False,False,True,False,False,False
+2024,Shanghai,solide,HAM,9,une gomme de son plan n'a pas de pente estimée,SOFT,MEDIUM,,,,,,,,
+2024,Shanghai,solide,HUL,8,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Shanghai,solide,MAG,17,,HARD,HARD,True,False,False,False,True,True,False,False
+2024,Shanghai,solide,OCO,9,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Shanghai,solide,PER,13,,MEDIUM,HARD,True,False,False,False,True,True,False,False
+2024,Shanghai,solide,PIA,16,,MEDIUM,MEDIUM,True,False,False,False,True,True,False,False
+2024,Shanghai,solide,RIC,14,,MEDIUM,MEDIUM,True,False,False,False,True,True,False,False
+2024,Shanghai,solide,RUS,11,,MEDIUM,MEDIUM,True,False,False,False,True,True,True,False
+2024,Shanghai,solide,SAI,17,,MEDIUM,HARD,True,False,False,False,True,True,False,False
+2024,Shanghai,solide,SAR,12,une gomme de son plan n'a pas de pente estimée,SOFT,MEDIUM,,,,,,,,
+2024,Shanghai,solide,STR,9,une gomme de son plan n'a pas de pente estimée,SOFT,MEDIUM,,,,,,,,
+2024,Shanghai,solide,STR,35,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Shanghai,solide,TSU,8,une gomme de son plan n'a pas de pente estimée,SOFT,MEDIUM,,,,,,,,
+2024,Shanghai,solide,VER,13,,MEDIUM,HARD,True,False,False,False,True,True,False,False
+2024,Shanghai,solide,ZHO,8,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Shanghai,solide,ZHO,40,une gomme de son plan n'a pas de pente estimée,HARD,SOFT,,,,,,,,
+2024,Miami,solide,ALB,10,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Miami,solide,ALB,53,une gomme de son plan n'a pas de pente estimée,HARD,SOFT,,,,,,,,
+2024,Miami,solide,BOT,11,une gomme de son plan n'a pas de pente estimée,SOFT,HARD,,,,,,,,
+2024,Miami,solide,GAS,12,,MEDIUM,HARD,True,False,False,False,True,True,True,False
+2024,Miami,solide,HAM,26,,HARD,MEDIUM,True,True,False,False,True,True,False,False
+2024,Miami,solide,HUL,12,,MEDIUM,HARD,True,False,False,False,True,True,True,False
+2024,Miami,solide,LEC,19,,MEDIUM,HARD,True,False,False,False,True,True,False,False
+2024,Miami,solide,PER,17,,MEDIUM,HARD,True,False,False,False,True,True,True,False
+2024,Miami,solide,PIA,40,,HARD,MEDIUM,True,False,False,False,True,False,False,False
+2024,Miami,solide,RUS,24,,MEDIUM,HARD,True,False,False,False,True,True,False,False
+2024,Miami,solide,SAR,11,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Miami,solide,STR,11,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Imola,solide,ALB,8,,MEDIUM,HARD,True,False,False,True,True,False,False,True
+2024,Imola,solide,ALB,9,,HARD,MEDIUM,True,False,False,True,True,False,False,True
+2024,Imola,solide,ALB,28,,MEDIUM,MEDIUM,True,False,False,False,True,False,False,False
+2024,Imola,solide,ALO,7,une gomme de son plan n'a pas de pente estimée,SOFT,HARD,,,,,,,,
+2024,Imola,solide,ALO,40,,HARD,MEDIUM,True,False,False,False,True,False,False,False
+2024,Imola,solide,ALO,59,une gomme de son plan n'a pas de pente estimée,MEDIUM,SOFT,,,,,,,,
+2024,Imola,solide,BOT,8,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Imola,solide,GAS,8,une gomme de son plan n'a pas de pente estimée,SOFT,HARD,,,,,,,,
+2024,Imola,solide,GAS,30,,HARD,MEDIUM,True,False,False,False,True,False,False,False
+2024,Imola,solide,HAM,27,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Imola,solide,HUL,13,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Imola,solide,LEC,25,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Imola,solide,MAG,37,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Imola,solide,NOR,22,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Imola,solide,OCO,25,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Imola,solide,PER,37,,HARD,MEDIUM,True,False,False,False,True,False,False,False
+2024,Imola,solide,PIA,23,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Imola,solide,RIC,11,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Imola,solide,RUS,21,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Imola,solide,RUS,52,,HARD,MEDIUM,True,False,False,False,True,False,False,False
+2024,Imola,solide,SAI,27,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Imola,solide,SAR,31,,HARD,MEDIUM,True,False,False,False,True,False,False,False
+2024,Imola,solide,STR,37,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Imola,solide,TSU,12,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Imola,solide,VER,24,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Imola,solide,ZHO,33,,HARD,MEDIUM,True,False,False,False,True,False,False,False
+2024,Catalunya,solide,ALB,18,,MEDIUM,SOFT,True,False,False,False,True,False,False,False
+2024,Catalunya,solide,ALB,43,,SOFT,SOFT,True,False,False,False,True,False,False,False
+2024,Catalunya,solide,ALO,19,,SOFT,MEDIUM,True,False,False,False,True,False,False,False
+2024,Catalunya,solide,ALO,45,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Catalunya,solide,BOT,11,,SOFT,SOFT,True,False,False,False,True,False,False,False
+2024,Catalunya,solide,BOT,28,,SOFT,HARD,True,False,False,False,True,False,False,False
+2024,Catalunya,solide,GAS,14,,SOFT,MEDIUM,True,False,False,False,True,False,False,False
+2024,Catalunya,solide,GAS,38,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Catalunya,solide,HAM,16,,SOFT,MEDIUM,True,False,False,False,True,False,False,False
+2024,Catalunya,solide,HAM,43,,MEDIUM,SOFT,True,False,False,False,True,False,False,False
+2024,Catalunya,solide,HUL,12,,SOFT,MEDIUM,True,False,False,False,True,False,False,False
+2024,Catalunya,solide,HUL,38,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Catalunya,solide,LEC,24,,SOFT,MEDIUM,True,False,False,False,True,False,False,False
+2024,Catalunya,solide,LEC,47,,MEDIUM,SOFT,True,False,False,False,True,False,False,False
+2024,Catalunya,solide,MAG,10,,SOFT,MEDIUM,True,False,False,False,True,False,False,False
+2024,Catalunya,solide,MAG,29,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Catalunya,solide,NOR,23,,SOFT,MEDIUM,True,False,False,False,True,False,False,False
+2024,Catalunya,solide,NOR,47,,MEDIUM,SOFT,True,False,False,False,True,False,False,False
+2024,Catalunya,solide,OCO,13,,SOFT,MEDIUM,True,False,False,False,True,False,False,False
+2024,Catalunya,solide,OCO,37,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Catalunya,solide,PER,13,,SOFT,SOFT,True,False,False,False,True,False,False,False
+2024,Catalunya,solide,PER,31,,SOFT,MEDIUM,True,False,False,False,True,False,False,False
+2024,Catalunya,solide,PER,49,,MEDIUM,SOFT,True,False,False,False,True,False,False,False
+2024,Catalunya,solide,PIA,21,,SOFT,MEDIUM,True,False,False,False,True,False,False,False
+2024,Catalunya,solide,PIA,46,,MEDIUM,SOFT,True,False,False,False,True,False,False,False
+2024,Catalunya,solide,RIC,16,,SOFT,MEDIUM,True,False,False,False,True,False,False,False
+2024,Catalunya,solide,RIC,42,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Catalunya,solide,RUS,15,,SOFT,MEDIUM,True,False,False,False,True,False,False,False
+2024,Catalunya,solide,RUS,36,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Catalunya,solide,SAI,15,,SOFT,MEDIUM,True,False,False,False,True,False,False,False
+2024,Catalunya,solide,SAI,36,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Catalunya,solide,SAR,14,,SOFT,MEDIUM,True,False,False,False,True,False,False,False
+2024,Catalunya,solide,SAR,34,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Catalunya,solide,STR,17,,SOFT,MEDIUM,True,False,False,False,True,False,False,False
+2024,Catalunya,solide,STR,37,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Catalunya,solide,TSU,9,,SOFT,MEDIUM,True,False,False,False,True,False,False,False
+2024,Catalunya,solide,TSU,27,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Catalunya,solide,TSU,44,,HARD,SOFT,True,False,False,False,True,False,False,False
+2024,Catalunya,solide,VER,17,,SOFT,MEDIUM,True,False,False,False,True,False,False,False
+2024,Catalunya,solide,VER,44,,MEDIUM,SOFT,True,False,False,False,True,False,False,False
+2024,Catalunya,solide,ZHO,9,,SOFT,MEDIUM,True,False,False,False,True,False,False,False
+2024,Catalunya,solide,ZHO,41,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Spielberg,solide,ALB,12,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Spielberg,solide,ALB,39,,HARD,HARD,True,False,False,False,True,False,False,False
+2024,Spielberg,solide,ALO,11,,MEDIUM,MEDIUM,True,False,False,False,True,False,False,False
+2024,Spielberg,solide,ALO,35,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Spielberg,solide,ALO,68,une gomme de son plan n'a pas de pente estimée,HARD,SOFT,,,,,,,,
+2024,Spielberg,solide,BOT,19,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Spielberg,solide,BOT,42,,HARD,HARD,True,False,False,False,True,False,False,False
+2024,Spielberg,solide,GAS,20,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Spielberg,solide,GAS,42,,HARD,MEDIUM,True,False,False,False,True,False,False,False
+2024,Spielberg,solide,HAM,21,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Spielberg,solide,HAM,53,,HARD,MEDIUM,True,False,False,False,True,False,False,False
+2024,Spielberg,solide,HUL,11,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Spielberg,solide,HUL,39,,HARD,HARD,True,False,False,False,True,False,False,False
+2024,Spielberg,solide,LEC,1,zero-size array to reduction operation maximum which has no identity,MEDIUM,HARD,,,,,,,,
+2024,Spielberg,solide,LEC,16,,HARD,MEDIUM,True,False,False,False,True,False,False,False
+2024,Spielberg,solide,LEC,33,,MEDIUM,MEDIUM,True,False,False,False,True,False,False,False
+2024,Spielberg,solide,LEC,51,,MEDIUM,MEDIUM,True,False,False,False,True,False,False,False
+2024,Spielberg,solide,MAG,10,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Spielberg,solide,MAG,38,,HARD,HARD,True,False,False,False,True,False,False,False
+2024,Spielberg,solide,NOR,23,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Spielberg,solide,NOR,51,,HARD,MEDIUM,True,False,False,False,True,False,False,False
+2024,Spielberg,solide,OCO,19,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Spielberg,solide,OCO,43,,HARD,MEDIUM,True,False,False,False,True,False,False,False
+2024,Spielberg,solide,PER,21,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Spielberg,solide,PER,51,,HARD,MEDIUM,True,False,False,False,True,False,False,False
+2024,Spielberg,solide,PIA,25,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Spielberg,solide,PIA,51,,HARD,MEDIUM,True,False,False,False,True,False,False,False
+2024,Spielberg,solide,RIC,10,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Spielberg,solide,RIC,37,,HARD,HARD,True,False,False,False,True,False,False,False
+2024,Spielberg,solide,RUS,22,,MEDIUM,MEDIUM,True,False,False,False,True,False,False,False
+2024,Spielberg,solide,RUS,46,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Spielberg,solide,SAI,22,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Spielberg,solide,SAI,47,,HARD,MEDIUM,True,False,False,False,True,False,False,False
+2024,Spielberg,solide,SAR,1,zero-size array to reduction operation maximum which has no identity,MEDIUM,MEDIUM,,,,,,,,
+2024,Spielberg,solide,SAR,20,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Spielberg,solide,SAR,49,,HARD,MEDIUM,True,False,False,False,True,False,False,False
+2024,Spielberg,solide,STR,20,,MEDIUM,MEDIUM,True,False,False,False,True,False,False,False
+2024,Spielberg,solide,STR,43,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Spielberg,solide,TSU,21,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Spielberg,solide,TSU,44,,HARD,HARD,True,False,False,False,True,False,False,False
+2024,Spielberg,solide,VER,23,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Spielberg,solide,VER,51,,HARD,MEDIUM,True,False,False,False,True,False,False,False
+2024,Spielberg,solide,ZHO,28,,HARD,MEDIUM,True,False,False,False,True,False,False,False
+2024,Spielberg,solide,ZHO,51,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Hungaroring,solide,ALB,6,une gomme de son plan n'a pas de pente estimée,SOFT,HARD,,,,,,,,
+2024,Hungaroring,solide,ALB,29,,HARD,HARD,True,False,False,False,True,False,False,False
+2024,Hungaroring,solide,ALO,7,une gomme de son plan n'a pas de pente estimée,SOFT,MEDIUM,,,,,,,,
+2024,Hungaroring,solide,ALO,37,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Hungaroring,solide,BOT,16,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Hungaroring,solide,BOT,45,,HARD,HARD,True,False,False,False,True,False,False,False
+2024,Hungaroring,solide,GAS,28,,HARD,MEDIUM,True,False,False,False,False,False,False,False
+2024,Hungaroring,solide,HAM,16,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Hungaroring,solide,HAM,40,,HARD,HARD,True,False,False,False,True,False,False,False
+2024,Hungaroring,solide,HUL,2,trop peu de tours connus avant l'arrêt,MEDIUM,HARD,,,,,,,,
+2024,Hungaroring,solide,HUL,29,,HARD,HARD,True,False,False,False,True,False,False,False
+2024,Hungaroring,solide,LEC,23,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Hungaroring,solide,LEC,40,,HARD,MEDIUM,True,False,False,False,True,False,False,False
+2024,Hungaroring,solide,MAG,6,une gomme de son plan n'a pas de pente estimée,SOFT,HARD,,,,,,,,
+2024,Hungaroring,solide,MAG,34,,HARD,HARD,True,False,False,False,True,False,False,False
+2024,Hungaroring,solide,NOR,17,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Hungaroring,solide,NOR,45,,HARD,MEDIUM,True,False,False,False,True,False,False,False
+2024,Hungaroring,solide,OCO,6,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Hungaroring,solide,OCO,30,,HARD,HARD,True,False,False,False,True,False,False,False
+2024,Hungaroring,solide,OCO,64,une gomme de son plan n'a pas de pente estimée,HARD,SOFT,,,,,,,,
+2024,Hungaroring,solide,PER,28,,HARD,MEDIUM,True,False,False,False,True,False,False,False
+2024,Hungaroring,solide,PER,47,,MEDIUM,MEDIUM,True,False,False,False,True,False,False,False
+2024,Hungaroring,solide,PIA,18,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Hungaroring,solide,PIA,47,,HARD,MEDIUM,True,False,False,False,True,False,False,False
+2024,Hungaroring,solide,RIC,7,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Hungaroring,solide,RIC,28,,HARD,HARD,True,False,False,False,True,False,False,False
+2024,Hungaroring,solide,RUS,33,,HARD,MEDIUM,True,False,False,False,True,False,False,False
+2024,Hungaroring,solide,RUS,53,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Hungaroring,solide,SAI,21,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Hungaroring,solide,SAI,47,,HARD,MEDIUM,True,False,False,False,True,False,False,False
+2024,Hungaroring,solide,SAR,8,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Hungaroring,solide,SAR,33,,HARD,HARD,True,False,False,False,True,False,False,False
+2024,Hungaroring,solide,SAR,63,une gomme de son plan n'a pas de pente estimée,HARD,SOFT,,,,,,,,
+2024,Hungaroring,solide,STR,14,une gomme de son plan n'a pas de pente estimée,SOFT,MEDIUM,,,,,,,,
+2024,Hungaroring,solide,STR,45,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Hungaroring,solide,TSU,29,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Hungaroring,solide,VER,21,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Hungaroring,solide,VER,49,,HARD,MEDIUM,True,False,False,False,True,False,False,False
+2024,Hungaroring,solide,ZHO,7,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Hungaroring,solide,ZHO,36,,HARD,HARD,True,False,False,False,True,False,False,False
+2024,Spa-Francorchamps,solide,ALB,8,,MEDIUM,MEDIUM,True,False,False,False,True,False,False,False
+2024,Spa-Francorchamps,solide,ALB,23,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Spa-Francorchamps,solide,ALO,13,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Spa-Francorchamps,solide,BOT,11,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Spa-Francorchamps,solide,BOT,35,,HARD,MEDIUM,True,False,False,False,False,False,False,False
+2024,Spa-Francorchamps,solide,GAS,9,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Spa-Francorchamps,solide,GAS,28,,HARD,HARD,True,False,False,False,True,False,False,False
+2024,Spa-Francorchamps,solide,HAM,11,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Spa-Francorchamps,solide,HAM,26,,HARD,HARD,True,False,False,False,True,False,False,False
+2024,Spa-Francorchamps,solide,HUL,7,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Spa-Francorchamps,solide,HUL,20,,HARD,MEDIUM,True,False,False,False,True,False,False,False
+2024,Spa-Francorchamps,solide,LEC,12,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Spa-Francorchamps,solide,LEC,25,,HARD,HARD,True,False,False,False,True,False,False,False
+2024,Spa-Francorchamps,solide,MAG,17,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Spa-Francorchamps,solide,NOR,29,,HARD,HARD,True,False,False,False,True,False,False,False
+2024,Spa-Francorchamps,solide,OCO,12,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Spa-Francorchamps,solide,OCO,30,,HARD,HARD,True,False,False,False,True,False,False,False
+2024,Spa-Francorchamps,solide,PER,11,,MEDIUM,MEDIUM,True,False,False,False,True,False,False,False
+2024,Spa-Francorchamps,solide,PER,21,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Spa-Francorchamps,solide,PER,42,une gomme de son plan n'a pas de pente estimée,HARD,SOFT,,,,,,,,
+2024,Spa-Francorchamps,solide,PIA,11,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Spa-Francorchamps,solide,PIA,30,,HARD,HARD,True,False,False,False,True,False,False,False
+2024,Spa-Francorchamps,solide,RIC,8,une gomme de son plan n'a pas de pente estimée,SOFT,MEDIUM,,,,,,,,
+2024,Spa-Francorchamps,solide,RIC,21,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Spa-Francorchamps,solide,RUS,10,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Spa-Francorchamps,solide,SAI,20,,HARD,MEDIUM,True,False,False,False,True,False,False,False
+2024,Spa-Francorchamps,solide,SAI,28,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Spa-Francorchamps,solide,SAR,8,,MEDIUM,MEDIUM,True,False,False,False,True,False,False,False
+2024,Spa-Francorchamps,solide,SAR,24,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Spa-Francorchamps,solide,STR,12,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Spa-Francorchamps,solide,VER,10,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Spa-Francorchamps,solide,VER,28,,HARD,MEDIUM,True,False,False,False,True,False,False,False
+2024,Zandvoort,solide,ALB,12,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Zandvoort,solide,ALB,54,,HARD,MEDIUM,True,False,False,False,True,False,False,False
+2024,Zandvoort,solide,ALO,31,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Zandvoort,solide,BOT,15,,SOFT,HARD,True,False,False,False,True,False,False,False
+2024,Zandvoort,solide,BOT,43,,HARD,MEDIUM,True,False,False,False,True,False,False,False
+2024,Zandvoort,solide,GAS,32,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Zandvoort,solide,HAM,23,,SOFT,HARD,True,False,False,False,True,False,False,False
+2024,Zandvoort,solide,HAM,48,,HARD,SOFT,True,False,False,False,True,False,False,False
+2024,Zandvoort,solide,HUL,14,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Zandvoort,solide,LEC,24,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Zandvoort,solide,MAG,40,,HARD,MEDIUM,True,False,False,False,True,False,False,False
+2024,Zandvoort,solide,NOR,28,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Zandvoort,solide,OCO,30,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Zandvoort,solide,PER,29,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Zandvoort,solide,PIA,33,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Zandvoort,solide,RIC,29,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Zandvoort,solide,RUS,25,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Zandvoort,solide,RUS,54,,HARD,SOFT,True,False,False,False,True,False,False,False
+2024,Zandvoort,solide,SAI,30,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Zandvoort,solide,SAR,22,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Zandvoort,solide,STR,30,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Zandvoort,solide,TSU,14,,SOFT,MEDIUM,True,False,False,False,True,False,False,False
+2024,Zandvoort,solide,TSU,32,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Zandvoort,solide,VER,27,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Zandvoort,solide,ZHO,18,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Zandvoort,solide,ZHO,51,,HARD,SOFT,True,False,False,False,True,False,False,False
+2024,Monza,solide,ALB,17,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Monza,solide,ALO,12,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Monza,solide,ALO,35,,HARD,HARD,True,False,False,False,True,False,False,False
+2024,Monza,solide,BOT,33,,HARD,MEDIUM,True,False,False,False,True,False,False,False
+2024,Monza,solide,COL,16,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Monza,solide,GAS,10,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Monza,solide,GAS,30,,HARD,HARD,True,False,False,False,True,False,False,False
+2024,Monza,solide,HAM,15,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Monza,solide,HAM,37,,HARD,HARD,True,False,False,False,True,False,False,False
+2024,Monza,solide,HUL,5,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Monza,solide,HUL,32,,HARD,HARD,True,False,False,False,True,False,False,False
+2024,Monza,solide,LEC,15,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Monza,solide,MAG,14,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Monza,solide,NOR,14,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Monza,solide,NOR,32,,HARD,HARD,True,False,False,False,True,False,False,False
+2024,Monza,solide,OCO,31,,HARD,MEDIUM,True,False,False,False,True,False,False,False
+2024,Monza,solide,PER,23,,HARD,HARD,True,False,False,False,True,False,False,False
+2024,Monza,solide,PER,35,,HARD,MEDIUM,True,False,False,False,True,False,False,False
+2024,Monza,solide,PIA,16,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Monza,solide,PIA,38,,HARD,HARD,True,False,False,False,True,False,False,False
+2024,Monza,solide,RIC,11,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Monza,solide,RUS,11,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Monza,solide,RUS,33,,HARD,HARD,True,False,False,False,True,False,False,False
+2024,Monza,solide,SAI,19,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Monza,solide,STR,19,,HARD,HARD,True,False,False,False,True,False,False,False
+2024,Monza,solide,STR,36,,HARD,MEDIUM,True,False,False,False,True,False,False,False
+2024,Monza,solide,STR,50,une gomme de son plan n'a pas de pente estimée,MEDIUM,SOFT,,,,,,,,
+2024,Monza,solide,VER,22,,HARD,HARD,True,False,False,False,True,False,False,False
+2024,Monza,solide,VER,41,,HARD,MEDIUM,True,False,False,False,True,False,False,False
+2024,Monza,solide,ZHO,15,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Baku,solide,ALB,31,,HARD,MEDIUM,True,False,False,False,True,False,False,False
+2024,Baku,solide,ALO,11,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Baku,solide,BEA,14,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Baku,solide,BOT,11,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Baku,solide,COL,10,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Baku,solide,HAM,12,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Baku,solide,HUL,15,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Baku,solide,LEC,16,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Baku,solide,NOR,37,,HARD,MEDIUM,True,False,False,False,True,False,False,False
+2024,Baku,solide,PER,13,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Baku,solide,PIA,15,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Baku,solide,RUS,12,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Baku,solide,SAI,17,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Baku,solide,STR,1,zero-size array to reduction operation maximum which has no identity,MEDIUM,HARD,,,,,,,,
+2024,Baku,solide,STR,22,,HARD,HARD,True,False,False,False,True,False,False,False
+2024,Baku,solide,TSU,12,,MEDIUM,HARD,False,False,False,False,False,False,False,False
+2024,Baku,solide,VER,12,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Singapore,fragile,ALB,11,,MEDIUM,HARD,True,False,False,False,False,False,False,False
+2024,Singapore,fragile,ALO,25,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Singapore,fragile,BOT,33,,HARD,MEDIUM,True,False,False,False,True,False,False,False
+2024,Singapore,fragile,COL,29,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Singapore,fragile,GAS,37,,MEDIUM,SOFT,True,False,False,False,True,False,False,False
+2024,Singapore,fragile,HAM,17,,SOFT,HARD,True,False,False,False,True,False,False,False
+2024,Singapore,fragile,HUL,29,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Singapore,fragile,LEC,36,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Singapore,fragile,MAG,28,,HARD,MEDIUM,True,False,False,False,True,False,False,False
+2024,Singapore,fragile,MAG,49,,MEDIUM,SOFT,True,False,False,True,False,False,False,True
+2024,Singapore,fragile,NOR,30,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Singapore,fragile,OCO,29,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Singapore,fragile,PER,28,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Singapore,fragile,PIA,38,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Singapore,fragile,RIC,10,,SOFT,MEDIUM,True,False,False,False,True,False,False,False
+2024,Singapore,fragile,RIC,46,,MEDIUM,SOFT,True,False,False,False,True,False,False,False
+2024,Singapore,fragile,RIC,58,,SOFT,SOFT,True,False,False,False,False,False,False,False
+2024,Singapore,fragile,RUS,27,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Singapore,fragile,SAI,13,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Singapore,fragile,STR,26,,HARD,MEDIUM,True,False,False,False,True,False,False,False
+2024,Singapore,fragile,TSU,33,,MEDIUM,SOFT,True,False,False,False,True,False,False,False
+2024,Singapore,fragile,VER,29,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Singapore,fragile,ZHO,34,,HARD,MEDIUM,True,False,False,False,True,False,False,False
+2024,Austin,solide,ALB,33,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Austin,solide,ALO,26,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Austin,solide,BOT,15,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Austin,solide,COL,39,,HARD,MEDIUM,True,False,False,False,True,False,False,False
+2024,Austin,solide,GAS,18,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Austin,solide,HUL,27,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Austin,solide,LAW,36,,HARD,MEDIUM,True,False,False,False,True,False,False,False
+2024,Austin,solide,LEC,26,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Austin,solide,MAG,17,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Austin,solide,MAG,38,,HARD,MEDIUM,True,False,False,False,True,False,False,False
+2024,Austin,solide,NOR,31,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Austin,solide,OCO,31,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Austin,solide,OCO,51,une gomme de son plan n'a pas de pente estimée,HARD,SOFT,,,,,,,,
+2024,Austin,solide,PER,26,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Austin,solide,PIA,32,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Austin,solide,SAI,21,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Austin,solide,STR,27,,HARD,MEDIUM,True,False,False,False,True,False,False,False
+2024,Austin,solide,TSU,18,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Austin,solide,VER,25,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Austin,solide,ZHO,13,,MEDIUM,MEDIUM,True,False,False,False,True,False,False,False
+2024,Austin,solide,ZHO,35,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Mexico City,solide,BOT,49,,HARD,MEDIUM,True,False,False,False,True,False,False,False
+2024,Mexico City,solide,COL,47,,HARD,MEDIUM,True,False,False,False,True,False,False,False
+2024,Mexico City,solide,GAS,28,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Mexico City,solide,HAM,28,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Mexico City,solide,HUL,29,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Mexico City,solide,LAW,39,,HARD,MEDIUM,True,False,False,False,True,False,False,False
+2024,Mexico City,solide,LAW,65,une gomme de son plan n'a pas de pente estimée,MEDIUM,SOFT,,,,,,,,
+2024,Mexico City,solide,LEC,31,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Mexico City,solide,LEC,69,une gomme de son plan n'a pas de pente estimée,HARD,SOFT,,,,,,,,
+2024,Mexico City,solide,MAG,30,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Mexico City,solide,NOR,30,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Mexico City,solide,OCO,48,,HARD,MEDIUM,True,False,False,False,True,False,False,False
+2024,Mexico City,solide,PER,20,,HARD,MEDIUM,True,False,False,False,True,False,False,False
+2024,Mexico City,solide,PER,43,,MEDIUM,MEDIUM,True,False,False,False,True,False,False,False
+2024,Mexico City,solide,PER,68,une gomme de son plan n'a pas de pente estimée,MEDIUM,SOFT,,,,,,,,
+2024,Mexico City,solide,PIA,39,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Mexico City,solide,RUS,31,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Mexico City,solide,SAI,32,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Mexico City,solide,STR,26,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Mexico City,solide,VER,26,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Mexico City,solide,ZHO,43,,HARD,MEDIUM,True,False,False,False,True,False,False,False
+2024,Las Vegas,solide,ALB,9,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Las Vegas,solide,ALO,4,une gomme de son plan n'a pas de pente estimée,SOFT,HARD,,,,,,,,
+2024,Las Vegas,solide,ALO,24,,HARD,HARD,True,False,False,False,True,False,False,False
+2024,Las Vegas,solide,BOT,17,,HARD,MEDIUM,True,False,False,False,True,False,False,False
+2024,Las Vegas,solide,BOT,35,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Las Vegas,solide,COL,16,,HARD,MEDIUM,True,False,False,False,True,False,False,False
+2024,Las Vegas,solide,COL,26,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Las Vegas,solide,GAS,10,,MEDIUM,HARD,True,False,False,False,False,False,False,False
+2024,Las Vegas,solide,HAM,13,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Las Vegas,solide,HAM,27,,HARD,HARD,True,False,False,False,True,False,False,False
+2024,Las Vegas,solide,HUL,14,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Las Vegas,solide,HUL,33,,HARD,HARD,True,False,False,False,True,False,False,False
+2024,Las Vegas,solide,LAW,11,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Las Vegas,solide,LAW,38,,HARD,HARD,True,False,False,False,True,False,False,False
+2024,Las Vegas,solide,LEC,9,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Las Vegas,solide,LEC,31,,HARD,HARD,True,False,False,False,True,False,False,False
+2024,Las Vegas,solide,MAG,17,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Las Vegas,solide,NOR,9,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Las Vegas,solide,NOR,30,,HARD,HARD,True,False,False,False,True,False,False,False
+2024,Las Vegas,solide,NOR,48,une gomme de son plan n'a pas de pente estimée,HARD,SOFT,,,,,,,,
+2024,Las Vegas,solide,OCO,12,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Las Vegas,solide,OCO,45,une gomme de son plan n'a pas de pente estimée,HARD,SOFT,,,,,,,,
+2024,Las Vegas,solide,PER,17,,HARD,MEDIUM,True,False,False,False,True,False,False,False
+2024,Las Vegas,solide,PER,32,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Las Vegas,solide,PIA,10,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Las Vegas,solide,PIA,25,,HARD,HARD,True,False,False,False,True,False,False,False
+2024,Las Vegas,solide,RUS,12,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Las Vegas,solide,RUS,32,,HARD,HARD,True,False,False,False,True,False,False,False
+2024,Las Vegas,solide,SAI,10,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Las Vegas,solide,SAI,28,,HARD,HARD,True,False,False,False,True,False,False,False
+2024,Las Vegas,solide,STR,9,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Las Vegas,solide,STR,28,,HARD,HARD,True,False,False,False,True,False,False,False
+2024,Las Vegas,solide,TSU,10,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Las Vegas,solide,TSU,29,,HARD,HARD,True,False,False,False,True,False,False,False
+2024,Las Vegas,solide,VER,11,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Las Vegas,solide,VER,27,,HARD,HARD,True,False,False,False,True,False,False,False
+2024,Las Vegas,solide,ZHO,11,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Las Vegas,solide,ZHO,34,,HARD,HARD,True,False,False,False,True,False,False,False
+2024,Lusail,fragile,ALB,55,une gomme de son plan n'a pas de pente estimée,SOFT,SOFT,,,,,,,,
+2024,Lusail,fragile,BOT,24,,MEDIUM,HARD,True,False,False,False,True,True,False,False
+2024,Lusail,fragile,HUL,31,,HARD,MEDIUM,True,True,False,False,False,True,False,False
+2024,Lusail,fragile,MAG,27,,MEDIUM,HARD,True,False,False,False,True,True,False,False
+2024,Lusail,fragile,RUS,23,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Lusail,fragile,STR,7,trop peu de tours connus avant l'arrêt,HARD,HARD,,,,,,,,
+2024,Yas Marina Circuit,solide,ALB,12,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Yas Marina Circuit,solide,ALO,13,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Yas Marina Circuit,solide,ALO,37,,HARD,HARD,True,False,False,False,True,False,False,False
+2024,Yas Marina Circuit,solide,BOT,6,trop peu de tours connus avant l'arrêt,MEDIUM,HARD,,,,,,,,
+2024,Yas Marina Circuit,solide,DOO,22,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Yas Marina Circuit,solide,GAS,14,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Yas Marina Circuit,solide,HAM,34,,HARD,MEDIUM,True,False,False,False,True,False,False,False
+2024,Yas Marina Circuit,solide,HUL,13,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Yas Marina Circuit,solide,LAW,23,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Yas Marina Circuit,solide,LEC,20,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Yas Marina Circuit,solide,MAG,12,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Yas Marina Circuit,solide,NOR,26,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Yas Marina Circuit,solide,PIA,4,trop peu de tours connus avant l'arrêt,MEDIUM,HARD,,,,,,,,
+2024,Yas Marina Circuit,solide,PIA,32,,HARD,HARD,True,False,False,False,True,False,False,False
+2024,Yas Marina Circuit,solide,RUS,26,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Yas Marina Circuit,solide,SAI,25,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Yas Marina Circuit,solide,STR,11,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Yas Marina Circuit,solide,STR,32,,HARD,HARD,True,False,False,False,True,False,False,False
+2024,Yas Marina Circuit,solide,TSU,22,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Yas Marina Circuit,solide,ZHO,12,,MEDIUM,HARD,True,False,False,False,True,False,False,False
+2024,Yas Marina Circuit,solide,ZHO,39,,HARD,HARD,True,False,False,False,True,False,False,False

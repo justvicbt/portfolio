@@ -33,6 +33,7 @@ with c1:
     st.subheader("Pourquoi des tours sont écartés")
     reasons = {"lap1": "1er tour", "no_time": "sans temps", "pit_in": "tour d'entrée aux stands",
                "pit_out": "tour de sortie des stands", "neutralised": "neutralisation (SC, VSC, jaune, rouge)",
+               "age_unknown": "âge des pneus inconnu",
                "not_dry": "pneus pluie ou inconnus", "traffic": "trafic (< 1,5 s)", "outlier": "aberrant (> 107 %)"}
     ex = laps["exclusion"].map(reasons).fillna("tour propre").value_counts().rename_axis("motif").reset_index()
     ex["part"] = ex["count"] / ex["count"].sum()

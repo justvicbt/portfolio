@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Une course à rejouer",
+  "description": "Écrit par python -m paddock exporter, lu par site/src/moteur. Heures en secondes depuis le départ, à la milliseconde. Une course indisponible n'a ni modele, ni stands, ni saison.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "course", "confiance", "modele", "stands", "saison", "liberations", "pilotes", "trace", "source"],
+  "properties": {
+    "version": {"const": 1},
+    "course": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["saison", "circuit", "nom", "tours", "date", "trains_min"],
+      "properties": {
+        "saison": {"type": "integer", "minimum": 2025},
+        "circuit": {"type": "string"},
+        "nom": {"type": "string"},
+        "tours": {"type": "integer", "minimum": 1},
+        "date": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+        "trains_min": {"description": "Trains de pneus imposés ce jour-là : 3 à Monaco en 2025.", "enum": [2, 3]}
+      }
+    },
+    "confiance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["niveau", "raison"],
+      "properties": {"niveau": {"enum": ["solide", "fragile", "indisponible"]}, "raison": {"type": ["string", "null"]}}
+    },
+    "modele": {
+      "description": "Gommes ramenées vers les autres courses. Paramètres rangés : niveau par gomme, pente par gomme, tendance.",
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["gommes", "moyenne", "estimes", "covariance", "age_max", "tau", "sigma_file", "largeur"],
+      "properties": {
+        "gommes": {"type": "array", "minItems": 2, "maxItems": 3, "items": {"enum": ["S", "M", "H"]}},
+        "moyenne": {"type": "array", "minItems": 5, "maxItems": 7, "items": {"type": "number"}},
+        "estimes": {"description": "Indices des paramètres estimés, ceux de la covariance.", "type": "array", "items": {"type": "integer", "minimum": 0}},
+        "covariance": {"$ref": "#/$defs/matrice"},
+        "age_max": {"description": "Âge le plus grand vu ce jour-là sur chaque gomme.", "type": "object", "additionalProperties": {"type": "integer"}},
+        "tau": {"description": "Écart-type, en s par tour, du niveau d'un train choisi.", "type": "number", "exclusiveMinimum": 0},
+        "sigma_file": {"description": "Écart-type, en s, de l'heure d'entrée dans la file derrière la safety car.", "type": "number", "minimum": 0},
+        "largeur": {"description": "Facteur sur les autres incertitudes, plus de 1 sur une course fragile.", "type": "number", "minimum": 1}
+      }
+    },
+    "stands": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["pertes", "part_entree"],
+      "properties": {
+        "pertes": {"description": "Perte de chaque arrêt mesuré sous drapeau vert, en s.", "type": "array", "minItems": 5, "items": {"type": "number", "exclusiveMinimum": 0}},
+        "part_entree": {"type": "number", "minimum": 0, "maximum": 1}
+      }
+    },
+    "saison": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["air_sale", "ratio_sc", "ratio_vsc", "depassement"],
+      "properties": {
+        "air_sale": {"type": "number"},
+        "ratio_sc": {"type": "number"},
+        "ratio_vsc": {"type": "number"},
+        "depassement": {
+          "description": "Constante, avantage de rythme, écart, logarithme de la durée du duel.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["moyenne", "covariance"],
+          "properties": {
+            "moyenne": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"type": "number"}},
+            "covariance": {"$ref": "#/$defs/matrice"}
+          }
+        }
+      }
+    },
+    "liberations": {"description": "Heures où les retardataires sont autorisés à reprendre leur tour.", "type": "array", "items": {"type": "number"}},
+    "pilotes": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/pilote"}},
+    "trace": {
+      "description": "Tracé du circuit : x, y, vitesse en km/h.",
+      "type": "array",
+      "items": {"type": "array", "minItems": 3, "maxItems": 3, "prefixItems": [{"type": "integer"}, {"type": "integer"}, {"type": ["integer", "null"]}]}
+    },
+    "source": {"const": "OpenF1"}
+  },
+  "$defs": {
+    "matrice": {"type": "array", "items": {"type": "array", "items": {"type": "number"}}},
+    "gomme": {"enum": ["S", "M", "H", "I", "W", null]},
+    "pilote": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code", "nom", "ecurie", "couleur", "place", "classe", "ecart_classement", "modifiable", "raison", "niveau", "passages", "etat_piste", "stands", "propres", "plan", "pneus", "penalites"],
+      "properties": {
+        "code": {"type": "string", "pattern": "^[A-Z]{3}$"},
+        "nom": {"type": ["string", "null"]},
+        "ecurie": {"type": ["string", "null"]},
+        "couleur": {"type": ["string", "null"], "pattern": "^[0-9A-Fa-f]{6}$"},
+        "place": {"description": "Place officielle ; null pour un abandon ou une disqualification.", "type": ["integer", "null"], "minimum": 1},
+        "classe": {"description": "À l'arrivée, ni abandon ni disqualification.", "type": "boolean"},
+        "ecart_classement": {
+          "description": "Présent si la place recalculée depuis les heures n'est pas l'officielle.",
+          "type": ["object", "null"],
+          "additionalProperties": false,
+          "required": ["calculee", "cause"],
+          "properties": {"calculee": {"type": "integer"}, "cause": {"type": ["string", "null"]}}
+        },
+        "modifiable": {"type": "boolean"},
+        "raison": {"type": ["string", "null"]},
+        "niveau": {"description": "Rythme du pilote, pneus et tendance retirés.", "type": ["number", "null"]},
+        "passages": {"description": "Heure à la fin de chaque tour, à partir du tour 1.", "type": "array", "items": {"type": ["number", "null"]}},
+        "etat_piste": {"description": "Un caractère par tour : G vert, Y jaune, V VSC, S safety car, R drapeau rouge ou nouveau départ, . tour absent.", "type": "string", "pattern": "^[GYVSR.]*$"},
+        "stands": {"description": "1 : tour d'entrée ou de sortie des stands.", "type": "string", "pattern": "^[01]*$"},
+        "propres": {"description": "1 : tour représentatif du rythme de course.", "type": "string", "pattern": "^[01]*$"},
+        "plan": {
+          "description": "Trains successifs : premier tour, gomme, âge au premier tour.",
+          "type": "array",
+          "items": {"type": "array", "minItems": 3, "maxItems": 3, "prefixItems": [{"type": "integer"}, {"$ref": "#/$defs/gomme"}, {"type": "integer"}]}
+        },
+        "pneus": {
+          "description": "Pneus relevés par OpenF1, à partir de chaque tour où ils changent ; null : inconnus.",
+          "type": "array",
+          "items": {"type": "array", "minItems": 3, "maxItems": 3, "prefixItems": [{"type": "integer"}, {"$ref": "#/$defs/gomme"}, {"type": ["integer", "null"]}]}
+        },
+        "penalites": {
+          "description": "Pénalités en temps : heure de la sanction, secondes. Purgée au premier changement de pneus fini après cette heure, hors drapeau rouge, sinon ajoutée au temps final.",
+          "type": "array",
+          "items": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number"}}
+        }
+      }
+    }
+  }
+}
