@@ -29,6 +29,7 @@ from paddock.tableau.data import circuit_trace
 from .calibration import RESULTATS, SAISONS_REGLAGE, preparer
 from .calibration_v2 import parametrer, reglages
 from .classement import classer, controler_course
+from .confirmation import resume
 from .course import Course
 from .modele import Modele
 from .moteur import Transversaux
@@ -217,7 +218,8 @@ def fiabilite() -> dict:
                        "courses": courses,
                        "pires_cas": json.loads(pires.to_json(orient="records", force_ascii=False))},
         "reglage": {"saisons": list(SAISONS_REGLAGE), "conditions": _table("v2_reglage_verdict", version=version),
-                    "situations": _table("v2_reglage_situations", version=version)}}
+                    "situations": _table("v2_reglage_situations", version=version)},
+        "confirmation": resume()}
 
 
 def ecrire(chemin: Path, contenu: dict) -> int:

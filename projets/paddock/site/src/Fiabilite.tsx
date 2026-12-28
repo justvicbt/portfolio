@@ -17,7 +17,7 @@ export default function Fiabilite() {
 
 const PARTIES = [
   ['question', 'La question posée'], ['verdict', 'Le verdict'], ['versions', 'Une première version a échoué'], ['defauts', 'Ce qui marche mal'],
-  ['silences', 'Ce que le test ne dit pas'],
+  ['silences', 'Ce que le test ne dit pas'], ['confirmation', 'La confirmation en cours'],
 ] as const
 
 function Partie({ id, children }: { id: (typeof PARTIES)[number][0]; children: ReactNode }) {
@@ -32,7 +32,7 @@ const CHANGEMENTS = [
 
 export function Dossier({ f }: { f: Mesures }) {
   useEffect(allerALAncre, [])
-  const { regles, validation: v, version_1: v1 } = f
+  const { regles, validation: v, version_1: v1, confirmation: suite } = f
   const [vues, anciennes] = [v.conditions['2'], v.conditions['1']]
   const [c1, c2, c4] = [lire(vues, 'C1'), lire(vues, 'C2'), lire(vues, 'C4')]
   const [min, max] = regles.couverture
@@ -106,22 +106,7 @@ export function Dossier({ f }: { f: Mesures }) {
           va {entre(c2.bas_95, c2.haut_95)}.
         </p>
         <Couvertures regles={regles} lignes={[{ nom: 'Tous les arrêts', cas: c2.cas, valeur: c2.valeur, bas: c2.bas_95, haut: c2.haut_95 }]} />
-        <div className="defile">
-          <table className="empile">
-            <caption>Les {enLettres(vues.length)} conditions, sur {saisons(v.saisons)}</caption>
-            <thead><tr><th scope="col">Condition</th><th scope="col" className="chiffre">Mesuré</th><th scope="col" className="chiffre">Marge d'erreur</th><th scope="col">Résultat</th></tr></thead>
-            <tbody>
-              {vues.map((c) => (
-                <tr key={c.condition}>
-                  <th scope="row">{CONDITIONS[c.condition].nom}</th>
-                  <td className="chiffre">{mesurer(c, c.valeur)}</td>
-                  <td className="chiffre">{mesurer(c, c.bas_95)} à {mesurer(c, c.haut_95)}</td>
-                  <td>{passe(c) ? 'Remplie' : <strong>Non remplie</strong>}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <Conditions titre={`Les ${enLettres(vues.length)} conditions, sur ${saisons(v.saisons)}`} lignes={vues} noms={CONDITIONS} />
         <p className="legende">
           Un écart négatif veut dire que le moteur se trompe moins que le repère. La marge d'erreur dit où tomberait la mesure, dans presque tous les cas,
           si l'on refaisait le test avec d'autres courses.
@@ -236,7 +221,7 @@ export function Dossier({ f }: { f: Mesures }) {
         <ul>
           <li>
             <strong>Ce que vaut le moteur pour les voitures de {Math.max(...f.reglage.saisons)}.</strong> Le règlement a changé, et le test porte sur
-            les voitures d'avant. La confirmation viendra des prochaines courses.
+            les voitures d'avant. La <a href="#confirmation">confirmation</a> viendra des prochaines courses.
           </li>
           <li><strong>Ce qu'auraient fait les rivaux.</strong> Ils gardent leur vraie course. Un rival menacé se serait peut-être arrêté plus tôt.</li>
           <li><strong>La place à l'arrivée.</strong> Le test s'arrête {regles.horizon} tours après l'arrêt. Plus loin, je n'ai rien mesuré.</li>
@@ -248,7 +233,45 @@ export function Dossier({ f }: { f: Mesures }) {
           résultats, arrêt par arrêt</a>, sont publics.
         </p>
       </Partie>
+
+      <Partie id="confirmation">
+        <p>
+          Je refais le même test sur les courses de {suite.saison}, avec le moteur tel qu'il est : rien n'est réglé pendant la saison. Le verdict sera
+          rendu une seule fois, à {suite.cas_minimum} arrêts. <a href={`${PROJET}/docs/rejeu/protocole_${suite.saison}.md`}>Le protocole</a> est écrit d'avance.
+        </p>
+        {suite.cas === 0 ? <p className="cle">Aucune course de {suite.saison} pour l'instant.</p> : (
+          <>
+            <p className="cle">{pluriel(suite.cas, 'arrêt')} sur {suite.cas_minimum}, dans {pluriel(suite.courses, 'course')}.{!suite.verdict.length && ' Pas encore de verdict.'}</p>
+            {!suite.cumul.length && <p>Les chiffres seront publiés à partir de {suite.courses_minimum} courses : avant, leur marge d'erreur ne voudrait rien dire.</p>}
+          </>
+        )}
+        {suite.cumul.length > 0 && <Conditions titre="Chiffres cumulés, sans verdict" lignes={suite.cumul} noms={CONDITIONS} />}
+        {suite.verdict.length > 0 && <Conditions titre="Le verdict" lignes={suite.verdict} noms={CONDITIONS} />}
+      </Partie>
     </article>
+  )
+}
+
+/** Un tableau des conditions ; sans résultat, ce sont des chiffres cumulés. */
+function Conditions({ titre, lignes, noms }: { titre: string; lignes: Condition[]; noms: Record<Condition['condition'], { nom: string }> }) {
+  const jugees = lignes[0].resultat !== undefined
+  return (
+    <div className="defile">
+      <table className="empile">
+        <caption>{titre}</caption>
+        <thead><tr><th scope="col">Condition</th><th scope="col" className="chiffre">Mesuré</th><th scope="col" className="chiffre">Marge d'erreur</th>{jugees && <th scope="col">Résultat</th>}</tr></thead>
+        <tbody>
+          {lignes.map((c) => (
+            <tr key={c.condition}>
+              <th scope="row">{noms[c.condition].nom}</th>
+              <td className="chiffre">{mesurer(c, c.valeur)}</td>
+              <td className="chiffre">{mesurer(c, c.bas_95)} à {mesurer(c, c.haut_95)}</td>
+              {jugees && <td>{passe(c) ? 'Remplie' : <strong>Non remplie</strong>}</td>}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   )
 }
 

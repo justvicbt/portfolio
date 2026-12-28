@@ -5,7 +5,8 @@ export interface Condition {
   valeur: number
   bas_95: number
   haut_95: number
-  resultat: string
+  /** Absent des chiffres cumulés, publiés sans verdict. */
+  resultat?: string
 }
 
 export interface Fiabilite {
@@ -22,6 +23,8 @@ export interface Fiabilite {
     pires_cas: { annee: number; course: string; nom: string; tour_entree: number; erreur_s: number; type: string; cause: string }[]
   }
   reglage: { saisons: number[] }
+  /** Le même test sur la saison en cours : cumul sans verdict, puis un verdict unique. Vides tant qu'il n'y a pas assez de courses ou de cas. */
+  confirmation: { saison: number; cas_minimum: number; courses_minimum: number; cas: number; courses: number; cumul: Condition[]; verdict: Condition[] }
 }
 
 /** Chiffres après la virgule quand un dixième ne suffit pas. */
