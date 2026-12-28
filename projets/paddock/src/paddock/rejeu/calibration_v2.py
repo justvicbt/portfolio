@@ -29,7 +29,8 @@ from .validation import VERDICT, Version2, cas_de_course, parametres_v2
 GRILLE_FILE = np.arange(0.5, 15.1, 0.5)
 TIRAGES_FILE = 400
 NIVEAUX = ("solide", "fragile")
-SAISON_REFERENCE = 2025      # 2023 et 2024 : mêmes règles techniques qu'en 2025, DRS compris
+# Saison de référence de chaque fichier figé : 2023 et 2024 ont les règles techniques de 2025, DRS compris, 2027 celles de 2026.
+FIGES = {2025: "parametres_2023_2024", 2026: "parametres_2027"}
 
 
 @dataclass
@@ -174,27 +175,26 @@ def _fragiles(args) -> pd.DataFrame:
                          "bas": cas[f"bas_v2_{h}"], "haut": cas[f"haut_v2_{h}"]})
 
 
-def figer(sortie=RESULTATS) -> pd.DataFrame:
-    """Paramètres communs pour 2023 et 2024 : estimés sur toutes les courses de 2025 et 2026, saison 2025 pour le dépassement,
-    l'air sale et le coût sous neutralisation. Une ligne par circuit connu, plus une pour un circuit inconnu."""
-    par = pd.read_csv(RESULTATS / "parametres.csv")
-    data = load_season(selection(SAISON_REFERENCE))
-    saison = season_params(data)
+def figer(sortie=RESULTATS) -> dict[str, pd.DataFrame]:
+    """Paramètres communs des autres saisons, estimés sur toutes les courses de 2025 et 2026. La saison de référence donne l'effet
+    de saison du dépassement, l'air sale et le coût sous neutralisation. Une ligne par circuit connu, plus une pour un inconnu."""
+    par, tables = pd.read_csv(RESULTATS / "parametres.csv"), {}
     with ProcessPoolExecutor() as pool:
         lus = list(pool.map(_preparer, zip(par["session_key"].tolist(), par["air"].tolist())))
     ajustement = ajuster(pd.concat([x[6] for x in lus if x[6] is not None], ignore_index=True))
     trains = pd.concat([x[7] for x in lus if x[7] is not None], ignore_index=True)
-    lignes = []
-    for circuit in [*ajustement.circuits, "inconnu"]:
-        c, cov = ajustement.pour(circuit, SAISON_REFERENCE)
-        lignes.append({"circuit": circuit, "air": saison.traffic_cost_s, "ratio_sc": float(np.median(saison.sc_ratios)),
-                       "ratio_vsc": float(np.median(saison.vsc_ratios)),
-                       **{f"tau_{n}": tau_pour_couvrir(trains[trains["niveau"] == n]) for n in NIVEAUX},
-                       **{f"duel_{nom}": v for nom, v in zip(COEFFICIENTS, c)},
-                       **{f"duel_cov_{i}{j}": cov[i, j] for i in range(4) for j in range(i + 1)}})
-    t = pd.DataFrame(lignes)
-    t.to_csv(sortie / "parametres_2023_2024.csv", index=False, float_format="%.6g")
-    return t
+    for reference, fichier in FIGES.items():
+        saison, lignes = season_params(load_season(selection(reference))), []
+        for circuit in [*ajustement.circuits, "inconnu"]:
+            c, cov = ajustement.pour(circuit, reference)
+            lignes.append({"circuit": circuit, "air": saison.traffic_cost_s, "ratio_sc": float(np.median(saison.sc_ratios)),
+                           "ratio_vsc": float(np.median(saison.vsc_ratios)),
+                           **{f"tau_{n}": tau_pour_couvrir(trains[trains["niveau"] == n]) for n in NIVEAUX},
+                           **{f"duel_{nom}": v for nom, v in zip(COEFFICIENTS, c)},
+                           **{f"duel_cov_{i}{j}": cov[i, j] for i in range(4) for j in range(i + 1)}})
+        tables[fichier] = pd.DataFrame(lignes)
+        tables[fichier].to_csv(sortie / f"{fichier}.csv", index=False, float_format="%.6g")
+    return tables
 
 
 def calibrer_v2(sortie=RESULTATS) -> pd.DataFrame:
@@ -223,11 +223,20 @@ def lire_v2(ligne: pd.Series, niveau: str) -> Version2:
             float(ligne[f"tau_{niveau}"]), float(ligne[f"sigma_file_{niveau}"]), float(ligne[f"largeur_{niveau}"]))
 
 
+def reglages(session_key: int, circuit: str, resultats=RESULTATS) -> tuple[pd.Series, pd.Series]:
+    """Paramètres communs et réglage de la version 2, lus dans les CSV versionnés. Une course de 2025 ou 2026 a les siens, estimés
+    sans elle. Une course qui n'a pas servi au réglage prend ceux figés pour 2027 : son circuit, ou la ligne « inconnu »."""
+    par, v2 = pd.read_csv(resultats / "parametres.csv").set_index("session_key"), pd.read_csv(resultats / "parametres_v2.csv")
+    if session_key in par.index:
+        return par.loc[session_key], v2.set_index("session_key").loc[session_key]
+    figes = pd.read_csv(resultats / "parametres_2027.csv").set_index("circuit")
+    return figes.loc[circuit if circuit in figes.index else "inconnu"], v2.set_index("circuit").loc["toutes"]
+
+
 def parametrer(p: Prete, resultats=RESULTATS, version: int = 2) -> Parametres:
-    """Paramètres d'une course rejouable de 2025 ou 2026, à partir des CSV versionnés."""
-    t = pd.read_csv(resultats / "parametres.csv").set_index("session_key").loc[p.course.session_key]
-    par = Parametres(p.modele, p.pertes, p.part_entree, transversaux(t))
+    """Paramètres d'une course rejouable, à partir des CSV versionnés."""
+    t, reglage = reglages(p.course.session_key, p.course.circuit, resultats)
+    par = Parametres(p.modele, p.pertes, p.part_entree, transversaux(t, p.niveau))
     if version == 1:
         return par
-    reglage = pd.read_csv(resultats / "parametres_v2.csv").set_index("session_key").loc[p.course.session_key]
     return parametres_v2(par, lire_v2(reglage, p.niveau), p.course, (), "reprise" in (p.raison or ""))

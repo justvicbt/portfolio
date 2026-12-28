@@ -5,7 +5,8 @@
     python -m paddock rejeu calibrer     # paramètres communs et cas de Suzuka, dans docs/rejeu/results/
     python -m paddock rejeu valider      # validation sur les vrais arrêts (docs/rejeu/protocole.md), même dossier
     python -m paddock rejeu figure       # figure de la validation, à partir de ses CSV
-    python -m paddock rejeu calibrer-v2  # version 2 : réglage sur 2025 et 2026, effet, paramètres figés pour 2023 et 2024
+    python -m paddock rejeu calibrer-v2  # version 2 : réglage sur 2025 et 2026, effet, paramètres figés
+    python -m paddock rejeu figer        # seulement les paramètres figés, pour 2023 et 2024 puis pour 2027
     python -m paddock rejeu controler    # contrôle des données de 2023 et 2024, base à part, sans aucune prévision
     python -m paddock rejeu classer      # pénalités en temps et classement recalculé, saisons de la base
     python -m paddock rejeu valider-v2   # versions 1 et 2 sur 2023 et 2024, base à part, une seule fois (protocole_v2.md)
@@ -23,7 +24,7 @@ import pandas as pd
 from paddock.socle.db import get_engine, read_sql
 
 from .calibration import RESULTATS, SEED, Prete, calibrer, preparer
-from .calibration_v2 import parametrer
+from .calibration_v2 import parametrer, reglages
 from .moteur import Parametres, Pilote, arrets_rates, arrivee, central, places, refus, rejouer, suivre_rates, tirer
 from .moteur_v2 import ParametresV2, arriver_v2, central_v2, tirer_v2
 
@@ -37,8 +38,7 @@ def ouvrir(saison: int, circuit: str, resultats=RESULTATS, version: int = 1) -> 
     sk = read_sql(engine, "SELECT session_key FROM sessions WHERE year = :y AND circuit = :c", y=saison, c=circuit)
     if sk.empty:
         raise ValueError(f"{circuit} {saison} n'est pas dans la base")
-    t = pd.read_csv(resultats / "parametres.csv").set_index("session_key").loc[int(sk.iloc[0, 0])]
-    p = preparer(engine, int(sk.iloc[0, 0]), t["air"])
+    p = preparer(engine, int(sk.iloc[0, 0]), reglages(int(sk.iloc[0, 0]), circuit, resultats)[0]["air"])
     if p.niveau == "indisponible":
         raise ValueError(f"{p.course.nom} n'est pas rejouable : {p.raison}")
     return p, parametrer(p, resultats, version)
@@ -110,6 +110,11 @@ def main() -> None:
         reference(version=2).to_csv(RESULTATS / "suzuka_2025_NOR_v2.csv", index=False, float_format="%.4g")
         for nom in ("etapes", "verdict", "choix", "dosage", "situations"):
             print(t[nom].round(3).to_string(index=False), "\n")
+        return
+    if sys.argv[1:2] == ["figer"]:
+        from .calibration_v2 import figer
+        for nom, t in figer().items():
+            print(f"{nom}.csv : {len(t)} lignes")
         return
     if sys.argv[1:2] == ["controler"]:
         from .controle import controler

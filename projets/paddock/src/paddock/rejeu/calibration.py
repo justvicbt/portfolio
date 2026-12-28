@@ -27,6 +27,7 @@ COEFFICIENTS = ["constante", "avantage", "ecart", "duree"]   # ce que le moteur 
 MIN_TOURS_TRAIN = 5
 SEUIL_PROTOTYPE_S = 0.8      # ancien seuil fixe, gardé comme repère
 SEED = 2025
+SAISONS_REGLAGE = (2025, 2026)   # le réglage est figé : une course de 2027 chargée dans la base n'y entre pas
 
 
 @dataclass
@@ -242,6 +243,7 @@ def calibrer(sortie=RESULTATS) -> dict[str, pd.DataFrame]:
     """Écrit les paramètres de chaque course et les contrôles du modèle de dépassement."""
     engine = get_engine()
     sessions = read_sql(engine, "SELECT session_key, circuit, year FROM sessions ORDER BY date_start")
+    sessions = sessions[sessions["year"].isin(SAISONS_REGLAGE)].reset_index(drop=True)
     with ProcessPoolExecutor() as pool:
         saisons = pd.concat(pool.map(_saison, sorted(set(sessions["year"].tolist()))), ignore_index=True)
         par = sessions.rename(columns={"year": "annee"}).merge(saisons, on=["circuit", "annee"])
@@ -273,10 +275,11 @@ def calibrer(sortie=RESULTATS) -> dict[str, pd.DataFrame]:
     return tables
 
 
-def transversaux(ligne: pd.Series) -> Transversaux:
+def transversaux(ligne: pd.Series, niveau: str | None = None) -> Transversaux:
+    """niveau : confiance de la course, pour les paramètres figés, qui donnent un tau par niveau."""
     cov = np.zeros((4, 4))
     for i in range(4):
         for j in range(i + 1):
             cov[i, j] = cov[j, i] = ligne[f"duel_cov_{i}{j}"]
-    return Transversaux(ligne["air"], ligne["ratio_sc"], ligne["ratio_vsc"], ligne["tau"],
+    return Transversaux(ligne["air"], ligne["ratio_sc"], ligne["ratio_vsc"], ligne["tau"] if "tau" in ligne else ligne[f"tau_{niveau}"],
                         ligne[[f"duel_{c}" for c in COEFFICIENTS]].to_numpy(float), cov)

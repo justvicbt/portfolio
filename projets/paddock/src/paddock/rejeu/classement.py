@@ -82,7 +82,8 @@ def _officiel(session_key: int) -> dict[int, dict]:
         return {}
 
 
-def _course(session_key: int) -> tuple[pd.DataFrame, pd.DataFrame]:
+def controler_course(session_key: int) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Pénalités, et pilotes dont la place recalculée n'est pas l'officielle ; cause vide si on ne sait pas l'expliquer."""
     engine = get_engine()
     c = charger(engine, session_key)
     ici = {"annee": c.annee, "circuit": c.circuit}
@@ -121,7 +122,7 @@ def _course(session_key: int) -> tuple[pd.DataFrame, pd.DataFrame]:
 def controler_classements(sortie=RESULTATS) -> tuple[pd.DataFrame, pd.DataFrame]:
     sessions = read_sql(get_engine(), "SELECT session_key FROM sessions ORDER BY date_start")["session_key"]
     with ProcessPoolExecutor() as pool:
-        lus = list(pool.map(_course, map(int, sessions)))
+        lus = list(pool.map(controler_course, map(int, sessions)))
     penalites, classements = (pd.concat([x[i] for x in lus if len(x[i])], ignore_index=True) for i in (0, 1))
     penalites["tour_purge"] = penalites["tour_purge"].astype("Int64")
     penalites.to_csv(sortie / "penalites.csv", index=False, float_format="%.6g")

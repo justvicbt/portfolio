@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 
 export interface Index {
+  /** Jour de la dernière mise à jour. */
+  genere_le: string
   courses: {
     fichier: string
     saison: number

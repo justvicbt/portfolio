@@ -8,6 +8,9 @@
     "deploymentEnabled": { "**": false, "main": true }
   },
   "ignoreCommand": "git diff --quiet \"$VERCEL_GIT_PREVIOUS_SHA\" HEAD -- . || exit 1",
+  "headers": [
+    { "source": "/assets/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] }
+  ],
   "rewrites": [
     { "source": "/:saison(\\d{4})/:circuit", "destination": "/index.html" },
     { "source": "/courses", "destination": "/index.html" },

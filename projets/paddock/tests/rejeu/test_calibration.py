@@ -4,7 +4,8 @@ import pandas as pd
 import pytest
 from scipy.special import expit
 
-from paddock.rejeu.calibration import ajuster, duels, tau_pour_couvrir
+from paddock.rejeu.calibration import RESULTATS, ajuster, duels, tau_pour_couvrir, transversaux
+from paddock.rejeu.calibration_v2 import reglages
 
 from .fabrique import course, modele
 
@@ -59,3 +60,22 @@ def test_tau_retrouve_l_alea_ajoute():
     rng = np.random.default_rng(0)
     e = pd.DataFrame({"erreur": rng.normal(0, np.hypot(0.2, 0.35), 20_000), "erreur_type": 0.2})
     assert tau_pour_couvrir(e) == pytest.approx(0.35, abs=0.02)
+
+
+def test_une_course_de_2027_prend_les_parametres_figes_de_son_circuit():
+    par = pd.read_csv(RESULTATS / "parametres.csv").set_index("session_key")
+    sk = int(par.index[-1])
+    propre, v2 = reglages(sk, "Yas Marina Circuit")
+    assert propre["air"] == par.loc[sk, "air"] and v2["circuit"] == "Yas Marina Circuit"
+    connu, toutes = reglages(92713105, "Sakhir")
+    inconnu, _ = reglages(92713185, "Algarve International Circuit")
+    assert (connu.name, inconnu.name, toutes.name) == ("Sakhir", "inconnu", "toutes")
+    assert inconnu["duel_cov_00"] > connu["duel_cov_00"]
+    assert transversaux(connu, "fragile").tau == connu["tau_fragile"] > transversaux(connu, "solide").tau
+
+
+def test_les_parametres_de_2027_viennent_du_modele_publie_avec_l_effet_de_2026():
+    m = pd.read_csv(RESULTATS / "depassement_modele.csv").set_index("parametre")["valeur"]
+    figes = pd.read_csv(RESULTATS / "parametres_2027.csv").set_index("circuit").loc["inconnu"]
+    attendu = [m["constante"] + m["saison_2026"], m["avantage"] + m["avantage_2026"], m["ecart"], m["duree"]]
+    assert figes[["duel_constante", "duel_avantage", "duel_ecart", "duel_duree"]].tolist() == pytest.approx(attendu, rel=1e-4)

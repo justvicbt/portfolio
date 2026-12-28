@@ -1,13 +1,16 @@
 """Cas de référence pour le moteur TypeScript, calculés par le moteur Python à partir des seuls fichiers du site.
 
     python scripts/ecrire_parite.py       # écrit site/tests/parite.json et site/tests/distributions.json
+    python scripts/ecrire_parite.py --course 2027-sakhir --sortie DOSSIER   # parite.json pour une seule course (actualiser.py)
 
 parite.json : des scénarios de chaque situation (safety car, VSC, drapeau rouge, tours de retard, trafic, pénalité déplacée,
 arrêt raté gardé ou retiré, déplacé sous neutralisation, tour perdu ou gagné, arrêt déplacé, ajouté ou supprimé), heures attendues au scénario central puis avec 5 tirages fixés.
 distributions.json : médiane et intervalle à 80 % du gain sur 1 000 tirages, avec leur variation d'une graine à l'autre.
 """
+import argparse
 import json
 from concurrent.futures import ProcessPoolExecutor
+from pathlib import Path
 
 import numpy as np
 
@@ -161,7 +164,17 @@ def distribution(scenario) -> dict:
                                    for k, nom in enumerate(("bas", "mediane", "haut", "place", "change"))}}
 
 
+def ecrire(dossier: Path, nom: str, cas: list[dict]) -> None:
+    (dossier / f"{nom}.json").write_text(json.dumps(cas, ensure_ascii=False, separators=(",", ":"), allow_nan=False) + "\n")
+
+
 def main() -> None:
+    a = argparse.ArgumentParser()
+    a.add_argument("--course")
+    a.add_argument("--sortie", type=Path)
+    o = a.parse_args()
+    if o.course:
+        return ecrire(o.sortie, "parite", [cas(c) for c in choisir(candidats(SITE / "donnees" / f"{o.course}.json"))])
     fichiers = sorted(p for p in (SITE / "donnees").glob("*.json") if p.name != "index.json")
     TESTS.mkdir(exist_ok=True)
     with ProcessPoolExecutor() as pool:
@@ -173,7 +186,7 @@ def main() -> None:
             lots += sorted(autres, key=lambda c: (c[0] in {x[0] for x in lots}, len(c[4])))[:1]
         lois = list(pool.map(distribution, lots))
     for nom, t in (("parite", parite), ("distributions", lois)):
-        (TESTS / f"{nom}.json").write_text(json.dumps(t, ensure_ascii=False, separators=(",", ":"), allow_nan=False) + "\n")
+        ecrire(TESTS, nom, t)
     print(f"{len(parite)} scénarios dans {len({c['course'] for c in parite})} courses, {(TESTS / 'parite.json').stat().st_size / 1000:.0f} Ko")
     for s in SITUATIONS:
         ici = [c for c in parite if s in c["situations"]]

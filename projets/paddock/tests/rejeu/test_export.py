@@ -1,5 +1,6 @@
 """Fichiers du site : leur format, leur contenu, et le moteur nourri par eux seuls, comparé au moteur nourri par la base."""
 import json
+import shutil
 
 import numpy as np
 import pandas as pd
@@ -9,16 +10,17 @@ from jsonschema import Draft202012Validator
 from paddock.rejeu.calibration import RESULTATS, preparer
 from paddock.rejeu.calibration_v2 import parametrer
 from paddock.rejeu.classement import classer
-from paddock.rejeu.export import PUBLICATION, SANS_USURE, SITE, expliquer, fiabilite, lire, nom_de_fichier, publiees
+from paddock.rejeu.export import PUBLICATION, SANS_USURE, SITE, expliquer, exporter, fiabilite, lire, nom_de_fichier, publiable, publiees
 from paddock.rejeu.moteur import Pilote, places, refus
 from paddock.rejeu.moteur_v2 import arriver_v2, central_v2, tirer_v2
 from paddock.socle.db import chemin_base, get_engine
 
 FICHIERS = sorted(p for p in (SITE / "donnees").glob("*.json") if p.name != "index.json")
-CHOIX = json.loads(PUBLICATION.read_text())["courses"]
+CHOIX = json.loads(PUBLICATION.read_text())
+TOUTES = CHOIX["courses"] == "toutes" and not CHOIX.get("sauf")
 PARAMETRES = pd.read_csv(RESULTATS / "parametres.csv")
 PARAMETRES["fichier"] = [nom_de_fichier(*x) for x in zip(PARAMETRES["annee"], PARAMETRES["circuit"])]
-PARAMETRES = PARAMETRES[PARAMETRES["fichier"].isin(publiees(list(PARAMETRES["fichier"]), CHOIX))]
+PARAMETRES = PARAMETRES[[publiable(n, CHOIX) for n in PARAMETRES["fichier"]]]
 OCTETS_MAX = 60_000
 ECART_MAX_S = 1e-3
 
@@ -26,7 +28,7 @@ ECART_MAX_S = 1e-3
 def test_chaque_fichier_suit_le_schema_et_reste_leger():
     schema = json.loads((SITE.parent / "schemas" / "course.json").read_text())
     Draft202012Validator.check_schema(schema)
-    assert [p.stem for p in FICHIERS] == sorted(PARAMETRES["fichier"])
+    assert {p.stem for p in FICHIERS} >= set(PARAMETRES["fichier"]) and all(publiable(p.stem, CHOIX) for p in FICHIERS)
     for chemin in FICHIERS:
         assert chemin.stat().st_size < OCTETS_MAX, chemin.name
         f = json.loads(chemin.read_text())
@@ -50,9 +52,12 @@ def test_index_et_fichiers_se_correspondent():
 
 def test_courses_publiees():
     noms = ["2025-suzuka", "2025-monza", "2026-austin"]
-    assert publiees(noms, "toutes") == noms and publiees(noms, ["2026-austin", "2025-suzuka"]) == ["2025-suzuka", "2026-austin"]
-    with pytest.raises(ValueError, match="2025-suzka"):
-        publiees(noms, ["2025-suzka"])
+    assert publiees(noms, {"courses": "toutes"}) == noms
+    assert publiees(noms, {"courses": ["2026-austin", "2025-suzuka"]}) == ["2025-suzuka", "2026-austin"]
+    assert publiees(noms, {"courses": "toutes", "sauf": ["2025-suzuka"]}) == ["2025-monza", "2026-austin"]
+    for faute in ({"courses": ["2025-suzka"]}, {"courses": "toutes", "sauf": ["2025-suzka"]}):
+        with pytest.raises(ValueError, match="2025-suzka"):
+            publiees(noms, faute)
 
 
 def test_peu_de_pilotes_modifiables_s_explique():
@@ -82,7 +87,7 @@ def test_tout_ecart_avec_la_place_officielle_est_signale():
             if p["modifiable"]:
                 q = Pilote(course, p["code"], par.modele, par.autres.air, penalites=True)
                 assert places(q, q.T[[q.fin]], reste=q.reste)[0] == place, (chemin.name, p["code"])
-    assert ecarts > 40 or CHOIX != "toutes"
+    assert ecarts > 40 or not TOUTES
 
 
 def test_la_page_fiabilite_vient_des_csv():
@@ -133,4 +138,20 @@ def test_le_fichier_seul_redonne_les_resultats_de_la_base(saison):
             assert refus(course, base.plan, lu.modele.gommes) == refus(p.course, base.plan, par.modele.gommes)
             n += 1
     print(f"{saison} : {n} pilotes, {deplaces} arrêts déplacés, écart maximal {pire:.1e} s")
-    assert (n > 200 or CHOIX != "toutes") and deplaces >= 0.9 * n
+    assert (n > 200 or not TOUTES) and deplaces >= 0.9 * n
+
+
+@pytest.mark.skipif(not chemin_base().exists(), reason="base Paddock absente (python -m paddock charger)")
+def test_un_export_local_garde_les_courses_ajoutees_par_l_automatisation(tmp_path):
+    """La base locale ne connaît pas la course : son fichier et sa ligne d'index restent, et les autres sont refaits à l'identique."""
+    shutil.copytree(SITE, tmp_path, dirs_exist_ok=True)
+    index = tmp_path / "donnees" / "index.json"
+    lu = json.loads(index.read_text())
+    ajoutee = lu["courses"][-1] | {"fichier": "2031-essai", "saison": 2031, "date": "2031-03-02"}
+    index.write_text(json.dumps(lu | {"courses": [*lu["courses"], ajoutee]}))
+    (tmp_path / "donnees" / "2031-essai.json").write_text("{}")
+    exporter(tmp_path)
+    assert json.loads(index.read_text())["courses"] == [*lu["courses"], ajoutee]
+    assert (tmp_path / "donnees" / "2031-essai.json").read_text() == "{}"
+    for chemin in FICHIERS:
+        assert (tmp_path / "donnees" / chemin.name).read_bytes() == chemin.read_bytes(), chemin.name

@@ -10,9 +10,10 @@ const lire = (chemin: string) => lireAdresse(new URL(chemin, 'http://x'))
 
 describe('adresse', () => {
   it('ouvre Suzuka 2025 avec Norris par défaut, ou la première course publiée', () => {
-    expect(accueil('toutes')).toEqual({ course: '2025-suzuka', pilote: 'NOR' })
-    expect(accueil(['2025-monza', '2025-suzuka'])).toEqual({ course: '2025-suzuka', pilote: 'NOR' })
-    expect(accueil(['2025-monza', '2026-austin'])).toEqual({ course: '2025-monza', pilote: null })
+    expect(accueil({ courses: 'toutes' })).toEqual({ course: '2025-suzuka', pilote: 'NOR' })
+    expect(accueil({ courses: ['2025-monza', '2025-suzuka'] })).toEqual({ course: '2025-suzuka', pilote: 'NOR' })
+    expect(accueil({ courses: ['2025-monza', '2026-austin'] })).toEqual({ course: '2025-monza', pilote: null })
+    expect(accueil({ courses: 'toutes', sauf: ['2025-suzuka'] })).toEqual({ course: '2026-suzuka', pilote: null })
     expect(fichiers).toContain(`${lire('/').course}.json`)
   })
   it('garde tout le scénario, aller et retour', () => {

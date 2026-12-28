@@ -1,13 +1,14 @@
 """Fichiers du site : une course par fichier, un index et la page Fiabilité.
 
-    python -m paddock exporter       # saisons 2025 et 2026, dans site/public/
+    python -m paddock exporter       # toutes les courses de la base depuis 2025, dans site/public/
 
 Un fichier de course suffit à rejouer la course sans la base : heures de passage, état de la piste, pneus, gommes ramenées,
 pertes aux stands et réglages de la version 2. lire() en refait les objets du moteur Python ; site/src/moteur en est le
 portage. Le format est décrit par site/schemas/course.json.
 
 site/publication.json choisit les courses publiées : "toutes", ou une liste de noms de fichier, ["2025-suzuka", "2026-austin"].
-Les autres ne sont pas exportées, et leurs fichiers sont retirés de site/public/donnees/.
+"sauf" en retire, même d'une saison à venir. Les autres ne sont pas exportées, et leurs fichiers sont retirés de
+site/public/donnees/. Une course publiée mais absente de la base, ajoutée par actualiser.py, garde son fichier.
 """
 import json
 import re
@@ -25,17 +26,17 @@ from paddock.socle.config import ROOT
 from paddock.socle.db import get_engine, read_sql
 from paddock.tableau.data import circuit_trace
 
-from .calibration import RESULTATS, preparer
-from .calibration_v2 import parametrer
-from .classement import classer
+from .calibration import RESULTATS, SAISONS_REGLAGE, preparer
+from .calibration_v2 import parametrer, reglages
+from .classement import classer, controler_course
+from .confirmation import resume
 from .course import Course
 from .modele import Modele
 from .moteur import Transversaux
 from .moteur_v2 import ParametresV2
 from .validation import COUVERTURE, MARGE_PLACES, VERDICT
-from .validation_v2 import MARGE_VERSION_S, SAISONS_TEST
+from .validation_v2 import MARGE_VERSION_S, SAISONS_TEST, comparer
 
-SAISONS = (2025, 2026)
 SITE = ROOT / "site" / "public"
 PUBLICATION = ROOT / "site" / "publication.json"
 PEU_DE_PILOTES = 3           # à partir de là, la page Courses dit pourquoi si peu de pilotes sont modifiables
@@ -48,7 +49,8 @@ NOMS = {"Melbourne": "Australie", "Shanghai": "Chine", "Suzuka": "Japon", "Sakhi
         "Spielberg": "Autriche", "Silverstone": "Grande-Bretagne", "Spa-Francorchamps": "Belgique", "Hungaroring": "Hongrie",
         "Zandvoort": "Pays-Bas", "Monza": "Italie", "Madring": "Espagne", "Baku": "Azerbaïdjan", "Kuala Lumpur": "Malaisie",
         "Singapore": "Singapour", "Austin": "États-Unis", "Mexico City": "Mexique", "Interlagos": "Brésil",
-        "Las Vegas": "Las Vegas", "Lusail": "Qatar", "Yas Marina Circuit": "Abou Dhabi"}
+        "Las Vegas": "Las Vegas", "Lusail": "Qatar", "Yas Marina Circuit": "Abou Dhabi",
+        "Algarve International Circuit": "Portugal", "Istanbul": "Turquie"}
 
 # Raisons du moteur, dites aux visiteurs sans vocabulaire de statistique.
 EN_CLAIR = {"l'usure d'une gomme au moins n'est pas significative": "l'usure d'une gomme au moins est mal mesurée",
@@ -95,8 +97,8 @@ def _pilote(course: Course, mod: Modele | None, d: str, identite: pd.Series, cal
 
 def en_json(engine, session_key: int) -> dict:
     s = read_sql(engine, "SELECT year, circuit, date_start FROM sessions WHERE session_key = :k", k=session_key).iloc[0]
-    air = pd.read_csv(RESULTATS / "parametres.csv").set_index("session_key").loc[session_key, "air"]
-    p = preparer(engine, session_key, air)
+    communs, _ = reglages(session_key, s["circuit"])
+    p = preparer(engine, session_key, communs["air"])
     c, rejouable = p.course, p.niveau != "indisponible"
     par = parametrer(p) if rejouable else None
     mod = par.modele if par else None
@@ -104,9 +106,12 @@ def en_json(engine, session_key: int) -> dict:
                          k=session_key).set_index("acronym")
     classement = classer(c)
     calculee = classement.set_index("pilote")["calculee"].to_dict()
-    lus = pd.read_csv(RESULTATS / "classements.csv", keep_default_na=False)
-    lus = lus[(lus["annee"] == c.annee) & (lus["circuit"] == c.circuit)]
-    causes = dict(zip(lus["pilote"], lus["cause"]))
+    if "tau" in communs:         # course du réglage : ses écarts sont contrôlés et versionnés
+        lus = pd.read_csv(RESULTATS / "classements.csv", keep_default_na=False)
+        lus = lus[(lus["annee"] == c.annee) & (lus["circuit"] == c.circuit)]
+    else:
+        lus = controler_course(session_key)[1]
+    causes = dict(zip(lus["pilote"], lus["cause"])) if len(lus) else {}
     out = {
         "version": 1,
         "course": {"saison": c.annee, "circuit": c.circuit, "nom": NOMS.get(c.circuit, c.circuit), "tours": c.n_tours,
@@ -178,6 +183,14 @@ def _table(nom: str, **choix) -> list[dict]:
     return json.loads(t.to_json(orient="records", force_ascii=False))
 
 
+def _derniere_saison(version: int) -> list[dict]:
+    """Couverture sur les seules voitures du nouveau règlement, avec et sans neutralisation après l'arrêt."""
+    cas = pd.read_csv(RESULTATS / "v2_reglage_cas.csv")
+    s = comparer(cas[cas["annee"] == max(SAISONS_REGLAGE)])["situations"]
+    s = s[(s["version"] == version) & s["situation"].isin(["tous", "sans neutralisation", "avec neutralisation"])]
+    return json.loads(s[["situation", "cas", "couverture", "bas_95", "haut_95"]].round(4).to_json(orient="records", force_ascii=False))
+
+
 def fiabilite() -> dict:
     """La page Fiabilité : tout vient des CSV versionnés, l'affichage suit les règles de docs/rejeu/protocole_v2.md."""
     choix = _table("v2_validation_choix", horizon=10)[0]
@@ -200,7 +213,7 @@ def fiabilite() -> dict:
         "version": 1,
         "regles": {"horizon": VERDICT, "intervalle": 0.8, "couverture": list(COUVERTURE), "marge_places": MARGE_PLACES,
                    "marge_version_s": MARGE_VERSION_S},
-        "version_1": {"saisons": list(SAISONS), "conditions": _table("validation_verdict")},
+        "version_1": {"saisons": list(SAISONS_REGLAGE), "conditions": _table("validation_verdict")},
         "affichage": {"moteur": version, "gain_en_secondes": remplie["C1"] and conditions["C4"]["bas_95"] <= 0, "place": remplie["C3"],
                       "intervalle": 0.8 if remplie["C2"] else conditions["C2"]["valeur"],
                       "couverture_mesuree": conditions["C2"]["valeur"], "apport_du_modele": conditions["C4"]["resultat"],
@@ -212,8 +225,10 @@ def fiabilite() -> dict:
                        "sans_spa_2023": _table("v2_validation_sans_spa_conditions", version=version),
                        "courses": courses,
                        "pires_cas": json.loads(pires.to_json(orient="records", force_ascii=False))},
-        "reglage": {"saisons": list(SAISONS), "conditions": _table("v2_reglage_verdict", version=version),
-                    "situations": _table("v2_reglage_situations", version=version)}}
+        "reglage": {"saisons": list(SAISONS_REGLAGE), "conditions": _table("v2_reglage_verdict", version=version),
+                    "situations": _table("v2_reglage_situations", version=version),
+                    "derniere_saison": _derniere_saison(version)},
+        "confirmation": resume()}
 
 
 def ecrire(chemin: Path, contenu: dict) -> int:
@@ -222,13 +237,17 @@ def ecrire(chemin: Path, contenu: dict) -> int:
     return len(texte.encode())
 
 
-def publiees(noms: list[str], choix: str | list[str]) -> list[str]:
-    """Les courses à publier, dans l'ordre de la saison."""
-    if choix == "toutes":
-        return noms
-    if inconnues := sorted(set(choix) - set(noms)):
+def publiable(nom: str, publication: dict) -> bool:
+    choix = publication["courses"]
+    return (choix == "toutes" or nom in choix) and nom not in publication.get("sauf", [])
+
+
+def publiees(noms: list[str], publication: dict) -> list[str]:
+    """Les courses à publier, dans l'ordre de noms ; un nom mal écrit est une erreur, sinon la course resterait en ligne."""
+    choix = publication["courses"]
+    if inconnues := sorted({*publication.get("sauf", []), *(choix if choix != "toutes" else [])} - set(noms)):
         raise ValueError(f"site/publication.json : course inconnue, {', '.join(inconnues)}")
-    return [n for n in noms if n in choix]
+    return [n for n in noms if publiable(n, publication)]
 
 
 def expliquer(f: dict) -> str | None:
@@ -243,39 +262,51 @@ def expliquer(f: dict) -> str | None:
     return f"{n} pilotes ont roulé en {gommes}, une gomme dont l'usure n'a pas pu être mesurée"
 
 
-def _exporter(args) -> dict:
+def ligne_index(f: dict) -> dict:
+    c = f["course"]
+    return {"fichier": nom_de_fichier(c["saison"], c["circuit"]), **{k: c[k] for k in ("saison", "circuit", "nom", "date", "tours")},
+            **f["confiance"], "modifiables": sum(p["modifiable"] for p in f["pilotes"]), "explication": expliquer(f)}
+
+
+def ecrire_index(dossier: Path, courses: list[dict], commit: str, jour: date) -> None:
+    """genere_le : la page Courses l'affiche comme date de dernière mise à jour."""
+    courses = sorted(courses, key=lambda c: c["date"])
+    ecrire(dossier / "index.json", {"version": 1, "genere_le": jour.isoformat(), "commit": commit, "courses": courses})
+
+
+def _exporter(args) -> tuple[dict, int]:
     session_key, sortie = args
     f = en_json(get_engine(), session_key)
-    nom = nom_de_fichier(f["course"]["saison"], f["course"]["circuit"])
-    taille = ecrire(sortie / "donnees" / f"{nom}.json", f)
-    return {"fichier": nom, **{k: f["course"][k] for k in ("saison", "circuit", "nom", "date", "tours")}, **f["confiance"],
-            "modifiables": sum(p["modifiable"] for p in f["pilotes"]), "explication": expliquer(f), "octets": taille}
+    ligne = ligne_index(f)
+    return ligne, ecrire(sortie / "donnees" / f"{ligne['fichier']}.json", f)
 
 
 def exporter(sortie: Path = SITE) -> pd.DataFrame:
     dossier = sortie / "donnees"
     dossier.mkdir(parents=True, exist_ok=True)
-    s = read_sql(get_engine(), "SELECT session_key, year, circuit FROM sessions WHERE year BETWEEN :a AND :b ORDER BY date_start",
-                 a=min(SAISONS), b=max(SAISONS))
+    s = read_sql(get_engine(), "SELECT session_key, year, circuit FROM sessions WHERE year >= :a ORDER BY date_start", a=min(SAISONS_REGLAGE))
     s.index = [nom_de_fichier(*x) for x in zip(s["year"], s["circuit"])]
-    choisies = publiees(list(s.index), json.loads(PUBLICATION.read_text())["courses"])
-    sessions = s.loc[choisies, "session_key"]
+    index = dossier / "index.json"
+    deja = {c["fichier"]: c for c in json.loads(index.read_text())["courses"]} if index.exists() else {}
+    ailleurs = [n for n in deja if n not in s.index and (dossier / f"{n}.json").exists()]
+    choisies = publiees([*s.index, *ailleurs], json.loads(PUBLICATION.read_text()))
     for f in dossier.glob("*.json"):
         if f.stem not in choisies:
             f.unlink()
     with ProcessPoolExecutor() as pool:
-        t = pd.DataFrame(pool.map(_exporter, [(int(k), sortie) for k in sessions]))
+        lus = list(pool.map(_exporter, [(int(k), sortie) for n, k in s["session_key"].items() if n in choisies]))
     commit = subprocess.run(["git", "log", "-1", "--format=%h", "--", "src/paddock"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
-    courses = json.loads(t.drop(columns="octets").to_json(orient="records", force_ascii=False))
-    ecrire(dossier / "index.json", {"version": 1, "genere_le": date.today().isoformat(), "commit": commit, "courses": courses})
+    ecrire_index(dossier, [ligne for ligne, _ in lus] + [deja[n] for n in ailleurs if n in choisies], commit, date.today())
     ecrire(sortie / "fiabilite.json", fiabilite())
-    return t
+    return pd.DataFrame([ligne | {"octets": octets} for ligne, octets in lus])
 
 
 def main() -> None:
     t = exporter()
     print(t.drop(columns=["raison", "nom", "explication"]).to_string(index=False))
     print(f"{len(t)} courses, {t['octets'].sum() / 1000:.0f} Ko en tout, la plus lourde {t['octets'].max() / 1000:.1f} Ko")
+    if sans := sorted(set(t["circuit"]) - set(NOMS)):
+        print("Circuits sans nom français, à ajouter à NOMS :", ", ".join(sans))
 
 
 if __name__ == "__main__":

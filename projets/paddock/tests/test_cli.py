@@ -10,7 +10,7 @@ def paddock(*args):
 def test_help_lists_every_command():
     out = paddock()
     assert out.returncode == 0
-    for commande in ("charger", "strategie", "undercut", "pneus", "carte", "tableau", "rejeu", "exporter"):
+    for commande in ("charger", "strategie", "undercut", "pneus", "carte", "tableau", "rejeu", "exporter", "actualiser"):
         assert commande in out.stdout
 
 

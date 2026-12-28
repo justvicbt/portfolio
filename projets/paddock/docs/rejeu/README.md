@@ -305,6 +305,36 @@ Le site utilise la version 2, et les quatre conditions sont remplies pour elle. 
 - **Les rivaux portent une trace du pilote.** Leur course réelle dépend un peu de ce qu'il a fait.
 - **Toutes les courses ne sont pas rejouables.** En 2025 et 2026, 29 sont solides, 11 fragiles, 7 indisponibles. À Kuala Lumpur 2026, classée fragile, aucun pilote n'est modifiable : il a plu au début, et les pneus sont souvent inconnus. Un pilote qui a abandonné, dont les pneus sont inconnus ou dont l'arrêt a été une réparation n'est pas modifiable.
 
+## La mise à jour automatique
+
+Deux fois par jour, à 10 h 13 et 23 h 13 UTC, [GitHub lance un programme](../../../../.github/workflows/paddock-courses.yml) qui cherche un Grand Prix terminé depuis au moins 6 heures et absent du site. Avec le calendrier de 2027, une course paraît entre 6 et 17 heures après l'arrivée prévue. Les sprints et les courses annulées sont ignorés.
+
+**Ce qu'il charge.** La course seule, dans une base temporaire. S'il manque la perte aux stands ou le tracé, il charge aussi le même circuit une saison plus tôt, en passant les éditions annulées. Il fait environ 28 requêtes par minute, sous la limite gratuite d'OpenF1 (30).
+
+**Les paramètres.** Une course de 2027 prend ceux de `results/parametres_2027.csv`, figés avant la saison. Les courses de 2025 et 2026 gardent les leurs. Chaque course de 2027 ajoute ses cas au [test de confirmation](protocole_2027.md).
+
+**Ce qu'il vérifie avant de publier** :
+- le format du fichier ;
+- les pilotes, le nombre de tours et les places, comparés au classement officiel : un écart doit avoir une explication ;
+- chaque message de safety car, de VSC ou de drapeau rouge, qui doit correspondre à une neutralisation, sans libellé inconnu ;
+- le vrai plan, qui doit redonner exactement la vraie course ;
+- tous les tests du site, puis les mêmes heures en Python et en TypeScript sur des scénarios de cette course.
+
+Sur les 87 courses de 2023 à 2026, ces règles sur le classement et les messages en auraient bloqué deux : Monza 2023, où il manque un tour à sept pilotes, et Spielberg 2023, dont sept places restent inexpliquées.
+
+**Si tout passe**, il commite le fichier sur `main`, et Vercel met le site à jour. Une course sous la pluie, ou dont l'usure n'est pas mesurable, est publiée en consultation seule. Pendant 7 jours, il relit la course et publie les corrections d'OpenF1 et des commissaires. Sans changement, il ne commite rien. **Sinon**, rien n'est publié et il réessaie au passage suivant, pendant 30 jours. Un contrôle qui échoue ouvre un ticket dès le premier passage, avec la raison. Des données absentes en ouvrent un seulement au bout de 3 jours.
+
+**Quand il manque des pneus.** Si plus de 3 pilotes classés ont des pneus inconnus, la course attend les corrections d'OpenF1 jusqu'à 3 jours, puis elle est publiée telle quelle : sans ces relais, l'usure est mesurée sur moins de tours. Parmi les 47 courses de 2025 et 2026, Spa 2025, Melbourne 2026 et Kuala Lumpur 2026 auraient attendu.
+
+```bash
+gh workflow run paddock-courses.yml                              # un vrai passage, tout de suite
+gh workflow run paddock-courses.yml -f date=2026-12-07T10:13Z    # une répétition à cette date, rien n'est publié
+gh workflow enable paddock-courses.yml                           # le réactiver
+python -m paddock actualiser --date 2026-12-07T10:13Z            # le même programme, sur ma machine
+```
+
+**Ce qu'il faut surveiller.** GitHub peut retarder un passage, ou l'abandonner quand il est chargé. Il désactive aussi les tâches planifiées d'un dépôt public après 60 jours sans activité : c'est à vérifier avant chaque début de saison. Un circuit que je n'ai pas traduit garde son nom d'origine, et le commit le signale.
+
 ## Lancer le projet
 
 Depuis `projets/paddock/`, avec la base chargée (voir le [README de Paddock](../../README.md)) :
@@ -316,7 +346,9 @@ python -m paddock rejeu calibrer                  # paramètres communs et cas d
 python -m paddock rejeu valider                   # la validation de la version 1, sur dix cœurs en 8 s
 python -m paddock rejeu figure                    # la figure de cette page
 python -m paddock rejeu classer                   # les pénalités et les classements
+python -m paddock rejeu figer                    # les paramètres figés pour 2023 et 2024, et pour 2027
 python -m paddock exporter                        # les fichiers du site, en 3 s (courses choisies dans site/publication.json)
+python -m paddock actualiser                      # ajoute les courses terminées, comme le fait GitHub
 python scripts/ecrire_parite.py                   # les cas de référence du moteur TypeScript
 python scripts/explorer_validation_rejeu.py       # version 1 : les calculs faits après coup
 python scripts/explorer_validation_v2.py          # version 2 : sans Spa 2023, et par course
@@ -355,4 +387,4 @@ Pour retirer une course du site et de l'historique : [retrait.md](retrait.md).
 
 ## Statut
 
-En cours. La version 2 du moteur Python a passé la validation. Les courses sont exportées, le moteur TypeScript donne les mêmes résultats, et le site a ses quatre pages. Suite prévue : une mise à jour automatique le lendemain de chaque course.
+En cours. La version 2 du moteur Python a passé la validation. Les courses sont exportées, le moteur TypeScript donne les mêmes résultats, et le site a ses quatre pages. Les courses de 2027 s'ajoutent toutes seules, et servent à [confirmer le moteur](protocole_2027.md) sur les nouvelles voitures.

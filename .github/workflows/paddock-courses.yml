@@ -1,0 +1,116 @@
+# Ajoute au site de rejeu chaque Grand Prix terminé, après contrôles : projets/paddock/src/paddock/rejeu/actualiser.py
+# Mode d'emploi : projets/paddock/docs/rejeu/README.md, partie « La mise à jour automatique ».
+name: Paddock, nouvelles courses
+
+on:
+  schedule:
+    # 10 h 13 et 23 h 13 UTC. Pas à l'heure pile, où GitHub retarde ou abandonne des passages.
+    - cron: "13 10,23 * * *"
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "Répétition, sans rien publier : faire comme si on était à cette date, ex. 2026-12-07T10:13Z. Vide : un vrai passage."
+        required: false
+
+permissions: {}
+
+concurrency:
+  group: paddock-courses
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  controler:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    outputs:
+      publier: ${{ steps.bilan.outputs.publier }}
+      tickets: ${{ steps.bilan.outputs.tickets }}
+    defaults:
+      run:
+        working-directory: projets/paddock
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14"
+          cache: pip
+          cache-dependency-path: projets/paddock/requirements.txt
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: projets/paddock/site/package-lock.json
+      - name: Installer
+        run: |
+          pip install --quiet -r requirements.txt
+          pip install --quiet --no-deps -e .
+          npm ci --prefix site --no-audit --no-fund
+      - name: Chercher, charger et contrôler
+        env:
+          DATE: ${{ inputs.date }}
+        run: |
+          mkdir "$RUNNER_TEMP/passage"
+          python -m paddock actualiser ${DATE:+--date "$DATE"} --bilan "$RUNNER_TEMP/passage/bilan.json" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Préparer le bilan
+        id: bilan
+        run: |
+          git add --all -- site/public docs/rejeu/results
+          git diff --cached --binary > "$RUNNER_TEMP/passage/changements.patch"
+          jq -j '.message // empty' "$RUNNER_TEMP/passage/bilan.json" > "$RUNNER_TEMP/passage/message.txt"
+          echo "publier=$([ -s "$RUNNER_TEMP/passage/message.txt" ] && echo oui || echo non)" >> "$GITHUB_OUTPUT"
+          echo "tickets=$(jq '.tickets | length' "$RUNNER_TEMP/passage/bilan.json")" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: passage
+          path: ${{ runner.temp }}/passage
+          retention-days: 7
+
+  publier:
+    needs: controler
+    if: needs.controler.outputs.publier == 'oui' && github.ref == 'refs/heads/main' && !inputs.date
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: passage
+          path: ${{ runner.temp }}/passage
+      # Seules les données peuvent changer. Si main a bougé entre-temps, le push est refusé et le passage suivant recommence.
+      - name: Commiter et pousser
+        run: |
+          git apply --index --include='projets/paddock/site/public/*' --include='projets/paddock/docs/rejeu/results/confirmation_*' "$RUNNER_TEMP/passage/changements.patch"
+          git -c user.name="Victor Bessaguet" -c user.email="336924095+justvicbt@users.noreply.github.com" commit --quiet -F "$RUNNER_TEMP/passage/message.txt"
+          git push origin HEAD:main
+
+  signaler:
+    needs: controler
+    if: needs.controler.outputs.tickets != '0' && github.ref == 'refs/heads/main' && !inputs.date
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: passage
+          path: ${{ runner.temp }}/passage
+      - name: Ouvrir un ticket par course en échec, une seule fois
+        run: |
+          gh issue list --state all --limit 1000 --json title --jq '.[].title' > deja.txt
+          jq -c '.tickets[]' "$RUNNER_TEMP/passage/bilan.json" | while read -r ticket; do
+            titre=$(jq -r .titre <<< "$ticket")
+            grep -Fxq -- "$titre" deja.txt || jq -r .corps <<< "$ticket" | gh issue create --title "$titre" --body-file -
+          done

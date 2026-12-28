@@ -5,6 +5,8 @@ import { Dossier } from '../src/Fiabilite.tsx'
 import type { Fiabilite } from '../src/mesures.ts'
 
 const mesures: Fiabilite = JSON.parse(readFileSync(new URL('../public/fiabilite.json', import.meta.url), 'utf8'))
+/** Toutes les parties remplies, quel que soit l'avancement de la saison. */
+const complet: Fiabilite = { ...mesures, confirmation: { ...mesures.confirmation, cas: 120, courses: 7, cumul: mesures.validation.conditions['1'].map(({ resultat: _, ...c }) => c), verdict: [] } }
 const rendre = (f: Fiabilite) => renderToStaticMarkup(<Dossier f={f} />).replace(/<[^>]*>/g, ' ').replaceAll('&#x27;', "'")
 const nombres = (texte: string) => texte.match(/\d+(?:,\d+)?/g) ?? []
 
@@ -17,15 +19,28 @@ function fausser(x: unknown): unknown {
 }
 
 test('tous les chiffres viennent de fiabilite.json : si le fichier change, chacun change', () => {
-  const [vrais, faux] = [nombres(rendre(mesures)), nombres(rendre(fausser(mesures) as Fiabilite))]
+  const [vrais, faux] = [nombres(rendre(complet)), nombres(rendre(fausser(complet) as Fiabilite))]
   expect(vrais.length).toBeGreaterThan(100)
   expect(faux.length).toBe(vrais.length)
   expect(vrais.filter((n, i) => n === faux[i])).toEqual([])
 })
 
+test('la confirmation compte sans juger, puis donne le verdict', () => {
+  const { conditions } = mesures.validation
+  const { cumul } = complet.confirmation
+  const texte = (suite: Partial<Fiabilite['confirmation']>) =>
+    rendre({ ...mesures, confirmation: { ...mesures.confirmation, cas: 0, courses: 0, cumul: [], verdict: [], ...suite } }).replace(/\s+/g, ' ').split('La confirmation en cours').at(-1)!
+  expect(texte({})).toContain('Aucune course de 2027 pour l\'instant.')
+  expect(texte({ cas: 31, courses: 2 })).toMatch(/31 arrêts sur 400, dans 2 courses\. Pas encore de verdict\..*à partir de 5 courses/)
+  const enCours = texte({ cas: 120, courses: 7, cumul })
+  expect(enCours).toContain('Chiffres cumulés, sans verdict')
+  expect(enCours).not.toMatch(/emplie|Le verdict Condition/)
+  expect(texte({ cas: 410, courses: 22, cumul, verdict: conditions['1'] })).toMatch(/Le verdict Condition.*Non remplie/)
+})
+
 test('le dossier dit ce qui était demandé', () => {
   const texte = rendre(mesures).replace(/\s+/g, ' ')
-  for (const attendu of ['80 % visés, 77 % mesurés', 'elle a échoué', 'il en fallait 630', 'Spa 2023', 'VSC', 'Les dix pires cas', 'voitures de 2026', "La place à l'arrivée", 'rivaux']) {
+  for (const attendu of ['80 % visés, 77 % mesurés', 'elle a échoué', 'il en fallait 630', 'Spa 2023', 'VSC', 'Les dix pires cas', 'voitures de 2026', '333 arrêts de 2026', '71 % des cas', 'de 65 à 77 %', "C'est 79 % quand rien ne neutralise", 'et 53 % sinon', "ce n'est donc pas une validation", "La place à l'arrivée", 'rivaux']) {
     expect(texte).toContain(attendu)
   }
   expect(texte).not.toMatch(/NaN|undefined|null/)

@@ -16,7 +16,11 @@ _rafraichir = False
 modifiees: list[str] = []   # réponses du cache dont le contenu a changé pendant un rafraîchissement
 
 
-class AccesRefuse(RuntimeError):
+class Indisponible(RuntimeError):
+    """OpenF1 ne répond pas : les données manquent, elles ne sont pas fausses."""
+
+
+class AccesRefuse(Indisponible):
     pass
 
 
@@ -74,4 +78,4 @@ def get(endpoint: str, retries: int = 6, **params) -> list[dict]:
         RAW_DIR.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(data))
         return data
-    raise RuntimeError(f"OpenF1 indisponible après {retries} essais : {url}")
+    raise Indisponible(f"OpenF1 indisponible après {retries} essais : {url}")
