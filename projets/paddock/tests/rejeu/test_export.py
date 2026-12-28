@@ -9,13 +9,16 @@ from jsonschema import Draft202012Validator
 from paddock.rejeu.calibration import RESULTATS, preparer
 from paddock.rejeu.calibration_v2 import parametrer
 from paddock.rejeu.classement import classer
-from paddock.rejeu.export import SITE, fiabilite, lire, nom_de_fichier
+from paddock.rejeu.export import PUBLICATION, SANS_USURE, SITE, expliquer, fiabilite, lire, nom_de_fichier, publiees
 from paddock.rejeu.moteur import Pilote, places, refus
 from paddock.rejeu.moteur_v2 import arriver_v2, central_v2, tirer_v2
 from paddock.socle.db import chemin_base, get_engine
 
-FICHIERS = sorted(p for p in (SITE / "courses").glob("*.json") if p.name != "index.json")
+FICHIERS = sorted(p for p in (SITE / "donnees").glob("*.json") if p.name != "index.json")
+CHOIX = json.loads(PUBLICATION.read_text())["courses"]
 PARAMETRES = pd.read_csv(RESULTATS / "parametres.csv")
+PARAMETRES["fichier"] = [nom_de_fichier(*x) for x in zip(PARAMETRES["annee"], PARAMETRES["circuit"])]
+PARAMETRES = PARAMETRES[PARAMETRES["fichier"].isin(publiees(list(PARAMETRES["fichier"]), CHOIX))]
 OCTETS_MAX = 60_000
 ECART_MAX_S = 1e-3
 
@@ -23,7 +26,7 @@ ECART_MAX_S = 1e-3
 def test_chaque_fichier_suit_le_schema_et_reste_leger():
     schema = json.loads((SITE.parent / "schemas" / "course.json").read_text())
     Draft202012Validator.check_schema(schema)
-    assert len(FICHIERS) == len(PARAMETRES)
+    assert [p.stem for p in FICHIERS] == sorted(PARAMETRES["fichier"])
     for chemin in FICHIERS:
         assert chemin.stat().st_size < OCTETS_MAX, chemin.name
         f = json.loads(chemin.read_text())
@@ -36,12 +39,29 @@ def test_chaque_fichier_suit_le_schema_et_reste_leger():
 
 
 def test_index_et_fichiers_se_correspondent():
-    index = json.loads((SITE / "courses" / "index.json").read_text())["courses"]
+    index = json.loads((SITE / "donnees" / "index.json").read_text())["courses"]
     assert sorted(c["fichier"] for c in index) == [p.stem for p in FICHIERS]
     for c in index:
-        f = json.loads((SITE / "courses" / f"{c['fichier']}.json").read_text())
+        f = json.loads((SITE / "donnees" / f"{c['fichier']}.json").read_text())
         assert (c["niveau"], c["raison"]) == (f["confiance"]["niveau"], f["confiance"]["raison"])
         assert c["modifiables"] == sum(p["modifiable"] for p in f["pilotes"])
+        assert (c["explication"] is not None) == (c["niveau"] != "indisponible" and c["modifiables"] <= 3)
+
+
+def test_courses_publiees():
+    noms = ["2025-suzuka", "2025-monza", "2026-austin"]
+    assert publiees(noms, "toutes") == noms and publiees(noms, ["2026-austin", "2025-suzuka"]) == ["2025-suzuka", "2026-austin"]
+    with pytest.raises(ValueError, match="2025-suzka"):
+        publiees(noms, ["2025-suzka"])
+
+
+def test_peu_de_pilotes_modifiables_s_explique():
+    def fichier(raisons, gommes=("S", "H")):
+        return {"modele": {"gommes": list(gommes)}, "pilotes": [
+            {"raison": r, "modifiable": r is None, "plan": [[1, "M", 0], [20, "H", 0]]} for r in raisons]}
+    assert expliquer(fichier([None] * 4 + ["abandon"] * 10)) is None and expliquer({"modele": None, "pilotes": []}) is None
+    assert expliquer(fichier([None] + [SANS_USURE] * 5 + ["abandon"])) == "5 pilotes ont roulé en médium, une gomme dont l'usure n'a pas pu être mesurée"
+    assert expliquer(fichier(["pneus inconnus"] * 6 + ["abandon"])) == "6 pilotes : pneus inconnus"
 
 
 def test_tout_ecart_avec_la_place_officielle_est_signale():
@@ -62,7 +82,7 @@ def test_tout_ecart_avec_la_place_officielle_est_signale():
             if p["modifiable"]:
                 q = Pilote(course, p["code"], par.modele, par.autres.air, penalites=True)
                 assert places(q, q.T[[q.fin]], reste=q.reste)[0] == place, (chemin.name, p["code"])
-    assert ecarts > 40
+    assert ecarts > 40 or CHOIX != "toutes"
 
 
 def test_la_page_fiabilite_vient_des_csv():
@@ -94,7 +114,7 @@ def test_le_fichier_seul_redonne_les_resultats_de_la_base(saison):
     for r in PARAMETRES[(PARAMETRES["annee"] == saison) & (PARAMETRES["niveau"] != "indisponible")].itertuples():
         p = preparer(get_engine(), r.session_key, r.air)
         par = parametrer(p)
-        f = json.loads((SITE / "courses" / f"{nom_de_fichier(saison, r.circuit)}.json").read_text())
+        f = json.loads((SITE / "donnees" / f"{r.fichier}.json").read_text())
         course, lu = lire(f)
         for d in (x["code"] for x in f["pilotes"] if x["modifiable"]):
             base = Pilote(p.course, d, par.modele, par.autres.air, penalites=True)
@@ -113,4 +133,4 @@ def test_le_fichier_seul_redonne_les_resultats_de_la_base(saison):
             assert refus(course, base.plan, lu.modele.gommes) == refus(p.course, base.plan, par.modele.gommes)
             n += 1
     print(f"{saison} : {n} pilotes, {deplaces} arrêts déplacés, écart maximal {pire:.1e} s")
-    assert n > 200 and deplaces > 0.9 * n
+    assert (n > 200 or CHOIX != "toutes") and deplaces >= 0.9 * n

@@ -5,10 +5,14 @@
 Un fichier de course suffit à rejouer la course sans la base : heures de passage, état de la piste, pneus, gommes ramenées,
 pertes aux stands et réglages de la version 2. lire() en refait les objets du moteur Python ; site/src/moteur en est le
 portage. Le format est décrit par site/schemas/course.json.
+
+site/publication.json choisit les courses publiées : "toutes", ou une liste de noms de fichier, ["2025-suzuka", "2026-austin"].
+Les autres ne sont pas exportées, et leurs fichiers sont retirés de site/public/donnees/.
 """
 import json
 import re
 import subprocess
+from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
 from datetime import date
 from itertools import groupby
@@ -33,6 +37,9 @@ from .validation_v2 import MARGE_VERSION_S, SAISONS_TEST
 
 SAISONS = (2025, 2026)
 SITE = ROOT / "site" / "public"
+PUBLICATION = ROOT / "site" / "publication.json"
+PEU_DE_PILOTES = 3           # à partir de là, la page Courses dit pourquoi si peu de pilotes sont modifiables
+EN_GOMME = {"S": "tendre", "M": "médium", "H": "dur", "I": "intermédiaire", "W": "pluie"}
 GOMMES = {"SOFT": "S", "MEDIUM": "M", "HARD": "H", "INTERMEDIATE": "I", "WET": "W"}
 ETATS = {"": ".", "GREEN": "G", "YELLOW": "Y", "VSC": "V", "SC": "S", "RED": "R"}
 # OpenF1 place Kuala Lumpur à Bahreïn : le nom vient donc du circuit, pas du pays.
@@ -47,6 +54,7 @@ NOMS = {"Melbourne": "Australie", "Shanghai": "Chine", "Suzuka": "Japon", "Sakhi
 EN_CLAIR = {"l'usure d'une gomme au moins n'est pas significative": "l'usure d'une gomme au moins est mal mesurée",
             "une gomme semble rajeunir (pente négative)": "une gomme semble rajeunir en roulant",
             "l'usure des pneus n'est pas estimable": "l'usure des pneus n'a pas pu être mesurée"}
+SANS_USURE = "l'usure d'une de ses gommes n'a pas pu être mesurée"
 
 
 def nom_de_fichier(annee: int, circuit: str) -> str:
@@ -68,7 +76,7 @@ def _pilote(course: Course, mod: Modele | None, d: str, identite: pd.Series, cal
     n = int(vus.max(initial=0))
     raison = course.raisons.get(d)
     if raison is None and mod is not None and any(p[1] not in mod.gommes for p in course.plans[d]):
-        raison = "l'usure d'une de ses gommes n'a pas pu être mesurée"
+        raison = SANS_USURE
     officielle = course.places.get(d)
     return {
         "code": d, "nom": identite["full_name"], "ecurie": identite["team"], "couleur": identite["team_colour"],
@@ -205,8 +213,7 @@ def fiabilite() -> dict:
                        "courses": courses,
                        "pires_cas": json.loads(pires.to_json(orient="records", force_ascii=False))},
         "reglage": {"saisons": list(SAISONS), "conditions": _table("v2_reglage_verdict", version=version),
-                    "situations": _table("v2_reglage_situations", version=version)},
-        "donnees": {"penalites": _table("penalites"), "classements": _table("classements")}}
+                    "situations": _table("v2_reglage_situations", version=version)}}
 
 
 def ecrire(chemin: Path, contenu: dict) -> int:
@@ -215,31 +222,59 @@ def ecrire(chemin: Path, contenu: dict) -> int:
     return len(texte.encode())
 
 
+def publiees(noms: list[str], choix: str | list[str]) -> list[str]:
+    """Les courses à publier, dans l'ordre de la saison."""
+    if choix == "toutes":
+        return noms
+    if inconnues := sorted(set(choix) - set(noms)):
+        raise ValueError(f"site/publication.json : course inconnue, {', '.join(inconnues)}")
+    return [n for n in noms if n in choix]
+
+
+def expliquer(f: dict) -> str | None:
+    """Pourquoi si peu de pilotes sont modifiables dans une course rejouable ; None s'il y en a assez."""
+    if f["modele"] is None or sum(p["modifiable"] for p in f["pilotes"]) > PEU_DE_PILOTES:
+        return None
+    raison, n = Counter(p["raison"] for p in f["pilotes"] if p["raison"]).most_common(1)[0]
+    if raison != SANS_USURE:
+        return f"{n} pilotes : {raison}"
+    vues = {t[1] for p in f["pilotes"] if p["raison"] == SANS_USURE for t in p["plan"]}
+    gommes = " ou ".join(EN_GOMME[g] for g in EN_GOMME if g in vues - set(f["modele"]["gommes"]))
+    return f"{n} pilotes ont roulé en {gommes}, une gomme dont l'usure n'a pas pu être mesurée"
+
+
 def _exporter(args) -> dict:
     session_key, sortie = args
     f = en_json(get_engine(), session_key)
     nom = nom_de_fichier(f["course"]["saison"], f["course"]["circuit"])
-    taille = ecrire(sortie / "courses" / f"{nom}.json", f)
+    taille = ecrire(sortie / "donnees" / f"{nom}.json", f)
     return {"fichier": nom, **{k: f["course"][k] for k in ("saison", "circuit", "nom", "date", "tours")}, **f["confiance"],
-            "modifiables": sum(p["modifiable"] for p in f["pilotes"]), "octets": taille}
+            "modifiables": sum(p["modifiable"] for p in f["pilotes"]), "explication": expliquer(f), "octets": taille}
 
 
 def exporter(sortie: Path = SITE) -> pd.DataFrame:
-    (sortie / "courses").mkdir(parents=True, exist_ok=True)
-    sessions = read_sql(get_engine(), "SELECT session_key FROM sessions WHERE year BETWEEN :a AND :b ORDER BY date_start",
-                        a=min(SAISONS), b=max(SAISONS))["session_key"]
+    dossier = sortie / "donnees"
+    dossier.mkdir(parents=True, exist_ok=True)
+    s = read_sql(get_engine(), "SELECT session_key, year, circuit FROM sessions WHERE year BETWEEN :a AND :b ORDER BY date_start",
+                 a=min(SAISONS), b=max(SAISONS))
+    s.index = [nom_de_fichier(*x) for x in zip(s["year"], s["circuit"])]
+    choisies = publiees(list(s.index), json.loads(PUBLICATION.read_text())["courses"])
+    sessions = s.loc[choisies, "session_key"]
+    for f in dossier.glob("*.json"):
+        if f.stem not in choisies:
+            f.unlink()
     with ProcessPoolExecutor() as pool:
         t = pd.DataFrame(pool.map(_exporter, [(int(k), sortie) for k in sessions]))
     commit = subprocess.run(["git", "log", "-1", "--format=%h", "--", "src/paddock"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
     courses = json.loads(t.drop(columns="octets").to_json(orient="records", force_ascii=False))
-    ecrire(sortie / "courses" / "index.json", {"version": 1, "genere_le": date.today().isoformat(), "commit": commit, "courses": courses})
+    ecrire(dossier / "index.json", {"version": 1, "genere_le": date.today().isoformat(), "commit": commit, "courses": courses})
     ecrire(sortie / "fiabilite.json", fiabilite())
     return t
 
 
 def main() -> None:
     t = exporter()
-    print(t.drop(columns=["raison", "nom"]).to_string(index=False))
+    print(t.drop(columns=["raison", "nom", "explication"]).to_string(index=False))
     print(f"{len(t)} courses, {t['octets'].sum() / 1000:.0f} Ko en tout, la plus lourde {t['octets'].max() / 1000:.1f} Ko")
 
 

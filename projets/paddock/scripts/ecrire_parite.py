@@ -111,7 +111,7 @@ def candidats(chemin) -> list[tuple]:
 
 def choisir(tous: list[tuple]) -> list[tuple]:
     """Au moins PAR_SITUATION scénarios par situation, en changeant de course puis de pilote autant que possible."""
-    rng, choisis = np.random.default_rng(SEED), [next(c for c in tous if c[:4] == SUZUKA)]
+    rng, choisis = np.random.default_rng(SEED), [c for c in tous if c[:4] == SUZUKA]
     for situation in SITUATIONS:
         reste = [c for c in tous if situation in c[4] and c not in choisis]
         rng.shuffle(reste)
@@ -124,7 +124,7 @@ def choisir(tous: list[tuple]) -> list[tuple]:
 
 def cas(scenario) -> dict:
     fichier, d, plan, normal, s = scenario
-    course, par = lire(json.loads((SITE / "courses" / f"{fichier}.json").read_text()))
+    course, par = lire(json.loads((SITE / "donnees" / f"{fichier}.json").read_text()))
     p = Pilote(course, d, par.modele, par.autres.air, penalites=True)
     n_r = len(p.rivaux)
     fige = TiragesArrondis([SEED, p.fin, course.col(d)])
@@ -147,7 +147,7 @@ def cas(scenario) -> dict:
 def distribution(scenario) -> dict:
     """Gain médian, bornes à 80 %, place moyenne et part des tours changés : moyenne et écart-type d'une graine à l'autre."""
     fichier, d, plan, normal, s = scenario
-    course, par = lire(json.loads((SITE / "courses" / f"{fichier}.json").read_text()))
+    course, par = lire(json.loads((SITE / "donnees" / f"{fichier}.json").read_text()))
     p = Pilote(course, d, par.modele, par.autres.air, penalites=True)
     lignes, rates = [], suivre_rates(p, par, plan, normal)
     for graine in range(GRAINES):
@@ -161,15 +161,15 @@ def distribution(scenario) -> dict:
 
 
 def main() -> None:
-    fichiers = sorted(p for p in (SITE / "courses").glob("*.json") if p.name != "index.json")
+    fichiers = sorted(p for p in (SITE / "donnees").glob("*.json") if p.name != "index.json")
     TESTS.mkdir(exist_ok=True)
     with ProcessPoolExecutor() as pool:
         choisis = choisir([c for lot in pool.map(candidats, fichiers) for c in lot])
         parite = list(pool.map(cas, choisis))
         lots = choisis[:1]               # Suzuka, puis pour chaque situation le scénario le plus simple d'une autre course
-        for s in SITUATIONS:
-            lots.append(min((c for c in choisis if s in c[4] and (c[0], c[1]) not in {x[:2] for x in lots}),
-                            key=lambda c: (c[0] in {x[0] for x in lots}, len(c[4]))))
+        for s in SITUATIONS:             # avec peu de courses publiées, une situation peut manquer
+            autres = [c for c in choisis if s in c[4] and (c[0], c[1]) not in {x[:2] for x in lots}]
+            lots += sorted(autres, key=lambda c: (c[0] in {x[0] for x in lots}, len(c[4])))[:1]
         lois = list(pool.map(distribution, lots))
     for nom, t in (("parite", parite), ("distributions", lois)):
         (TESTS / f"{nom}.json").write_text(json.dumps(t, ensure_ascii=False, separators=(",", ":"), allow_nan=False) + "\n")
