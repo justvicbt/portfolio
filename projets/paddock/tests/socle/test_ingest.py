@@ -1,4 +1,6 @@
 """Chargement d'une course : garde-fous avant tout téléchargement, puis une course factice de bout en bout."""
+import math
+
 import pandas as pd
 import pytest
 from sqlalchemy import create_engine
@@ -105,6 +107,31 @@ def test_trace_absent_repris_du_meme_circuit_l_autre_saison(monkeypatch, reponse
     trace = read_sql(engine, "SELECT x, y, speed_kmh, repris_de FROM circuit_trace WHERE session_key = 1")
     assert list(trace.itertuples(index=False, name=None)) == attendu
     assert stats["trace"].startswith("reprise de 2025" if attendu else "impossible")
+
+
+def _tour_en_rond(pas):
+    """Le tour 2 du pilote 1, en rond, une position toutes les 0,3 s ; pas : chaque position est répétée ce nombre de fois."""
+    angles = [2 * math.pi * (i // pas * pas) / 300 for i in range(-10, 311)]
+    dates = [_date(91 + 0.3 * i) for i in range(-10, 311)]
+    return {"location": [{"date": d, "x": 1000 * math.cos(a), "y": 1000 * math.sin(a)} for d, a in zip(dates, angles)],
+            "car_data": [{"date": d, "speed": 200, "throttle": 100, "brake": 0} for d in dates]}
+
+
+@pytest.mark.parametrize("pas, attendu", [(1, "propre"), (30, "reprise de 2025")])
+def test_un_trace_aux_positions_figees_est_refuse(monkeypatch, reponses, pas, attendu):
+    """Hongrie 2026 : la voiture la plus rapide reste figée dans les données, le tracé vient alors de 2025."""
+    monkeypatch.setattr(openf1, "get", lambda endpoint, **k: (reponses | _tour_en_rond(pas))[endpoint])
+    engine = create_engine("sqlite://")
+    create_schema(engine)
+    with engine.begin() as conn:
+        conn.exec_driver_sql("INSERT INTO sessions VALUES (9, 9, 2025, 'Test', 'X', '2025-05-04', 50)")
+        conn.exec_driver_sql("INSERT INTO circuit_trace (session_key, sample_idx, x, y, speed_kmh) VALUES (9, 0, 1, 2, 300)")
+    stats = charger.charger_course(engine, 2026, "Test", telemetrie=False)
+    trace = read_sql(engine, "SELECT x, y, repris_de FROM circuit_trace WHERE session_key = 1")
+    if attendu == "propre":
+        assert stats["trace_points"] == len(trace) > 200 and trace["repris_de"].isna().all()
+    else:
+        assert stats["trace"].startswith(attendu) and "positions figées" in stats["trace"] and trace["repris_de"].tolist() == [2025]
 
 
 def test_tours_apres_un_arret_absent_des_relais_ecartes_sans_gomme_ni_age(monkeypatch, reponses):
