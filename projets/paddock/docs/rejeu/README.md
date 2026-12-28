@@ -6,6 +6,8 @@ Je reprends une vraie course, je déplace l'arrêt d'un pilote, et je calcule o�
 - La version 1, testée sur 739 arrêts de 2025 et 2026, prévoit mieux que les deux calculs simples auxquels je la compare, mais ses intervalles sont trop étroits. **Elle a échoué.**
 - La version 2, testée une seule fois sur 839 arrêts de 2023 et 2024 qu'elle n'avait jamais vus, **remplit les quatre conditions**. La couverture passe de peu : 77 % des temps réels sont dans l'intervalle à 80 %. Le site utilisera cette version.
 
+![Version 2 : erreur du moteur et des deux repères, et couverture de l'intervalle](validation.png)
+
 ## Pourquoi ce projet
 
 À Suzuka en 2025, Norris s'arrête au même tour que Verstappen et finit deuxième, à 1,3 s. McLaren a été critiquée pour ne pas l'avoir arrêté avant. Tout le monde a un avis, mais personne ne donne la marge d'erreur du sien.
@@ -144,8 +146,6 @@ Bakou et Hungaroring sont à égalité. Lusail 2024 aussi, mais avec 3 cas seule
 
 C'est le premier test, celui qui a montré les défauts à corriger.
 
-![Version 1 : erreur du moteur et des deux repères, et couverture de l'intervalle](validation.png)
-
 #### Le verdict
 
 À 10 tours, avec des intervalles à 95 % calculés en tirant des courses entières :
@@ -263,7 +263,7 @@ python scripts/explorer_validation_rejeu.py       # version 1 : les calculs fait
 python scripts/explorer_validation_v2.py          # version 2 : sans Spa 2023, et par course
 ```
 
-Ajouter `--version 2` à un scénario pour le moteur retenu. La validation de la version 2 lit une base à part, chargée comme l'explique le [contrôle des données](controle_2023_2024.md) :
+Un scénario utilise la version 2 ; `--version 1` redonne l'ancien moteur. La validation de la version 2 lit une base à part, chargée comme l'explique le [contrôle des données](controle_2023_2024.md) :
 
 ```bash
 DATABASE_URL=sqlite:///data/paddock_2023_2024.db python -m paddock rejeu valider-v2
