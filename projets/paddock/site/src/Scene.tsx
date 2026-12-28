@@ -50,15 +50,17 @@ interface Props {
   absence: string | null
   legende: string
 }
-/** Sur téléphone, les cinq boutons tiennent sur une ligne : le nom du pilote y reste s'il est assez court. */
-const SUIVRE_PX = 86
+/** Sur téléphone, les cinq boutons tiennent sur une ligne : ce qui y reste pour les trois textes, une fois ôtés les deux carrés de 44 px et les marges. */
+const RANGEE_PX = 2 * 44 + 4 * 4 + 3 * 8
+/** Entre un drapeau et le bord de l'écran : au moins 4 px, arrondis compris. */
+const MARGE_PX = 5
 
 const reduit = () => matchMedia(MOUVEMENT_REDUIT).matches
 const melanger = (a: number, b: number, r: number) => a + (b - a) * r
 let pinceau: CanvasRenderingContext2D | null = null
-function mesurer(texte: string, corps: number): number {
+function mesurer(texte: string, corps: number, graisse = 640): number {
   pinceau ??= document.createElement('canvas').getContext('2d')!
-  pinceau.font = `640 ${corps}px Sofia, system-ui, sans-serif`
+  pinceau.font = `${graisse} ${corps}px Sofia, system-ui, sans-serif`
   return pinceau.measureText(texte).width
 }
 
@@ -142,9 +144,10 @@ export function Scene({ fichier, code, double, ecart, horloge, absence, legende 
     const p = projeter(s, { cap, haut }, { ...camera, echelle: Math.exp(melanger(Math.log(camera.echelle), Math.log(ZOOM * depart.echelle), zoom)) })
     projection.current = p
     ombre.current!.setAttribute('d', p.ombre)
-    const poser = (nom: string, blocs: Projection['blocs']) => blocs.forEach(({ flanc, dessus }, i) => {
+    const poser = (nom: string, blocs: Projection['blocs']) => blocs.forEach(({ flanc, dessus, bords }, i) => {
       el(`flanc ${nom}${i}`)!.setAttribute('d', flanc)
       el(`dessus ${nom}${i}`)!.setAttribute('d', dessus)
+      el(`bords ${nom}${i}`)!.setAttribute('d', bords)
     })
     poser('', p.blocs)
     poser('pont ', p.blocs.filter((b) => b.pont))
@@ -211,7 +214,8 @@ export function Scene({ fichier, code, double, ecart, horloge, absence, legende 
         continue
       }
       mats.current.set(cle, mat)
-      const { pied, tete, gauche } = d
+      const { pied, tete } = d
+      const gauche = Math.min(Math.max(d.gauche, fenetre.x0 + MARGE_PX), fenetre.x1 - MARGE_PX - largeur)
       el(`voiture ${cle}`)!.setAttribute('cx', pied.x.toFixed(1))
       el(`voiture ${cle}`)!.setAttribute('cy', pied.y.toFixed(1))
       el(`mat ${cle}`)!.setAttribute('d', drape ? `M${pied.x.toFixed(1)} ${pied.y.toFixed(1)}L${tete.x.toFixed(1)} ${tete.y.toFixed(1)}` : '')
@@ -219,7 +223,7 @@ export function Scene({ fichier, code, double, ecart, horloge, absence, legende 
       places.current.set(cle, { x: pied.x + dx, y: pied.y + dy, cadre: null })
       poses.push({ cle, loin: pied.loin, enHaut: p.etage(vue!.fraction) !== 'dessous' })
     }
-    ecarter(boites.get(code), boites.get(DOUBLE), fenetre.x0, ms)
+    ecarter(boites.get(code), boites.get(DOUBLE), fenetre.x0 + MARGE_PX, ms)
     for (const [cle, b] of boites) {
       el(`fanion ${cle}`)!.setAttribute('transform', `translate(${b.x0.toFixed(1)} ${b.y0.toFixed(1)}) scale(${g.toFixed(3)})`)
       places.current.get(cle)!.cadre = { x0: b.x0 + dx, y0: b.y0 + dy, x1: b.x1 + dx, y1: b.y1 + dy }
@@ -282,9 +286,8 @@ export function Scene({ fichier, code, double, ecart, horloge, absence, legende 
     const [ici, la] = c.gauche ? cotes.toReversed() : cotes
     if (ici > 0 && la < ici / 2 && c.depuis >= COTE_MS) Object.assign(c, { gauche: !c.gauche, depuis: 0 })
     c.part = ms === null ? Number(c.gauche) : glisser(c.part, Number(c.gauche), ms)
-    const recul = (reel.x0 - aGauche.x0) * c.part
-    reel.x0 -= recul
-    reel.x1 -= recul
+    reel.x0 = Math.max(reel.x0 - (reel.x0 - aGauche.x0) * c.part, bordGauche)
+    reel.x1 = reel.x0 + largeur
   }
 
   // Les images d'un changement de vue ou d'un geste ; en lecture, celles de la course suffisent.
@@ -350,7 +353,7 @@ export function Scene({ fichier, code, double, ecart, horloge, absence, legende 
   const proche = (cap: number) => cap + 2 * Math.PI * Math.round(((trajet.current?.vers ?? oeil.current).cap - cap) / (2 * Math.PI))
   const VUES: [Mode, string, () => Partial<Oeil>][] = [
     ['circuit', 'Tout le circuit', () => ({ cap: proche(depart.cap), haut: depart.haut, zoom: 0 })],
-    ['suivre', petit && mesurer(`Suivre ${nom}`, 14) > SUIVRE_PX ? 'Suivre' : `Suivre ${nom}`, () => ({ haut: depart.haut, zoom: 1 })],
+    ['suivre', petit && ['Tout le circuit', `Suivre ${nom}`, 'Du dessus'].reduce((t, x) => t + mesurer(x, 14, 400), RANGEE_PX) > (taille?.l ?? 0) ? 'Suivre' : `Suivre ${nom}`, () => ({ haut: depart.haut, zoom: 1 })],
     ['dessus', 'Du dessus', () => ({ haut: DESSUS, zoom: 0 })],
   ]
 
@@ -377,6 +380,8 @@ export function Scene({ fichier, code, double, ecart, horloge, absence, legende 
     }
     const [dx, dy] = [e.clientX - g.x, e.clientY - g.y]
     if (!g.bouge && Math.hypot(dx, dy) < 4) return
+    // Au doigt, un geste plutôt vertical fait défiler la page : il ne tourne pas la maquette, même un peu.
+    if (!g.bouge && e.pointerType !== 'mouse' && Math.abs(dx) <= Math.abs(dy)) return lacher()
     glisse.current = { x: e.clientX, y: e.clientY, bouge: true }
     const { cap, haut } = oeil.current
     const { zoom } = trajet.current?.vers ?? oeil.current
@@ -397,7 +402,9 @@ export function Scene({ fichier, code, double, ecart, horloge, absence, legende 
   const classe = (c: string) => (c === DOUBLE ? ' vous' : c === code ? ' reel' : c === coequipier ? ' coequipier' : '')
   const couleur = (c: string) => (c === DOUBLE ? undefined : `#${fiche(c).couleur}`)
   const blocs = (n: number, pont = '') => Array.from({ length: n }, (_, i) => (
-    <g key={i}><path ref={garder(`flanc ${pont}${i}`)} className="flanc" /><path ref={garder(`dessus ${pont}${i}`)} className="dessus" /></g>
+    <g key={i}>
+      <path ref={garder(`flanc ${pont}${i}`)} className="flanc" /><path ref={garder(`dessus ${pont}${i}`)} className="dessus" /><path ref={garder(`bords ${pont}${i}`)} className="bords" />
+    </g>
   ))
   const trainees = (etage = '') => (
     <g className="trainees">

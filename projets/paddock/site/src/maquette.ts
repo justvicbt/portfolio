@@ -101,8 +101,8 @@ function croisements(X: number[], Y: number[], longueur: number[]): number[] {
 export type Etage = 'dessous' | 'pont' | 'devant'
 
 export interface Projection {
-  /** Du plus loin au plus proche : pour chaque bloc, le flanc puis le dessus. */
-  blocs: { flanc: string; dessus: string; pont: boolean }[]
+  /** Du plus loin au plus proche : pour chaque bloc, le flanc, le dessus, puis un trait à ses deux bords. */
+  blocs: { flanc: string; dessus: string; bords: string; pont: boolean }[]
   etage: (fraction: number) => Etage
   ombre: string
   /** Place d'une voiture à cette fraction du tour ; hauteur : au-dessus de la piste. */
@@ -153,7 +153,7 @@ export function projeter(s: Socle, vue: Vue, camera: Camera): Projection {
   const [ox, oy] = [OMBRE.dx * ca + OMBRE.dy * sa, -OMBRE.dx * sa + OMBRE.dy * ca]
   const bord = (i: number, c: number): [number, number] => [X[i] + c * nx[i] * DEMI_LARGEUR, Y[i] + c * ny[i] * DEMI_LARGEUR]
   let ombre = ''
-  const blocs: { flanc: string; dessus: string; pont: boolean; loin: number }[] = []
+  const blocs: { flanc: string; dessus: string; bords: string; pont: boolean; loin: number }[] = []
   for (let debut = 0; debut < N; debut += BLOC) {
     let [flanc, dessus] = ['', '']
     for (let i = debut; i < Math.min(debut + BLOC, N); i++) {
@@ -166,8 +166,9 @@ export function projeter(s: Socle, vue: Vue, camera: Camera): Projection {
       const sol = ([x, y]: [number, number]) => voir(x + ox, y + oy, -EPAISSEUR - 0.02)
       ombre += quad(sol(g0), sol(g1), sol(d1), sol(d0))
     }
+    const bords = [1, -1].map((c) => `M${Array.from({ length: Math.min(BLOC, N - debut) + 1 }, (_, k) => (debut + k) % N).map((i) => lettres(voir(...bord(i, c), Z[i]))).join('L')}`).join('')
     const m = Math.min(debut + BLOC / 2, N - 1)
-    blocs.push({ flanc, dessus, pont: s.blocsPont.has(debut / BLOC), loin: voir(X[m], Y[m], Z[m]).loin - (Z[m] > PONT.hauteur / 3 ? 0.12 : 0) })
+    blocs.push({ flanc, dessus, bords, pont: s.blocsPont.has(debut / BLOC), loin: voir(X[m], Y[m], Z[m]).loin - (Z[m] > PONT.hauteur / 3 ? 0.12 : 0) })
   }
   blocs.sort((a, b) => b.loin - a.loin)
   const [a, b] = [voir(...bord(0, 1), Z[0]), voir(...bord(0, -1), Z[0])]

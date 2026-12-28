@@ -136,6 +136,7 @@ a:hover { text-decoration-color: currentcolor; }
 .ombre { fill: var(--ombre); stroke: var(--ombre); }
 .flanc { fill: var(--flanc); stroke: var(--flanc); }
 .dessus { fill: var(--piste); stroke: var(--piste); }
+.bords { fill: none; stroke: var(--flanc); stroke-width: 1.5; stroke-linecap: round; }
 .arrivee { stroke: #fff; }
 .vif { cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
 .vif:active { cursor: grabbing; }
@@ -418,7 +419,7 @@ footer p + p { margin-top: 4px; }
   .issues .court { display: inline; }
   .scene { --bord: 16px; --dessin: clamp(300px, calc(100svh - 472px), 440px); }
   .auto.coequipier ellipse { stroke-dasharray: 1.4 1.2; }
-  .rangee, .points-de-vue, .tourner { flex-wrap: nowrap; gap: 4px; }
+  .rangee, .points-de-vue, .tourner { gap: 4px; }
   .points-de-vue { flex: 1; }
   .points-de-vue button { flex: 1 1 auto; padding: 0 4px; font-size: 14px; }
   .rangee .legende-scene { display: none; }
