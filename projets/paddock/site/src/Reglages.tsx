@@ -1,3 +1,4 @@
+import { type ReactNode, useEffect, useState } from 'react'
 import type { Course, Gomme, Pilote, Plan } from './moteur/index.ts'
 import { TRAINS_MAX, ajouter, bornes, changerGomme, deplacer } from './plan.ts'
 import { GOMMES, pluriel } from './textes.ts'
@@ -12,10 +13,11 @@ interface Props {
   onPlan: (plan: Plan) => void
   onRetirer: (i: number) => void
   onReinitialiser: () => void
+  children: ReactNode
 }
 
 /** Le même plan que la bande, relais par relais, avec des boutons et des listes. */
-export function Reglages({ course, pilote, plan, modifie, onPlan, onRetirer, onReinitialiser }: Props) {
+export function Reglages({ course, pilote, plan, modifie, onPlan, onRetirer, onReinitialiser, children }: Props) {
   return (
     <div className="reglages">
       <table>
@@ -60,7 +62,41 @@ export function Reglages({ course, pilote, plan, modifie, onPlan, onRetirer, onR
       <div className="actions">
         <button type="button" id="ajouter" disabled={plan.length >= TRAINS_MAX} onClick={() => onPlan(ajouter(course, pilote, plan))}>Ajouter un arrêt</button>
         <button type="button" disabled={!modifie} onClick={onReinitialiser}>Réinitialiser</button>
+        {children}
       </div>
     </div>
+  )
+}
+
+/** Hors https, comme sur un téléphone en wifi, le navigateur n'a pas de presse-papiers : on copie alors une zone de texte. */
+async function copier(texte: string): Promise<boolean> {
+  try {
+    await navigator.clipboard.writeText(texte)
+    return true
+  } catch {
+    const zone = document.createElement('textarea')
+    zone.value = texte
+    zone.style.position = 'fixed'
+    document.body.append(zone)
+    zone.select()
+    const fait = document.execCommand('copy')
+    zone.remove()
+    return fait
+  }
+}
+
+export function CopierLien({ adresse }: { adresse: string }) {
+  const [etat, setEtat] = useState('')
+  useEffect(() => {
+    if (!etat) return
+    const id = setTimeout(() => setEtat(''), 2500)
+    return () => clearTimeout(id)
+  }, [etat])
+  return (
+    <button type="button" className="copier" onClick={async (e) => {
+      const bouton = e.currentTarget
+      setEtat(await copier(location.origin + adresse) ? 'Lien copié' : 'Copie refusée')
+      bouton.focus()
+    }}><span aria-live="polite">{etat || 'Copier le lien'}</span></button>
   )
 }

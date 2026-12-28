@@ -1,10 +1,7 @@
 import { useRef } from 'react'
+import type { Index } from './donnees.ts'
 import type { FichierCourse } from './moteur/index.ts'
-import { famille, rang } from './textes.ts'
-
-export interface Index {
-  courses: { fichier: string; saison: number; nom: string; circuit: string; niveau: string; modifiables: number }[]
-}
+import { famille, majuscule, rang } from './textes.ts'
 
 export function ChoixCourse({ index, valeur, onChange }: { index: Index | null; valeur: string; onChange: (course: string) => void }) {
   const saisons = [...new Set(index?.courses.map((c) => c.saison))].reverse()
@@ -25,8 +22,6 @@ export function ChoixCourse({ index, valeur, onChange }: { index: Index | null; 
   )
 }
 
-const majuscule = (t: string) => t[0].toUpperCase() + t.slice(1)
-
 /** Tous les pilotes, dans l'ordre d'arrivée. Ceux qui ne sont pas modifiables restent consultables, grisés, avec la raison. */
 export function ChoixPilote({ fichier, code, onChange }: { fichier: FichierCourse; code: string; onChange: (code: string) => void }) {
   const liste = useRef<HTMLDivElement>(null)
@@ -35,8 +30,8 @@ export function ChoixPilote({ fichier, code, onChange }: { fichier: FichierCours
   const course = fichier.modele ? null : `course non rejouable : ${fichier.confiance.raison}`
   return (
     <div className="choix">
-      <button ref={bouton} type="button" className="liste" popoverTarget="pilotes" aria-label={`Pilote : ${famille(choisi.nom, code)}. Changer de pilote`}>
-        <i className="pastille" style={{ background: `#${choisi.couleur}` }} />{famille(choisi.nom, code)}<small>{choisi.ecurie}</small>
+      <button ref={bouton} type="button" className="liste" popoverTarget="pilotes">
+        <i className="pastille" style={{ background: `#${choisi.couleur}` }} /><span className="invisible">Pilote : </span>{famille(choisi.nom, code)}<small>{choisi.ecurie}</small>
       </button>
       <div id="pilotes" popover="auto" ref={liste} onToggle={(e) => {
         if (e.newState === 'open') liste.current!.querySelector<HTMLElement>('[aria-current]')?.focus()

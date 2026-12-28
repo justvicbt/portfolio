@@ -25,12 +25,15 @@ export function neutralisations(etat: string): [etat: string, debut: number, fin
   return [...etat.matchAll(/S+|V+|R+/g)].map((m) => [m[0][0], m.index + 1, m.index + m[0].length])
 }
 
+/** Place d'une suite de tours sur l'axe. */
+const etendue = (debut: number, fin: number, tours: number) => ({ left: `${((debut - 1) / tours) * 100}%`, width: `${((fin - debut + 1) / tours) * 100}%` })
+
 /** Fond commun aux bandes et au graphique : neutralisations et tour affiché, sur le même axe des tours. */
 export function Reperes({ etat, tours, noms = false }: { etat: string; tours: number; noms?: boolean }) {
   return (
     <div className="reperes" aria-hidden="true">
       {neutralisations(etat).map(([e, debut, fin]) => (
-        <div key={debut} className={`zone zone-${e}`} style={{ left: `${((debut - 1) / tours) * 100}%`, width: `${((fin - debut + 1) / tours) * 100}%` }}>
+        <div key={debut} className={`zone zone-${e}`} style={etendue(debut, fin, tours)}>
           {noms && <span className={debut > tours * 0.8 ? 'a-gauche' : ''}>{ETATS[e].court}</span>}
         </div>
       ))}
@@ -39,12 +42,15 @@ export function Reperes({ etat, tours, noms = false }: { etat: string; tours: nu
   )
 }
 
-function Bande({ lot, tours, classe }: { lot: Segment[]; tours: number; classe: string }) {
+/** Les gommes, puis le voile des neutralisations, puis le texte : il reste lisible sous une safety car. */
+function Bande({ lot, etat, tours, classe }: { lot: Segment[]; etat: string; tours: number; classe: string }) {
   return (
     <div className={`bande ${classe}`}>
-      {lot.map(({ debut, fin, gomme }) => (
-        <div key={debut} className={`segment gomme-${gomme ?? 'inconnue'}`}
-          style={{ left: `${((debut - 1) / tours) * 100}%`, width: `${((fin - debut + 1) / tours) * 100}%` }}>
+      {lot.map(({ debut, fin, gomme }) => <div key={debut} className={`segment gomme-${gomme ?? 'inconnue'}`} style={etendue(debut, fin, tours)} />)}
+      {neutralisations(etat).map(([e, debut, fin]) => <i key={debut} className={`voile voile-${e}`} style={etendue(debut, fin, tours)} />)}
+      {lot.map(({ debut, fin, gomme }, i) => (
+        <div key={debut} style={etendue(debut, fin, tours)}
+          className={`segment texte-bande gomme-${gomme ?? 'inconnue'}${i ? ' poignee-avant' : ''}${i < lot.length - 1 ? ' poignee-apres' : ''}`}>
           <span className="forme">{gomme ? GOMMES[gomme].forme : '?'}</span>
           <span className="gomme">{gomme ? GOMMES[gomme].nom : 'Inconnus'}</span>
           <span className="longueur">{pluriel(fin - debut + 1, 'tour')}</span>
@@ -77,12 +83,12 @@ export function Relais({ fiche, tours, vraisArrets, plan, refuse, onDeplacer, on
         <div className="arrets-reels" aria-hidden="true">
           {vraisArrets.map((n) => <span key={n} style={{ left: `${(n / tours) * 100}%` }}>{n}</span>)}
         </div>
-        <Bande lot={reels} tours={tours} classe="reelle" />
+        <Bande lot={reels} etat={fiche.etat_piste} tours={tours} classe="reelle" />
         {plan && (
           <>
             <span className="nom-bande vous">Vous</span>
             <div className={`zone-vous${refuse ? ' refuse' : ''}`}>
-              <Bande lot={segments(plan, fin)} tours={tours} classe="choisie" />
+              <Bande lot={segments(plan, fin)} etat={fiche.etat_piste} tours={tours} classe="choisie" />
               {plan.slice(1).map(([debut], k) => (
                 <Poignee key={k} rang={k + 1} tour={debut - 1} tours={tours} limites={bornes(plan, k + 1, fin)}
                   onDeplacer={(t) => onDeplacer(k + 1, t)} onRetirer={() => onRetirer(k + 1)} />

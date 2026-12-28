@@ -1,10 +1,10 @@
 import { describe, expect, it, test } from 'vitest'
 import { type Adresse, ecrireAdresse, lireAdresse, lirePlan } from '../src/adresse.ts'
-import { type Plan, type Resultat, arrets, lireCourse, preparerPilote, refus, simuler } from '../src/moteur/index.ts'
-import { heures, lireTrace, passages, situer, voiture } from '../src/piste.ts'
+import { type Plan, type Resultat, arrets, lireCourse, place, preparerPilote, refus, simuler } from '../src/moteur/index.ts'
+import { type Nom, comparables, heures, lireTrace, passages, placerNoms, situer, voiture } from '../src/piste.ts'
 import { ajouter, bornes, changerGomme, deplacer, dessinable } from '../src/plan.ts'
-import { arrondirEnsemble, de, famille, finitAvec, phrase, pourcent, sansCodes, signe } from '../src/textes.ts'
-import { fichierCourse, fichiers } from './lire.ts'
+import { arrondirEnsemble, de, famille, finitAvec, issues, phrase, pourcent, sansCodes, signe } from '../src/textes.ts'
+import { fichierCourse, fichiers, nommer, parite } from './lire.ts'
 
 const lire = (chemin: string) => lireAdresse(new URL(chemin, 'http://x'))
 
@@ -61,12 +61,35 @@ describe('textes', () => {
   const resultat = (places: [number, number][], retard = {}, gain: unknown = {}) =>
     ({ places: new Map(places), retard: { reel: 0, simule: 0, part: 1, perdu: 0, gagne: 0, ...retard }, gain }) as unknown as Resultat
   it('répond en une phrase', () => {
-    const s = "Si les autres n'avaient rien changé, Norris aurait fini"
-    expect(phrase('Norris', resultat([[1, 0.32], [2, 0.33], [3, 0.35]]), 2)).toBe(`${s} 1er dans 32\u00a0% des simulations.`)
-    expect(phrase('Norris', resultat([[6, 0.1], [7, 0.31], [8, 0.59]]), 8)).toBe(`${s} 7e ou mieux dans 41\u00a0% des simulations.`)
-    expect(phrase('Norris', resultat([[7, 0.05], [8, 0.2], [9, 0.75]]), 8)).toBe(`${s} 9e dans 75\u00a0% des simulations.`)
-    expect(phrase('Norris', resultat([[1, 0.6], [2, 0.4]]), 1)).toBe(`${s} 1er dans 60\u00a0% des simulations.`)
-    expect(phrase('Norris', resultat([[15, 1]], { simule: 1, part: 0.77 }, null), 8)).toBe(`${s} avec un tour de retard dans 77\u00a0% des simulations.`)
+    const dire = (places: [number, number][], reelle: number) => phrase('Norris', resultat(places), reelle)
+      .replace("Si les autres n'avaient rien changé, Norris aurait ", '').replaceAll('\u00a0', ' ')
+    expect(dire([[1, 0.32], [2, 0.33], [3, 0.35]], 2)).toBe('fait mieux que 2e dans 32 % des simulations, et moins bien dans 35 %.')
+    expect(dire([[2, 0.95], [3, 0.05]], 2)).toBe('gardé sa 2e place dans 95 % des simulations.')
+    expect(dire([[7, 0.4], [8, 0.595], [9, 0.005]], 8)).toBe('fait mieux que 8e dans 40 % des simulations.')
+    expect(dire([[7, 0.005], [8, 0.2], [9, 0.795]], 8)).toBe('fait moins bien que 8e dans 80 % des simulations.')
+    expect(dire([[1, 0.01], [6, 0.99]], 1)).toBe('perdu la 1re place dans 99 % des simulations.')
+    expect(dire([[1, 0.95], [2, 0.05]], 1)).toBe("gardé la 1re place dans 95 % des simulations, et l'aurait perdue dans 5 %.")
+    expect(dire([[1, 1]], 1)).toBe('gardé la 1re place dans 100 % des simulations.')
+    expect(phrase('Norris', resultat([[15, 1]], { simule: 1, part: 0.77 }, null), 8)).toMatch(/aurait fini avec un tour de retard dans 77\u00a0% des simulations\.$/)
+  })
+  it("ne cite jamais la seule issue favorable quand l'autre atteint 1 %", () => {
+    const verifier = (r: Resultat, reelle: number, ou: string) => {
+      if (!r.gain) return
+      const s = phrase('X', r, reelle)
+      const { mieux, moins } = issues(r, reelle)
+      if (/mieux/.test(s)) expect(moins < 0.01 || /moins bien/.test(s), `${ou} : ${s}`).toBe(true)
+      if (/moins bien/.test(s)) expect(mieux < 0.01 || /mieux/.test(s), `${ou} : ${s}`).toBe(true)
+      if (reelle === 1) expect(moins < 0.01 || /perdue?/.test(s), `${ou} : ${s}`).toBe(true)
+    }
+    for (let k = 0; k <= 200; k++) {                 // tous les partages, au demi-point près
+      for (let m = 0; m <= 200 - k; m++) {
+        for (const reelle of [1, 5]) verifier(resultat([[4, reelle === 1 ? 0 : k / 200], [reelle, (200 - k - m) / 200], [6, m / 200]]), reelle, `${k} ${m}`)
+      }
+    }
+    for (const c of parite()) {
+      const p = preparerPilote(lireCourse(fichierCourse(c.course)), c.pilote)
+      verifier(simuler(p, c.plan, { normal: c.normal, tirages: 200 }), place(p, p), nommer(c))
+    }
   })
   it('dit le retard gagné ou perdu', () => {
     expect(finitAvec(2, 1)).toBe("avec deux tours de retard au lieu d'un tour")
@@ -104,6 +127,45 @@ describe('circuit', () => {
     expect(situer(v, v.T[21] + 1)?.auxStands).toBe(true)
     expect(situer(v, v.T[22])).toEqual({ fraction: 1, auxStands: false })
     expect(situer(v, v.T[53] + 1)).toBeNull()
+  })
+  it("ne compare l'écart qu'à nombre d'arrêts égal, ou une fois tous les arrêts faits", () => {
+    const tours = (a: number[], b: number[]) => comparables(a, b, 10).flatMap((ok, n) => (ok ? [n] : []))
+    expect(tours([4], [4])).toEqual([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10])
+    expect(tours([3], [6])).toEqual([0, 1, 2, 7, 8, 9, 10])
+    expect(tours([2, 6], [4])).toEqual([0, 1, 5, 7, 8, 9, 10])                 // un arrêt de moins, mais plus rien à venir
+    expect(tours([], [5])).toEqual([0, 1, 2, 3, 4, 6, 7, 8, 9, 10])
+  })
+  const cadre = { largeur: 440, hauteur: 270, ligne: 16 }
+  const seTouchent = (noms: Nom[]) => {
+    const poses = noms.flatMap((n) => {
+      const c = placerNoms(noms, cadre).get(n.cle)
+      return c ? [{ ...c, l: n.largeur }] : []
+    })
+    return poses.some((a, i) => poses.some((b, j) => j > i && Math.abs(a.x - b.x) < (a.l + b.l) / 2 - 1e-9 && Math.abs(a.y - b.y) < cadre.ligne - 1e-9))
+  }
+  it('deux noms ne se superposent jamais, à chaque tour de toutes les courses', () => {
+    for (const nom of fichiers) {
+      const course = fichierCourse(nom.replace('.json', ''))
+      const trace = lireTrace(course.trace, cadre.largeur, cadre.hauteur, 26)
+      const voitures = course.pilotes.map((p) => [p.code, voiture(heures(p), passages(p), p.etat_piste)] as const)
+      const reference = voitures[0][1].T
+      for (let n = 1; n < reference.length; n++) {
+        const noms = voitures.flatMap(([cle, v]): Nom[] => {
+          const s = situer(v, reference[n] - 20)
+          if (!s) return []
+          const [x, y] = trace.point(s.fraction)
+          return [{ cle, x, y, rayon: 7, largeur: 32 }]
+        })
+        expect(seTouchent(noms), `${nom} tour ${n}`).toBe(false)
+      }
+    }
+  })
+  it('un nom sans place se cache, les premiers passent avant', () => {
+    const noms = Array.from({ length: 40 }, (_, i): Nom => ({ cle: String(i), x: 220, y: 135, rayon: 5, largeur: 32 }))
+    const poses = placerNoms(noms, cadre)
+    expect(poses.get('0')).not.toBeNull()
+    expect([...poses.values()].filter((p) => p === null).length).toBeGreaterThan(20)
+    expect(seTouchent(noms)).toBe(false)
   })
   test('chaque tracé tient dans son cadre et avance sans retour', () => {
     for (const nom of fichiers) {

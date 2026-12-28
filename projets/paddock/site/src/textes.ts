@@ -19,6 +19,7 @@ export const signe = (x: number) => (Math.abs(x) < 0.05 ? decimal(0) : `${x > 0 
 /** Espace qui garde un nombre et son unité sur la même ligne. */
 const LIE = '\u00a0'
 export const secondes = (x: number) => `${decimal(x)}${LIE}s`
+export const entier = (n: number) => n.toLocaleString('fr-FR')
 
 export function pourcent(part: number): string {
   if (part > 0 && part < 0.005) return `moins de 1${LIE}%`
@@ -45,8 +46,10 @@ export const sansCodes = (texte: string, pilotes: { code: string; nom: string | 
 
 export const de = (nom: string) => (/^[aeioué]/i.test(nom) ? `d'${nom}` : `de ${nom}`)
 
-const EN_LETTRES = ['', 'un tour', 'deux tours', 'trois tours', 'quatre tours', 'cinq tours']
-export const tours = (n: number) => EN_LETTRES[n] ?? `${n} tours`
+const EN_LETTRES = ['zéro', 'un', 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept', 'huit', 'neuf', 'dix']
+export const enLettres = (n: number) => EN_LETTRES[n] ?? String(n)
+export const tours = (n: number) => `${enLettres(n)} tour${n > 1 ? 's' : ''}`
+export const majuscule = (t: string) => t[0].toUpperCase() + t.slice(1)
 
 /** « avec un tour de retard au lieu de deux tours », « dans le même tour que le premier ». */
 export function finitAvec(simule: number, reel: number): string {
@@ -54,19 +57,34 @@ export function finitAvec(simule: number, reel: number): string {
   return `avec ${tours(simule)} de retard${reel ? ` au lieu ${de(tours(reel))}` : ''}`
 }
 
-/** En dessous, une meilleure place est trop rare pour être la réponse : on donne la place la plus fréquente. */
-const PART_UTILE = 0.1
+/** « 1re place », « 2e place ». */
+const laPlace = (n: number) => `${n === 1 ? '1re' : `${n}e`} place`
 
-/** La réponse, en une phrase. reelle : sa place dans la vraie course. */
+/** Part des simulations où il finit mieux, pareil ou moins bien que dans la vraie course. */
+export function issues(r: Pick<Resultat, 'places'>, reelle: number) {
+  const part = (f: (place: number) => boolean) => [...r.places].reduce((s, [place, p]) => s + (f(place) ? p : 0), 0)
+  return { mieux: part((n) => n < reelle), pareil: part((n) => n === reelle), moins: part((n) => n > reelle) }
+}
+
+/** En dessous, une issue n'est pas citée. */
+const PART_CITEE = 0.01
+/** À partir de là, garder sa place est la réponse. */
+const PART_GARDE = 0.9
+
+/** La réponse, en une phrase, toujours avec les deux côtés. reelle : sa place dans la vraie course. */
 export function phrase(nom: string, r: Resultat, reelle: number): string {
-  const debut = `Si les autres n'avaient rien changé, ${nom} aurait fini`
-  if (!r.gain) return `${debut} ${finitAvec(r.retard.simule, r.retard.reel)} dans ${pourcent(r.retard.part)} des simulations.`
-  const vise = Math.max(reelle - 1, 1)
-  const jusqua = (n: number) => [...r.places].reduce((s, [place, part]) => s + (place <= n ? part : 0), 0)
-  const mieux = jusqua(vise)
-  if (mieux >= PART_UTILE) return `${debut} ${rang(vise)}${jusqua(vise - 1) >= 0.005 ? ' ou mieux' : ''} dans ${pourcent(mieux)} des simulations.`
-  const [place, part] = [...r.places].reduce((a, b) => (b[1] > a[1] ? b : a))
-  return `${debut} ${rang(place)} dans ${pourcent(part)} des simulations.`
+  const debut = `Si les autres n'avaient rien changé, ${nom} aurait`
+  if (!r.gain) return `${debut} fini ${finitAvec(r.retard.simule, r.retard.reel)} dans ${pourcent(r.retard.part)} des simulations.`
+  const { mieux, pareil, moins } = issues(r, reelle)
+  const [citeMieux, citeMoins] = [mieux >= PART_CITEE, moins >= PART_CITEE]
+  if (reelle === 1) {
+    if (pareil < PART_GARDE) return `${debut} perdu la 1re place dans ${pourcent(moins)} des simulations.`
+    return `${debut} gardé la 1re place dans ${pourcent(pareil)} des simulations${citeMoins ? `, et l'aurait perdue dans ${pourcent(moins)}` : ''}.`
+  }
+  if (pareil >= PART_GARDE || (!citeMieux && !citeMoins)) return `${debut} gardé sa ${laPlace(reelle)} dans ${pourcent(pareil)} des simulations.`
+  if (!citeMoins) return `${debut} fait mieux que ${rang(reelle)} dans ${pourcent(mieux)} des simulations.`
+  if (!citeMieux) return `${debut} fait moins bien que ${rang(reelle)} dans ${pourcent(moins)} des simulations.`
+  return `${debut} fait mieux que ${rang(reelle)} dans ${pourcent(mieux)} des simulations, et moins bien dans ${pourcent(moins)}.`
 }
 
 /** Arrondit des parts au dixième sans changer leur somme arrondie : ce qui est affiché s'additionne. */

@@ -1,18 +1,21 @@
 import { type CSSProperties, useEffect, useMemo, useState } from 'react'
 import { type Adresse, ecrireAdresse, ecrirePlan, lireAdresse } from './adresse.ts'
 import { useCalcul } from './calcul.ts'
-import { ChoixCourse, ChoixPilote, type Index } from './Choix.tsx'
+import { Cadre } from './Cadre.tsx'
+import { ChoixCourse, ChoixPilote } from './Choix.tsx'
 import { Circuit } from './Circuit.tsx'
+import { type Index, useJson } from './donnees.ts'
 import { Ecart } from './Ecart.tsx'
 import {
   type Course, type FichierCourse, type Pilote, type Plan, arrets, lireCourse, preparerPilote, refus, resteReel, suivreRates,
 } from './moteur/index.ts'
+import { TIRAGES } from './moteur/resultat.ts'
 import { heures, passages } from './piste.ts'
 import { deplacer, dessinable, retirer } from './plan.ts'
-import { Reglages } from './Reglages.tsx'
+import { CopierLien, Reglages } from './Reglages.tsx'
 import { Relais, neutralisations } from './Relais.tsx'
-import { PanneauReel, PanneauResultat } from './Resultat.tsx'
-import { ETATS, de, famille, phrase, rang, sansCodes, secondes, tours as enTours } from './textes.ts'
+import { Issues, PanneauReel, PanneauResultat } from './Resultat.tsx'
+import { ETATS, de, entier, famille, majuscule, phrase, rang, sansCodes, secondes, tours as enTours } from './textes.ts'
 
 /** Adresse et état de l'écran, toujours d'accord. Un nouveau pilote ou une nouvelle course s'ajoute à l'historique. */
 function useAdresse(): [Adresse, (a: Partial<Adresse>) => void] {
@@ -37,73 +40,28 @@ function useAdresse(): [Adresse, (a: Partial<Adresse>) => void] {
   return [adresse, changer]
 }
 
-function useJson<V>(url: string): { lu: V | null; erreur: boolean } {
-  const [reponse, setReponse] = useState<{ url: string; lu: V | null } | null>(null)
-  useEffect(() => {
-    let garde = true
-    fetch(url).then((r) => (r.ok ? r.json() : null)).catch(() => null).then((lu: V | null) => {
-      if (garde) setReponse({ url, lu })
-    })
-    return () => {
-      garde = false
-    }
-  }, [url])
-  const ici = reponse?.url === url
-  return { lu: ici ? reponse.lu : null, erreur: ici && !reponse.lu }
-}
-
 export function App() {
   const [adresse, changer] = useAdresse()
   const { lu: index } = useJson<Index>('/courses/index.json')
   const { lu: fichier, erreur } = useJson<FichierCourse>(`/courses/${adresse.course}.json`)
   const code = fichier && (fichier.pilotes.find((p) => p.code === adresse.pilote) ?? fichier.pilotes.find((p) => p.modifiable) ?? fichier.pilotes[0]).code
-  return (
+  const outils = (
     <>
-      <header>
-        <span className="marque">Paddock</span>
-        <ChoixCourse index={index} valeur={adresse.course} onChange={(course) => changer({ course, pilote: null, plan: null, normal: false })} />
-        {fichier && <ChoixPilote fichier={fichier} code={code!} onChange={(pilote) => changer({ pilote, plan: null, normal: false })} />}
-        {fichier && (
-          <p className="confiance">
-            Confiance : <strong>{fichier.confiance.niveau}</strong>{fichier.confiance.raison && `, ${fichier.confiance.raison}`}
-          </p>
-        )}
-        <Theme />
-      </header>
-      <main>
-        {erreur && <h1>Cette course n'est pas disponible. Choisissez-en une autre dans la liste.</h1>}
-        {!fichier && !erreur && <h1 className="attente">Lecture de la course</h1>}
-        {fichier && <Rejeu key={`${adresse.course} ${code}`} fichier={fichier} code={code!} adresse={adresse} onChange={changer} />}
-      </main>
-      <footer>
-        <p>
-          Chaque plan est simulé 1 000 fois : l'usure des pneus, la durée des arrêts et les dépassements sont tirés au hasard autour de ce qui a été
-          mesuré ce jour-là. Les autres pilotes gardent leur vraie course.
-        </p>
-        <p>Site non officiel, sans lien avec la Formule 1, sa fédération ni les écuries. Données : OpenF1.</p>
-      </footer>
+      <ChoixCourse index={index} valeur={adresse.course} onChange={(course) => changer({ course, pilote: null, plan: null, normal: false })} />
+      {fichier && <ChoixPilote fichier={fichier} code={code!} onChange={(pilote) => changer({ pilote, plan: null, normal: false })} />}
+      {fichier && (
+        <a className="confiance" href="/fiabilite">
+          Confiance : {fichier.confiance.niveau}{fichier.confiance.raison && `, ${fichier.confiance.raison}`}
+        </a>
+      )}
     </>
   )
-}
-
-function Theme() {
-  const [theme, setTheme] = useState(() => document.documentElement.dataset.theme || 'auto')
   return (
-    <label className="theme">
-      <span className="invisible">Thème</span>
-      <select value={theme} onChange={(e) => {
-        const choisi = e.target.value
-        setTheme(choisi)
-        document.documentElement.dataset.theme = choisi === 'auto' ? '' : choisi
-        try {
-          localStorage.setItem('theme', choisi === 'auto' ? '' : choisi)
-        } catch { /* navigation privée : le choix dure le temps de la visite */ }
-      }}>
-        <option value="auto">Thème du système</option>
-        <option value="clair">Thème clair</option>
-        <option value="sombre">Thème sombre</option>
-      </select>
-    </label>
+    <Cadre page="/" outils={outils}>
+      {erreur && <h1 className="attente">Cette course n'est pas disponible. Choisissez-en une autre dans la liste.</h1>}
+      {!fichier && !erreur && <h1 className="attente">Lecture de la course</h1>}
+      {fichier && <Rejeu key={`${adresse.course} ${code}`} fichier={fichier} code={code!} adresse={adresse} onChange={changer} />}
+    </Cadre>
   )
 }
 
@@ -129,7 +87,7 @@ function Rejeu({ fichier, code, adresse, onChange }: PropsRejeu) {
     return Math.max(Math.min(depart, T.length - 1), premier)
   })
   const [rivalChoisi, setRival] = useState<string | null>(null)
-  const rival = rivalChoisi ?? plusProche(fichier, course, code)
+  const rival = rivalChoisi ?? rivalNaturel(fichier, code)
 
   const plan = pilote && (adresse.plan && dessinable(adresse.plan, pilote.fin) ? adresse.plan : pilote.plan)
   const raison = plan && refus(course!, plan)
@@ -145,6 +103,7 @@ function Rejeu({ fichier, code, adresse, onChange }: PropsRejeu) {
     document.title = `${nom}, ${fichier.course.nom} ${fichier.course.saison} : rejouer la course`
   }, [nom, fichier])
 
+  const lien = <CopierLien adresse={ecrireAdresse({ ...adresse, pilote: code })} />
   const reelle = fiche.ecart_classement?.calculee ?? fiche.place
   const double = useMemo(() => resultat && { T: resultat.milieu, arrets: new Set(arrets(plan!)) }, [resultat])
   const situation = fiche.place ? `Vraie course : ${rang(fiche.place)}${tours >= T.length ? `, avec ${enTours(tours - T.length + 1)} de retard` : ''}.` : `Vraie course : ${fiche.raison ?? 'non classé'}.`
@@ -158,7 +117,14 @@ function Rejeu({ fichier, code, adresse, onChange }: PropsRejeu) {
                 : resultat ? phrase(nom, resultat, reelle!)
                   : modifie ? 'Calcul en cours' : `Déplacez ${pilote.plan.length > 2 ? 'un' : "l'"}${pilote.plan.length > 2 ? ' ' : ''}arrêt ${de(nom)}.`}
         </h1>
-        <p>{pilote ? situation : `${majuscule(fiche.modifiable || fiche.raison ? fiche.raison! : `course non rejouable : ${fichier.confiance.raison}`)}. ${fiche.place ? situation : ''}`}</p>
+        {pilote && !modifie && (
+          <p className="mode-d-emploi">
+            Faites glisser la barre <span className="si-clair">noire</span><span className="si-sombre">blanche</span> : la course est rejouée {entier(TIRAGES)} fois
+            avec l'usure des pneus mesurée <span className="lie">ce jour-là</span>.
+          </p>
+        )}
+        {resultat && <Issues r={resultat} reelle={reelle!} />}
+        <p>{pilote ? situation : `${majuscule(fiche.raison ?? `course non rejouable : ${fichier.confiance.raison}`)}. ${fiche.place ? situation : ''}`}</p>
       </div>
       <div className="travail" style={{ '--tours': tours } as CSSProperties}>
         <Relais fiche={fiche} tours={tours} vraisArrets={vraisArrets} plan={plan} refuse={!!raison} onDeplacer={(i, t) => choisir(deplacer(plan!, i, t, pilote!.fin))}
@@ -166,7 +132,8 @@ function Rejeu({ fichier, code, adresse, onChange }: PropsRejeu) {
           <Avis pilote={pilote} plan={plan} raison={raison} normal={normal} purges={resultat?.purges ?? null} fiche={fiche} pilotes={fichier.pilotes}
             onNormal={(n) => onChange({ normal: n })} />
           {pilote && <Reglages course={course!} pilote={pilote} plan={plan!} modifie={modifie} onPlan={choisir} onRetirer={supprimer}
-            onReinitialiser={() => onChange({ plan: null, normal: false })} />}
+            onReinitialiser={() => onChange({ plan: null, normal: false })}>{lien}</Reglages>}
+          {!pilote && <div className="actions seules">{lien}</div>}
           <Legende etat={fiche.etat_piste} />
         </Relais>
         <div className="cote">
@@ -176,13 +143,11 @@ function Rejeu({ fichier, code, adresse, onChange }: PropsRejeu) {
           )}
           <Circuit fichier={fichier} code={code} rival={rival} double={double} tour={tour} premier={premier} onTour={setTour} />
         </div>
-        {rival && T.length > 1 && <Ecart fichier={fichier} code={code} rival={rival} r={resultat} tour={tour} onRival={setRival} onTour={(t) => setTour(Math.max(t, premier))} />}
+        {rival && T.length > 1 && <Ecart fichier={fichier} code={code} rival={rival} r={resultat} tour={tour} arrets={plan && arrets(plan)} onRival={setRival} onTour={(t) => setTour(Math.max(t, premier))} />}
       </div>
     </>
   )
 }
-
-const majuscule = (t: string) => t[0].toUpperCase() + t.slice(1)
 
 /** Temps final d'un pilote, pénalités non purgées comprises. */
 const final = (c: Course, j: number, n: number) => c.T[n][j] + resteReel(c, j)
@@ -194,15 +159,11 @@ function ecartAuPremier(c: Course, code: string): number | null {
   return Number.isFinite(sien) ? sien - Math.min(...temps) : null
 }
 
-/** Le pilote qui finit le plus près de lui, au même nombre de tours si possible. */
-function plusProche(f: FichierCourse, c: Course | null, code: string): string | null {
-  const lui = f.pilotes.find((p) => p.code === code)!
-  const n = lui.passages.length
-  const fin = (p: (typeof f.pilotes)[number]) => (p.passages[n - 1] ?? NaN) + (c ? resteReel(c, c.pilotes.findIndex((q) => q.code === p.code)) : 0)
-  const autres = f.pilotes.filter((p) => p !== lui && p.classe && Number.isFinite(fin(p)))
-  const memes = autres.filter((p) => p.passages.length === n)
-  const [premier] = (memes.length ? memes : autres).sort((a, b) => Math.abs(fin(a) - fin(lui)) - Math.abs(fin(b) - fin(lui)))
-  return premier?.code ?? null
+/** Le pilote juste devant à l'arrivée ; pour le vainqueur, le deuxième ; pour un pilote non classé, le vainqueur. */
+function rivalNaturel(f: FichierCourse, code: string): string | null {
+  const { place } = f.pilotes.find((p) => p.code === code)!
+  const classes = f.pilotes.filter((p) => p.place && p.code !== code).sort((a, b) => a.place! - b.place!)
+  return (place && place > 1 ? classes.findLast((p) => p.place! < place) : classes[0])?.code ?? null
 }
 
 interface PropsAvis {

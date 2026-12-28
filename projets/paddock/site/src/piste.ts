@@ -15,6 +15,17 @@ export function passages(p: FichierPilote): Set<number> {
   return out
 }
 
+/**
+ * Tours où l'écart entre deux pilotes se lit sans leurs arrêts : autant d'arrêts finis des deux côtés et aucun en cours, ou plus
+ * aucun arrêt à venir. Le reste du temps, l'écart contient un arrêt que l'autre n'a pas encore fait.
+ */
+export function comparables(arretsA: Iterable<number>, arretsB: Iterable<number>, tours: number): boolean[] {
+  const [a, b] = [[...arretsA], [...arretsB]]
+  const dernier = Math.max(...a, ...b, 0)
+  const finis = (v: number[], n: number) => v.filter((e) => e < n).length
+  return Array.from({ length: tours + 1 }, (_, n) => n > dernier || (finis(a, n) === finis(b, n) && a.includes(n) === b.includes(n)))
+}
+
 /** De quoi placer une voiture à toute heure. */
 export interface Voiture {
   T: Float64Array
@@ -88,4 +99,51 @@ export function lireTrace(trace: FichierCourse['trace'], largeur: number, hauteu
       return [X[bas] + part * (X[j] - X[bas]), Y[bas] + part * (Y[j] - Y[bas])]
     },
   }
+}
+
+/** Un nom à écrire près d'un point, par ordre d'importance. rayon : du point ; largeur : du texte. */
+export interface Nom {
+  cle: string
+  x: number
+  y: number
+  rayon: number
+  largeur: number
+}
+
+export interface Cadre {
+  largeur: number
+  hauteur: number
+  /** Hauteur d'une ligne de texte. */
+  ligne: number
+}
+
+/** Autour du point, au-dessus d'abord, puis un peu plus loin. À partir du rang LOIN, il faut un trait de rappel. */
+export const LOIN = 8
+const COTES = [1, 1.9].flatMap((loin) => [[0, -1], [0, 1], [1, 0], [-1, 0], [1, -1], [-1, -1], [1, 1], [-1, 1]].map(([dx, dy], i) => ({ dx, dy, loin, i })))
+
+/**
+ * Centre de chaque nom, ou null s'il n'a pas de place : deux noms ne se superposent jamais. À choix égal, un nom garde le côté
+ * qu'il avait (avant), pour ne pas sauter d'une image à l'autre, et évite de couvrir un point, nommé ou non.
+ */
+export function placerNoms(noms: Nom[], cadre: Cadre, points: Iterable<{ x: number; y: number }> = noms, avant = new Map<string, number>()):
+  Map<string, { x: number; y: number; cote: number } | null> {
+  const obstacles = [...points]
+  const out = new Map<string, { x: number; y: number; cote: number } | null>()
+  const poses: { x: number; y: number; largeur: number }[] = []
+  for (const { cle, x, y, rayon, largeur } of noms) {
+    let choix: { x: number; y: number; cote: number } | null = null
+    let meilleur = Infinity
+    COTES.forEach(({ dx, dy, loin, i }, cote) => {
+      const centre = { x: x + dx * (rayon + largeur / 2 + 2) * loin, y: y + dy * (rayon + cadre.ligne / 2) * loin }
+      const horsCadre = Math.abs(centre.x - cadre.largeur / 2) > (cadre.largeur - largeur) / 2
+        || Math.abs(centre.y - cadre.hauteur / 2) > (cadre.hauteur - cadre.ligne) / 2
+      if (horsCadre || poses.some((p) => Math.abs(p.x - centre.x) < (p.largeur + largeur) / 2 && Math.abs(p.y - centre.y) < cadre.ligne)) return
+      const couverts = obstacles.filter((p) => Math.abs(p.x - centre.x) < largeur / 2 + 4 && Math.abs(p.y - centre.y) < cadre.ligne / 2 + 4).length
+      const cout = couverts * 3 + (loin > 1 ? 2 : 0) + i * 0.1 - (avant.get(cle) === cote ? 1.5 : 0)
+      if (cout < meilleur) [choix, meilleur] = [{ ...centre, cote }, cout]
+    })
+    out.set(cle, choix)
+    if (choix) poses.push({ ...(choix as { x: number; y: number }), largeur })
+  }
+  return out
 }

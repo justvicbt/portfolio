@@ -1,11 +1,35 @@
+import { Fragment } from 'react'
 import type { Causes, Resultat } from './moteur/index.ts'
-import { arrondirEnsemble, pourcent, rang, secondes, signe, tours } from './textes.ts'
+import { arrondirEnsemble, issues, pourcent, rang, secondes, signe, tours } from './textes.ts'
 
 const PLACES_MAX = 6
 const NOMS: Record<keyof Causes, string> = {
   pneus: 'Pneus', arrets: 'Arrêts', rates: 'Arrêt raté', trafic: 'Trafic et duels', neutralisations: 'Neutralisations', penalites: 'Pénalités',
 }
+const SENS: Record<keyof Causes, string> = {
+  pneus: "pneus plus neufs ou plus usés qu'en vrai, tour après tour",
+  arrets: "arrêts en plus ou en moins, plus lents ou plus rapides qu'en vrai",
+  rates: "temps perdu à l'arrêt raté, retiré ou déplacé",
+  trafic: "temps perdu derrière d'autres voitures, ou gagné en roulant seul",
+  neutralisations: 'écarts effacés derrière la safety car ou sous drapeau rouge',
+  penalites: "secondes payées à un autre arrêt, ou ajoutées à l'arrivée",
+}
 const TOUJOURS: (keyof Causes)[] = ['pneus', 'arrets', 'trafic']
+
+/** Mieux, pareil, moins bien : les mêmes parts que la phrase, sur une seule barre. */
+export function Issues({ r, reelle }: { r: Resultat; reelle: number }) {
+  const { mieux, pareil, moins } = issues(r, reelle)
+  const parts = [
+    { classe: 'mieux', nom: `Mieux que ${rang(reelle)}`, part: mieux }, { classe: 'pareil', nom: `${rang(reelle)}, comme en vrai`, part: pareil },
+    { classe: 'moins', nom: 'Moins bien', part: moins },
+  ].filter((p) => p.part > 0)
+  return (
+    <div className="issues">
+      <div className="barre-issues" aria-hidden="true">{parts.map((p) => <span key={p.classe} className={p.classe} style={{ flexGrow: p.part }} />)}</div>
+      <ul>{parts.map((p) => <li key={p.classe}><i className={p.classe} />{p.nom} : <strong>{pourcent(p.part)}</strong></li>)}</ul>
+    </div>
+  )
+}
 
 /** Places les plus fréquentes, dans l'ordre, et le reste réuni. */
 function Places({ r, reelle }: { r: Resultat; reelle: number }) {
@@ -45,11 +69,14 @@ function Gain({ gain }: { gain: NonNullable<Resultat['gain']> }) {
         <caption className="invisible">Secondes gagnées ou perdues, en moyenne sur les simulations</caption>
         <tbody>
           {cles.map((c, i) => (
-            <tr key={c}>
-              <th scope="row">{NOMS[c]}</th>
-              <td className="echelle" aria-hidden="true"><span className="barre-cause" style={barre(0, valeurs[i])} /></td>
-              <td className="chiffre">{signe(valeurs[i])} s</td>
-            </tr>
+            <Fragment key={c}>
+              <tr>
+                <th scope="row">{NOMS[c]}</th>
+                <td className="echelle" aria-hidden="true"><span className="barre-cause" style={barre(0, valeurs[i])} /></td>
+                <td className="chiffre">{signe(valeurs[i])} s</td>
+              </tr>
+              <tr className="sens-cause"><td colSpan={3}>{SENS[c]}</td></tr>
+            </Fragment>
           ))}
         </tbody>
         <tfoot>
