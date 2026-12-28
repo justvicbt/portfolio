@@ -203,7 +203,7 @@ projets/paddock/
 │   ├── tableau/          # tableau de bord Streamlit
 │   └── rejeu/            # une course rejouée avec d'autres arrêts (en cours)
 ├── tests/                # une suite par module, plus le socle
-├── scripts/              # comparer_nettoyages.py, comparer_tendance_saisons.py, explorer_validation_rejeu.py, valider_undercut_saison.py (2026 avec les paramètres de 2025)
+├── scripts/              # comparer_nettoyages.py, comparer_tendance_saisons.py, explorer_validation_rejeu.py, explorer_validation_v2.py, valider_undercut_saison.py (2026 avec les paramètres de 2025)
 ├── docs/<module>/        # la page de chaque module, ses figures et ses résultats CSV
 ├── docs/nettoyages/      # résultats de la comparaison des nettoyages
 ├── docs/tendances/       # baisse des temps au fil de la course, 2025 contre 2026
