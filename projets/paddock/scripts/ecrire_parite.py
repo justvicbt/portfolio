@@ -153,7 +153,8 @@ def distribution(scenario) -> dict:
     for graine in range(GRAINES):
         T, reste = arriver_v2(p, par, plan, tirer_v2(par, len(p.rivaux), course.n_tours, TIRAGES, np.random.default_rng([SEED, graine])), rates=rates)
         (tours, rangs), gains = arrivee(p, T, reste), p.T[p.fin] + p.reste - (T[:, -1] + reste)
-        lignes.append([*np.percentile(gains[tours == p.fin], [10, 50, 90]), rangs.mean(), (tours != p.fin).mean()])
+        memes = tours == p.fin           # au-delà de la moitié de tours changés, TypeScript ne donne pas de secondes : elles ne sont pas comparées
+        lignes.append([*np.percentile(gains[memes] if memes.any() else gains, [10, 50, 90]), rangs.mean(), (~memes).mean()])
     a = np.array(lignes)
     return {"course": fichier, "pilote": d, "plan": [[x, GOMMES[g], int(age)] for x, g, age in plan], "normal": normal, "situations": s, "graines": GRAINES,
             "tirages": TIRAGES, **{nom: {"moyenne": float(a[:, k].mean()), "ecart_type": float(a[:, k].std(ddof=1))}
