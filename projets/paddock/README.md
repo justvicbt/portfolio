@@ -1,7 +1,7 @@
 # Paddock
 
 ![Python 3.14](https://img.shields.io/badge/python-3.14-3572a5)
-![277 tests](https://img.shields.io/badge/tests-277%20r%C3%A9ussis-2da44e)
+![304 tests](https://img.shields.io/badge/tests-304%20r%C3%A9ussis-2da44e)
 ![Données OpenF1](https://img.shields.io/badge/donn%C3%A9es-OpenF1-e10600)
 ![47 Grands Prix](https://img.shields.io/badge/Grands%20Prix-47%20%282025--2026%29-6e7781)
 
@@ -143,8 +143,9 @@ python -m paddock undercut    # risque d'undercut (24 GP)
 python -m paddock pneus       # usure des pneus (Hongrie, Norris contre Piastri)
 python -m paddock carte       # carte de vitesse (Monza, qualifications)
 python -m paddock tableau     # tableau de bord sur http://localhost:8501
+python -m paddock exporter    # fichiers du futur site de rejeu (saisons 2025 et 2026)
 
-pytest                        # 277 tests ; 19 demandent la base locale et sont sautés sans elle
+pytest                        # 304 tests ; 21 demandent la base locale et sont sautés sans elle
 ```
 
 La première commande charge les 24 courses de 2025 sans la télémétrie. La seconde recharge les cinq courses dont les analyses ont besoin, avec la télémétrie de chaque pilote sur son tour le plus rapide. Le premier chargement télécharge environ 300 réponses d'OpenF1. À cause de la limite de débit de l'API (environ 2 s par requête), il faut compter une dizaine de minutes. Les lancements suivants lisent le cache dans `data/raw/` : recharger toute la saison prend alors une dizaine de secondes. Pendant une session de F1 en direct, OpenF1 refuse les requêtes anonymes, même sur les courses passées (erreur 401, « Live F1 session in progress ») : il faut relancer le chargement après la fin de la session.
@@ -203,7 +204,8 @@ projets/paddock/
 │   ├── tableau/          # tableau de bord Streamlit
 │   └── rejeu/            # une course rejouée avec d'autres arrêts (en cours)
 ├── tests/                # une suite par module, plus le socle
-├── scripts/              # comparer_nettoyages.py, comparer_tendance_saisons.py, explorer_validation_rejeu.py, explorer_validation_v2.py, valider_undercut_saison.py (2026 avec les paramètres de 2025)
+├── site/                 # le futur site de rejeu : courses exportées et moteur TypeScript (Node, ici seulement)
+├── scripts/              # comparer_nettoyages.py, comparer_tendance_saisons.py, ecrire_parite.py (référence du moteur TypeScript), explorer_validation_rejeu.py, explorer_validation_v2.py, valider_undercut_saison.py (2026 avec les paramètres de 2025)
 ├── docs/<module>/        # la page de chaque module, ses figures et ses résultats CSV
 ├── docs/nettoyages/      # résultats de la comparaison des nettoyages
 ├── docs/tendances/       # baisse des temps au fil de la course, 2025 contre 2026
@@ -218,6 +220,7 @@ projets/paddock/
 - pandas et numpy pour la préparation des données
 - statsmodels et scipy pour les régressions et les intervalles
 - matplotlib pour les figures, Plotly et Streamlit pour le tableau de bord
+- TypeScript et Vite pour le futur site de rejeu
 - pytest
 
 ## Statut

@@ -39,6 +39,10 @@ Je l'ai lancée une fois. Les résultats sont versionnés tels quels, cas par ca
 
 **La version 2.** Les erreurs de la version 1 m'ont donné trois changements, et pas un de plus : une file derrière la safety car qui tient compte des tours de retard, des intervalles plus larges là où ils manquaient, des gommes mal mesurées ramenées vers la moyenne des autres courses. Je les ai réglés sur 2025 et 2026. Ces deux saisons ne pouvaient donc plus servir de test : j'ai écrit un [nouveau protocole](protocole_v2.md), puis téléchargé 2023 et 2024, [contrôlé les données](controle_2023_2024.md) sans calculer aucune erreur, et lancé les deux versions une seule fois, sur les mêmes arrêts. Les résultats bruts sont dans `results/v2_validation_cas.csv`.
 
+**Les pénalités en temps.** Une pénalité de 5 ou 10 s se purge au premier arrêt qui suit la sanction, sinon elle s'ajoute au temps final. J'applique cette règle à la vraie course et au rejeu : déplacer un arrêt déplace la purge avec lui. Je compare les heures, pas les numéros de tour, parce que la direction de course donne le tour du premier. C'est une donnée de plus, que la validation n'utilise pas : ses résultats n'ont pas bougé.
+
+**L'export et le portage.** Chaque course tient dans un fichier de 32 Ko au plus, avec tout ce qu'il faut pour la rejouer sans la base. Le site refera les calculs dans le navigateur, avec un second moteur écrit en TypeScript. Python reste la référence : il écrit les cas que TypeScript doit retrouver.
+
 ## Ce que ça donne
 
 ### Le verdict, sur 2023 et 2024
@@ -141,6 +145,37 @@ Neuf sur dix viennent d'un arrêt raté, d'un accrochage ou d'une pénalité. Au
 | Bakou 2024 | 15 | 67 % | 4 / 1 | Cause non établie |
 
 Bakou et Hungaroring sont à égalité. Lusail 2024 aussi, mais avec 3 cas seulement. Trois de ces courses ont une pente que j'avais notée comme forte ou suspecte avant de lancer.
+
+### Les pénalités et le classement
+
+En 2025 et 2026, 28 arrêts de pilotes modifiables, dans les courses rejouables, purgent une pénalité. La durée d'immobilisation, ou le temps passé dans la voie des stands quand OpenF1 ne la donne pas, les confirme tous. Le détail est dans `results/penalites.csv`.
+
+J'ajoute ensuite les pénalités non purgées au temps final, et je compare au classement officiel. Sur les 40 courses rejouables, 18 avaient au moins une place fausse. Il en reste 8 :
+
+| Course | Pilote en cause | Ce qui s'est passé |
+|---|---|---|
+| Singapour 2025 | Hamilton | 5 s ajoutées après l'arrivée |
+| Miami 2026 | Leclerc | 20 s ajoutées après l'arrivée |
+| Monaco 2026 | Pérez | 10 s ajoutées après l'arrivée |
+| Barcelone 2026 | Colapinto | Enquête après l'arrivée pour un drapeau jaune. OpenF1 ne donne pas l'écart d'un pilote à un tour, je ne peux donc pas chiffrer la sanction |
+| Silverstone 2026 | Sainz | Un tour de moins, après enquête sur une infraction derrière la safety car |
+| Bakou 2026 | Bortoleto | 10 s ajoutées après l'arrivée |
+| Bakou 2026 | Russell et Verstappen | 0,003 s entre eux dans mes heures, 0,196 s à l'officiel : mes heures ne sont pas assez précises |
+| Mexico 2026 | Piastri, Colapinto, Gasly | 10, 10 et 30 s ajoutées après l'arrivée |
+| Abou Dhabi 2026 | Norris | 5 s ajoutées après l'arrivée |
+
+Ces sanctions n'apparaissent pas dans les messages de la course : je les lis dans l'écart officiel. Je ne les force pas dans le calcul. Le site garde la place officielle et signale l'écart. La liste complète, avec les pilotes simplement décalés, est dans `results/classements.csv`.
+
+### Les deux moteurs
+
+| Contrôle | Résultat |
+|---|---|
+| Moteur Python nourri par le seul fichier exporté, contre la base : 562 pilotes, vrai plan et arrêt déplacé | écart maximal 0,0 s |
+| TypeScript contre Python : 64 scénarios, au centre puis avec 5 tirages fixés | écart maximal 0,0 s, mêmes places |
+| Médiane et intervalle de 1 000 tirages, 10 scénarios, chaque moteur avec ses propres tirages | mêmes valeurs, au hasard des tirages près |
+| Temps pour 1 000 tirages en TypeScript | 11 ms, 17 ms au pire |
+
+Les heures sont arrondies à la microseconde dans les deux moteurs, ce qui explique un écart nul. Les temps sont mesurés avec Node sur mon Mac, pas encore sur un téléphone.
 
 ### La version 1, sur 2025 et 2026
 
@@ -245,10 +280,11 @@ Le site utilise la version 2, et les quatre conditions sont remplies pour elle. 
 
 - **Il n'y a plus de données neuves.** 2023 et 2024 ont servi. Une version 3 devrait attendre les courses de 2027.
 - **Les prévisions restent un peu trop prudentes**, d'environ une seconde à 10 tours. Le protocole m'interdit de corriger le moteur après coup.
-- **Une pénalité purgée pendant l'arrêt compte comme un arrêt lent.** Le moteur ne sait pas qu'elle existe. Si on déplace l'arrêt de Verstappen à Mexico en 2024, ses 20 s de pénalité disparaissent, alors qu'il les devrait toujours. Le site devra le signaler.
+- **Les pénalités des autres restent dans les pertes aux stands.** Quand je déplace un arrêt, sa durée est tirée parmi les arrêts mesurés de la course, et 32 sur 851 contiennent une pénalité. La médiane bouge de 0,4 s au plus. Mais les tirages les plus lents sont trop pessimistes sur quelques courses : à Interlagos 2025, la perte dépassée une fois sur dix monte de 7 s. Les retirer changerait le moteur validé.
+- **Un pilote qui purge sans changer de pneus n'est pas modifiable** : Hülkenberg, à Mexico en 2026.
 - **Le test n'est pas la situation du site.** Il cache le rythme futur du pilote, que le site connaît. Il porte sur de vrais arrêts, faits au moment choisi par l'équipe, pas sur des arrêts imaginaires.
 - **Les rivaux portent une trace du pilote.** Leur course réelle dépend un peu de ce qu'il a fait.
-- **Toutes les courses ne sont pas rejouables.** En 2025 et 2026, 29 sont solides, 11 fragiles, 7 indisponibles. Un pilote qui a abandonné, dont les pneus sont inconnus ou dont l'arrêt a été une réparation n'est pas modifiable.
+- **Toutes les courses ne sont pas rejouables.** En 2025 et 2026, 29 sont solides, 11 fragiles, 7 indisponibles. À Kuala Lumpur 2026, classée fragile, aucun pilote n'est modifiable : il a plu au début, et les pneus sont souvent inconnus. Un pilote qui a abandonné, dont les pneus sont inconnus ou dont l'arrêt a été une réparation n'est pas modifiable.
 
 ## Lancer le projet
 
@@ -259,6 +295,9 @@ python -m paddock rejeu --saison 2025 --courses Suzuka --pilote NOR --arrets 18 
 python -m paddock rejeu calibrer                  # paramètres communs et cas de Suzuka
 python -m paddock rejeu valider                   # la validation de la version 1, sur dix cœurs en 8 s
 python -m paddock rejeu figure                    # la figure de cette page
+python -m paddock rejeu classer                   # les pénalités et les classements
+python -m paddock exporter                        # les fichiers du site, en 3 s
+python scripts/ecrire_parite.py                   # les cas de référence du moteur TypeScript
 python scripts/explorer_validation_rejeu.py       # version 1 : les calculs faits après coup
 python scripts/explorer_validation_v2.py          # version 2 : sans Spa 2023, et par course
 ```
@@ -269,6 +308,15 @@ Un scénario utilise la version 2 ; `--version 1` redonne l'ancien moteur. La va
 DATABASE_URL=sqlite:///data/paddock_2023_2024.db python -m paddock rejeu valider-v2
 ```
 
+Le moteur TypeScript demande Node 24, dans `site/` seulement :
+
+```bash
+cd site
+npm ci
+npm test              # parité avec Python, format des fichiers, plans refusés
+npm run mesurer       # temps de calcul
+```
+
 Tout s'écrit dans `docs/rejeu/results/`. Les tirages ont une graine fixe : relancer la validation doit redonner les mêmes fichiers.
 
 ## Stack
@@ -276,8 +324,10 @@ Tout s'écrit dans `docs/rejeu/results/`. Les tirages ont une graine fixe : rela
 - Python 3.14, numpy et pandas pour le moteur et ses tirages
 - statsmodels pour l'usure des pneus, scipy pour la régression des dépassements
 - matplotlib pour la figure
+- TypeScript pour le moteur du navigateur, Vite et Vitest pour le lancer et le tester
+- JSON Schema pour le format des fichiers, vérifié des deux côtés
 - pytest
 
 ## Statut
 
-En cours. La version 2 du moteur Python a passé la validation. Suite prévue : l'export des courses, puis le site.
+En cours. La version 2 du moteur Python a passé la validation. Les courses sont exportées, et le moteur TypeScript donne les mêmes résultats. Suite prévue : l'écran du site.
