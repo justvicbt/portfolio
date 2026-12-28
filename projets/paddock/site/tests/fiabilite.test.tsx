@@ -40,7 +40,7 @@ test('la confirmation compte sans juger, puis donne le verdict', () => {
 
 test('le dossier dit ce qui était demandé', () => {
   const texte = rendre(mesures).replace(/\s+/g, ' ')
-  for (const attendu of ['80 % visés, 77 % mesurés', 'elle a échoué', 'il en fallait 630', 'Spa 2023', 'VSC', 'Les dix pires cas', 'voitures de 2026', "La place à l'arrivée", 'rivaux']) {
+  for (const attendu of ['80 % visés, 77 % mesurés', 'elle a échoué', 'il en fallait 630', 'Spa 2023', 'VSC', 'Les dix pires cas', 'voitures de 2026', '333 arrêts de 2026', '71 % des cas', 'de 65 à 77 %', "C'est 79 % quand rien ne neutralise", 'et 53 % sinon', "ce n'est donc pas une validation", "La place à l'arrivée", 'rivaux']) {
     expect(texte).toContain(attendu)
   }
   expect(texte).not.toMatch(/NaN|undefined|null/)

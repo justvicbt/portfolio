@@ -35,7 +35,7 @@ from .modele import Modele
 from .moteur import Transversaux
 from .moteur_v2 import ParametresV2
 from .validation import COUVERTURE, MARGE_PLACES, VERDICT
-from .validation_v2 import MARGE_VERSION_S, SAISONS_TEST
+from .validation_v2 import MARGE_VERSION_S, SAISONS_TEST, comparer
 
 SITE = ROOT / "site" / "public"
 PUBLICATION = ROOT / "site" / "publication.json"
@@ -183,6 +183,14 @@ def _table(nom: str, **choix) -> list[dict]:
     return json.loads(t.to_json(orient="records", force_ascii=False))
 
 
+def _derniere_saison(version: int) -> list[dict]:
+    """Couverture sur les seules voitures du nouveau règlement, avec et sans neutralisation après l'arrêt."""
+    cas = pd.read_csv(RESULTATS / "v2_reglage_cas.csv")
+    s = comparer(cas[cas["annee"] == max(SAISONS_REGLAGE)])["situations"]
+    s = s[(s["version"] == version) & s["situation"].isin(["tous", "sans neutralisation", "avec neutralisation"])]
+    return json.loads(s[["situation", "cas", "couverture", "bas_95", "haut_95"]].round(4).to_json(orient="records", force_ascii=False))
+
+
 def fiabilite() -> dict:
     """La page Fiabilité : tout vient des CSV versionnés, l'affichage suit les règles de docs/rejeu/protocole_v2.md."""
     choix = _table("v2_validation_choix", horizon=10)[0]
@@ -218,7 +226,8 @@ def fiabilite() -> dict:
                        "courses": courses,
                        "pires_cas": json.loads(pires.to_json(orient="records", force_ascii=False))},
         "reglage": {"saisons": list(SAISONS_REGLAGE), "conditions": _table("v2_reglage_verdict", version=version),
-                    "situations": _table("v2_reglage_situations", version=version)},
+                    "situations": _table("v2_reglage_situations", version=version),
+                    "derniere_saison": _derniere_saison(version)},
         "confirmation": resume()}
 
 

@@ -1,7 +1,8 @@
 """Ajoute au site chaque Grand Prix terminé, et reprend ses corrections pendant 7 jours : python -m paddock actualiser
 
 Chaque course est chargée seule, dans une base et un cache temporaires, puis contrôlée. Si un contrôle échoue, ou si rien n'a changé, rien
-n'est écrit. Les commits et les tickets sont faits par .github/workflows/paddock-courses.yml, à partir du bilan (--bilan).
+n'est écrit. Un contrôle qui échoue ouvre un ticket tout de suite, des données absentes seulement au bout de 3 jours. Les commits
+et les tickets sont faits par .github/workflows/paddock-courses.yml, à partir du bilan (--bilan).
 
 --date 2027-03-15T10:00Z : fait comme si on était à cette date, pour une répétition. Les données sont celles d'aujourd'hui.
 """
@@ -38,7 +39,9 @@ from .moteur import confiance
 ATTENTE = pd.Timedelta(hours=6)            # après l'arrivée prévue, avant de regarder
 CORRECTIONS = pd.Timedelta(days=7)         # une course publiée est relue pendant ce temps
 RECHERCHE = pd.Timedelta(days=30)          # une course absente est cherchée pendant ce temps
-TICKET = pd.Timedelta(days=3)
+PATIENCE = pd.Timedelta(days=3)            # données absentes : avant d'ouvrir un ticket ; pneus manquants : avant de publier telle quelle
+MAX_SANS_PNEUS = 3                         # pilotes classés aux pneus inconnus ; au-delà, OpenF1 a sans doute encore des relais à donner
+PNEUS_INCONNUS = "pneus inconnus sur une partie de la course"     # la raison que donne course.py
 ECART_MAX_S = 1e-3
 # Ce qu'OpenF1 doit donner avant tout calcul ; les positions peuvent manquer, le tracé vient alors d'une autre année.
 ATTENDUES = {"session_result": "le classement", "drivers": "les pilotes", "laps": "les tours", "stints": "les pneus",
@@ -48,8 +51,12 @@ OUVERTURES = {"ouvre une safety car": "SC", "ouvre une VSC": "VSC", "ouvre un dr
 SANS_EFFET = "THROUGH THE PIT LANE"        # le peloton passe par les stands : la safety car, elle, est déjà ouverte
 
 
+class Attente(Exception):
+    """Il manque des données, OpenF1 peut encore les donner : lesquelles, en français."""
+
+
 class Refus(Exception):
-    """La course n'est pas publiable en l'état : la raison, en français."""
+    """Un contrôle a échoué, il faut regarder : la raison, en français."""
 
 
 def a_traiter(maintenant: pd.Timestamp, courses: list[dict], presentes: set[str], publication: dict) -> list[dict]:
@@ -104,7 +111,7 @@ def _lire(nom: str, **params) -> list[dict]:
 def charger(engine, annee: int, circuit: str, session_key: int) -> None:
     """Télécharge la course et la range dans la base. Le cache évite de redemander ce qui vient d'être vérifié."""
     if vides := [texte for nom, texte in ATTENDUES.items() if not _lire(nom, session_key=session_key)]:
-        raise Refus(f"OpenF1 ne donne pas encore {', '.join(vides)}")
+        raise Attente(f"OpenF1 ne donne pas encore {', '.join(vides)}")
     stats = charger_course(engine, annee, circuit, telemetrie=False)
     if "enrichissement" in stats:
         raise Refus(f"classement ou météo illisibles : {stats['enrichissement']}")
@@ -127,11 +134,11 @@ def completer(engine, gp: dict) -> Prete:
         autre = next(precedentes, None) if sans_perte or not trace else None
         if autre is None:
             if not trace:
-                raise Refus("le tracé du circuit manque, et aucune saison précédente ne le donne")
+                raise Attente("le tracé du circuit manque, et aucune saison précédente ne le donne")
             return p
         try:
             charger(engine, autre["year"], autre["circuit_short_name"], autre["session_key"])
-        except Refus:                    # une édition incomplète : on remonte d'une saison de plus
+        except (Attente, Refus):         # une édition incomplète : on remonte d'une saison de plus
             continue
 
 
@@ -193,8 +200,8 @@ def controler(engine, p: Prete, f: dict) -> tuple[list[str], str]:
 def _vitest(*args: str, **env) -> None:
     r = subprocess.run(["npx", "--no-install", "vitest", "run", *args], cwd=SITE.parent, env=os.environ | env, capture_output=True, text=True)
     if r.returncode:
-        print(r.stdout[-6000:], r.stderr[-2000:], file=sys.stderr)
-        fautes = list(dict.fromkeys(x.strip() for x in r.stdout.splitlines() if "FAIL" in x))
+        print(r.stdout[-6000:], r.stderr[-6000:], file=sys.stderr)
+        fautes = list(dict.fromkeys(x.strip() for x in (r.stdout + r.stderr).splitlines() if "FAIL" in x))
         raise Refus(f"tests du site : {' ; '.join(fautes[:3]) or 'échec du lancement'}")
 
 
@@ -221,7 +228,7 @@ def proche(a, b) -> bool:
 
 
 def traiter(gp: dict) -> tuple[dict, str] | None:
-    """Charge, contrôle et écrit une course. None si le site a déjà la même. Lève Refus sans rien laisser derrière."""
+    """Charge, contrôle et écrit une course. None si le site a déjà la même. Lève Attente ou Refus sans rien laisser derrière."""
     chemin, index = SITE / "donnees" / f"{gp['fichier']}.json", SITE / "donnees" / "index.json"
     avant = {x: x.read_bytes() if x.exists() else None
              for x in (chemin, index, RESULTATS / confirmation.CAS, RESULTATS / confirmation.CUMUL)}
@@ -234,6 +241,10 @@ def traiter(gp: dict) -> tuple[dict, str] | None:
         refus, vu = controler(engine, p, f)
         if refus:
             raise Refus(" ; ".join(refus))
+        if (n := sans_pneus(f)) > MAX_SANS_PNEUS:
+            if gp["age"] < PATIENCE:
+                raise Attente(f"{n} pilotes classés ont des pneus inconnus. Sans correction d'OpenF1, elle sera publiée telle quelle 3 jours après l'arrivée")
+            vu += f", {n} pilotes classés aux pneus inconnus après 3 jours d'attente"
         cas = confirmation.evaluer(p) if gp["year"] == confirmation.SAISON else None
     try:
         lu = json.loads(avant[index])
@@ -247,6 +258,10 @@ def traiter(gp: dict) -> tuple[dict, str] | None:
             x.unlink(missing_ok=True) if contenu is None else x.write_bytes(contenu)
         raise
     return f, vu + (f", {scenarios} scénarios identiques en TypeScript" if scenarios else "")
+
+
+def sans_pneus(f: dict) -> int:
+    return sum(p["classe"] and p["raison"] == PNEUS_INCONNUS for p in f["pilotes"])
 
 
 def ticket(gp: dict, nom: str, raison: str, presente: bool) -> dict:
@@ -271,11 +286,12 @@ def actualiser(maintenant: pd.Timestamp) -> dict:
         try:
             fait = traiter(gp | {"jour": maintenant.date()})
         except Exception as exc:       # une course illisible n'empêche pas les autres ; la raison va dans le ticket
-            if not isinstance(exc, Refus):
+            connue, absente = isinstance(exc, (Attente, Refus)), isinstance(exc, (Attente, openf1.Indisponible, openf1.requests.RequestException))
+            if not connue:
                 traceback.print_exc()
-            raison = str(exc) if isinstance(exc, Refus) else f"{type(exc).__name__} : {str(exc).splitlines()[0] if str(exc) else ''}"
+            raison = str(exc) if connue else f"{type(exc).__name__} : {str(exc).splitlines()[0] if str(exc) else ''}"
             lignes.append(f"{nom} {gp['year']} : rien n'est publié. {raison}")
-            if gp["age"] >= TICKET and (not presente or isinstance(exc, Refus)):
+            if not absente or gp["age"] >= PATIENCE and not presente:
                 tickets.append(ticket(gp, nom, raison, presente))
             continue
         if fait is None:

@@ -322,7 +322,9 @@ Deux fois par jour, à 10 h 13 et 23 h 13 UTC, [GitHub lance un programme](../..
 
 Sur les 87 courses de 2023 à 2026, ces règles sur le classement et les messages en auraient bloqué deux : Monza 2023, où il manque un tour à sept pilotes, et Spielberg 2023, dont sept places restent inexpliquées.
 
-**Si tout passe**, il commite le fichier sur `main`, et Vercel met le site à jour. Une course sous la pluie, ou dont l'usure n'est pas mesurable, est publiée en consultation seule. Pendant 7 jours, il relit la course et publie les corrections d'OpenF1 et des commissaires. Sans changement, il ne commite rien. **Sinon**, rien n'est publié, il réessaie au passage suivant, et il ouvre un ticket avec la raison au bout de 3 jours. Il abandonne après 30 jours.
+**Si tout passe**, il commite le fichier sur `main`, et Vercel met le site à jour. Une course sous la pluie, ou dont l'usure n'est pas mesurable, est publiée en consultation seule. Pendant 7 jours, il relit la course et publie les corrections d'OpenF1 et des commissaires. Sans changement, il ne commite rien. **Sinon**, rien n'est publié et il réessaie au passage suivant, pendant 30 jours. Un contrôle qui échoue ouvre un ticket dès le premier passage, avec la raison. Des données absentes en ouvrent un seulement au bout de 3 jours.
+
+**Quand il manque des pneus.** Si plus de 3 pilotes classés ont des pneus inconnus, la course attend les corrections d'OpenF1 jusqu'à 3 jours, puis elle est publiée telle quelle : sans ces relais, l'usure est mesurée sur moins de tours. Parmi les 47 courses de 2025 et 2026, Spa 2025, Melbourne 2026 et Kuala Lumpur 2026 auraient attendu.
 
 ```bash
 gh workflow run paddock-courses.yml                              # un vrai passage, tout de suite

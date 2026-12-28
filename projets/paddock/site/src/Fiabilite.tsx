@@ -62,6 +62,9 @@ export function Dossier({ f }: { f: Mesures }) {
   const nomSpa = `Spa ${spa.annee}`
   const [tot, tard] = [v.courses.reduce((s, c) => s + c.arrives_plus_tot, 0), v.courses.reduce((s, c) => s + c.arrives_plus_tard, 0)]
   const biais = mesure('moteur', 'secondes', 'biais médian')
+  const derniere = Math.max(...f.reglage.saisons)
+  const recent = (nom: string) => f.reglage.derniere_saison.find((s) => s.situation === nom)!
+  const recents = recent('tous')
   const pires = v.pires_cas
   const incidents = pires.filter((p) => p.type !== 'autre').length
 
@@ -220,8 +223,11 @@ export function Dossier({ f }: { f: Mesures }) {
       <Partie id="silences">
         <ul>
           <li>
-            <strong>Ce que vaut le moteur pour les voitures de {Math.max(...f.reglage.saisons)}.</strong> Le règlement a changé, et le test porte sur
-            les voitures d'avant. La <a href="#confirmation">confirmation</a> viendra des prochaines courses.
+            <strong>Ce que vaut le moteur pour les voitures de {derniere}.</strong> Le règlement a changé, et le test porte sur les voitures d'avant.
+            Sur les {pluriel(recents.cas, 'arrêt')} de {derniere}, l'intervalle ne contient le vrai temps que dans {enPourcent(recents.couverture)} des cas, avec une marge
+            d'erreur {entre(recents.bas_95, recents.haut_95)}. C'est {enPourcent(recent('sans neutralisation').couverture)} quand rien ne neutralise la course après l'arrêt,
+            et {enPourcent(recent('avec neutralisation').couverture)} sinon. Ces courses ont servi à régler le moteur : ce n'est donc pas une validation.
+            La <a href="#confirmation">confirmation</a> viendra des prochaines courses.
           </li>
           <li><strong>Ce qu'auraient fait les rivaux.</strong> Ils gardent leur vraie course. Un rival menacé se serait peut-être arrêté plus tôt.</li>
           <li><strong>La place à l'arrivée.</strong> Le test s'arrête {regles.horizon} tours après l'arrêt. Plus loin, je n'ai rien mesuré.</li>

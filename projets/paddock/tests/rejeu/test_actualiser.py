@@ -90,7 +90,7 @@ def test_openf1_repond_404_au_lieu_d_une_liste_vide(monkeypatch):
             raise openf1.requests.HTTPError(response=SimpleNamespace(status_code=code))
         return get
     monkeypatch.setattr(openf1, "get", refuser(404))
-    with pytest.raises(a.Refus, match="pas encore le classement, les pilotes, les tours"):
+    with pytest.raises(a.Attente, match="pas encore le classement, les pilotes, les tours"):
         a.charger(None, 2027, "Sakhir", 1)
     monkeypatch.setattr(openf1, "get", refuser(500))
     with pytest.raises(openf1.requests.HTTPError):
@@ -146,21 +146,61 @@ def test_une_course_est_ajoutee_une_fois_puis_corrigee(site):
 
 
 @pytest.mark.parametrize("ou", ["refus", "parite"])
-def test_un_controle_qui_echoue_ne_laisse_rien_et_ouvre_un_ticket_apres_trois_jours(site, ou):
+def test_un_controle_qui_echoue_ne_laisse_rien_et_ouvre_un_ticket_tout_de_suite(site, ou):
     avant, raison = site.lire(), "LEC : 56 tours dans les données, 57 au classement"
     setattr(site, ou, [raison] if ou == "refus" else raison)
     b = a.actualiser(FIN + pd.Timedelta("8h"))
-    assert b["message"] is None and b["tickets"] == [] and raison in b["compte_rendu"][0] and site.lire() == avant
-    (t,) = a.actualiser(FIN + pd.Timedelta("3D"))["tickets"]
+    (t,) = b["tickets"]
+    assert b["message"] is None and raison in b["compte_rendu"][0] and site.lire() == avant
     assert t["titre"] == "Paddock : Bahreïn 2027, course absente du site" and raison in t["corps"] and "13/04/2027" in t["corps"]
+
+
+@pytest.mark.parametrize("panne", [a.Attente("OpenF1 ne donne pas encore les tours"), openf1.Indisponible("OpenF1 indisponible"),
+                                   openf1.AccesRefuse("401"), openf1.requests.ConnectionError("coupure")])
+def test_des_donnees_absentes_n_ouvrent_un_ticket_qu_apres_trois_jours(site, monkeypatch, panne):
+    def tomber(*x):
+        raise panne
+    avant, charger = site.lire(), a.charger
+    monkeypatch.setattr(a, "charger", tomber)
+    assert a.actualiser(FIN + pd.Timedelta("2D"))["tickets"] == [] and len(a.actualiser(FIN + pd.Timedelta("3D"))["tickets"]) == 1
     assert site.lire() == avant
-
-
-def test_une_panne_pendant_les_corrections_n_ouvre_pas_de_ticket(site, monkeypatch):
+    monkeypatch.setattr(a, "charger", charger)
     a.actualiser(FIN + pd.Timedelta("8h"))
-    monkeypatch.setattr(a, "charger", lambda *x: (_ for _ in ()).throw(ConnectionError("OpenF1 indisponible")))
-    b = a.actualiser(FIN + pd.Timedelta("5D"))
-    assert b["message"] is None and b["tickets"] == [] and "ConnectionError" in b["compte_rendu"][0]
+    monkeypatch.setattr(a, "charger", tomber)
+    assert a.actualiser(FIN + pd.Timedelta("5D"))["tickets"] == []          # la course est déjà en ligne
+
+
+def test_une_erreur_du_programme_n_attend_pas(site, monkeypatch):
+    monkeypatch.setattr(a, "en_json", lambda *x: {}["colonne"])
+    b = a.actualiser(FIN + pd.Timedelta("8h"))
+    assert len(b["tickets"]) == 1 and "KeyError" in b["tickets"][0]["corps"]
+
+
+def test_des_pneus_manquants_font_attendre_trois_jours_puis_la_course_est_publiee_telle_quelle(site):
+    classes = [p for p in site.fichier["pilotes"] if p["classe"]]
+    for p in classes[:4]:
+        p |= {"raison": a.PNEUS_INCONNUS, "modifiable": False}
+    avant = site.lire()
+    b = a.actualiser(FIN + pd.Timedelta("2D"))
+    assert b["message"] is None and b["tickets"] == [] and "4 pilotes classés ont des pneus inconnus" in b["compte_rendu"][0] and site.lire() == avant
+    site.refus = ["message de safety car inconnu"]
+    assert len(a.actualiser(FIN + pd.Timedelta("2D"))["tickets"]) == 1      # l'attente ne cache pas un contrôle qui échoue
+    site.refus = []
+    b = a.actualiser(FIN + pd.Timedelta("3D"))
+    assert "Bahreïn 2027 ajouté" in b["message"] and "4 pilotes classés aux pneus inconnus après 3 jours" in b["message"] and b["tickets"] == []
+
+
+def test_trois_pilotes_sans_pneus_ne_font_pas_attendre(site):
+    for p in [p for p in site.fichier["pilotes"] if p["classe"]][:3]:
+        p |= {"raison": a.PNEUS_INCONNUS, "modifiable": False}
+    assert a.actualiser(FIN + pd.Timedelta("8h"))["message"]
+
+
+def test_les_courses_de_2025_et_2026_qui_auraient_attendu():
+    index = json.loads((SITE / "donnees/index.json").read_text())["courses"]
+    fichiers = {c["fichier"]: json.loads((SITE / "donnees" / f"{c['fichier']}.json").read_text()) for c in index if c["saison"] < 2027}
+    concernees = {"2025-spa-francorchamps", "2026-melbourne", "2026-kuala-lumpur"}
+    assert {n for n, f in fichiers.items() if a.sans_pneus(f) > a.MAX_SANS_PNEUS} == concernees & fichiers.keys()
 
 
 def test_un_circuit_sans_nom_francais_garde_le_sien_et_le_signale(site, monkeypatch):

@@ -9,6 +9,8 @@ export interface Condition {
   resultat?: string
 }
 
+interface Situation { situation: string; cas: number; couverture: number; bas_95: number; haut_95: number }
+
 export interface Fiabilite {
   regles: { horizon: number; intervalle: number; couverture: [min: number, max: number]; marge_places: number }
   version_1: { saisons: number[]; conditions: Condition[] }
@@ -17,12 +19,12 @@ export interface Fiabilite {
     conditions: Record<'1' | '2', Condition[]>
     choix: { v2_moins_v1_s: number; bas_95: number; haut_95: number }
     mesures: { horizon: number; prevision: string; unite: string; mesure: string; valeur: number; bas_95: number; haut_95: number }[]
-    situations: { situation: string; cas: number; couverture: number; bas_95: number; haut_95: number }[]
+    situations: Situation[]
     sans_spa_2023: Condition[]
     courses: { course: string; nom: string; annee: number; cas: number; couverture: number; arrives_plus_tot: number; arrives_plus_tard: number }[]
     pires_cas: { annee: number; course: string; nom: string; tour_entree: number; erreur_s: number; type: string; cause: string }[]
   }
-  reglage: { saisons: number[] }
+  reglage: { saisons: number[]; derniere_saison: Situation[] }
   /** Le même test sur la saison en cours : cumul sans verdict, puis un verdict unique. Vides tant qu'il n'y a pas assez de courses ou de cas. */
   confirmation: { saison: number; cas_minimum: number; courses_minimum: number; cas: number; courses: number; cumul: Condition[]; verdict: Condition[] }
 }
