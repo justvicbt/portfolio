@@ -1,11 +1,17 @@
 # Paddock
 
 ![Python 3.14](https://img.shields.io/badge/python-3.14-3572a5)
-![329 tests](https://img.shields.io/badge/tests-329%20r%C3%A9ussis-2da44e)
+![331 tests](https://img.shields.io/badge/tests-331%20r%C3%A9ussis-2da44e)
 ![Données OpenF1](https://img.shields.io/badge/donn%C3%A9es-OpenF1-e10600)
 ![47 Grands Prix](https://img.shields.io/badge/Grands%20Prix-47%20%282025--2026%29-6e7781)
 
-Mon hub d'analyse de la Formule 1, construit sur les données publiques d'OpenF1. Une seule base, chargée course par course, et cinq études qui s'appuient dessus : la dégradation des pneus et le choix du nombre d'arrêts, le risque d'un undercut, l'usure des pneus dans un duel, la carte de vitesse d'un tour et un tableau de bord qui rejoue les courses.
+**Le site : [paddock-rejeu.vercel.app](https://paddock-rejeu.vercel.app)**. On y déplace l'arrêt d'un pilote dans une vraie course, et on voit où il aurait fini.
+
+[![L'écran Rejouer : l'arrêt de Norris à Suzuka en 2025, avancé du tour 21 au tour 17](docs/rejeu/ecran_rejouer.png)](https://paddock-rejeu.vercel.app)
+
+*Norris à Suzuka en 2025, arrêté quatre tours plus tôt ([Rejeu](docs/rejeu/README.md)).*
+
+Mon hub d'analyse de la Formule 1, construit sur les données publiques d'OpenF1. Une seule base, chargée course par course, et cinq études qui s'appuient dessus : la dégradation des pneus et le choix du nombre d'arrêts, le risque d'un undercut, l'usure des pneus dans un duel, la carte de vitesse d'un tour et un tableau de bord qui rejoue les courses. Une sixième, le rejeu, a donné le site.
 
 ![Vitesse sur le tour de qualification de Verstappen à Monza 2025](docs/carte/monza_2025_ver_carte_vitesse.png)
 
@@ -28,7 +34,7 @@ Je veux continuer à ajouter des courses, des saisons et des analyses. J'ai donc
   <tr>
     <td align="center"><a href="docs/undercut/README.md"><img src="docs/undercut/decision_map.png" alt="Carte de décision de l'undercut" height="170"></a><br><b><a href="docs/undercut/README.md">Risque d'undercut</a></b><br>Quelle chance de réussir, quel risque ?</td>
     <td align="center"><a href="docs/tableau/README.md"><img src="docs/tableau/vue_ensemble.png" alt="Vue d'ensemble du tableau de bord" height="170"></a><br><b><a href="docs/tableau/README.md">Tableau de bord</a></b><br>Chaque modèle, tour par tour, sur une vraie course</td>
-    <td></td>
+    <td align="center"><a href="docs/rejeu/README.md"><img src="docs/rejeu/validation.png" alt="Erreur du moteur de rejeu et couverture de son intervalle" height="170"></a><br><b><a href="docs/rejeu/README.md">Rejeu</a></b><br>Et si l'arrêt avait eu lieu plus tôt ?</td>
   </tr>
 </table>
 
@@ -41,6 +47,7 @@ On peut les lire dans cet ordre, du plus simple au plus complet :
 | [Moteur de stratégie](docs/strategie/README.md) | À quelle vitesse les pneus s'usent-ils, et vaut-il mieux 1 ou 2 arrêts ? | 4 Grands Prix 2025 | Le modèle retrouve la stratégie dominante sur 3 courses ; en Hongrie, il ne tranche pas |
 | [Risque d'undercut](docs/undercut/README.md) | Quelle chance a un undercut de réussir, et que risque-t-on ? | Les 24 Grands Prix 2025 | À pneus du même âge, plus d'une chance sur deux sous 0,75 à 1 s d'écart à Bahreïn, en Espagne et en Hongrie, sous 0,25 à 0,5 s seulement à Monza |
 | [Tableau de bord](docs/tableau/README.md) | Que dit chaque modèle, tour par tour, sur une vraie course ? | Toute course chargée (47 Grands Prix, 2025 et 2026) | Chaque enseignement s'affiche avec son incertitude, ou avec un « données insuffisantes » |
+| [Rejeu](docs/rejeu/README.md) | Où aurait fini un pilote avec un autre arrêt ? | 47 Grands Prix 2025 et 2026, testé sur ceux de 2023 et 2024 | Quatre conditions fixées d'avance, remplies : l'intervalle à 80 % contient 77 % des temps réels |
 
 Chaque module garde sa page, avec sa démarche, ses résultats et ses limites.
 
@@ -145,7 +152,7 @@ python -m paddock carte       # carte de vitesse (Monza, qualifications)
 python -m paddock tableau     # tableau de bord sur http://localhost:8501
 python -m paddock exporter    # fichiers du site de rejeu (saisons 2025 et 2026)
 
-pytest                        # 329 tests ; 21 demandent la base locale et sont sautés sans elle
+pytest                        # 331 tests ; 21 demandent la base locale et sont sautés sans elle
 ```
 
 La première commande charge les 24 courses de 2025 sans la télémétrie. La seconde recharge les cinq courses dont les analyses ont besoin, avec la télémétrie de chaque pilote sur son tour le plus rapide. Le premier chargement télécharge environ 300 réponses d'OpenF1. À cause de la limite de débit de l'API (environ 2 s par requête), il faut compter une dizaine de minutes. Les lancements suivants lisent le cache dans `data/raw/` : recharger toute la saison prend alors une dizaine de secondes. Pendant une session de F1 en direct, OpenF1 refuse les requêtes anonymes, même sur les courses passées (erreur 401, « Live F1 session in progress ») : il faut relancer le chargement après la fin de la session.
@@ -202,7 +209,7 @@ projets/paddock/
 │   ├── pneus/            # usure des pneus
 │   ├── carte/            # carte de vitesse
 │   ├── tableau/          # tableau de bord Streamlit
-│   └── rejeu/            # une course rejouée avec d'autres arrêts (en cours)
+│   └── rejeu/            # une course rejouée avec d'autres arrêts
 ├── tests/                # une suite par module, plus le socle
 ├── site/                 # le site de rejeu : courses exportées, moteur TypeScript et quatre pages (Node, ici seulement)
 ├── scripts/              # comparer_nettoyages.py, comparer_tendance_saisons.py, ecrire_parite.py (référence du moteur TypeScript), explorer_validation_rejeu.py, explorer_validation_v2.py, valider_undercut_saison.py (2026 avec les paramètres de 2025)

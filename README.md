@@ -6,11 +6,17 @@ Ce repo, c'est mon carnet de projets. J'y mets ce que je construis pour apprendr
 
 Je l'enrichis au fur et à mesure, donc repassez de temps en temps.
 
+## Le dernier en date
+
+**[paddock-rejeu.vercel.app](https://paddock-rejeu.vercel.app)** : on déplace l'arrêt d'un pilote de Formule 1 dans une vraie course, et on voit où il aurait fini, avec la marge d'erreur. Le moteur a été testé sur 839 vrais arrêts qu'il n'avait jamais vus.
+
+[![L'écran Rejouer : l'arrêt de Norris à Suzuka en 2025, avancé du tour 21 au tour 17](./projets/paddock/docs/rejeu/ecran_rejouer.png)](https://paddock-rejeu.vercel.app)
+
 ## Les projets
 
 | Projet | En deux mots | Domaine | Stack | Statut |
 |---|---|---|---|---|
-| [Paddock, le hub F1](./projets/paddock) | Mes analyses de Formule 1 réunies sur une seule base, chargée course par course : dégradation des pneus et 1 contre 2 arrêts, risque d'undercut en Monte Carlo, usure des pneus dans un duel, carte de vitesse d'un tour et tableau de bord qui rejoue les courses | Data | Python, SQL (SQLite), pandas, statsmodels, Streamlit, Plotly | En cours (v1 du hub) |
+| [Paddock, le hub F1](./projets/paddock) | Mes analyses de Formule 1 réunies sur une seule base, chargée course par course : dégradation des pneus et 1 contre 2 arrêts, risque d'undercut en Monte Carlo, usure des pneus dans un duel, carte de vitesse d'un tour, tableau de bord qui rejoue les courses, et [un site](https://paddock-rejeu.vercel.app) pour déplacer un arrêt | Data | Python, SQL (SQLite), pandas, statsmodels, Streamlit, Plotly, TypeScript, React | En cours (v1 du hub) |
 | [Bot Figgie](./projets/bot-figgie) | Un bot pour Figgie, le jeu de marché de Jane Street : simulateur testé, adversaires variés et mesure par donnes dupliquées, avant un bot qui apprend de chaque partie | IA | Python | Version finale (phase 5v) |
 | [Régimes de marché](./projets/regimes) | Des bots de trading qui s'adaptent à la phase du marché, menés comme une recherche réfutable : protocoles préenregistrés, journal de tous les essais. Résultats : sur 5 marchés, un détecteur de régime ne fait pas mieux qu'un ciblage de volatilité, et le biais d'anticipation des backtests de régimes se réplique partout. Un outil vérifie que les signaux ne lisent pas le futur | Finance quantitative | Python, pandas, hmmlearn, jumpmodels, pytest | En cours (Plan F + outil anti-anticipation) |
 
@@ -21,7 +27,7 @@ Je l'enrichis au fur et à mesure, donc repassez de temps en temps.
 ├── README.md                    # cette page
 ├── .gitignore
 ├── projets/                     # un dossier par projet
-│   ├── paddock/                 # Paddock, le hub F1 (cinq analyses, une base commune)
+│   ├── paddock/                 # Paddock, le hub F1 (six analyses, une base commune)
 │   ├── bot-figgie/              # Bot Figgie (autonome)
 │   └── regimes/                 # Régimes de marché (veille, expériences, outil anti-anticipation)
 └── modele-projet/

@@ -1,10 +1,14 @@
 # Rejeu : et si l'arrêt avait eu lieu plus tôt ?
 
+**Le site : [paddock-rejeu.vercel.app](https://paddock-rejeu.vercel.app)**
+
+[![L'écran Rejouer : l'arrêt de Norris à Suzuka en 2025, avancé du tour 21 au tour 17](ecran_rejouer.png)](https://paddock-rejeu.vercel.app)
+
 > Ce module fait partie de [Paddock](../../README.md), le hub F1 de ce portfolio. Les chemins cités partent de la racine de Paddock (`projets/paddock/`).
 
 Je reprends une vraie course, je déplace l'arrêt d'un pilote, et je calcule où il aurait fini si les autres n'avaient rien changé. Cette page dit surtout jusqu'où on peut croire la réponse : j'ai testé le moteur sur de vrais arrêts, avec des critères écrits avant de lancer chaque test.
 - La version 1, testée sur 739 arrêts de 2025 et 2026, prévoit mieux que les deux calculs simples auxquels je la compare, mais ses intervalles sont trop étroits. **Elle a échoué.**
-- La version 2, testée une seule fois sur 839 arrêts de 2023 et 2024 qu'elle n'avait jamais vus, **remplit les quatre conditions**. La couverture passe de peu : 77 % des temps réels sont dans l'intervalle à 80 %. Le site utilisera cette version.
+- La version 2, testée une seule fois sur 839 arrêts de 2023 et 2024 qu'elle n'avait jamais vus, **remplit les quatre conditions**. La couverture passe de peu : 77 % des temps réels sont dans l'intervalle à 80 %. Le site utilise cette version.
 
 ![Version 2 : erreur du moteur et des deux repères, et couverture de l'intervalle](validation.png)
 
@@ -43,13 +47,13 @@ Je l'ai lancée une fois. Les résultats sont versionnés tels quels, cas par ca
 
 **Les arrêts ratés.** Un arrêt sous drapeau vert est raté s'il coûte plus de 5 s de plus que la perte médiane de la course, hors pénalité : 21 sur 632 chez les pilotes modifiables. Alonso, à Austin en 2026, y perd 29,4 s. Avant, déplacer cet arrêt d'un tour les effaçait, et la stratégie en recevait le mérite. Désormais, ce temps perdu suit l'arrêt de même rang. Une option le retire, et un arrêt supprimé l'emporte avec lui. Comme pour les pénalités, la validation ne s'en sert pas.
 
-**Les tours perdus ou gagnés.** Un pilote finit à son premier passage sur la ligne après l'arrivée du premier. S'il perd ou reprend un tour, un écart en secondes n'a plus de sens. Quand c'est le cas dans la majorité des simulations, le site donne le nombre de tours et aucune seconde. Sinon, les secondes ne portent que sur les simulations au même nombre de tours, et l'écran donne la part des autres.
+**Les tours perdus ou gagnés.** Un pilote finit à son premier passage sur la ligne après l'arrivée du premier. S'il perd ou reprend un tour, un écart en secondes n'a plus de sens. Quand c'est le cas dans la majorité des simulations, le site le dit sur une deuxième ligne et ne donne aucune seconde. Sinon, les secondes ne portent que sur les simulations au même nombre de tours, et l'écran donne la part des autres.
 
 **L'export et le portage.** Chaque course tient dans un fichier de 32 Ko au plus, avec tout ce qu'il faut pour la rejouer sans la base. Le site refait les calculs dans le navigateur, avec un second moteur écrit en TypeScript. Python reste la référence : il écrit les cas que TypeScript doit retrouver.
 
 **L'écran.** On fait glisser un arrêt sur la bande des relais, et la réponse change pendant le geste. Le « pourquoi » décompose le gain en pneus, arrêts, trafic et neutralisations, tour par tour, en moyenne sur les simulations. Le double montré sur le circuit suit la simulation du milieu, pas le scénario central : à Suzuka, arrêt au tour 17, le scénario central annonce +4,2 s quand la moyenne est de +0,1 s.
 
-La phrase principale donne toujours les deux côtés : « Norris aurait fait mieux que 2e dans 32 % des simulations, et moins bien dans 35 %. » Un test vérifie qu'elle ne cite jamais la seule issue favorable quand l'autre atteint 1 %.
+La phrase principale donne toujours les deux côtés : « Norris aurait fait mieux que 2e dans 32 % des simulations, et moins bien dans 35 %. » Un test vérifie qu'elle cite chaque issue, favorable ou non, dès qu'elle atteint 1 %.
 
 **Les trois autres pages.** Courses donne la liste et le niveau de confiance. Méthode explique le principe. Fiabilité reprend cette page en plus court et en langage simple. Tous ses chiffres viennent de `site/public/fiabilite.json`, écrit à partir des CSV : un test change chaque nombre du fichier et vérifie que chacun change à l'écran. Seules les causes des dix pires cas sont écrites à la main, dans `results/v2_validation_pires_causes.csv`.
 
@@ -312,7 +316,7 @@ python -m paddock rejeu calibrer                  # paramètres communs et cas d
 python -m paddock rejeu valider                   # la validation de la version 1, sur dix cœurs en 8 s
 python -m paddock rejeu figure                    # la figure de cette page
 python -m paddock rejeu classer                   # les pénalités et les classements
-python -m paddock exporter                        # les fichiers du site, en 3 s
+python -m paddock exporter                        # les fichiers du site, en 3 s (courses choisies dans site/publication.json)
 python scripts/ecrire_parite.py                   # les cas de référence du moteur TypeScript
 python scripts/explorer_validation_rejeu.py       # version 1 : les calculs faits après coup
 python scripts/explorer_validation_v2.py          # version 2 : sans Spa 2023, et par course
@@ -349,4 +353,4 @@ Tout s'écrit dans `docs/rejeu/results/`. Les tirages ont une graine fixe : rela
 
 ## Statut
 
-En cours. La version 2 du moteur Python a passé la validation. Les courses sont exportées, le moteur TypeScript donne les mêmes résultats, et les quatre pages du site fonctionnent en local. Suite prévue : la mise en ligne.
+En cours. La version 2 du moteur Python a passé la validation. Les courses sont exportées, le moteur TypeScript donne les mêmes résultats, et le site a ses quatre pages. Suite prévue : une mise à jour automatique le lendemain de chaque course.
