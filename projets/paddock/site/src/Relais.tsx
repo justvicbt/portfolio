@@ -37,7 +37,7 @@ export function Reperes({ etat, tours, noms = false }: { etat: string; tours: nu
           {noms && <span className={debut > tours * 0.8 ? 'a-gauche' : ''}>{ETATS[e].court}</span>}
         </div>
       ))}
-      <div className="curseur" />
+      <div className="curseur suit" />
     </div>
   )
 }
@@ -69,6 +69,7 @@ interface Props {
   refuse: boolean
   onDeplacer: (i: number, tour: number) => void
   onRetirer: (i: number) => void
+  /** Le curseur de temps, sur le même axe que les bandes. */
   children: ReactNode
 }
 
@@ -96,9 +97,8 @@ export function Relais({ fiche, tours, vraisArrets, plan, refuse, onDeplacer, on
             </div>
           </>
         )}
-        <Axe tours={tours} />
+        {children}
       </div>
-      {children}
     </div>
   )
 }

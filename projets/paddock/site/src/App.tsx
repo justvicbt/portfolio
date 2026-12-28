@@ -3,18 +3,19 @@ import { type Adresse, ecrireAdresse, ecrirePlan, lireAdresse } from './adresse.
 import { useCalcul } from './calcul.ts'
 import { Cadre } from './Cadre.tsx'
 import { ChoixCourse, ChoixPilote } from './Choix.tsx'
-import { Circuit } from './Circuit.tsx'
 import { type Index, useJson } from './donnees.ts'
 import { Ecart } from './Ecart.tsx'
 import {
   type Course, type FichierCourse, type Pilote, type Plan, arrets, lireCourse, preparerPilote, refus, resteReel, suivreRates,
 } from './moteur/index.ts'
 import { TIRAGES } from './moteur/resultat.ts'
-import { heures, passages } from './piste.ts'
+import { Lecteur, Temps, useLecture } from './lecture.tsx'
+import { heures, passages, suivreEcart } from './piste.ts'
 import { deplacer, dessinable, retirer } from './plan.ts'
 import { CopierLien, Reglages } from './Reglages.tsx'
 import { Relais, neutralisations } from './Relais.tsx'
-import { Issues, PanneauReel, PanneauResultat } from './Resultat.tsx'
+import { Issues, PanneauReel, PanneauResultat, Pourquoi } from './Resultat.tsx'
+import { Scene } from './Scene.tsx'
 import { ETATS, de, entier, famille, majuscule, phrase, phraseRetard, rang, sansCodes, secondes, tours as enTours } from './textes.ts'
 
 /** Adresse et état de l'écran, toujours d'accord. Un nouveau pilote ou une nouvelle course s'ajoute à l'historique. */
@@ -102,7 +103,7 @@ function Rejeu({ fichier, code, adresse, onChange }: PropsRejeu) {
   const choisir = (p: Plan) => onChange({ plan: ecrirePlan(p) === ecrirePlan(pilote!.plan) ? null : p })
   const supprimer = (i: number) => {
     choisir(retirer(plan!, i))
-    document.getElementById('ajouter')?.focus()        // la poignée ou le bouton utilisé disparaît avec l'arrêt
+    document.getElementById('ajouter')?.focus()        // le bouton utilisé disparaît avec l'arrêt
   }
   useEffect(() => {
     document.title = `${nom}, ${fichier.course.nom} ${fichier.course.saison} : rejouer la course`
@@ -111,47 +112,63 @@ function Rejeu({ fichier, code, adresse, onChange }: PropsRejeu) {
   const lien = <CopierLien adresse={ecrireAdresse({ ...adresse, pilote: code })} />
   const reelle = fiche.ecart_classement?.calculee ?? fiche.place
   const double = useMemo(() => resultat && { T: resultat.milieu, arrets: new Set(arrets(plan!)) }, [resultat])
+  const ecart = useMemo(() => double && suivreEcart({ T, arrets: vraisArrets }, { T: double.T, arrets: [...double.arrets] }, fiche.etat_piste), [double])
+  const horloge = useLecture(T, premier, tour, (t) => setTour(Math.max(t, premier)))
   const situation = fiche.place ? `Vraie course : ${rang(fiche.place)}${tours >= T.length ? `, avec ${enTours(tours - T.length + 1)} de retard` : ''}.` : `Vraie course : ${fiche.raison ?? 'non classé'}.`
   return (
-    <>
+    <div className="rejouer" style={{ '--tours': tours } as CSSProperties}>
       <div className="reponse">
-        <h1 aria-live="polite">
-          {!pilote ? `La course ${de(nom)} se consulte, mais ne se modifie pas.`
-            : raison ? "Ce plan n'est pas possible."
-              : erreur ? 'Le calcul a échoué. Rechargez la page.'
-                : resultat ? phrase(nom, resultat, reelle!)
-                  : modifie ? 'Calcul en cours' : `Déplacez ${pilote.plan.length > 2 ? 'un' : "l'"}${pilote.plan.length > 2 ? ' ' : ''}arrêt ${de(nom)}.`}
-        </h1>
-        {pilote && !modifie && (
-          <p className="mode-d-emploi">
-            Faites glisser la barre <span className="si-clair">noire</span><span className="si-sombre">blanche</span> : la course est rejouée {entier(TIRAGES)} fois
-            avec l'usure des pneus mesurée <span className="lie">ce jour-là</span>.
-          </p>
-        )}
-        {resultat && !resultat.gain && <p className="retard">{phraseRetard(resultat)}</p>}
-        {resultat && <Issues r={resultat} reelle={reelle!} />}
-        <p>{pilote ? situation : `${majuscule(fiche.raison ?? `course non rejouable : ${fichier.confiance.raison}`)}. ${fiche.place ? situation : ''}`}</p>
-      </div>
-      <div className="travail" style={{ '--tours': tours } as CSSProperties}>
-        <Relais fiche={fiche} tours={tours} vraisArrets={vraisArrets} plan={plan} refuse={!!raison} onDeplacer={(i, t) => choisir(deplacer(plan!, i, t, pilote!.fin))}
-          onRetirer={supprimer}>
-          <Avis pilote={pilote} plan={plan} raison={raison} normal={normal} purges={resultat?.purges ?? null} fiche={fiche} pilotes={fichier.pilotes}
-            onNormal={(n) => onChange({ normal: n })} />
-          {pilote && <Reglages course={course!} pilote={pilote} plan={plan!} modifie={modifie} onPlan={choisir} onRetirer={supprimer}
-            onReinitialiser={() => onChange({ plan: null, normal: false })}>{lien}</Reglages>}
-          {!pilote && <div className="actions seules">{lien}</div>}
-          <Legende etat={fiche.etat_piste} />
-        </Relais>
-        <div className="cote">
-          {resultat ? <PanneauResultat r={resultat} reelle={reelle!} enCours={enCours} /> : (
-            <PanneauReel place={fiche.place} retard={tours - T.length + 1} arrets={vraisArrets} modifiable={!!pilote && !raison}
-              ecart={course && fiche.place ? ecartAuPremier(course, code) : null} />
-          )}
-          <Circuit fichier={fichier} code={code} rival={rival} double={double} tour={tour} premier={premier} onTour={setTour} />
+        <div>
+          <h1 aria-live="polite">
+            {!pilote ? `La course ${de(nom)} se consulte, mais ne se modifie pas.`
+              : raison ? "Ce plan n'est pas possible."
+                : erreur ? 'Le calcul a échoué. Rechargez la page.'
+                  : resultat ? phrase(nom, resultat, reelle!)
+                    : modifie ? 'Calcul en cours' : `Déplacez ${pilote.plan.length > 2 ? 'un' : "l'"}${pilote.plan.length > 2 ? ' ' : ''}arrêt ${de(nom)}.`}
+          </h1>
+          {resultat && !resultat.gain && <p className="retard">{phraseRetard(resultat)}</p>}
         </div>
-        {rival && T.length > 1 && <Ecart fichier={fichier} code={code} rival={rival} r={resultat} tour={tour} arrets={plan && arrets(plan)} onRival={setRival} onTour={(t) => setTour(Math.max(t, premier))} />}
+        <div className="a-cote">
+          <p>{pilote ? situation : `${majuscule(fiche.raison ?? `course non rejouable : ${fichier.confiance.raison}`)}. ${fiche.place ? situation : ''}`}</p>
+          {pilote && !modifie && (
+            <p className="mode-d-emploi">
+              Faites glisser la barre <span className="si-clair">noire</span><span className="si-sombre">blanche</span> : la course est rejouée {entier(TIRAGES)} fois
+              avec l'usure des pneus mesurée <span className="lie">ce jour-là</span>.
+            </p>
+          )}
+          <p className="refus" role="status">{raison && `Plan refusé : ${raison}.`}</p>
+          {resultat && <Issues r={resultat} reelle={reelle!} />}
+        </div>
       </div>
-    </>
+      <Scene fichier={fichier} code={code} double={double} ecart={ecart} horloge={horloge} />
+      <div className="pupitre">
+        <Lecteur horloge={horloge} />
+        <Relais fiche={fiche} tours={tours} vraisArrets={vraisArrets} plan={plan} refuse={!!raison} onDeplacer={(i, t) => choisir(deplacer(plan!, i, t, pilote!.fin))}
+          onRetirer={(i) => {
+            choisir(retirer(plan!, i))
+            document.querySelector<HTMLElement>(plan!.length > 2 ? '.poignee' : '.temps input')?.focus()       // sans faire défiler jusqu'aux réglages
+          }}>
+          <Temps horloge={horloge} tour={tour} tours={tours} />
+        </Relais>
+        {resultat ? <PanneauResultat r={resultat} reelle={reelle!} enCours={enCours} /> : (
+          <PanneauReel place={fiche.place} retard={tours - T.length + 1} arrets={vraisArrets} modifiable={!!pilote && !raison}
+            ecart={course && fiche.place ? ecartAuPremier(course, code) : null} />
+        )}
+      </div>
+      <div className="suite">
+        <div>
+          {pilote ? (
+            <Reglages course={course!} pilote={pilote} plan={plan!} modifie={modifie} onPlan={choisir} onRetirer={supprimer}
+              onReinitialiser={() => onChange({ plan: null, normal: false })}>{lien}</Reglages>
+          ) : <div className="actions">{lien}</div>}
+          <Avis pilote={pilote} plan={plan} normal={normal} purges={resultat?.purges ?? null} fiche={fiche} pilotes={fichier.pilotes}
+            onNormal={(n) => onChange({ normal: n })} />
+          <Legende etat={fiche.etat_piste} />
+        </div>
+        {resultat?.gain && <Pourquoi gain={resultat.gain} retard={resultat.retard} />}
+      </div>
+      {rival && T.length > 1 && <Ecart fichier={fichier} code={code} rival={rival} r={resultat} tour={tour} arrets={plan && arrets(plan)} onRival={setRival} onTour={(t) => setTour(Math.max(t, premier))} />}
+    </div>
   )
 }
 
@@ -175,7 +192,6 @@ function rivalNaturel(f: FichierCourse, code: string): string | null {
 interface PropsAvis {
   pilote: Pilote | null
   plan: Plan | null
-  raison: string | null
   normal: boolean
   purges: (number | null)[] | null
   fiche: FichierCourse['pilotes'][number]
@@ -183,14 +199,13 @@ interface PropsAvis {
   onNormal: (normal: boolean) => void
 }
 
-/** Tout ce qu'il faut savoir du plan affiché, à côté des bandes. */
-function Avis({ pilote, plan, raison, normal, purges, fiche, pilotes, onNormal }: PropsAvis) {
+/** Tout ce qu'il faut savoir du plan affiché. */
+function Avis({ pilote, plan, normal, purges, fiche, pilotes, onNormal }: PropsAvis) {
   const { ecart_classement: ecart } = fiche
   const rates = pilote && plan ? suivreRates(pilote, plan, normal) : null
   const purge = (tour: number | null) => (tour === null ? "ajoutée au temps d'arrivée" : `purgée à l'arrêt du tour ${tour}`)
   return (
     <div className="avis">
-      <p className="refus" role="status">{raison && `Plan refusé : ${raison}.`}</p>
       {pilote && [...pilote.rates].map(([tour, s]) => (
         <p key={tour}>
           {rates!.disparus.has(tour)

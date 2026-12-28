@@ -1,4 +1,4 @@
-import { type ReactNode, useEffect, useState } from 'react'
+import { type ReactNode, useEffect, useLayoutEffect, useRef, useState } from 'react'
 
 export const DEPOT = 'https://github.com/justvicbt/portfolio'
 export const LICENCE = 'https://creativecommons.org/licenses/by-nc-sa/4.0/'
@@ -10,23 +10,30 @@ export function allerALAncre(): void {
   document.getElementById(location.hash.slice(1))?.scrollIntoView()
 }
 
-/** En-tête, navigation et pied de page, communs aux quatre pages. outils : la deuxième ligne de l'en-tête. */
+/** En-tête, navigation et pied de page, communs aux quatre pages. outils : la course et le pilote de l'écran Rejouer. */
 export function Cadre({ page, titre, outils, children }: { page: string; titre?: string; outils?: ReactNode; children: ReactNode }) {
+  const entete = useRef<HTMLElement>(null)
   useEffect(allerALAncre, [])
+  // La scène occupe ce que l'en-tête laisse libre, sur une ligne ou deux.
+  useLayoutEffect(() => {
+    const guetteur = new ResizeObserver(() => document.documentElement.style.setProperty('--entete', `${entete.current!.offsetHeight}px`))
+    guetteur.observe(entete.current!)
+    return () => guetteur.disconnect()
+  }, [])
   useEffect(() => {
     if (titre) document.title = `${titre}, Paddock`
   }, [titre])
   return (
     <>
-      <header>
+      <header ref={entete}>
         <div className="entete">
           <span className="marque">Paddock</span>
+          {outils}
           <nav aria-label="Pages">
             {PAGES.map(([url, nom]) => <a key={url} href={url} aria-current={url === page ? 'page' : undefined}>{nom}</a>)}
           </nav>
           <Theme />
         </div>
-        {outils && <div className="outils">{outils}</div>}
       </header>
       <main>{children}</main>
       <footer>

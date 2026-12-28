@@ -32,8 +32,8 @@ export function Issues({ r, reelle }: { r: Resultat; reelle: number }) {
 }
 
 /** Places les plus fréquentes, dans l'ordre, et le reste réuni. */
-function Places({ r, reelle }: { r: Resultat; reelle: number }) {
-  const vues = [...r.places].sort((a, b) => b[1] - a[1]).slice(0, PLACES_MAX).filter(([, part]) => part >= 0.01).sort((a, b) => a[0] - b[0])
+function Places({ places, reelle }: { places: Resultat['places']; reelle: number }) {
+  const vues = [...places].sort((a, b) => b[1] - a[1]).slice(0, PLACES_MAX).filter(([, part]) => part >= 0.01).sort((a, b) => a[0] - b[0])
   const autres = 1 - vues.reduce((s, [, part]) => s + part, 0)
   const lignes = [...vues.map(([place, part]) => ({ nom: rang(place), part, vraie: place === reelle })),
     ...(autres >= 0.005 ? [{ nom: 'autre', part: autres, vraie: false }] : [])]
@@ -54,17 +54,16 @@ function Places({ r, reelle }: { r: Resultat; reelle: number }) {
   )
 }
 
-function Gain({ gain }: { gain: NonNullable<Resultat['gain']> }) {
+/** D'où vient le temps gagné, cause par cause. */
+export function Pourquoi({ gain, retard }: { gain: NonNullable<Resultat['gain']>; retard: Resultat['retard'] }) {
   const cles = (Object.keys(NOMS) as (keyof Causes)[]).filter((c) => TOUJOURS.includes(c) || Math.abs(gain.causes[c]) >= 0.05)
   const valeurs = arrondirEnsemble(cles.map((c) => gain.causes[c]))
   const etendue = Math.max(...valeurs.map(Math.abs), Math.abs(gain.bas), Math.abs(gain.haut), 1)
   const x = (s: number) => 50 + (s / etendue) * 50
   const barre = (a: number, b: number) => ({ left: `${x(Math.min(a, b))}%`, width: `${x(Math.max(a, b)) - x(Math.min(a, b))}%` })
   return (
-    <section aria-labelledby="t-gain">
-      <h2 id="t-gain">Temps gagné à l'arrivée</h2>
-      <p className="gain"><strong>{signe(gain.moyenne)}&nbsp;s</strong> en moyenne. Dans 80&nbsp;% des simulations, entre {signe(gain.bas)} et {signe(gain.haut)}&nbsp;s.</p>
-      <h3>Pourquoi</h3>
+    <section aria-labelledby="t-causes">
+      <h2 id="t-causes">Pourquoi</h2>
       <table className="causes">
         <caption className="invisible">Secondes gagnées ou perdues, en moyenne sur les simulations</caption>
         <tbody>
@@ -90,28 +89,26 @@ function Gain({ gain }: { gain: NonNullable<Resultat['gain']> }) {
         </tfoot>
       </table>
       <p className="legende">À droite du trait : temps gagné. À gauche : temps perdu. La ligne grise est l'intervalle à 80 %.</p>
-    </section>
-  )
-}
-
-export function PanneauResultat({ r, reelle, enCours }: { r: Resultat; reelle: number; enCours: boolean }) {
-  const { retard } = r
-  return (
-    <div className="resultat" aria-busy={enCours}>
-      <Places r={r} reelle={reelle} />
-      {r.gain ? <Gain gain={r.gain} /> : (
-        <section aria-labelledby="t-gain">
-          <h2 id="t-gain">Temps gagné à l'arrivée</h2>
-          <p>Le nombre de tours n'est plus celui de la vraie course : un écart en secondes n'aurait pas de sens.</p>
-        </section>
-      )}
-      {r.gain && retard.perdu + retard.gagne > 0 && (
+      {retard.perdu + retard.gagne > 0 && (
         <p className="note">
           {retard.perdu > 0 && `Un tour de retard${retard.reel ? ' de plus' : ''} dans ${pourcent(retard.perdu)} des simulations. `}
           {retard.gagne > 0 && `Un tour de retard en moins dans ${pourcent(retard.gagne)} des simulations. `}
           Ces simulations comptent pour la place, pas pour les secondes.
         </p>
       )}
+    </section>
+  )
+}
+
+export function PanneauResultat({ r: { places, gain }, reelle, enCours }: { r: Resultat; reelle: number; enCours: boolean }) {
+  return (
+    <div className="resultat" aria-busy={enCours}>
+      <Places places={places} reelle={reelle} />
+      <section aria-labelledby="t-gain">
+        <h2 id="t-gain" className="invisible">Temps gagné à l'arrivée</h2>
+        {gain ? <p className="gain">Temps gagné : <strong>{signe(gain.moyenne)}&nbsp;s</strong> en moyenne. Dans 80&nbsp;% des simulations, entre {signe(gain.bas)} et {signe(gain.haut)}&nbsp;s.</p>
+          : <p className="gain">Le nombre de tours n'est plus celui de la vraie course : un écart en secondes n'aurait pas de sens.</p>}
+      </section>
     </div>
   )
 }
