@@ -18,7 +18,7 @@ export function toursCourus(p: Pilote, T: Float64Array): number {
 }
 
 /** Place à l'arrivée : le plus de tours, puis le temps, pénalités comprises entre pilotes du même tour. */
-export function place(p: Pilote, { T, reste }: Arrivee): number {
+export function place(p: Pilote, { T, reste }: Pick<Arrivee, 'T' | 'reste'>): number {
   const tours = toursCourus(p, T)
   const n = Math.min(tours, p.fin)
   let devant = 0
@@ -32,15 +32,15 @@ export function place(p: Pilote, { T, reste }: Arrivee): number {
 }
 
 /** Temps gagné à l'arrivée sur la vraie course, pénalités comprises. N'a de sens qu'au même nombre de tours. */
-export function gain(p: Pilote, { T, reste }: Arrivee): number {
+export function gain(p: Pilote, { T, reste }: Pick<Arrivee, 'T' | 'reste'>): number {
   return p.T[p.fin] + p.reste - (T[p.fin] + reste)
 }
 
 export interface Resultat {
   /** Scénario sans aucun coup du sort. */
   central: { gain: number; place: number }
-  /** Tours de retard sur le premier : dans la vraie course, le plus souvent, et part des simulations où ils diffèrent. */
-  retard: { reel: number; simule: number; change: number }
+  /** Tours de retard sur le premier : dans la vraie course, puis dans la plupart des simulations, avec leur part. */
+  retard: { reel: number; simule: number; part: number; perdu: number; gagne: number }
   /**
    * Gain en secondes, sur les seules simulations au même nombre de tours : moyenne, médiane, intervalle à 80 % et causes, dont
    * la somme est la moyenne. null si la majorité n'a pas le même nombre de tours.
@@ -48,6 +48,8 @@ export interface Resultat {
   gain: { bas: number; mediane: number; haut: number; moyenne: number; causes: Causes } | null
   /** Part des simulations où il finit à chaque place. */
   places: Map<number, number>
+  /** Tour où chaque pénalité est le plus souvent purgée ; null : elle s'ajoute au temps final. */
+  purges: (number | null)[]
   /** Heures de la simulation du milieu, celle dont le temps final est médian. */
   milieu: Float64Array
   /** Heures entre lesquelles passent 80 % des simulations, à chaque tour. */
@@ -62,15 +64,16 @@ export function simuler(p: Pilote, plan: Plan, { tirages = TIRAGES, graine = GRA
     const a = rejouer(p, plan, tirage, { rates, causes })
     return { ...a, causes, tours: toursCourus(p, a.T), place: place(p, a), gain: gain(p, a) }
   })
-  const compter = (valeurs: number[]) => {
-    const parts = new Map<number, number>()
+  const compter = <V>(valeurs: V[]) => {
+    const parts = new Map<V, number>()
     for (const v of valeurs) parts.set(v, (parts.get(v) ?? 0) + 1 / tirages)
-    return new Map([...parts].sort((a, b) => a[0] - b[0]))
+    return parts
   }
+  const frequent = <V>(valeurs: V[]) => [...compter(valeurs)].reduce((a, b) => (b[1] > a[1] ? b : a))
   const memes = fins.filter((a) => a.tours === p.fin)
-  const change = 1 - memes.length / tirages
-  const frequent = [...compter(fins.map((a) => a.tours))].reduce((a, b) => (b[1] > a[1] ? b : a))[0]
-  const tours = change > 0.5 ? frequent : p.fin
+  const majorite = memes.length >= tirages / 2
+  const part = (f: (tours: number) => boolean) => fins.filter((a) => f(a.tours)).length / tirages
+  const tours = majorite ? p.fin : frequent(fins.map((a) => a.tours))[0]
   const milieu = fins.filter((a) => a.tours === tours).sort((a, b) => b.gain - a.gain)
   const gains = memes.map((a) => a.gain)
   const moyenne = (f: (a: (typeof fins)[number]) => number) => memes.reduce((s, a) => s + f(a), 0) / memes.length
@@ -79,12 +82,16 @@ export function simuler(p: Pilote, plan: Plan, { tirages = TIRAGES, graine = GRA
   const quantile = (q: number) => Float64Array.from(p.T.slice(0, p.fin + 1), (_, n) => (n ? centile(fins.map((a) => a.T[n]), q) : NaN))
   return {
     central: { gain: gain(p, centre), place: place(p, centre) },
-    retard: { reel: p.course.tours - p.fin, simule: p.course.tours - tours, change },
-    gain: change > 0.5 ? null : {
+    retard: {
+      reel: p.course.tours - p.fin, simule: p.course.tours - tours, part: part((n) => n === tours), perdu: part((n) => n < p.fin),
+      gagne: part((n) => n > p.fin),
+    },
+    gain: !majorite ? null : {
       bas: centile(gains, 10), mediane: mediane(gains), haut: centile(gains, 90), moyenne: moyenne((a) => a.gain),
       causes: Object.fromEntries(cles.map((c) => [c, moyenne((a) => a.causes[c])])) as unknown as Causes,
     },
-    places: compter(fins.map((a) => a.place)),
+    places: new Map([...compter(fins.map((a) => a.place))].sort((a, b) => a[0] - b[0])),
+    purges: p.penalites.map((_, i) => frequent(fins.map((a) => a.purges[i]))[0]),
     milieu: T,
     bande: { bas: quantile(10), haut: quantile(90) },
   }

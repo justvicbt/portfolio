@@ -22,3 +22,6 @@ venv/
 .DS_Store
 .vscode/
 .idea/
+
+# Captures du site, refaites à chaque vérification
+site/captures/

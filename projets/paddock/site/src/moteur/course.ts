@@ -5,6 +5,8 @@ const VOISINS = 4
 const RATIO_LENT = 1.07
 const MARGE_AGE = 3
 const TRAINS_MAX = 8
+/** Nom des gommes dans une phrase : « en médium ». */
+export const EN_GOMME: Record<Gomme, string> = { S: 'tendre', M: 'médium', H: 'dur', I: 'intermédiaire', W: 'pluie' }
 
 /** G vert, Y jaune, V VSC, S safety car, R drapeau rouge, . tour absent. */
 export const NEUTRE = 'SR'
@@ -123,9 +125,9 @@ export function refus(c: Course, plan: Plan): string | null {
   }
   for (const [i, [debut, gomme, age]] of plan.entries()) {
     const vu = gomme && c.par.modele.gommes.includes(gomme) ? c.par.modele.age_max[gomme] : undefined
-    if (vu === undefined) return `l'usure de la gomme ${gomme} n'est pas estimée sur cette course`
+    if (vu === undefined) return `l'usure du pneu ${gomme ? EN_GOMME[gomme] : 'inconnu'} n'est pas estimée sur cette course`
     if (age + (debuts[i + 1] ?? c.tours + 1) - 1 - debut > vu + MARGE_AGE) {
-      return `relais trop long : personne n'a dépassé ${vu} tours en ${gomme} ce jour-là`
+      return `relais trop long, personne n'a dépassé ${vu} tours en ${EN_GOMME[gomme!]} ce jour-là`
     }
   }
   if (new Set(plan.map((t) => t[1])).size < 2) return 'le règlement impose deux gommes différentes'

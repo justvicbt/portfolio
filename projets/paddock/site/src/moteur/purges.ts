@@ -6,13 +6,14 @@ import type { Pilote } from './pilote.ts'
  */
 export class Purges {
   private readonly p: Pilote
-  private readonly dues: boolean[]
+  /** Tour où chaque pénalité est purgée ; null : elle s'ajoute au temps final. */
+  readonly tours: (number | null)[]
   /** Secondes purgées à chaque arrêt déjà rejoué. */
   readonly faites = new Map<number, number>()
 
   constructor(p: Pilote, premier: number) {
     this.p = p
-    this.dues = p.purgesReelles.map((e) => e === null || e >= premier)
+    this.tours = p.purgesReelles.map((e) => (e !== null && e < premier ? e : null))
     for (const e of p.entrees) if (e < premier) this.faites.set(e, p.purges.get(e) ?? 0)
   }
 
@@ -20,8 +21,8 @@ export class Purges {
   purger(e: number, heure: number): void {
     let secondes = 0
     this.p.penalites.forEach(([sanction, s], i) => {
-      if (!this.dues[i] || heure <= sanction || this.p.etat[e] === 'R') return
-      this.dues[i] = false
+      if (this.tours[i] !== null || heure <= sanction || this.p.etat[e] === 'R') return
+      this.tours[i] = e
       secondes += s
     })
     this.faites.set(e, secondes)
@@ -38,6 +39,6 @@ export class Purges {
   }
 
   reste(): number {
-    return this.p.penalites.reduce((s, [, secondes], i) => s + (this.dues[i] ? secondes : 0), 0)
+    return this.p.penalites.reduce((s, [, secondes], i) => s + (this.tours[i] === null ? secondes : 0), 0)
   }
 }

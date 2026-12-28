@@ -13,6 +13,8 @@ export interface Arrivee {
   T: Float64Array
   /** Pénalités jamais purgées, à ajouter au temps final. */
   reste: number
+  /** Tour où chaque pénalité est purgée ; null : elle s'ajoute au temps final. */
+  purges: (number | null)[]
 }
 
 /** D'où vient l'écart avec la vraie course, en secondes gagnées ; la somme est le gain à l'arrivée. */
@@ -52,7 +54,7 @@ export function rejouer(p: Pilote, plan: Plan, tirage: Tirage, { forcer = false,
   const T = p.T.slice(0, p.fin + 1)
   const premier = forcer ? 2 : premierEcart(p, plan, entrees, rates)
   const purges = new Purges(p, premier)
-  if (premier > p.fin) return { T, reste: purges.reste() }
+  if (premier > p.fin) return { T, reste: purges.reste(), purges: purges.tours }
 
   const stops = liste.map((e, i) => ({ e, perte: tirage.pertes[i + 1] }))
   const perteDe = new Map(stops.map(({ e, perte }) => [e, perte]))
@@ -130,7 +132,7 @@ export function rejouer(p: Pilote, plan: Plan, tirage: Tirage, { forcer = false,
   }
   const reste = purges.reste()
   if (causes) causes.penalites += p.reste - reste
-  return { T, reste }
+  return { T, reste, purges: purges.tours }
 }
 
 /** Premier tour où le plan choisi s'écarte du vrai ; après l'arrivée s'il n'y en a pas. */

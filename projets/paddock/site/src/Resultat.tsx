@@ -1,0 +1,115 @@
+import type { Causes, Resultat } from './moteur/index.ts'
+import { arrondirEnsemble, pourcent, rang, secondes, signe, tours } from './textes.ts'
+
+const PLACES_MAX = 6
+const NOMS: Record<keyof Causes, string> = {
+  pneus: 'Pneus', arrets: 'Arrêts', rates: 'Arrêt raté', trafic: 'Trafic et duels', neutralisations: 'Neutralisations', penalites: 'Pénalités',
+}
+const TOUJOURS: (keyof Causes)[] = ['pneus', 'arrets', 'trafic']
+
+/** Places les plus fréquentes, dans l'ordre, et le reste réuni. */
+function Places({ r, reelle }: { r: Resultat; reelle: number }) {
+  const vues = [...r.places].sort((a, b) => b[1] - a[1]).slice(0, PLACES_MAX).filter(([, part]) => part >= 0.01).sort((a, b) => a[0] - b[0])
+  const autres = 1 - vues.reduce((s, [, part]) => s + part, 0)
+  const lignes = [...vues.map(([place, part]) => ({ nom: rang(place), part, vraie: place === reelle })),
+    ...(autres >= 0.005 ? [{ nom: 'autre', part: autres, vraie: false }] : [])]
+  return (
+    <section aria-labelledby="t-places">
+      <h2 id="t-places">Place à l'arrivée</h2>
+      <ul className="places">
+        {lignes.map(({ nom, part, vraie }) => (
+          <li key={nom}>
+            <span className="rang">{nom}</span>
+            <span className="barre"><span style={{ width: `${part * 100}%` }} /></span>
+            <span className="chiffre">{pourcent(part)}</span>
+            <small>{vraie && 'vraie place'}</small>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
+function Gain({ gain }: { gain: NonNullable<Resultat['gain']> }) {
+  const cles = (Object.keys(NOMS) as (keyof Causes)[]).filter((c) => TOUJOURS.includes(c) || Math.abs(gain.causes[c]) >= 0.05)
+  const valeurs = arrondirEnsemble(cles.map((c) => gain.causes[c]))
+  const etendue = Math.max(...valeurs.map(Math.abs), Math.abs(gain.bas), Math.abs(gain.haut), 1)
+  const x = (s: number) => 50 + (s / etendue) * 50
+  const barre = (a: number, b: number) => ({ left: `${x(Math.min(a, b))}%`, width: `${x(Math.max(a, b)) - x(Math.min(a, b))}%` })
+  return (
+    <section aria-labelledby="t-gain">
+      <h2 id="t-gain">Temps gagné à l'arrivée</h2>
+      <p className="gain"><strong>{signe(gain.moyenne)}&nbsp;s</strong> en moyenne. Dans 80&nbsp;% des simulations, entre {signe(gain.bas)} et {signe(gain.haut)}&nbsp;s.</p>
+      <h3>Pourquoi</h3>
+      <table className="causes">
+        <caption className="invisible">Secondes gagnées ou perdues, en moyenne sur les simulations</caption>
+        <tbody>
+          {cles.map((c, i) => (
+            <tr key={c}>
+              <th scope="row">{NOMS[c]}</th>
+              <td className="echelle" aria-hidden="true"><span className="barre-cause" style={barre(0, valeurs[i])} /></td>
+              <td className="chiffre">{signe(valeurs[i])} s</td>
+            </tr>
+          ))}
+        </tbody>
+        <tfoot>
+          <tr>
+            <th scope="row">Gain moyen</th>
+            <td className="echelle" aria-hidden="true">
+              <span className="intervalle" style={barre(gain.bas, gain.haut)} /><span className="moyenne" style={{ left: `${x(gain.moyenne)}%` }} />
+            </td>
+            <td className="chiffre">{signe(gain.moyenne)} s</td>
+          </tr>
+        </tfoot>
+      </table>
+      <p className="legende">À droite du trait : temps gagné. À gauche : temps perdu. La ligne grise est l'intervalle à 80 %.</p>
+    </section>
+  )
+}
+
+export function PanneauResultat({ r, reelle, enCours }: { r: Resultat; reelle: number; enCours: boolean }) {
+  const { retard } = r
+  return (
+    <div className="resultat" aria-busy={enCours}>
+      <Places r={r} reelle={reelle} />
+      {r.gain ? <Gain gain={r.gain} /> : (
+        <section aria-labelledby="t-gain">
+          <h2 id="t-gain">Temps gagné à l'arrivée</h2>
+          <p>Le nombre de tours n'est plus celui de la vraie course : un écart en secondes n'aurait pas de sens.</p>
+        </section>
+      )}
+      {r.gain && retard.perdu + retard.gagne > 0 && (
+        <p className="note">
+          {retard.perdu > 0 && `Un tour de retard${retard.reel ? ' de plus' : ''} dans ${pourcent(retard.perdu)} des simulations. `}
+          {retard.gagne > 0 && `Un tour de retard en moins dans ${pourcent(retard.gagne)} des simulations. `}
+          Ces simulations comptent pour la place, pas pour les secondes.
+        </p>
+      )}
+    </div>
+  )
+}
+
+interface PropsReel {
+  place: number | null
+  retard: number
+  /** Secondes derrière le premier, au même nombre de tours. */
+  ecart: number | null
+  arrets: number[]
+  modifiable: boolean
+}
+
+export function PanneauReel({ place, retard, ecart, arrets, modifiable }: PropsReel) {
+  return (
+    <section className="resultat reel" aria-labelledby="t-reel">
+      <h2 id="t-reel">La vraie course</h2>
+      <dl>
+        <div><dt>Place</dt><dd>{place ? rang(place) : 'non classé'}</dd></div>
+        {place !== null && place > 1 && (retard > 0 || ecart !== null) && (
+          <div><dt>Derrière le premier</dt><dd>{retard > 0 ? tours(retard) : secondes(ecart!)}</dd></div>
+        )}
+        <div><dt>{arrets.length > 1 ? 'Arrêts' : 'Arrêt'}</dt><dd>{arrets.length ? `tour ${arrets.join(', ')}` : 'aucun'}</dd></div>
+      </dl>
+      {modifiable && <p className="note">La place, le temps gagné et ses causes s'affichent ici dès que vous changez le plan.</p>}
+    </section>
+  )
+}
