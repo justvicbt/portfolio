@@ -17,12 +17,12 @@ export default function Courses() {
       <h1 className="titre-page">{erreur ? "La liste des courses n'a pas pu être lue. Rechargez la page." : 'Choisissez une course à rejouer'}</h1>
       {lu && (
         <>
-          <p>Chaque course s'ajoute le lendemain de l'arrivée. Dernière mise à jour : {complet.format(new Date(lu.genere_le)).replace(/^1 /, '1er ')}.</p>
           <dl className="niveaux">
             {(Object.keys(NIVEAUX) as Niveau[]).map((n) => (
               <div key={n}><dt><span aria-hidden="true">{NIVEAUX[n].forme}</span> {majuscule(n)}, {pluriel(compte(n), 'course')} :</dt><dd>{NIVEAUX[n].sens}</dd></div>
             ))}
           </dl>
+          <p className="legende">Dernière mise à jour : {complet.format(new Date(lu.genere_le)).replace(/^1 /, '1er ')}.</p>
           <div className="saisons">
             {saisons.map((s) => (
               <section key={s} aria-labelledby={`saison-${s}`}>

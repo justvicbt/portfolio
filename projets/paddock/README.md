@@ -1,7 +1,7 @@
 # Paddock
 
 ![Python 3.14](https://img.shields.io/badge/python-3.14-3572a5)
-![331 tests](https://img.shields.io/badge/tests-331%20r%C3%A9ussis-2da44e)
+![351 tests](https://img.shields.io/badge/tests-351%20r%C3%A9ussis-2da44e)
 ![Données OpenF1](https://img.shields.io/badge/donn%C3%A9es-OpenF1-e10600)
 ![47 Grands Prix](https://img.shields.io/badge/Grands%20Prix-47%20%282025--2026%29-6e7781)
 
