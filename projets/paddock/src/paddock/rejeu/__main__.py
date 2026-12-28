@@ -11,6 +11,7 @@
     python -m paddock rejeu valider-v2   # versions 1 et 2 sur 2023 et 2024, base à part, une seule fois (protocole_v2.md)
 
 --version 1 : le premier moteur, dont les intervalles sont trop étroits. Par défaut, la version 2 (docs/rejeu/README.md).
+--arret-normal : retire le temps perdu à un arrêt raté. Sinon, il suit l'arrêt quand on le déplace.
 --arrets : le dernier tour de chaque train. Sans --gommes, les gommes de la vraie course, dans le même ordre.
 """
 import argparse
@@ -23,7 +24,7 @@ from paddock.socle.db import get_engine, read_sql
 
 from .calibration import RESULTATS, SEED, Prete, calibrer, preparer
 from .calibration_v2 import parametrer
-from .moteur import Parametres, Pilote, central, places, refus, rejouer, tirer
+from .moteur import Parametres, Pilote, arrets_rates, arrivee, central, places, refus, rejouer, suivre_rates, tirer
 from .moteur_v2 import ParametresV2, arriver_v2, central_v2, tirer_v2
 
 TIRAGES = 1000
@@ -54,23 +55,31 @@ def plan_choisi(reel, arrets: list[int], gommes: list[str] | None = None) -> lis
     return list(zip([1] + [a + 1 for a in arrets], gommes, ages))
 
 
-def scenario(pilote: Pilote, par: Parametres, plan, tirages: int = TIRAGES) -> dict:
-    """Gain (s) et place à l'arrivée : scénario central, puis tirages. En version 2, pénalités en temps comprises."""
+def scenario(pilote: Pilote, par: Parametres, plan, tirages: int = TIRAGES, normal: bool = False) -> dict:
+    """Gain (s) et place à l'arrivée : scénario central, puis tirages. En version 2, pénalités en temps et arrêts ratés
+    compris ; le gain ne porte alors que sur les tirages où il court le même nombre de tours que dans la vraie course."""
     n_r, n_t = len(pilote.rivaux), pilote.course.n_tours
     v2, reel = isinstance(par, ParametresV2), pilote.T[pilote.fin] + pilote.reste
+    rates = suivre_rates(pilote, par, plan, normal) if v2 else None
     au_centre, au_hasard = (central_v2, tirer_v2) if v2 else (central, tirer)
 
     def finir(tir):
-        T, reste = arriver_v2(pilote, par, plan, tir) if v2 else (rejouer(pilote, par, plan, tir), 0.0)
-        return T[:, -1] + reste, places(pilote, T[:, -1], reste=reste)
-    centre, place = finir(au_centre(par, n_r, n_t))
-    fins, rangs = finir(au_hasard(par, n_r, n_t, tirages, np.random.default_rng(SEED)))
+        if not v2:
+            T = rejouer(pilote, par, plan, tir)
+            return T[:, -1], places(pilote, T[:, -1]), np.full(len(T), pilote.fin)
+        T, reste = arriver_v2(pilote, par, plan, tir, rates=rates)
+        return T[:, -1] + reste, *arrivee(pilote, T, reste)[::-1]
+    centre, place, _ = finir(au_centre(par, n_r, n_t))
+    fins, rangs, tours = finir(au_hasard(par, n_r, n_t, tirages, np.random.default_rng(SEED)))
+    memes = tours == pilote.fin
+    fins = fins[memes] if memes.any() else np.array([np.nan])
     bas, haut = np.percentile(reel - fins, [10, 90])
     return {"arrets": " ".join(str(p[0] - 1) for p in plan[1:]), "gain_central_s": float(reel - centre[0]),
             "place_centrale": int(place[0]), "gain_median_s": float(np.median(reel - fins)),
             "gain_bas_80": float(bas), "gain_haut_80": float(haut),
             **{f"part_place_{r}": float((rangs == r).mean()) for r in (1, 2, 3)},
-            "part_place_4_ou_plus": float((rangs >= 4).mean())}
+            "part_place_4_ou_plus": float((rangs >= 4).mean()), "part_tour_perdu": float((tours < pilote.fin).mean()),
+            "part_tour_gagne": float((tours > pilote.fin).mean())}
 
 
 def reference(resultats=RESULTATS, version: int = 1) -> pd.DataFrame:
@@ -78,7 +87,7 @@ def reference(resultats=RESULTATS, version: int = 1) -> pd.DataFrame:
     saison, circuit, nom, tours = SUZUKA
     p, par = ouvrir(saison, circuit, resultats, version)
     pilote = Pilote(p.course, nom, par.modele, par.autres.air, penalites=version == 2)
-    return pd.DataFrame([scenario(pilote, par, plan_choisi(pilote.plan, [n])) for n in tours])
+    return pd.DataFrame([scenario(pilote, par, plan_choisi(pilote.plan, [n])) for n in tours]).drop(columns=["part_tour_perdu", "part_tour_gagne"])
 
 
 def main() -> None:
@@ -129,6 +138,7 @@ def main() -> None:
     a.add_argument("--pilote", required=True)
     a.add_argument("--arrets", type=int, nargs="+", required=True)
     a.add_argument("--gommes", nargs="+")
+    a.add_argument("--arret-normal", action="store_true")
     a.add_argument("--version", type=int, choices=(1, 2), default=2)
     o = a.parse_args()
     try:
@@ -143,7 +153,7 @@ def main() -> None:
             raise ValueError(f"plan refusé : {raison}")
     except ValueError as exc:
         sys.exit(str(exc))
-    r = scenario(pilote, par, plan)
+    r = scenario(pilote, par, plan, normal=o.arret_normal)
     place = places(pilote, pilote.T[[pilote.fin]], reste=pilote.reste)[0]
     officielle = p.course.places.get(o.pilote)
     print(f"{p.course.nom}, {o.pilote} (confiance : {p.niveau}{f', {p.raison}' if p.raison else ''})")
@@ -153,9 +163,18 @@ def main() -> None:
         print(f"Classement officiel : {officielle}e, voir docs/rejeu/results/classements.csv")
     for (_, s), e in zip(pilote.penalites, p.course.purges(o.pilote)):
         print(f"Pénalité de {s:.0f} s, " + (f"purgée à l'arrêt du tour {e}" if e else "ajoutée au temps final"))
+    if o.version == 2:
+        disparus = suivre_rates(pilote, par, plan).disparus
+        for e, s in arrets_rates(pilote, par).items():
+            print(f"Arrêt raté au tour {e} ({s:.1f} s de plus que la normale) : " + (
+                "surcoût retiré" if o.arret_normal else "arrêt supprimé, le surcoût disparaît" if e in disparus else "le surcoût suit l'arrêt"))
     print(f"Si les autres n'avaient rien changé, arrêt au tour {r['arrets'].replace(' ', ' puis ')} :")
-    print(f"  gain entre {r['gain_bas_80']:+.1f} et {r['gain_haut_80']:+.1f} s (80 % des simulations), "
-          f"scénario central {r['gain_central_s']:+.1f} s")
+    for part, texte in ((r["part_tour_perdu"], "un tour de retard de plus"), (r["part_tour_gagne"], "un tour de retard de moins")):
+        if part:
+            print(f"  finit avec {texte} dans {part:.0%} des simulations")
+    if r["part_tour_perdu"] + r["part_tour_gagne"] <= 0.5:
+        print(f"  gain entre {r['gain_bas_80']:+.1f} et {r['gain_haut_80']:+.1f} s (80 % des simulations"
+              f"{' au même nombre de tours' if r['part_tour_perdu'] + r['part_tour_gagne'] else ''}), scénario central {r['gain_central_s']:+.1f} s")
     print("  place : " + ", ".join(f"{k}e {r[f'part_place_{k}']:.0%}" for k in (1, 2, 3))
           + f", 4e ou plus {r['part_place_4_ou_plus']:.0%}")
 

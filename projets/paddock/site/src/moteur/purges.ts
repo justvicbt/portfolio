@@ -28,10 +28,10 @@ export class Purges {
   }
 
   /** Secondes à ajouter au tour n, d'entrée ou de sortie, hors file. */
-  surcout(n: number, entrees: Set<number>): number {
+  surcout(n: number, gardes: Set<number>): number {
     const { partEntree } = this.p.course.par
     const cout = (e: number, part: number) => {
-      const reelle = this.p.etat[n] === 'V' || entrees.has(e) ? (this.p.purges.get(e) ?? 0) : 0
+      const reelle = this.p.etat[n] === 'V' || gardes.has(e) ? (this.p.purges.get(e) ?? 0) : 0
       return part * (this.faites.get(e) ?? 0) - part * reelle
     }
     return cout(n, partEntree) + cout(n - 1, 1 - partEntree)

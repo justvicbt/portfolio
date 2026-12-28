@@ -5,6 +5,8 @@ import type { Gomme, Plan } from './types.ts'
 export const EPS = 1e-6
 const TRAFIC_S = 1.5
 const VOISINS = 4
+/** Au-delà de la perte médiane, hors pénalité, un arrêt sous drapeau vert est raté. */
+const RATE_S = 5
 
 /** Rivaux dans une fenêtre neutralisée à la fin d'un tour, rangés dans l'ordre attendu de la file. */
 export interface TourDeFile {
@@ -43,6 +45,8 @@ export interface Pilote {
   base: Float64Array
   niveau: number
   surcout: Map<number, number>
+  /** Vrais arrêts ratés : tour d'entrée -> secondes perdues au-delà de la perte médiane. */
+  rates: Map<number, number>
   fenetres: Fenetre[]
   penalites: [heure: number, secondes: number][]
   purgesReelles: (number | null)[]
@@ -119,13 +123,20 @@ export function preparerPilote(c: Course, code: string): Pilote {
   reelles.forEach((e, i) => {
     if (e !== null) purges.set(e, (purges.get(e) ?? 0) + penalites[i][1])
   })
+  const rates = new Map<number, number>()
+  for (const e of entrees) {
+    const [entree, sortie] = [surcout.get(e), surcout.get(e + 1)]
+    if (entree === undefined || sortie === undefined) continue
+    const enPlus = entree + sortie - (purges.get(e) ?? 0) - c.par.perteMediane
+    if (enPlus > RATE_S) rates.set(e, enPlus)
+  }
   const p: Pilote = {
     course: c, j, plan, entrees, fin, T, duree, etat, rivaux, TT, passages,
     hors: c.stands.map((l, n) => rivaux.map((i) => l[i] || c.lent[n][i])),
     attendu: c.attendu.map((l) => Float64Array.from(rivaux, (i) => l[i])),
     tete: Float64Array.from(TT, (l) => l.reduce((min, t) => (t < min || Number.isNaN(min) ? t : min), NaN)),
     tourVert: mediane(c.duree.flatMap((l, n) => rivaux.filter((i) => c.propre[n][i]).map((i) => l[i]))),
-    base, niveau: fiche.niveau ?? mediane(nu), surcout, fenetres: [],
+    base, niveau: fiche.niveau ?? mediane(nu), surcout, rates, fenetres: [],
     penalites, purgesReelles: reelles, purges, reste: resteReel(c, j), restes: rivaux.map((i) => resteReel(c, i)),
   }
   for (let n = 2; n <= fin; n++) {

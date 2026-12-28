@@ -18,7 +18,7 @@ console.log(`Suzuka 2025, Norris, premier calcul, lecture comprise : ${ms(chrono
 
 const mesures = parite().map((c) => {
   const p = preparerPilote(lireCourse(fichierCourse(c.course)), c.pilote)
-  return { nom: nommer(c), calcul: milieu(Array.from({ length: PASSES }, () => chrono(() => simuler(p, c.plan)))) }
+  return { nom: nommer(c), calcul: milieu(Array.from({ length: PASSES }, () => chrono(() => simuler(p, c.plan, { normal: c.normal })))) }
 })
 const lent = mesures.reduce((a, b) => (b.calcul > a.calcul ? b : a))
 console.log(`${mesures.length} scénarios de 1 000 tirages, médiane de ${PASSES} passes : ${ms(milieu(mesures.map((m) => m.calcul)))}`)

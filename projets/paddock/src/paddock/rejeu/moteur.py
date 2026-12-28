@@ -6,7 +6,8 @@ Sur le site, le tour de référence est le vrai tour, air sale et arrêt retiré
 connu), c'est la moyenne des derniers tours connus : rien de ce que le pilote a fait ensuite n'est lu.
 Les rivaux gardent leur course réelle. Tout se calcule sur plusieurs tirages à la fois (une ligne par tirage).
 """
-from dataclasses import dataclass
+from dataclasses import dataclass, field
+from itertools import combinations
 
 import numpy as np
 
@@ -23,6 +24,7 @@ MIN_REFERENCE = 3
 TRAINS_MAX = 8
 MARGE_AGE = 3
 PERTE_MIN_S = 5.0            # en dessous, le train a changé sans arrêt mesurable
+RATE_S = 5.0                 # au-delà de la perte médiane, hors pénalité, un arrêt sous drapeau vert est raté
 EPS = 1e-6                   # les heures sont arrondies à la microseconde : le plan réel redonne la course exacte
 
 
@@ -173,6 +175,39 @@ class Pilote:
         return _ecart(self.passages, t)
 
 
+@dataclass
+class Rates:
+    """Ce que les vrais arrêts ratés changent au plan choisi. Par défaut, rien : la validation ne s'en sert pas."""
+    refaits: set[int] = field(default_factory=set)            # arrêts gardés à leur tour, mais refaits à la perte normale
+    ajouts: dict[int, float] = field(default_factory=dict)    # tour d'entrée choisi -> secondes perdues en plus
+    disparus: dict[int, float] = field(default_factory=dict)  # vrais arrêts supprimés, avec leur surcoût
+
+
+def arrets_rates(p: Pilote, par: Parametres) -> dict[int, float]:
+    """Vrais arrêts ratés sous drapeau vert : tour d'entrée -> secondes perdues au-delà de la perte médiane."""
+    en_plus = {e: p.surcout[e] + p.surcout[e + 1] - p.purges.get(e, 0.0) - float(np.median(par.pertes))
+               for e in sorted(p.entrees) if e in p.surcout and e + 1 in p.surcout}
+    return {e: s for e, s in en_plus.items() if s > RATE_S}
+
+
+def apparier(vrais: list[int], choisis: list[int]) -> dict[int, int]:
+    """Vrai arrêt -> arrêt choisi. Même nombre d'arrêts : même rang. Sinon, dans l'ordre, au plus près."""
+    k = min(len(vrais), len(choisis))
+    paires = [list(zip(v, c)) for v in combinations(vrais, k) for c in combinations(choisis, k)]
+    return dict(min(paires, key=lambda q: sum(abs(v - c) for v, c in q)))
+
+
+def suivre_rates(p: Pilote, par: Parametres, plan, normal: bool = False) -> Rates:
+    """Le surcoût d'un arrêt raté suit cet arrêt quand on le déplace. normal : on le retire, l'arrêt coûte la perte normale."""
+    rates, choisis = arrets_rates(p, par), [q[0] - 1 for q in plan[1:]]
+    paires = apparier(sorted(p.entrees), choisis)
+    suivis = {} if normal else {paires[e]: s for e, s in rates.items() if e in paires}
+    return Rates({e for e, s in rates.items() if e in choisis and suivis.get(e) != s},
+                 # Sous drapeau rouge, la voiture est déjà arrêtée : un changement lent ne coûte rien.
+                 {e: s for e, s in suivis.items() if rates.get(e) != s and p.etat[e] != "RED"},
+                 {e: s for e, s in rates.items() if e not in paires})
+
+
 def arrets_mesures(course: Course, mod: Modele, air: float) -> list[tuple[str, float, float]]:
     """(pilote, surcoût du tour d'entrée, surcoût du tour de sortie) de chaque arrêt sous drapeau vert.
 
@@ -242,18 +277,20 @@ def refus(course: Course, plan: list[tuple[int, str, int]], gommes: list[str]) -
 
 
 def rejouer(p: Pilote, par: Parametres, plan, tir: Tirages, forcer: bool = False, duels: bool = True,
-            file=None, purge=None) -> np.ndarray:
+            file=None, purge=None, rates: Rates | None = None) -> np.ndarray:
     """Heures de passage [tirage, tour] avec le plan choisi. forcer : tout recalculer, même le plan réel.
     duels=False : on dépasse librement (repère de la validation). file : la file derrière la safety car de la version 2
-    (moteur_v2.py) ; par défaut, celle de la version 1. purge : ses pénalités en temps, sinon aucune."""
-    fin, n_tir = p.fin, len(tir.m)
+    (moteur_v2.py) ; par défaut, celle de la version 1. purge : ses pénalités en temps, sinon aucune. rates : ses arrêts
+    ratés ; par défaut, un arrêt déplacé coûte la perte normale."""
+    fin, n_tir, rates = p.fin, len(tir.m), rates or Rates()
     entrees = {q[0] - 1 for q in plan[1:]}
+    gardes = (p.entrees & entrees) - rates.refaits if p.coupe is None else set()
     T = np.tile(p.T[:fin + 1], (n_tir, 1))
     if p.coupe is not None:
         premier = p.coupe + 1
     else:
         premier = 2 if forcer else next((n for n in range(2, fin + 1) if etat_pneu(plan, n) != etat_pneu(p.plan, n)
-                                         or (n in entrees) != (n in p.entrees)), None)
+                                         or (n in entrees) != (n in p.entrees) or n in rates.refaits), None)
     if purge:
         purge.debut(premier or fin + 1)
     if premier is None:
@@ -270,7 +307,7 @@ def rejouer(p: Pilote, par: Parametres, plan, tir: Tirages, forcer: bool = False
             entree = t if fenetre[0] == n else np.full(n_tir, p.T[fenetre[0] - 1])
             if file:
                 T[:, n:fenetre[1] + 1] = file(p, par, tir, fenetre[0], min(fenetre[1], fin), entree, entrees, plan,
-                                                  purge)[:, n - fenetre[0]:]
+                                                  purge, rates.ajouts)[:, n - fenetre[0]:]
             for x in range(n, min(fenetre[1], fin) + 1) if not file else ():
                 T[:, x] = _dans_la_file(p, par, tir, fenetre[0], x, entree, entrees, plan)
             t, n = T[:, min(fenetre[1], fin)].copy(), fenetre[1] + 1
@@ -293,14 +330,16 @@ def rejouer(p: Pilote, par: Parametres, plan, tir: Tirages, forcer: bool = False
                 if e not in entrees:
                     x = x - perte * part * par.autres.ratio_vsc
             elif e in entrees:
-                if reel and e in p.entrees:
+                if e in gardes:
                     x = x + p.surcout[n]
                 else:
                     x = x + tir.pertes[:, train(plan, e) + 1] * part * (par.autres.ratio_vsc if vsc else 1.0)
+            if e in rates.ajouts:
+                x = x + rates.ajouts[e] * part
         if purge:
             if n in entrees:
                 purge.purger(n, t + x)
-            x = x + purge.surcout(n, vsc, entrees)
+            x = x + purge.surcout(n, vsc, gardes)
         libre = t + x
         if lutte and not vsc and not arret:
             libre = lutte.jouer(n, t, libre, p.niveau + niveau_pneu[n] + alea)
@@ -401,3 +440,23 @@ def places(p: Pilote, t: np.ndarray, n: int | None = None, reste: float | np.nda
     if p.coupe is None and n == p.fin:       # un rival qui abandonne ensuite ne compte pas à l'arrivée
         rivaux = rivaux[[d in p.course.classes for d in p.rivaux]]
     return 1 + (rivaux[np.isfinite(rivaux)] < t[:, None]).sum(axis=1)
+
+
+def tours_courus(p: Pilote, T: np.ndarray) -> np.ndarray:
+    """Tours bouclés par chaque tirage. La course d'un pilote s'arrête à son premier passage sur la ligne après l'arrivée du
+    premier : trop lent, il perd un tour ; assez rapide, il en court un de plus que dans la vraie course (fin + 1)."""
+    apres = T[:, :p.fin + 1] >= np.nanmin(p.TT[p.course.n_tours])
+    return np.where(apres.any(axis=1), apres.argmax(axis=1), min(p.fin + 1, p.course.n_tours))
+
+
+def arrivee(p: Pilote, T: np.ndarray, reste: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """(tours courus, place à l'arrivée) de chaque tirage : le plus de tours, puis le temps, pénalités comprises."""
+    tours, out = tours_courus(p, T), places(p, T[:, p.fin], reste=reste)
+    en_course = np.array([d in p.course.classes for d in p.rivaux])
+    derniers = np.array([np.flatnonzero(np.isfinite(t)).max(initial=0) for t in p.TT.T])
+    for n in set(tours.tolist()) - {p.fin}:
+        ici, k = tours == n, min(n, p.fin)
+        t = T[ici, k][:, None]
+        devant = np.where(derniers == k, (k == n) & (p.TT[k] + p.restes < t + reste[ici][:, None]), p.TT[k] < t)
+        out[ici] = 1 + (devant & en_course).sum(axis=1)
+    return tours, out

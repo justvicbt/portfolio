@@ -12,7 +12,7 @@ import numpy as np
 
 from .course import Course
 from .modele import Modele
-from .moteur import ECART_FILE_S, Parametres, Pilote, Tirages, _cout_neutralise, central, rejouer, tirer, train
+from .moteur import ECART_FILE_S, Parametres, Pilote, Rates, Tirages, _cout_neutralise, central, rejouer, tirer, train
 
 # Tour d'un retardataire autorisé à reprendre son tour, en tours verts : premier quartile de 226 tours de 2025 et 2026,
 # les plus lents étant courus une fois la file rejointe.
@@ -82,10 +82,11 @@ def rejouer_v2(p: Pilote, par: ParametresV2, plan, tir: TiragesV2, forcer: bool 
     return arriver_v2(p, par, plan, tir, forcer)[0]
 
 
-def arriver_v2(p: Pilote, par: ParametresV2, plan, tir: TiragesV2, forcer: bool = False) -> tuple[np.ndarray, np.ndarray]:
+def arriver_v2(p: Pilote, par: ParametresV2, plan, tir: TiragesV2, forcer: bool = False,
+               rates: Rates | None = None) -> tuple[np.ndarray, np.ndarray]:
     """Heures de passage [tirage, tour], et pénalités à ajouter au temps final de chaque tirage."""
     purge = Purges(p, par.part_entree, len(tir.m)) if p.penalites else None
-    T = rejouer(p, par, plan, tir, forcer=forcer, file=file, purge=purge)
+    T = rejouer(p, par, plan, tir, forcer=forcer, file=file, purge=purge, rates=rates)
     return T, purge.dues @ purge.secondes if purge else np.zeros(len(tir.m))
 
 
@@ -113,19 +114,19 @@ class Purges:
         self.dues &= ~ici
         self.faites[e] = ici @ self.secondes
 
-    def surcout(self, n: int, vsc: bool, entrees: set) -> np.ndarray:
+    def surcout(self, n: int, vsc: bool, gardes: set) -> np.ndarray:
         """Secondes à ajouter au tour n, d'entrée ou de sortie, hors file."""
         s = np.zeros(len(self.dues))
         for e, part in zip((n, n - 1), self.parts):
             if e in self.faites:
                 s += part * self.faites[e]
-            if e in self.p.purges and (vsc or e in entrees):   # sous VSC, on part toujours de son vrai tour
+            if e in self.p.purges and (vsc or e in gardes):   # sous VSC, on part toujours de son vrai tour
                 s -= part * self.p.purges[e]
         return s
 
 
 def file(p: Pilote, par: ParametresV2, tir: TiragesV2, a: int, fin: int, entree: np.ndarray, entrees: set, plan,
-         purge: Purges | None = None) -> np.ndarray:
+         purge: Purges | None = None, ajouts: dict[int, float] | None = None) -> np.ndarray:
     """Heures [tirage, tour a à fin] dans une fenêtre neutralisée ouverte au tour a, entrée à l'heure entree.
 
     Sur le site, le vrai plan suit le même calcul avec les mêmes tirages : seul l'écart entre les deux s'ajoute à la
@@ -139,7 +140,8 @@ def file(p: Pilote, par: ParametresV2, tir: TiragesV2, a: int, fin: int, entree:
                     {e: perte for e in sorted(p.entrees) if a - 1 <= e <= fin}, p.purges)
 
     def heures(purges):
-        return np.round(p.T[a:fin + 1] + (attendre(p, par, tir, k, a, fin, entree, pertes, purges) - reel), 6)
+        en_plus = {e: purges.get(e, 0.0) + (ajouts or {}).get(e, 0.0) for e in pertes}     # arrêt raté compris
+        return np.round(p.T[a:fin + 1] + (attendre(p, par, tir, k, a, fin, entree, pertes, en_plus) - reel), 6)
     if not purge:
         return heures({})
     # Un premier calcul avec les vraies purges des arrêts gardés dit à quelle heure finit chaque arrêt, donc ce qu'il purge.

@@ -11,16 +11,17 @@ interface Scenario {
   course: string
   pilote: string
   plan: Plan
+  normal: boolean
   situations: string[]
 }
 
 /** Un scénario calculé par Python : d'abord le scénario central, puis un résultat par tirage. */
 export interface Cas extends Scenario {
   tirages: Hasard[]
-  attendus: { passages: number[]; reste: number; place: number }[]
+  attendus: { passages: number[]; reste: number; tours: number; place: number }[]
 }
 
-export type Mesure = 'bas' | 'mediane' | 'haut' | 'place'
+export type Mesure = 'bas' | 'mediane' | 'haut' | 'place' | 'change'
 
 /** 1 000 tirages de Python, refaits avec plusieurs graines. */
 export type Distribution = Scenario & { graines: number; tirages: number } & Record<Mesure, { moyenne: number; ecart_type: number }>

@@ -12,7 +12,7 @@ const ALLURE_LIBEREE = 1.03
  * même calcul : seul l'écart entre les deux s'ajoute à la vraie course.
  */
 export function traverser(p: Pilote, tirage: Tirage, f: Fenetre, entree: number, arretsChoisis: { e: number; perte: number }[],
-  purges: Purges): number[] {
+  purges: Purges, ajouts: Map<number, number>): number[] {
   const { debut: a, fin } = f
   const { perteMediane } = p.course.par
   const erreur = tirage.file[Math.min(p.fenetres.indexOf(f), FENETRES_MAX - 1)]
@@ -22,7 +22,7 @@ export function traverser(p: Pilote, tirage: Tirage, f: Fenetre, entree: number,
   const vrais = [...p.entrees].filter(dedans).map((e) => ({ e, perte: perteMediane, purge: p.purges.get(e) ?? 0 }))
   const reel = attendre(p, f, erreur, p.T[a - 1], vrais)
   const heures = (secondes: (e: number) => number) =>
-    attendre(p, f, erreur, entree, choisis.map((s) => ({ ...s, purge: secondes(s.e) }))).map((t, i) => arrondir(p.T[a + i] + (t - reel[i])))
+    attendre(p, f, erreur, entree, choisis.map((s) => ({ ...s, purge: secondes(s.e) + (ajouts.get(s.e) ?? 0) }))).map((t, i) => arrondir(p.T[a + i] + (t - reel[i])))
 
   // Un premier calcul avec les vraies purges des arrêts gardés dit à quelle heure finit chaque arrêt, donc ce qu'il purge.
   const avant = new Map(choisis.map(({ e }) => [e, purges.faites.get(e) ?? p.purges.get(e) ?? 0]))
