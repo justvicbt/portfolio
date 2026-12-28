@@ -88,8 +88,7 @@ def en_json(engine, session_key: int) -> dict:
     identites = read_sql(engine, "SELECT acronym, full_name, team, team_colour FROM drivers WHERE session_key = :k",
                          k=session_key).set_index("acronym")
     classement = classer(c)
-    # La place recalculée se compare au rang parmi les pilotes classés, que la place officielle redonne sauf exception.
-    calculee = {r.pilote: int(r.officielle if r.calculee == r.rang_officiel else r.calculee) for r in classement.itertuples()}
+    calculee = classement.set_index("pilote")["calculee"].to_dict()
     lus = pd.read_csv(RESULTATS / "classements.csv", keep_default_na=False)
     lus = lus[(lus["annee"] == c.annee) & (lus["circuit"] == c.circuit)]
     causes = dict(zip(lus["pilote"], lus["cause"]))

@@ -29,14 +29,15 @@ def classer(course: Course) -> pd.DataFrame:
                      columns=["pilote", "officielle", "tours"]).query("tours > 0")
     t["temps"] = [course.T[n, course.col(d)] + course.reste(d) for d, n in zip(t["pilote"], t["tours"])]
     t["calculee"] = t.sort_values(["tours", "temps"], ascending=[False, True]).assign(r=range(1, len(t) + 1))["r"]
-    t["rang_officiel"] = t["officielle"].rank().astype(int)
+    t["rang_officiel"] = t["officielle"].rank().astype(int)      # sans les abandons classés, que la place officielle compte
     return t.sort_values("officielle").reset_index(drop=True)
 
 
-def causes(t: pd.DataFrame, officiel: dict[str, dict], messages: pd.Series) -> pd.Series:
+def causes(t: pd.DataFrame, officiel: dict[str, dict], messages: pd.Series, abandons: dict[str, int] | None = None) -> pd.Series:
     """Pourquoi chaque place recalculée diffère de l'officielle, d'après les écarts officiels ; vide si on ne sait pas.
 
-    Une sanction prise après l'arrivée n'est pas dans les messages : elle se lit dans l'écart officiel au vainqueur."""
+    Une sanction prise après l'arrivée n'est pas dans les messages : elle se lit dans l'écart officiel au vainqueur.
+    abandons : place officielle des pilotes qui ont abandonné, mais assez roulé pour être classés."""
     t = t.set_index("pilote")
     gap = pd.Series({d: officiel.get(d, {}).get("gap_to_leader") for d in t.index}, dtype=object)
     connus = gap.map(lambda g: isinstance(g, (int, float))) & (t["tours"] == t["tours"].max())
@@ -67,6 +68,10 @@ def causes(t: pd.DataFrame, officiel: dict[str, dict], messages: pd.Series) -> p
             nous, eux = abs(t["temps"][d] - t["temps"][x]), gap[b] - gap[a]
             if max(nous, eux) < TOLERANCE_S:
                 out[d] = f"{nous:.3f} s entre {a} et {b} dans nos heures, {eux:.3f} s à l'officiel".replace(".", ",")
+    for d in t.index[(t["calculee"] == t["rang_officiel"]) & (t["calculee"] != t["officielle"])]:
+        devant = [x for x, place in (abandons or {}).items() if place < t["officielle"][d]]
+        if devant:
+            out[d] = f"{', '.join(devant)} : abandon, mais classé devant"
     return pd.Series(out, dtype=object)
 
 
@@ -102,11 +107,13 @@ def _course(session_key: int) -> tuple[pd.DataFrame, pd.DataFrame]:
             penalites.append(r)
 
     t = classer(c)
-    faux = t[t["calculee"] != t["rang_officiel"]]
+    faux = t[t["calculee"] != t["officielle"]]
     if faux.empty:
         return pd.DataFrame(penalites), pd.DataFrame()
     officiel = _officiel(session_key)
-    pourquoi = causes(t, {d: officiel.get(int(n), {}) for d, n in numeros.items()}, messages)
+    abandons = read_sql(engine, "SELECT d.acronym, r.position FROM results r JOIN drivers d USING (session_key, driver_number) "
+                                "WHERE session_key = :k AND r.status <> 'FINISHED' AND r.position IS NOT NULL", k=session_key)
+    pourquoi = causes(t, {d: officiel.get(int(n), {}) for d, n in numeros.items()}, messages, dict(abandons.to_numpy()))
     faux = faux.assign(cause=faux["pilote"].map(pourquoi).fillna(""), **ici)
     return pd.DataFrame(penalites), faux[["annee", "circuit", "pilote", "officielle", "rang_officiel", "calculee", "cause"]]
 

@@ -8,6 +8,7 @@ from jsonschema import Draft202012Validator
 
 from paddock.rejeu.calibration import RESULTATS, preparer
 from paddock.rejeu.calibration_v2 import parametrer
+from paddock.rejeu.classement import classer
 from paddock.rejeu.export import SITE, fiabilite, lire, nom_de_fichier
 from paddock.rejeu.moteur import Pilote, places, refus
 from paddock.rejeu.moteur_v2 import arriver_v2, central_v2, tirer_v2
@@ -41,6 +42,27 @@ def test_index_et_fichiers_se_correspondent():
         f = json.loads((SITE / "courses" / f"{c['fichier']}.json").read_text())
         assert (c["niveau"], c["raison"]) == (f["confiance"]["niveau"], f["confiance"]["raison"])
         assert c["modifiables"] == sum(p["modifiable"] for p in f["pilotes"])
+
+
+def test_tout_ecart_avec_la_place_officielle_est_signale():
+    """Le classement des heures du fichier, refait pour chaque pilote classé, et la place du moteur pour les modifiables."""
+    ecarts = 0
+    for chemin in FICHIERS:
+        f = json.loads(chemin.read_text())
+        course, par = lire(f)
+        calculee = classer(course).set_index("pilote")["calculee"]
+        for p in f["pilotes"]:
+            if p["place"] is None or p["code"] not in calculee:
+                assert p["ecart_classement"] is None
+                continue
+            place, signale = int(calculee[p["code"]]), p["ecart_classement"]
+            assert (signale is not None) == (place != p["place"]), (chemin.name, p["code"], place, p["place"])
+            assert signale is None or signale["calculee"] == place and signale["cause"], (chemin.name, p["code"])
+            ecarts += signale is not None
+            if p["modifiable"]:
+                q = Pilote(course, p["code"], par.modele, par.autres.air, penalites=True)
+                assert places(q, q.T[[q.fin]], reste=q.reste)[0] == place, (chemin.name, p["code"])
+    assert ecarts > 40
 
 
 def test_la_page_fiabilite_vient_des_csv():
