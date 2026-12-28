@@ -65,6 +65,7 @@ export default function Methode() {
               <strong>Données.</strong> <a href="https://openf1.org">OpenF1</a>, sous licence <a href={LICENCE}>CC BY-NC-SA 4.0</a>. Elles ont été nettoyées
               et réduites à ce que le rejeu utilise. Les fichiers de courses de ce site restent sous la même licence.
             </li>
+            <li><strong>Retrait.</strong> Un ayant droit peut demander le retrait de données par <a href={`${DEPOT}/issues`}>GitHub</a>.</li>
             <li><strong>Vie privée.</strong> Pas de cookie ni de mesure d'audience. Seul le choix du thème est gardé, dans votre navigateur.</li>
           </ul>
         </section>
