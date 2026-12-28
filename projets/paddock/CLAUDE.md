@@ -1,7 +1,5 @@
 # Paddock
 
-Référence du chantier en cours : `BRIEF_REJEU.md` (mission, décisions, plan par phases). C'est un fichier local, comme `prototype_rejeu.py` : tous deux sont exclus de git et ne doivent pas être versionnés.
-
 ## Règles
 
 1. Ne jamais faire `git push`, ni créer de pull request, sans demande explicite de Victor. Pas de mention de Claude comme co-auteur.
