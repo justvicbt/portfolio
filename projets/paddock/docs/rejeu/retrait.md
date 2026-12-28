@@ -16,27 +16,25 @@ Dans l'urgence, je mets le site en pause : Vercel, projet, Settings, General, «
 
 ### Une course
 
-Depuis `projets/paddock/`, avec la base chargée. Je crée une branche, puis, pour Suzuka 2025 :
+Depuis `projets/paddock/`, avec la base chargée. Je crée une branche, puis j'ajoute le nom de la course à « sauf » dans `site/publication.json`. Pour Suzuka 2025 :
+
+```json
+{ "courses": "toutes", "sauf": ["2025-suzuka"] }
+```
 
 ```bash
-python - 2025-suzuka <<'FIN'
-import json, sys
-from pathlib import Path
-noms = sorted(f.stem for f in Path("site/public/donnees").glob("20*.json"))
-Path("site/publication.json").write_text(json.dumps({"courses": [n for n in noms if n not in sys.argv[1:]]}, indent=2) + "\n")
-FIN
 python -m paddock exporter
 python scripts/ecrire_parite.py
 cd site && npm run types && npm test && npm run build
 ```
 
-Je peux donner plusieurs courses à la suite. Leurs noms sont ceux des fichiers de `site/public/donnees/`. Je fusionne ensuite dans `main`, et Vercel reconstruit le site.
+Je peux donner plusieurs courses. Leurs noms sont ceux des fichiers de `site/public/donnees/`. L'automatisation lit le même réglage : elle ne remettra pas en ligne une course retirée. Je fusionne ensuite dans `main`, et Vercel reconstruit le site.
 
 Pour Suzuka 2025, il faut aussi remplacer deux images qui la montrent, `site/public/partage.png` et `docs/rejeu/ecran_rejouer.png`, et la description de la première dans `site/index.html`.
 
 ### Toutes les courses
 
-Je supprime le projet chez Vercel (Settings, General, « Delete Project »), ce qui supprime aussi tous ses déploiements. Puis je retire les fichiers, les liens vers le site et les deux images, et je fusionne dans `main` :
+J'arrête d'abord l'automatisation, sinon elle ajouterait la course suivante : `gh workflow disable paddock-courses.yml`. Je supprime le projet chez Vercel (Settings, General, « Delete Project »), ce qui supprime aussi tous ses déploiements. Puis je retire les fichiers, les liens vers le site et les deux images, et je fusionne dans `main` :
 
 ```bash
 git rm -r site/public/donnees site/tests/parite.json site/tests/distributions.json

@@ -11,11 +11,16 @@ export interface Adresse {
   normal: boolean
 }
 
-const SUZUKA = { course: '2025-suzuka', pilote: 'NOR' }
-/** Suzuka si elle est publiée, sinon la première course de site/publication.json. */
-export const accueil = (courses: string | string[]): { course: string; pilote: string | null } =>
-  typeof courses === 'string' || courses.includes(SUZUKA.course) ? SUZUKA : { course: courses[0], pilote: null }
-const ACCUEIL = accueil(publication.courses)
+const SUZUKA = '2025-suzuka'
+/** site/publication.json : "toutes" ou une liste, puis les courses retirées. */
+export interface Publication { courses: string | string[]; sauf?: string[] }
+/** Suzuka 2025 si elle est publiée, sinon une autre course publiée. */
+export function accueil({ courses, sauf = [] }: Publication): { course: string; pilote: string | null } {
+  const ordre = typeof courses === 'string' ? [SUZUKA, '2026-suzuka', '2025-monza'] : [...courses.filter((c) => c === SUZUKA), ...courses]
+  const course = ordre.find((c) => !sauf.includes(c))!
+  return { course, pilote: course === SUZUKA ? 'NOR' : null }
+}
+const ACCUEIL = accueil(publication)
 const COURSE = /^\/(\d{4})\/([a-z0-9-]+)\/?$/
 /** L'écran Rejouer : l'accueil, ou une course. Les autres pages ont chacune leur adresse dans main.tsx. */
 export const estRejouer = (chemin: string) => chemin === '/' || COURSE.test(chemin)
