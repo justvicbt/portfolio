@@ -51,7 +51,9 @@ Je l'ai lancée une fois. Les résultats sont versionnés tels quels, cas par ca
 
 **L'export et le portage.** Chaque course tient dans un fichier de 32 Ko au plus, avec tout ce qu'il faut pour la rejouer sans la base. Le site refait les calculs dans le navigateur, avec un second moteur écrit en TypeScript. Python reste la référence : il écrit les cas que TypeScript doit retrouver.
 
-**L'écran.** On fait glisser un arrêt sur la bande des relais, et la réponse change pendant le geste. Le « pourquoi » décompose le gain en pneus, arrêts, trafic et neutralisations, tour par tour, en moyenne sur les simulations. Le double montré sur le circuit suit la simulation du milieu, pas le scénario central : à Suzuka, arrêt au tour 17, le scénario central annonce +4,2 s quand la moyenne est de +0,1 s.
+**L'écran.** La course se joue sur une maquette du circuit, qu'on fait tourner. Chaque voiture a son drapeau, et « Vous » roule à côté du vrai pilote. C'est du SVG, sans bibliothèque 3D : le tracé vient des vraies positions, mais il est à plat. Seul le pont de Suzuka est surélevé, pour montrer quel passage est au-dessus. À Monaco et en Hongrie en 2026, OpenF1 n'a pas de positions utilisables : le tracé vient de 2025.
+
+On fait glisser un arrêt sur la bande des relais, et la réponse change pendant le geste. Le « pourquoi » décompose le gain en pneus, arrêts, trafic et neutralisations, tour par tour, en moyenne sur les simulations. Le double montré sur le circuit suit la simulation du milieu, pas le scénario central : à Suzuka, arrêt au tour 17, le scénario central annonce +4,2 s quand la moyenne est de +0,1 s.
 
 La phrase principale donne toujours les deux côtés : « Norris aurait fait mieux que 2e dans 32 % des simulations, et moins bien dans 35 %. » Un test vérifie qu'elle cite chaque issue, favorable ou non, dès qu'elle atteint 1 %.
 
