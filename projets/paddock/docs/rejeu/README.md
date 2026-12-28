@@ -49,6 +49,10 @@ Je l'ai lancée une fois. Les résultats sont versionnés tels quels, cas par ca
 
 **L'écran.** On fait glisser un arrêt sur la bande des relais, et la réponse change pendant le geste. Le « pourquoi » décompose le gain en pneus, arrêts, trafic et neutralisations, tour par tour, en moyenne sur les simulations. Le double montré sur le circuit suit la simulation du milieu, pas le scénario central : à Suzuka, arrêt au tour 17, le scénario central annonce +4,2 s quand la moyenne est de +0,1 s.
 
+La phrase principale donne toujours les deux côtés : « Norris aurait fait mieux que 2e dans 32 % des simulations, et moins bien dans 35 %. » Un test vérifie qu'elle ne cite jamais la seule issue favorable quand l'autre atteint 1 %.
+
+**Les trois autres pages.** Courses donne la liste et le niveau de confiance. Méthode explique le principe. Fiabilité reprend cette page en plus court et en langage simple. Tous ses chiffres viennent de `site/public/fiabilite.json`, écrit à partir des CSV : un test change chaque nombre du fichier et vérifie que chacun change à l'écran. Seules les causes des dix pires cas sont écrites à la main, dans `results/v2_validation_pires_causes.csv`.
+
 ## Ce que ça donne
 
 ### Le verdict, sur 2023 et 2024
@@ -327,7 +331,7 @@ cd site
 npm ci
 npm run ouvrir        # construit le site et l'ouvre sur http://localhost:4173
 npm run telephone     # le même, visible des appareils du même wifi, à l'adresse « Network » affichée
-npm test              # parité avec Python, causes, format des fichiers, plans refusés, textes
+npm test              # parité avec Python, causes, format des fichiers, plans refusés, textes, page Fiabilité
 npm run mesurer       # temps de calcul
 ```
 
@@ -345,4 +349,4 @@ Tout s'écrit dans `docs/rejeu/results/`. Les tirages ont une graine fixe : rela
 
 ## Statut
 
-En cours. La version 2 du moteur Python a passé la validation. Les courses sont exportées, le moteur TypeScript donne les mêmes résultats, et l'écran Rejouer fonctionne en local. Suite prévue : les pages Courses, Fiabilité et Méthode, puis la mise en ligne.
+En cours. La version 2 du moteur Python a passé la validation. Les courses sont exportées, le moteur TypeScript donne les mêmes résultats, et les quatre pages du site fonctionnent en local. Suite prévue : la mise en ligne.
