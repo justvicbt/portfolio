@@ -41,7 +41,13 @@ Je l'ai lancée une fois. Les résultats sont versionnés tels quels, cas par ca
 
 **Les pénalités en temps.** Une pénalité de 5 ou 10 s se purge au premier arrêt qui suit la sanction, sinon elle s'ajoute au temps final. J'applique cette règle à la vraie course et au rejeu : déplacer un arrêt déplace la purge avec lui. Je compare les heures, pas les numéros de tour, parce que la direction de course donne le tour du premier. C'est une donnée de plus, que la validation n'utilise pas : ses résultats n'ont pas bougé.
 
-**L'export et le portage.** Chaque course tient dans un fichier de 32 Ko au plus, avec tout ce qu'il faut pour la rejouer sans la base. Le site refera les calculs dans le navigateur, avec un second moteur écrit en TypeScript. Python reste la référence : il écrit les cas que TypeScript doit retrouver.
+**Les arrêts ratés.** Un arrêt sous drapeau vert est raté s'il coûte plus de 5 s de plus que la perte médiane de la course, hors pénalité : 21 sur 632 chez les pilotes modifiables. Alonso, à Austin en 2026, y perd 29,4 s. Avant, déplacer cet arrêt d'un tour les effaçait, et la stratégie en recevait le mérite. Désormais, ce temps perdu suit l'arrêt de même rang. Une option le retire, et un arrêt supprimé l'emporte avec lui. Comme pour les pénalités, la validation ne s'en sert pas.
+
+**Les tours perdus ou gagnés.** Un pilote finit à son premier passage sur la ligne après l'arrivée du premier. S'il perd ou reprend un tour, un écart en secondes n'a plus de sens. Quand c'est le cas dans la majorité des simulations, le site donne le nombre de tours et aucune seconde. Sinon, les secondes ne portent que sur les simulations au même nombre de tours, et l'écran donne la part des autres.
+
+**L'export et le portage.** Chaque course tient dans un fichier de 32 Ko au plus, avec tout ce qu'il faut pour la rejouer sans la base. Le site refait les calculs dans le navigateur, avec un second moteur écrit en TypeScript. Python reste la référence : il écrit les cas que TypeScript doit retrouver.
+
+**L'écran.** On fait glisser un arrêt sur la bande des relais, et la réponse change pendant le geste. Le « pourquoi » décompose le gain en pneus, arrêts, trafic et neutralisations, tour par tour, en moyenne sur les simulations. Le double montré sur le circuit suit la simulation du milieu, pas le scénario central : à Suzuka, arrêt au tour 17, le scénario central annonce +4,2 s quand la moyenne est de +0,1 s.
 
 ## Ce que ça donne
 
@@ -150,7 +156,7 @@ Bakou et Hungaroring sont à égalité. Lusail 2024 aussi, mais avec 3 cas seule
 
 En 2025 et 2026, dans les courses rejouables, 28 arrêts purgent une pénalité chez des pilotes aux données complètes. Pour 19 d'entre eux, le pilote est modifiable ; les 9 autres ont une gomme sans pente estimée. La durée d'immobilisation, ou le temps passé dans la voie des stands quand OpenF1 ne la donne pas, les confirme tous. Le détail est dans `results/penalites.csv`.
 
-J'ajoute ensuite les pénalités non purgées au temps final, et je compare au classement officiel. Sur les 40 courses rejouables, 18 avaient au moins une place fausse. Il en reste 8 :
+J'ajoute ensuite les pénalités non purgées au temps final, et je compare au classement officiel. Sur les 40 courses rejouables, 19 avaient au moins une place fausse. Il en reste 9 :
 
 | Course | Pilote en cause | Ce qui s'est passé |
 |---|---|---|
@@ -162,20 +168,23 @@ J'ajoute ensuite les pénalités non purgées au temps final, et je compare au c
 | Bakou 2026 | Bortoleto | 10 s ajoutées après l'arrivée |
 | Bakou 2026 | Russell et Verstappen | 0,003 s entre eux dans mes heures, 0,196 s à l'officiel : mes heures ne sont pas assez précises |
 | Mexico 2026 | Piastri, Colapinto, Gasly | 10, 10 et 30 s ajoutées après l'arrivée |
+| Singapour 2026 | Bottas | 18e des pilotes à l'arrivée, 19e officiel : Albon a abandonné, mais il avait assez roulé pour être classé devant lui |
 | Abou Dhabi 2026 | Norris | 5 s ajoutées après l'arrivée |
 
-Ces sanctions n'apparaissent pas dans les messages de la course : je les lis dans l'écart officiel. Je ne les force pas dans le calcul. Le site garde la place officielle et signale l'écart. La liste complète, avec les pilotes simplement décalés, est dans `results/classements.csv`.
+Les sanctions d'après-course n'apparaissent pas dans les messages : je les lis dans l'écart officiel. Je ne les force pas dans le calcul. Le site garde la place officielle et signale l'écart ; un test vérifie qu'aucun n'est oublié. La liste complète, avec les pilotes simplement décalés, est dans `results/classements.csv`.
 
 ### Les deux moteurs
 
 | Contrôle | Résultat |
 |---|---|
 | Moteur Python nourri par le seul fichier exporté, contre la base : 562 pilotes, vrai plan et arrêt déplacé | écart maximal 0,0 s |
-| TypeScript contre Python : 64 scénarios, au centre puis avec 5 tirages fixés | écart maximal 0,0 s, mêmes places |
-| Médiane et intervalle de 1 000 tirages, 10 scénarios, chaque moteur avec ses propres tirages | mêmes valeurs, au hasard des tirages près |
-| Temps pour 1 000 tirages en TypeScript | 11 ms, 17 ms au pire |
+| TypeScript contre Python : 95 scénarios, au centre puis avec 5 tirages fixés | écart maximal 0,0 s, mêmes places, mêmes tours |
+| Médiane, intervalle et tours changés sur 1 000 tirages, 14 scénarios, chaque moteur avec ses propres tirages | mêmes valeurs, au hasard des tirages près |
+| Causes du gain : leur somme, à chaque simulation des 95 scénarios | le gain, à la microseconde |
+| Temps pour 1 000 tirages en TypeScript, causes comprises | 18 ms, 29 ms au pire |
+| Le même dans Chromium, processeur ralenti 4 fois | 55 à 98 ms, 119 ms au plus pour le premier calcul |
 
-Les heures sont arrondies à la microseconde dans les deux moteurs, ce qui explique un écart nul. Les temps sont mesurés avec Node sur mon Mac, pas encore sur un téléphone.
+Les heures sont arrondies à la microseconde dans les deux moteurs, ce qui explique un écart nul. Les temps sont mesurés sur mon Mac, pas encore sur un vrai téléphone.
 
 ### La version 1, sur 2025 et 2026
 
@@ -266,7 +275,7 @@ Le site utilise la version 2, et les quatre conditions sont remplies pour elle. 
 - **Que le moteur vaut autant pour les voitures de 2026.** 2023 et 2024 le valident pour les voitures d'avant. La confirmation viendra des courses de 2027.
 - **Un résultat après une safety car avec la même confiance.** La couverture y est bonne, mais sur 38 cas seulement.
 - **Que les rivaux n'auraient pas réagi.** Ils sont figés dans leur vraie course.
-- **Qu'un gain vient de la stratégie quand le vrai arrêt était raté.** Déplacer un arrêt raté l'efface. Le site doit montrer cette part à côté.
+- **Qu'un gain vient de la stratégie quand le vrai arrêt était raté.** Le temps perdu suit l'arrêt. Si on choisit de le retirer, il a sa propre ligne dans les causes.
 
 ## Ce que j'en retiens
 
@@ -281,6 +290,8 @@ Le site utilise la version 2, et les quatre conditions sont remplies pour elle. 
 - **Il n'y a plus de données neuves.** 2023 et 2024 ont servi. Une version 3 devrait attendre les courses de 2027.
 - **Les prévisions restent un peu trop prudentes**, d'environ une seconde à 10 tours. Le protocole m'interdit de corriger le moteur après coup.
 - **Les pénalités des autres restent dans les pertes aux stands.** Quand je déplace un arrêt, sa durée est tirée parmi les arrêts mesurés de la course, et 32 sur 851 contiennent une pénalité. La médiane bouge de 0,4 s au plus. Mais les tirages les plus lents sont trop pessimistes sur quelques courses : à Interlagos 2025, la perte dépassée une fois sur dix monte de 7 s. Les retirer changerait le moteur validé.
+- **Les pourcentages bougent d'une graine à l'autre**, de 1 à 3 points pour 1 000 tirages. Le site garde une graine fixe : le même scénario redonne le même chiffre.
+- **La fin d'un tour repris n'est pas simulée.** Quand un pilote reprend un tour, je connais sa place à la fin de son dernier vrai tour, pas ce qu'il fait dans le tour de plus.
 - **Un pilote qui purge sans changer de pneus n'est pas modifiable** : Hülkenberg, à Mexico en 2026.
 - **Le test n'est pas la situation du site.** Il cache le rythme futur du pilote, que le site connaît. Il porte sur de vrais arrêts, faits au moment choisi par l'équipe, pas sur des arrêts imaginaires.
 - **Les rivaux portent une trace du pilote.** Leur course réelle dépend un peu de ce qu'il a fait.
@@ -292,6 +303,7 @@ Depuis `projets/paddock/`, avec la base chargée (voir le [README de Paddock](..
 
 ```bash
 python -m paddock rejeu --saison 2025 --courses Suzuka --pilote NOR --arrets 18   # un scénario
+python -m paddock rejeu --saison 2026 --courses Austin --pilote ALO --arrets 28 41 --arret-normal   # sans l'arrêt raté
 python -m paddock rejeu calibrer                  # paramètres communs et cas de Suzuka
 python -m paddock rejeu valider                   # la validation de la version 1, sur dix cœurs en 8 s
 python -m paddock rejeu figure                    # la figure de cette page
@@ -308,12 +320,14 @@ Un scénario utilise la version 2 ; `--version 1` redonne l'ancien moteur. La va
 DATABASE_URL=sqlite:///data/paddock_2023_2024.db python -m paddock rejeu valider-v2
 ```
 
-Le moteur TypeScript demande Node 24, dans `site/` seulement :
+Le site demande Node 24, dans `site/` seulement :
 
 ```bash
 cd site
 npm ci
-npm test              # parité avec Python, format des fichiers, plans refusés
+npm run ouvrir        # construit le site et l'ouvre sur http://localhost:4173
+npm run telephone     # le même, visible des appareils du même wifi, à l'adresse « Network » affichée
+npm test              # parité avec Python, causes, format des fichiers, plans refusés, textes
 npm run mesurer       # temps de calcul
 ```
 
@@ -324,10 +338,11 @@ Tout s'écrit dans `docs/rejeu/results/`. Les tirages ont une graine fixe : rela
 - Python 3.14, numpy et pandas pour le moteur et ses tirages
 - statsmodels pour l'usure des pneus, scipy pour la régression des dépassements
 - matplotlib pour la figure
-- TypeScript pour le moteur du navigateur, Vite et Vitest pour le lancer et le tester
+- TypeScript pour le moteur du navigateur, dans un Web Worker, et React pour l'écran, sans bibliothèque de graphiques
+- Vite et Vitest pour le construire et le tester ; police Sofia Sans, libre
 - JSON Schema pour le format des fichiers, vérifié des deux côtés
 - pytest
 
 ## Statut
 
-En cours. La version 2 du moteur Python a passé la validation. Les courses sont exportées, et le moteur TypeScript donne les mêmes résultats. Suite prévue : l'écran du site.
+En cours. La version 2 du moteur Python a passé la validation. Les courses sont exportées, le moteur TypeScript donne les mêmes résultats, et l'écran Rejouer fonctionne en local. Suite prévue : les pages Courses, Fiabilité et Méthode, puis la mise en ligne.
