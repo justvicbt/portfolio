@@ -7,7 +7,7 @@ const lire = (chemin: string) => JSON.parse(readFileSync(new URL(chemin, import.
 export const fichiers = readdirSync(new URL('../public/donnees/', import.meta.url)).filter((f) => f !== 'index.json').sort()
 export const fichierCourse = (nom: string): FichierCourse => lire(`../public/donnees/${nom}.json`)
 /** Avec une sélection dans publication.json, les tests d'une course absente sont sautés et les comptes minimaux ne valent plus. */
-export const toutes = publication.courses === 'toutes'
+export const toutes = (publication.courses as string | string[]) === 'toutes'
 export const absente = (...noms: string[]) => !noms.every((n) => fichiers.includes(`${n}.json`))
 export const schema = () => lire('../schemas/course.json')
 
