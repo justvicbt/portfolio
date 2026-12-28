@@ -8,7 +8,6 @@ et les tickets sont faits par .github/workflows/paddock-courses.yml, à partir d
 """
 import argparse
 import json
-import math
 import os
 import subprocess
 import sys
@@ -33,7 +32,7 @@ from .calibration_v2 import lire_v2, reglages
 from .classement import controler_course, tours_finis
 from .controle import identite, role
 from .course import MIN_ARRETS
-from .export import NOMS, PUBLICATION, SITE, ecrire, ecrire_index, en_json, ligne_index, nom_de_fichier, publiable
+from .export import NOMS, PUBLICATION, SITE, ecrire, ecrire_index, en_json, ligne_index, nom_de_fichier, proche, publiable
 from .moteur import confiance
 
 ATTENTE = pd.Timedelta(hours=6)            # après l'arrivée prévue, avant de regarder
@@ -214,17 +213,6 @@ def controler_site(f: dict, nom: str) -> int:
         subprocess.run([sys.executable, str(ROOT / "scripts" / "ecrire_parite.py"), "--course", nom, "--sortie", dossier], check=True, capture_output=True)
         _vitest("tests/parite.test.ts", "-t", "mêmes heures que Python", PARITE=dossier)
         return len(json.loads((Path(dossier) / "parite.json").read_text()))
-
-
-def proche(a, b) -> bool:
-    """Même contenu. Le dernier chiffre d'une régression change d'un processeur à l'autre : ce n'est pas une correction."""
-    if isinstance(a, dict) and isinstance(b, dict):
-        return a.keys() == b.keys() and all(proche(a[k], b[k]) for k in a)
-    if isinstance(a, list) and isinstance(b, list):
-        return len(a) == len(b) and all(map(proche, a, b))
-    if isinstance(a, float) or isinstance(b, float):
-        return isinstance(a, (int, float)) and isinstance(b, (int, float)) and math.isclose(a, b, rel_tol=1e-6, abs_tol=1e-12)
-    return a == b
 
 
 def traiter(gp: dict) -> tuple[dict, str] | None:
