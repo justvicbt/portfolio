@@ -1,4 +1,5 @@
 import type { Gomme, Resultat } from './moteur/index.ts'
+import type { EcartVous } from './piste.ts'
 
 export const GOMMES: Record<Gomme, { nom: string; forme: string }> = {
   S: { nom: 'Tendre', forme: '▲' }, M: { nom: 'Médium', forme: '●' }, H: { nom: 'Dur', forme: '■' },
@@ -94,6 +95,31 @@ export function phrase(nom: string, r: Pick<Resultat, 'places'>, reelle: number)
 /** Le tour perdu ou repris, quand c'est le cas de la majorité des simulations. */
 export const phraseRetard = ({ gain, retard }: Pick<Resultat, 'gain' | 'retard'>) =>
   (gain ? null : `Il finit ${finitAvec(retard.simule, retard.reel)} dans ${pourcent(retard.part)} des simulations.`)
+
+/** En dessous, les deux voitures sont à la même hauteur. */
+const A_HAUTEUR_S = 0.3
+
+/** Où en est « Vous » face au vrai pilote ; vide si l'écart ne se lit pas. */
+export function phraseEcart(nom: string, e: EcartVous | null): string {
+  if (!e) return ''
+  if ('arrets' in e) {
+    const n = Math.abs(e.arrets)
+    return `Le vrai ${nom} a fait ${enLettres(n)} arrêt${n > 1 ? 's' : ''} ${e.arrets > 0 ? 'de plus' : 'de moins'}.`
+  }
+  const s = Math.abs(e.avance)
+  return s < A_HAUTEUR_S ? `Vous êtes à hauteur du vrai ${nom}.` : `Vous avez ${secondes(s)} ${e.avance > 0 ? "d'avance" : 'de retard'} sur le vrai ${nom}.`
+}
+
+/** Noir ou blanc : ce qui se lit le mieux sur cette couleur (rapport de contraste de WCAG). */
+export function encreSur(couleur: string): { encre: '#000' | '#fff'; contraste: number } {
+  const [r, v, b] = [0, 2, 4].map((i) => {
+    const c = parseInt(couleur.slice(i, i + 2), 16) / 255
+    return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4
+  })
+  const lumiere = 0.2126 * r + 0.7152 * v + 0.0722 * b
+  const [noir, blanc] = [(lumiere + 0.05) / 0.05, 1.05 / (lumiere + 0.05)]
+  return noir >= blanc ? { encre: '#000', contraste: noir } : { encre: '#fff', contraste: blanc }
+}
 
 /** Arrondit des parts au dixième sans changer leur somme arrondie : ce qui est affiché s'additionne. */
 export function arrondirEnsemble(parts: number[]): number[] {

@@ -1,9 +1,9 @@
 import { describe, expect, it, test } from 'vitest'
 import { type Adresse, accueil, ecrireAdresse, lireAdresse, lirePlan } from '../src/adresse.ts'
 import { type Plan, type Resultat, arrets, lireCourse, place, preparerPilote, refus, simuler } from '../src/moteur/index.ts'
-import { type Nom, comparables, heures, lireTrace, passages, placerNoms, situer, voiture } from '../src/piste.ts'
+import { type Nom, comparables, heures, lireTrace, passages, placerNoms, situer, suivreEcart, voiture } from '../src/piste.ts'
 import { ajouter, bornes, changerGomme, deplacer, dessinable } from '../src/plan.ts'
-import { arrondirEnsemble, de, famille, finitAvec, issues, phrase, phraseRetard, pourcent, sansCodes, signe } from '../src/textes.ts'
+import { arrondirEnsemble, de, encreSur, famille, finitAvec, issues, phrase, phraseEcart, phraseRetard, pourcent, sansCodes, signe } from '../src/textes.ts'
 import { absente, fichierCourse, fichiers, nommer, parite } from './lire.ts'
 
 const lire = (chemin: string) => lireAdresse(new URL(chemin, 'http://x'))
@@ -146,6 +146,33 @@ describe('circuit', () => {
     expect(tours([3], [6])).toEqual([0, 1, 2, 7, 8, 9, 10])
     expect(tours([2, 6], [4])).toEqual([0, 1, 5, 7, 8, 9, 10])                 // un arrêt de moins, mais plus rien à venir
     expect(tours([], [5])).toEqual([0, 1, 2, 3, 4, 6, 7, 8, 9, 10])
+  })
+  describe("l'écart avec le vrai pilote", () => {
+    const T = (tours: number[]) => Float64Array.from(tours)
+    const reel = { T: T([0, 90, 180, 270, 380, 470, 560]), arrets: [3] }          // s'arrête au tour 3, 20 s perdues au tour 4
+    const vous = { T: T([0, 90, 200, 288, 376, 464, 552]), arrets: [1] }
+    const dire = (u: number, etat = 'GGGGGG', v = vous) => phraseEcart('Norris', suivreEcart(reel, v, etat)(u)).replaceAll('\u00a0', ' ')
+    it("se lit en secondes à nombre d'arrêts égal, et glisse d'un passage à l'autre", () => {
+      expect(dire(0)).toBe('Vous êtes à hauteur du vrai Norris.')
+      expect(dire(4)).toBe("Vous avez 4,0 s d'avance sur le vrai Norris.")
+      expect(dire(4.5)).toBe("Vous avez 5,0 s d'avance sur le vrai Norris.")
+      expect(dire(5, 'GGGGGG', { ...vous, T: T([0, 90, 200, 288, 390, 482.5, 570]) })).toBe('Vous avez 12,5 s de retard sur le vrai Norris.')
+    })
+    it("dit l'arrêt de moins ou de plus quand l'écart en contient un", () => {
+      expect([dire(1), dire(2.5)]).toEqual(Array(2).fill('Le vrai Norris a fait un arrêt de moins.'))
+      expect(dire(3.5)).toBe('')                                                 // le vrai pilote est aux stands
+      expect(phraseEcart('Norris', suivreEcart(vous, reel, 'GGGGGG')(2))).toBe('Le vrai Norris a fait un arrêt de plus.')
+      expect(phraseEcart('Norris', { arrets: -2 })).toBe('Le vrai Norris a fait deux arrêts de moins.')
+    })
+    it('se tait sous drapeau rouge, à un tour près et quand les heures manquent', () => {
+      expect(dire(4.5, 'GGGGRG')).toBe('')
+      expect(dire(5, 'GGGGGG', { ...vous, T: vous.T.map((t) => t + 100) })).toBe('')
+      expect(dire(5, 'GGGGGG', { ...vous, T: vous.T.slice(0, 5) })).toBe('')
+    })
+  })
+  test('le code de chaque voiture se lit sur la couleur de son écurie', () => {
+    for (const f of fichiers) for (const p of fichierCourse(f.replace('.json', '')).pilotes) expect(encreSur(p.couleur!).contraste, `${f} ${p.code}`).toBeGreaterThan(4.5)
+    expect([encreSur('FF8000').encre, encreSur('E80020').encre]).toEqual(['#000', '#fff'])
   })
   const cadre = { largeur: 440, hauteur: 270, ligne: 16 }
   const seTouchent = (noms: Nom[]) => {

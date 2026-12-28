@@ -26,6 +26,31 @@ export function comparables(arretsA: Iterable<number>, arretsB: Iterable<number>
   return Array.from({ length: tours + 1 }, (_, n) => n > dernier || (finis(a, n) === finis(b, n) && a.includes(n) === b.includes(n)))
 }
 
+/** Ce qui sépare « Vous » du vrai pilote : des secondes d'avance, ou les arrêts que le vrai a faits en plus. */
+export type EcartVous = { avance: number } | { arrets: number }
+
+/**
+ * L'écart entre « Vous » et le vrai pilote à l'instant u, compté en tours du vrai pilote ; null s'il ne se lit pas : drapeau rouge,
+ * plus d'un tour d'écart, un arrêt en cours. Entre deux passages sur la ligne, il glisse de l'un à l'autre.
+ */
+export function suivreEcart(reel: { T: Float64Array; arrets: number[] }, vous: { T: Float64Array; arrets: number[] }, etat: string): (u: number) => EcartVous | null {
+  const fin = reel.T.length - 1
+  const ok = comparables(vous.arrets, reel.arrets, fin)
+  const ecarts = reel.T.map((t, n) => t - (vous.T[n] ?? NaN))
+  const tour = mediane(reel.T.map((t, n) => t - (reel.T[n - 1] ?? NaN)))
+  const faits = (arrets: number[], n: number) => arrets.filter((e) => e <= n).length
+  return (u) => {
+    const [n, suivant] = [Math.min(Math.floor(u), fin), Math.min(Math.ceil(u), fin)]
+    if (etat[Math.max(suivant, 1) - 1] === 'R') return null
+    if (!ok[n]) {
+      const arrets = faits(reel.arrets, n) - faits(vous.arrets, n)
+      return arrets ? { arrets } : null
+    }
+    const avance = ecarts[n] + (u - n) * ((ok[suivant] ? ecarts[suivant] : ecarts[n]) - ecarts[n])
+    return Math.abs(avance) < tour ? { avance } : null
+  }
+}
+
 /** De quoi placer une voiture à toute heure. */
 export interface Voiture {
   T: Float64Array
@@ -47,10 +72,16 @@ export function voiture(T: Float64Array, entrees: Set<number>, etat: string): Vo
   return { T, roule, entrees }
 }
 
-/** Fraction du tour parcourue à l'heure t ; null si la voiture n'est pas en course. */
-export function situer({ T, roule, entrees }: Voiture, t: number): { fraction: number; auxStands: boolean } | null {
+/** Le tour en cours à l'heure t. */
+export function tourA(T: Float64Array, t: number): number {
   let n = 1
   while (n < T.length && !(T[n] >= t)) n++
+  return n
+}
+
+/** Fraction du tour parcourue à l'heure t ; null si la voiture n'est pas en course. */
+export function situer({ T, roule, entrees }: Voiture, t: number): { fraction: number; auxStands: boolean } | null {
+  const n = tourA(T, t)
   if (n >= T.length || !(T[n - 1] <= t)) return null
   const ecoule = t - T[n - 1]
   const attente = T[n] - T[n - 1] - roule[n]
