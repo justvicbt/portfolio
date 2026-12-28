@@ -2,7 +2,11 @@
   "name": "paddock-rejeu",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
   "scripts": {
+    "build": "vite build",
     "ouvrir": "vite build && vite preview --port 4173 --strictPort",
     "telephone": "vite build && vite preview --port 4173 --strictPort --host",
     "types": "tsc",
