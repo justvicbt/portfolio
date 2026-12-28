@@ -92,7 +92,7 @@ def _course(session_key: int) -> tuple[pd.DataFrame, pd.DataFrame]:
     for d in sorted(c.penalites):
         en_tout = {e: sum(s for (_, s), x in zip(c.penalites[d], c.purges(d)) if x == e) for e in c.purges(d)}
         for (heure, s), e in zip(c.penalites[d], c.purges(d)):
-            r = {**ici, "pilote": d, "secondes": s, "heure_sanction_s": heure, "tour_purge": e, "modifiable": d not in c.raisons}
+            r = {**ici, "pilote": d, "secondes": s, "heure_sanction_s": heure, "tour_purge": e, "raison_ecarte": c.raisons.get(d, "")}
             if e is not None:
                 lu = passages.loc[(d, e)] if (d, e) in passages.index else pd.Series({"arret": np.nan, "voie": np.nan})
                 r |= {"fin_du_tour_purge_s": c.T[e, c.col(d)], "arret_s": lu["arret"], "arret_median_s": medianes["arret"],

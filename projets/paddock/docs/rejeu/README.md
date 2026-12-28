@@ -148,7 +148,7 @@ Bakou et Hungaroring sont à égalité. Lusail 2024 aussi, mais avec 3 cas seule
 
 ### Les pénalités et le classement
 
-En 2025 et 2026, 28 arrêts de pilotes modifiables, dans les courses rejouables, purgent une pénalité. La durée d'immobilisation, ou le temps passé dans la voie des stands quand OpenF1 ne la donne pas, les confirme tous. Le détail est dans `results/penalites.csv`.
+En 2025 et 2026, dans les courses rejouables, 28 arrêts purgent une pénalité chez des pilotes aux données complètes. Pour 19 d'entre eux, le pilote est modifiable ; les 9 autres ont une gomme sans pente estimée. La durée d'immobilisation, ou le temps passé dans la voie des stands quand OpenF1 ne la donne pas, les confirme tous. Le détail est dans `results/penalites.csv`.
 
 J'ajoute ensuite les pénalités non purgées au temps final, et je compare au classement officiel. Sur les 40 courses rejouables, 18 avaient au moins une place fausse. Il en reste 8 :
 
