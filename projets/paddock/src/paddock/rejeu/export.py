@@ -11,6 +11,7 @@ site/publication.json choisit les courses publiées : "toutes", ou une liste de 
 site/public/donnees/. Une course publiée mais absente de la base, ajoutée par actualiser.py, garde son fichier.
 """
 import json
+import math
 import re
 import subprocess
 from collections import Counter
@@ -237,6 +238,17 @@ def ecrire(chemin: Path, contenu: dict) -> int:
     return len(texte.encode())
 
 
+def proche(a, b) -> bool:
+    """Même contenu. Le dernier chiffre d'une régression change d'un processeur à l'autre : ce n'est pas une correction."""
+    if isinstance(a, dict) and isinstance(b, dict):
+        return a.keys() == b.keys() and all(proche(a[k], b[k]) for k in a)
+    if isinstance(a, list) and isinstance(b, list):
+        return len(a) == len(b) and all(map(proche, a, b))
+    if isinstance(a, float) or isinstance(b, float):
+        return isinstance(a, (int, float)) and isinstance(b, (int, float)) and math.isclose(a, b, rel_tol=1e-6, abs_tol=1e-12)
+    return a == b
+
+
 def publiable(nom: str, publication: dict) -> bool:
     choix = publication["courses"]
     return (choix == "toutes" or nom in choix) and nom not in publication.get("sauf", [])
@@ -276,9 +288,12 @@ def ecrire_index(dossier: Path, courses: list[dict], commit: str, jour: date) ->
 
 def _exporter(args) -> tuple[dict, int]:
     session_key, sortie = args
-    f = en_json(get_engine(), session_key)
+    f = json.loads(json.dumps(en_json(get_engine(), session_key)))
     ligne = ligne_index(f)
-    return ligne, ecrire(sortie / "donnees" / f"{ligne['fichier']}.json", f)
+    chemin = sortie / "donnees" / f"{ligne['fichier']}.json"
+    if chemin.exists() and proche(json.loads(chemin.read_text()), f):       # écrit par GitHub, il diffère au dernier chiffre
+        return ligne, chemin.stat().st_size
+    return ligne, ecrire(chemin, f)
 
 
 def exporter(sortie: Path = SITE) -> pd.DataFrame:
