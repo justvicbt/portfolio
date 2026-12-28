@@ -28,6 +28,8 @@ from .course import Course
 from .modele import Modele
 from .moteur import Transversaux
 from .moteur_v2 import ParametresV2
+from .validation import COUVERTURE, MARGE_PLACES, VERDICT
+from .validation_v2 import MARGE_VERSION_S, SAISONS_TEST
 
 SAISONS = (2025, 2026)
 SITE = ROOT / "site" / "public"
@@ -179,18 +181,28 @@ def fiabilite() -> dict:
     cas["erreur_s"] = (cas["temps_v2_10"] - cas["temps_reel_10"]).round(1)
     pires = cas.loc[cas["erreur_s"].abs().sort_values(ascending=False, kind="stable").index[:10],
                     ["annee", "circuit", "pilote", "tour_entree", "erreur_s"]]
+    # Ce qui s'est passé dans chacun de ces cas a été cherché à la main dans les messages et les passages aux stands.
+    pires = pires.merge(pd.read_csv(RESULTATS / "v2_validation_pires_causes.csv"), how="left", validate="one_to_one")
+    pires["course"] = pires["circuit"].map(NOMS)
+    courses = _table("v2_validation_courses", version=version)
+    for c in courses:
+        circuit, annee = c["course"].rsplit(" ", 1)
+        c |= {"nom": NOMS[circuit], "annee": int(annee)}
     return {
         "version": 1,
+        "regles": {"horizon": VERDICT, "intervalle": 0.8, "couverture": list(COUVERTURE), "marge_places": MARGE_PLACES,
+                   "marge_version_s": MARGE_VERSION_S},
+        "version_1": {"saisons": list(SAISONS), "conditions": _table("validation_verdict")},
         "affichage": {"moteur": version, "gain_en_secondes": remplie["C1"] and conditions["C4"]["bas_95"] <= 0, "place": remplie["C3"],
                       "intervalle": 0.8 if remplie["C2"] else conditions["C2"]["valeur"],
                       "couverture_mesuree": conditions["C2"]["valeur"], "apport_du_modele": conditions["C4"]["resultat"],
                       "gains_exageres": dosage["haut_95"] < 1},
-        "validation": {"saisons": [2023, 2024], "conditions": {v: _table("v2_validation_verdict", version=v) for v in (1, 2)},
+        "validation": {"saisons": list(SAISONS_TEST), "conditions": {v: _table("v2_validation_verdict", version=v) for v in (1, 2)},
                        "choix": choix, "mesures": _table("v2_validation_mesures", version=version),
                        "situations": _table("v2_validation_situations", version=version),
                        "dosage": _table("v2_validation_dosage", version=version),
                        "sans_spa_2023": _table("v2_validation_sans_spa_conditions", version=version),
-                       "courses": _table("v2_validation_courses", version=version),
+                       "courses": courses,
                        "pires_cas": json.loads(pires.to_json(orient="records", force_ascii=False))},
         "reglage": {"saisons": list(SAISONS), "conditions": _table("v2_reglage_verdict", version=version),
                     "situations": _table("v2_reglage_situations", version=version)},

@@ -72,6 +72,11 @@ def test_la_page_fiabilite_vient_des_csv():
                  "apport_du_modele": "apport démontré", "gains_exageres": False}
 
 
+def test_les_dix_pires_cas_ont_tous_une_cause():
+    cas = fiabilite()["validation"]["pires_cas"]
+    assert len(cas) == 10 and all(c["cause"] and c["nom"] and c["type"] and c["course"] for c in cas)
+
+
 def deplacer(course, plan, gommes):
     """Premier arrêt déplacé de 3 tours, d'un côté ou de l'autre, puis d'un seul s'il le faut ; None si rien n'est permis."""
     for pas in (-3, 3, -1, 1):
