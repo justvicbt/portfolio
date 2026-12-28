@@ -8,6 +8,9 @@ export function heures(p: FichierPilote): Float64Array {
   return Float64Array.from([p.passages[0] == null ? NaN : 0, ...p.passages.map((t) => t ?? NaN)])
 }
 
+export const trouverCoequipier = ({ pilotes }: FichierCourse, code: string) =>
+  pilotes.find((p) => p.code !== code && p.ecurie === pilotes.find((q) => q.code === code)!.ecurie)
+
 /** Tours d'entrée aux stands, d'après les passages relevés. */
 export function passages(p: FichierPilote): Set<number> {
   const out = new Set<number>()
@@ -79,6 +82,27 @@ export function tourA(T: Float64Array, t: number): number {
   return n
 }
 
+/** En dessous de cette part de voitures en piste, le peloton est aux stands. */
+const EN_PISTE = 0.5
+
+/**
+ * Où ouvrir la course : au plus près du tour souhaité, là où le pilote roule, sans drapeau rouge, et le peloton aussi. Derrière la
+ * safety car, tout le monde passe parfois par la voie des stands.
+ */
+export function tourDeDepart(souhaite: number, premier: number, pilote: Voiture, etat: string, autres: Voiture[]): number {
+  const fin = pilote.T.length - 1
+  const bon = (n: number) => {
+    const t = pilote.T[n]
+    if (!Number.isFinite(t) || etat[n - 1] === 'R' || etat[n] === 'R' || situer(pilote, t)?.auxStands !== false) return false
+    const vus = autres.flatMap((v) => situer(v, t) ?? [])
+    return vus.filter((v) => !v.auxStands).length >= EN_PISTE * vus.length
+  }
+  const depart = Math.max(Math.min(souhaite, fin), premier)
+  for (let n = depart; n <= fin; n++) if (bon(n)) return n
+  for (let n = depart - 1; n > premier; n--) if (bon(n)) return n
+  return depart
+}
+
 /** Fraction du tour parcourue à l'heure t ; null si la voiture n'est pas en course. */
 export function situer({ T, roule, entrees }: Voiture, t: number): { fraction: number; auxStands: boolean } | null {
   const n = tourA(T, t)
@@ -88,93 +112,4 @@ export function situer({ T, roule, entrees }: Voiture, t: number): { fraction: n
   const sortie = entrees.has(n - 1)
   const avance = sortie ? ecoule - attente : ecoule
   return { fraction: Math.min(Math.max(avance / roule[n], 0), 1), auxStands: attente > 0 && (avance < 0 || avance > roule[n]) }
-}
-
-export interface Trace {
-  chemin: string
-  point: (fraction: number) => [x: number, y: number]
-}
-
-/**
- * Le circuit dans un cadre donné, couché s'il est bien plus haut que large. Les points ne sont pas réguliers dans le temps : la
- * vitesse donne le temps de chacun.
- */
-export function lireTrace(trace: FichierCourse['trace'], largeur: number, hauteur: number, marge: number): Trace {
-  const etendue = (k: 0 | 1) => Math.max(...trace.map((p) => p[k])) - Math.min(...trace.map((p) => p[k]))
-  const couche = etendue(1) > 1.2 * etendue(0)
-  const [xs, ys] = [trace.map((p) => p[couche ? 1 : 0]), trace.map((p) => (couche ? -p[0] : p[1]))]
-  const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)]
-  const echelle = Math.min((largeur - 2 * marge) / (x1 - x0), (hauteur - 2 * marge) / (y1 - y0))
-  const X = xs.map((x) => largeur / 2 + (x - (x0 + x1) / 2) * echelle)
-  const Y = ys.map((y) => hauteur / 2 - (y - (y0 + y1) / 2) * echelle)
-  const moyenne = trace.reduce((s, p) => s + (p[2] ?? 0), 0) / trace.filter((p) => p[2] !== null).length
-  const suivant = (i: number) => (i + 1) % trace.length
-  const cumul = [0]
-  trace.forEach((p, i) => {
-    const j = suivant(i)
-    const vitesse = Math.max(((p[2] ?? moyenne) + (trace[j][2] ?? moyenne)) / 2, 30)
-    cumul.push(cumul[i] + Math.hypot(xs[j] - xs[i], ys[j] - ys[i]) / vitesse)
-  })
-  const total = cumul[trace.length]
-  return {
-    chemin: `M${X.map((x, i) => `${x.toFixed(1)} ${Y[i].toFixed(1)}`).join('L')}Z`,
-    point(fraction) {
-      const vise = fraction * total
-      let [bas, haut] = [0, trace.length - 1]
-      while (bas < haut) {
-        const milieu = (bas + haut + 1) >> 1
-        if (cumul[milieu] <= vise) bas = milieu
-        else haut = milieu - 1
-      }
-      const [j, part] = [suivant(bas), (vise - cumul[bas]) / (cumul[bas + 1] - cumul[bas] || 1)]
-      return [X[bas] + part * (X[j] - X[bas]), Y[bas] + part * (Y[j] - Y[bas])]
-    },
-  }
-}
-
-/** Un nom à écrire près d'un point, par ordre d'importance. rayon : du point ; largeur : du texte. */
-export interface Nom {
-  cle: string
-  x: number
-  y: number
-  rayon: number
-  largeur: number
-}
-
-export interface Cadre {
-  largeur: number
-  hauteur: number
-  /** Hauteur d'une ligne de texte. */
-  ligne: number
-}
-
-/** Autour du point, au-dessus d'abord, puis un peu plus loin. À partir du rang LOIN, il faut un trait de rappel. */
-export const LOIN = 8
-const COTES = [1, 1.9].flatMap((loin) => [[0, -1], [0, 1], [1, 0], [-1, 0], [1, -1], [-1, -1], [1, 1], [-1, 1]].map(([dx, dy], i) => ({ dx, dy, loin, i })))
-
-/**
- * Centre de chaque nom, ou null s'il n'a pas de place : deux noms ne se superposent jamais. À choix égal, un nom garde le côté
- * qu'il avait (avant), pour ne pas sauter d'une image à l'autre, et évite de couvrir un point, nommé ou non.
- */
-export function placerNoms(noms: Nom[], cadre: Cadre, points: Iterable<{ x: number; y: number }> = noms, avant = new Map<string, number>()):
-  Map<string, { x: number; y: number; cote: number } | null> {
-  const obstacles = [...points]
-  const out = new Map<string, { x: number; y: number; cote: number } | null>()
-  const poses: { x: number; y: number; largeur: number }[] = []
-  for (const { cle, x, y, rayon, largeur } of noms) {
-    let choix: { x: number; y: number; cote: number } | null = null
-    let meilleur = Infinity
-    COTES.forEach(({ dx, dy, loin, i }, cote) => {
-      const centre = { x: x + dx * (rayon + largeur / 2 + 2) * loin, y: y + dy * (rayon + cadre.ligne / 2) * loin }
-      const horsCadre = Math.abs(centre.x - cadre.largeur / 2) > (cadre.largeur - largeur) / 2
-        || Math.abs(centre.y - cadre.hauteur / 2) > (cadre.hauteur - cadre.ligne) / 2
-      if (horsCadre || poses.some((p) => Math.abs(p.x - centre.x) < (p.largeur + largeur) / 2 && Math.abs(p.y - centre.y) < cadre.ligne)) return
-      const couverts = obstacles.filter((p) => Math.abs(p.x - centre.x) < largeur / 2 + 4 && Math.abs(p.y - centre.y) < cadre.ligne / 2 + 4).length
-      const cout = couverts * 3 + (loin > 1 ? 2 : 0) + i * 0.1 - (avant.get(cle) === cote ? 1.5 : 0)
-      if (cout < meilleur) [choix, meilleur] = [{ ...centre, cote }, cout]
-    })
-    out.set(cle, choix)
-    if (choix) poses.push({ ...(choix as { x: number; y: number }), largeur })
-  }
-  return out
 }

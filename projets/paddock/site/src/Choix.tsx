@@ -5,9 +5,12 @@ import { famille, majuscule, rang } from './textes.ts'
 
 export function ChoixCourse({ index, valeur, onChange }: { index: Index | null; valeur: string; onChange: (course: string) => void }) {
   const saisons = [...new Set(index?.courses.map((c) => c.saison))].reverse()
+  const choisie = index?.courses.find((c) => c.fichier === valeur)
   return (
-    <label className="choix">
+    <label className="choix course">
       <span className="invisible">Course</span>
+      {/* La liste est posée par-dessus, transparente : fermée, elle montrerait aussi « (à consulter seulement) ». */}
+      <span className="affiche" aria-hidden="true">{choisie ? `${choisie.nom} ${choisie.saison}` : ' '}</span>
       <select value={valeur} onChange={(e) => onChange(e.target.value)}>
         {!index && <option value={valeur}>{valeur}</option>}
         {saisons.map((s) => (
@@ -29,7 +32,7 @@ export function ChoixPilote({ fichier, code, onChange }: { fichier: FichierCours
   const choisi = fichier.pilotes.find((p) => p.code === code)!
   const course = fichier.modele ? null : `course non rejouable : ${fichier.confiance.raison}`
   return (
-    <div className="choix">
+    <div className="choix pilote">
       <button ref={bouton} type="button" className="liste" popoverTarget="pilotes">
         <i className="pastille" style={{ background: `#${choisi.couleur}` }} /><span className="invisible">Pilote : </span>{famille(choisi.nom, code)}<small>{choisi.ecurie}</small>
       </button>

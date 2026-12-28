@@ -10,8 +10,8 @@ export function allerALAncre(): void {
   document.getElementById(location.hash.slice(1))?.scrollIntoView()
 }
 
-/** En-tête, navigation et pied de page, communs aux quatre pages. outils : la course et le pilote de l'écran Rejouer. */
-export function Cadre({ page, titre, outils, children }: { page: string; titre?: string; outils?: ReactNode; children: ReactNode }) {
+/** En-tête, navigation et pied de page, communs aux quatre pages. outils : la course et le pilote de l'écran Rejouer ; confiance : celle de la course. */
+export function Cadre({ page, titre, outils, confiance, children }: { page: string; titre?: string; outils?: ReactNode; confiance?: ReactNode; children: ReactNode }) {
   const entete = useRef<HTMLElement>(null)
   useEffect(allerALAncre, [])
   // La scène occupe ce que l'en-tête laisse libre, sur une ligne ou deux.
@@ -25,14 +25,18 @@ export function Cadre({ page, titre, outils, children }: { page: string; titre?:
   }, [titre])
   return (
     <>
-      <header ref={entete}>
+      <header ref={entete} className={outils ? 'rejeu' : undefined}>
         <div className="entete">
           <span className="marque">Paddock</span>
           {outils}
-          <nav aria-label="Pages">
-            {PAGES.map(([url, nom]) => <a key={url} href={url} aria-current={url === page ? 'page' : undefined}>{nom}</a>)}
-          </nav>
-          <Theme />
+          <button type="button" className="ouvrir-menu" popoverTarget="menu">Menu</button>
+          <div id="menu" popover="auto">
+            {confiance}
+            <nav aria-label="Pages">
+              {PAGES.map(([url, nom]) => <a key={url} href={url} aria-current={url === page ? 'page' : undefined}>{nom}</a>)}
+            </nav>
+            <Theme />
+          </div>
         </div>
       </header>
       <main>{children}</main>

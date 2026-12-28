@@ -85,10 +85,10 @@ export function useLecture(T: Float64Array, premier: number, tour: number, onTou
   }
 }
 
-export function Lecteur({ horloge: { lecture, basculer, vitesse, setVitesse } }: { horloge: Horloge }) {
+export function Lecteur({ horloge: { lecture, basculer, vitesse, setVitesse }, vide }: { horloge: Horloge; vide: boolean }) {
   return (
     <div className="lecteur">
-      <button type="button" className="lire" onClick={basculer}>{lecture ? 'Pause' : 'Lecture'}</button>
+      <button type="button" className="lire" disabled={vide} onClick={basculer}>{lecture ? 'Pause' : 'Lecture'}</button>
       <fieldset className="vitesses">
         <legend className="invisible">Vitesse de lecture</legend>
         {VITESSES.map((v) => (
@@ -100,11 +100,11 @@ export function Lecteur({ horloge: { lecture, basculer, vitesse, setVitesse } }:
 }
 
 /** Le curseur de temps, sur l'axe des bandes. Un pilote qui abandonne ou prend un tour a un curseur plus court que l'axe. */
-export function Temps({ horloge: { u, premier, fin, aller }, tour, tours }: { horloge: Horloge; tour: number; tours: number }) {
+export function Temps({ horloge: { u, premier, fin, aller }, tour, tours, vide }: { horloge: Horloge; tour: number; tours: number; vide: boolean }) {
   return (
     <div className="temps">
       <Axe tours={tours} />
-      <input type="range" min={premier} max={fin} value={tour} aria-label="Tour affiché" aria-valuetext={`tour ${tourAffiche(u.current, fin)}`}
+      <input type="range" disabled={vide} min={premier} max={fin} value={tour} aria-label="Tour affiché" aria-valuetext={`tour ${tourAffiche(u.current, fin)}`}
         style={{ '--de': premier, '--a': fin } as CSSProperties} onChange={(e) => aller(Number(e.target.value))} />
       <div className="porte-bulle suit" aria-hidden="true"><span id="bulle" /></div>
     </div>

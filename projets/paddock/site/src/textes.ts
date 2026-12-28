@@ -110,6 +110,10 @@ export function phraseEcart(nom: string, e: EcartVous | null): string {
   return s < A_HAUTEUR_S ? `Vous êtes à hauteur du vrai ${nom}.` : `Vous avez ${secondes(s)} ${e.avance > 0 ? "d'avance" : 'de retard'} sur le vrai ${nom}.`
 }
 
+/** Pourquoi la maquette n'a rien à montrer d'un pilote qui n'a bouclé aucun tour. */
+export const phraseSansTour = (nom: string, raison: string | null) =>
+  (raison === 'abandon' ? `${nom} a abandonné au premier tour.` : raison ? `${nom} ${raison}.` : `${nom} n'a bouclé aucun tour.`)
+
 /** Noir ou blanc : ce qui se lit le mieux sur cette couleur (rapport de contraste de WCAG). */
 export function encreSur(couleur: string): { encre: '#000' | '#fff'; contraste: number } {
   const [r, v, b] = [0, 2, 4].map((i) => {

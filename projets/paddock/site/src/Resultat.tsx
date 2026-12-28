@@ -20,13 +20,13 @@ const TOUJOURS: (keyof Causes)[] = ['pneus', 'arrets', 'trafic']
 export function Issues({ r, reelle }: { r: Resultat; reelle: number }) {
   const { mieux, pareil, moins } = issues(r, reelle)
   const parts = [
-    { classe: 'mieux', nom: `Mieux que ${rang(reelle)}`, part: mieux }, { classe: 'pareil', nom: `${rang(reelle)}, comme en vrai`, part: pareil },
-    { classe: 'moins', nom: 'Moins bien', part: moins },
+    { classe: 'mieux', nom: `Mieux que ${rang(reelle)} :`, court: 'Mieux', part: mieux },
+    { classe: 'pareil', nom: `${rang(reelle)}, comme en vrai :`, court: 'Pareil', part: pareil }, { classe: 'moins', nom: 'Moins bien :', court: 'Moins bien', part: moins },
   ].filter((p) => p.part > 0)
   return (
     <div className="issues">
       <div className="barre-issues" aria-hidden="true">{parts.map((p) => <span key={p.classe} className={p.classe} style={{ flexGrow: p.part }} />)}</div>
-      <ul>{parts.map((p) => <li key={p.classe}><i className={p.classe} />{p.nom} : <strong>{pourcent(p.part)}</strong></li>)}</ul>
+      <ul>{parts.map((p) => <li key={p.classe}><i className={p.classe} /><span className="long">{p.nom}</span><span className="court">{p.court}</span> <strong>{pourcent(p.part)}</strong></li>)}</ul>
     </div>
   )
 }

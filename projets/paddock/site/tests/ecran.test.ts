@@ -1,9 +1,9 @@
 import { describe, expect, it, test } from 'vitest'
 import { type Adresse, accueil, ecrireAdresse, lireAdresse, lirePlan } from '../src/adresse.ts'
 import { type Plan, type Resultat, arrets, lireCourse, place, preparerPilote, refus, simuler } from '../src/moteur/index.ts'
-import { type Nom, comparables, heures, lireTrace, passages, placerNoms, situer, suivreEcart, voiture } from '../src/piste.ts'
-import { ajouter, bornes, changerGomme, deplacer, dessinable } from '../src/plan.ts'
-import { arrondirEnsemble, de, encreSur, famille, finitAvec, issues, phrase, phraseEcart, phraseRetard, pourcent, sansCodes, signe } from '../src/textes.ts'
+import { comparables, heures, passages, situer, suivreEcart, tourDeDepart, voiture } from '../src/piste.ts'
+import { ajouter, bornes, changerGomme, deplacer, dessinable, espacer } from '../src/plan.ts'
+import { arrondirEnsemble, de, encreSur, famille, finitAvec, issues, phrase, phraseEcart, phraseRetard, phraseSansTour, pourcent, sansCodes, signe } from '../src/textes.ts'
 import { absente, fichierCourse, fichiers, nommer, parite } from './lire.ts'
 
 const lire = (chemin: string) => lireAdresse(new URL(chemin, 'http://x'))
@@ -25,6 +25,15 @@ describe('adresse', () => {
   it('un plan lisible mais absurde ne se dessine pas', () => {
     for (const t of ['M2-H20', 'M1-H20-M20', 'M1-H60', 'M1-H0']) expect(dessinable(lirePlan(t)!, 53), t).toBe(false)
     expect(dessinable(lirePlan('M1-H53')!, 53)).toBe(true)
+  })
+})
+
+describe('libellés au-dessus des bandes', () => {
+  it('ne se touchent jamais, gardent leur ordre et restent entre les bords', () => {
+    expect(espacer([10, 100], [20, 20], 300)).toEqual([10, 100])
+    expect(espacer([100, 104, 110], [16, 36, 16], 300)).toEqual([100, 122, 164])
+    expect(espacer([270, 280], [16, 36], 300)).toEqual([242, 264])
+    expect(espacer([], [], 300)).toEqual([])
   })
 })
 
@@ -174,45 +183,24 @@ describe('circuit', () => {
     for (const f of fichiers) for (const p of fichierCourse(f.replace('.json', '')).pilotes) expect(encreSur(p.couleur!).contraste, `${f} ${p.code}`).toBeGreaterThan(4.5)
     expect([encreSur('FF8000').encre, encreSur('E80020').encre]).toEqual(['#000', '#fff'])
   })
-  const cadre = { largeur: 440, hauteur: 270, ligne: 16 }
-  const seTouchent = (noms: Nom[]) => {
-    const poses = noms.flatMap((n) => {
-      const c = placerNoms(noms, cadre).get(n.cle)
-      return c ? [{ ...c, l: n.largeur }] : []
+  test("la course s'ouvre là où le pilote et le peloton roulent, sans drapeau rouge", () => {
+    const mauvais = fichiers.flatMap((f) => {
+      const { pilotes } = fichierCourse(f.replace('.json', ''))
+      const voitures = new Map(pilotes.map((p) => [p.code, voiture(heures(p), passages(p), p.etat_piste)]))
+      return pilotes.flatMap((p) => {
+        const v = voitures.get(p.code)!
+        if (!v.T.some(Number.isFinite)) return []
+        const premier = v.T.findIndex((t) => Number.isFinite(t))
+        const n = tourDeDepart(([...passages(p)][0] ?? v.T.length >> 1) + 2, premier, v, p.etat_piste, pilotes.filter((q) => q !== p).map((q) => voitures.get(q.code)!))
+        const bon = Number.isFinite(v.T[n]) && situer(v, v.T[n])?.auxStands === false && p.etat_piste[n - 1] !== 'R' && p.etat_piste[n] !== 'R'
+        return bon ? [] : [`${f} ${p.code} ${n}`]
+      })
     })
-    return poses.some((a, i) => poses.some((b, j) => j > i && Math.abs(a.x - b.x) < (a.l + b.l) / 2 - 1e-9 && Math.abs(a.y - b.y) < cadre.ligne - 1e-9))
-  }
-  it('deux noms ne se superposent jamais, à chaque tour de toutes les courses', () => {
-    for (const nom of fichiers) {
-      const course = fichierCourse(nom.replace('.json', ''))
-      const trace = lireTrace(course.trace, cadre.largeur, cadre.hauteur, 26)
-      const voitures = course.pilotes.map((p) => [p.code, voiture(heures(p), passages(p), p.etat_piste)] as const)
-      const reference = voitures[0][1].T
-      for (let n = 1; n < reference.length; n++) {
-        const noms = voitures.flatMap(([cle, v]): Nom[] => {
-          const s = situer(v, reference[n] - 20)
-          if (!s) return []
-          const [x, y] = trace.point(s.fraction)
-          return [{ cle, x, y, rayon: 7, largeur: 32 }]
-        })
-        expect(seTouchent(noms), `${nom} tour ${n}`).toBe(false)
-      }
-    }
+    // Bearman, Zandvoort 2026 : trois tours, puis le drapeau rouge.
+    expect(mauvais.filter((m) => !m.startsWith('2026-zandvoort.json BEA'))).toEqual([])
   })
-  it('un nom sans place se cache, les premiers passent avant', () => {
-    const noms = Array.from({ length: 40 }, (_, i): Nom => ({ cle: String(i), x: 220, y: 135, rayon: 5, largeur: 32 }))
-    const poses = placerNoms(noms, cadre)
-    expect(poses.get('0')).not.toBeNull()
-    expect([...poses.values()].filter((p) => p === null).length).toBeGreaterThan(20)
-    expect(seTouchent(noms)).toBe(false)
-  })
-  test('chaque tracé tient dans son cadre et avance sans retour', () => {
-    for (const nom of fichiers) {
-      const { point } = lireTrace(fichierCourse(nom.replace('.json', '')).trace, 440, 270, 26)
-      for (let i = 0; i <= 200; i++) {
-        const [x, y] = point(i / 200)
-        expect(x > 25 && x < 415 && y > 25 && y < 245, `${nom} ${i}`).toBe(true)
-      }
-    }
+  test('un pilote sans aucun tour : abandon ou absence au départ, jamais autre chose', () => {
+    const vus = fichiers.flatMap((f) => fichierCourse(f.replace('.json', '')).pilotes).filter((p) => !p.passages.some((t) => t !== null)).map((p) => phraseSansTour('X', p.raison))
+    expect(new Set(vus)).toEqual(new Set(['X a abandonné au premier tour.', "X n'a pas pris le départ."]))
   })
 })

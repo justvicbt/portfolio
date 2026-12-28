@@ -30,3 +30,14 @@ export function ajouter(c: Course, p: Pilote, plan: Plan): Plan {
     [...plan.slice(0, i + 1), [plan[i][0] + (longueurs[i] >> 1), gomme, 0], ...plan.slice(i + 1)])
   return essais.find((e) => !refus(c, e)) ?? essais[0]
 }
+
+/**
+ * Où poser des libellés sur une ligne sans qu'ils se touchent : chacun au plus près de sa place, dans l'ordre, et tous entre les bords.
+ * places et largeurs en pixels ; rend le bord gauche de chacun.
+ */
+export function espacer(places: number[], largeurs: number[], total: number, jeu = 6): number[] {
+  const x = [...places]
+  for (let i = 1; i < x.length; i++) x[i] = Math.max(x[i], x[i - 1] + largeurs[i - 1] + jeu)
+  for (let i = x.length - 1; i >= 0; i--) x[i] = Math.min(x[i], (i === x.length - 1 ? total : x[i + 1] - jeu) - largeurs[i])
+  return x
+}

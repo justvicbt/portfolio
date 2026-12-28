@@ -1,6 +1,6 @@
-import { type KeyboardEvent, type PointerEvent, type ReactNode, useRef } from 'react'
+import { type KeyboardEvent, type PointerEvent, type ReactNode, useLayoutEffect, useRef } from 'react'
 import type { FichierPilote, Gomme, Plan } from './moteur/index.ts'
-import { bornes } from './plan.ts'
+import { bornes, espacer } from './plan.ts'
 import { ETATS, GOMMES, pluriel } from './textes.ts'
 
 interface Segment {
@@ -28,15 +28,33 @@ export function neutralisations(etat: string): [etat: string, debut: number, fin
 /** Place d'une suite de tours sur l'axe. */
 const etendue = (debut: number, fin: number, tours: number) => ({ left: `${((debut - 1) / tours) * 100}%`, width: `${((fin - debut + 1) / tours) * 100}%` })
 
+/** Écarte les libellés d'une ligne chaque fois que sa largeur change ; milieu : ils se centrent sur leur place. */
+function useEspacement(selecteur: string, milieu: boolean, cle: string) {
+  const ligne = useRef<HTMLDivElement>(null)
+  useLayoutEffect(() => {
+    const ranger = () => {
+      const [boite, textes] = [ligne.current, [...(ligne.current?.querySelectorAll<HTMLElement>(selecteur) ?? [])]]
+      if (!boite) return
+      const largeurs = textes.map((t) => t.offsetWidth)
+      const places = textes.map((t, i) => (Number(t.dataset.part) * boite.clientWidth) - (milieu ? largeurs[i] / 2 : 0))
+      espacer(places, largeurs, boite.clientWidth).forEach((x, i) => (textes[i].style.left = `${x.toFixed(1)}px`))
+    }
+    const guetteur = new ResizeObserver(ranger)
+    guetteur.observe(ligne.current!)
+    document.fonts.ready.then(ranger)
+    return () => guetteur.disconnect()
+  }, [selecteur, milieu, cle])
+  return ligne
+}
+
 /** Fond commun aux bandes et au graphique : neutralisations et tour affiché, sur le même axe des tours. */
 export function Reperes({ etat, tours, noms = false }: { etat: string; tours: number; noms?: boolean }) {
+  const zones = neutralisations(etat)
+  const ligne = useEspacement('.nom-zone', false, `${etat} ${tours}`)
   return (
-    <div className="reperes" aria-hidden="true">
-      {neutralisations(etat).map(([e, debut, fin]) => (
-        <div key={debut} className={`zone zone-${e}`} style={etendue(debut, fin, tours)}>
-          {noms && <span className={debut > tours * 0.8 ? 'a-gauche' : ''}>{ETATS[e].court}</span>}
-        </div>
-      ))}
+    <div className="reperes" aria-hidden="true" ref={ligne}>
+      {zones.map(([e, debut, fin]) => <div key={debut} className={`zone zone-${e}`} style={etendue(debut, fin, tours)} />)}
+      {noms && zones.map(([e, debut]) => <span key={debut} className={`nom-zone nom-${e}`} data-part={(debut - 1) / tours}>{ETATS[e].court}</span>)}
       <div className="curseur suit" />
     </div>
   )
@@ -76,13 +94,14 @@ interface Props {
 export function Relais({ fiche, tours, vraisArrets, plan, refuse, onDeplacer, onRetirer, children }: Props) {
   const fin = fiche.passages.length
   const reels = segments(plan ? fiche.plan : fiche.pneus, fin)
+  const arretsReels = useEspacement('span', true, `${vraisArrets} ${tours}`)
   return (
     <div className="relais">
       <div className="axe-commun">
         <Reperes etat={fiche.etat_piste} tours={tours} noms />
         <span className="nom-bande">Réel</span>
-        <div className="arrets-reels" aria-hidden="true">
-          {vraisArrets.map((n) => <span key={n} style={{ left: `${(n / tours) * 100}%` }}>{n}</span>)}
+        <div className="arrets-reels" aria-hidden="true" ref={arretsReels}>
+          {vraisArrets.map((n) => <span key={n} data-part={n / tours}>{n}</span>)}
         </div>
         <Bande lot={reels} etat={fiche.etat_piste} tours={tours} classe="reelle" />
         {plan && (
