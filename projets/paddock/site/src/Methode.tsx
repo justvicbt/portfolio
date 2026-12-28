@@ -44,6 +44,14 @@ export default function Methode() {
             <li><strong>Les autres pilotes ne réagissent pas.</strong> Ils gardent leur vraie course, même quand un arrêt avancé les menace.</li>
             <li><strong>Un pneu ne s'effondre pas.</strong> L'usure est régulière dans le calcul. Un relais bien plus long que ceux vus ce jour-là est donc refusé.</li>
             <li><strong>Un seul pilote change à la fois.</strong> Pas de stratégie commune entre coéquipiers.</li>
+            <li>
+              <strong>La maquette n'a pas de relief.</strong> Le tracé vient des vraies positions, mais il est dessiné à plat. À Suzuka, le pont est surélevé
+              seulement pour montrer quel passage est au-dessus.
+            </li>
+            <li>
+              <strong>Entre deux passages sur la ligne, la place des voitures est estimée.</strong> Je connais l'heure de chaque passage. Dans
+              le tour, je suppose que chaque voiture ralentit et accélère aux mêmes endroits que lors d'un tour rapide.
+            </li>
             <li><strong>La place à l'arrivée n'a pas été testée.</strong> Le moteur l'a été quelques tours après l'arrêt. La <a href="/fiabilite">page Fiabilité</a> donne les résultats, bons et mauvais.</li>
           </ul>
         </section>
