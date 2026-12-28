@@ -89,7 +89,7 @@ class Pilote:
     """Ce qui ne dépend pas du plan choisi : tours de référence, surcoût des vrais arrêts, fenêtres neutralisées."""
 
     def __init__(self, course: Course, pilote: str, mod: Modele, air: float, coupe: int | None = None,
-                 fin: int | None = None, attendu: np.ndarray | None = None):
+                 fin: int | None = None, attendu: np.ndarray | None = None, penalites: bool = False):
         j = course.col(pilote)
         self.nom, self.course, self.mod, self.coupe = pilote, course, mod, coupe
         self.plan = course.plans[pilote]
@@ -109,6 +109,14 @@ class Pilote:
             raise ValueError("une gomme de son plan n'a pas de pente estimée")
         self.duree, self.etat = duree, etat
         self.entrees = course.arrets(pilote)
+        # Pénalités en temps, sur demande : purgées au tour d'entrée donné, ou ajoutées au temps final.
+        self.penalites, self.purges, self.reste, self.restes = (), {}, 0.0, None
+        if penalites:
+            self.penalites, self.reste = course.penalites.get(pilote, ()), course.reste(pilote)
+            for (_, s), e in zip(self.penalites, course.purges(pilote)):
+                if e is not None:
+                    self.purges[e] = self.purges.get(e, 0.0) + s
+            self.restes = np.array([course.reste(d) for d in self.rivaux])
         self.TT, self.stands = course.T[:, autres], course.stands[:, autres]
         self.passages = np.sort(self.TT[np.isfinite(self.TT)])
         self.lents = tours_lents(course)[:, autres]
@@ -234,10 +242,10 @@ def refus(course: Course, plan: list[tuple[int, str, int]], gommes: list[str]) -
 
 
 def rejouer(p: Pilote, par: Parametres, plan, tir: Tirages, forcer: bool = False, duels: bool = True,
-            file=None) -> np.ndarray:
+            file=None, purge=None) -> np.ndarray:
     """Heures de passage [tirage, tour] avec le plan choisi. forcer : tout recalculer, même le plan réel.
     duels=False : on dépasse librement (repère de la validation). file : la file derrière la safety car de la version 2
-    (moteur_v2.py) ; par défaut, celle de la version 1."""
+    (moteur_v2.py) ; par défaut, celle de la version 1. purge : ses pénalités en temps, sinon aucune."""
     fin, n_tir = p.fin, len(tir.m)
     entrees = {q[0] - 1 for q in plan[1:]}
     T = np.tile(p.T[:fin + 1], (n_tir, 1))
@@ -246,8 +254,10 @@ def rejouer(p: Pilote, par: Parametres, plan, tir: Tirages, forcer: bool = False
     else:
         premier = 2 if forcer else next((n for n in range(2, fin + 1) if etat_pneu(plan, n) != etat_pneu(p.plan, n)
                                          or (n in entrees) != (n in p.entrees)), None)
-        if premier is None:
-            return T
+    if purge:
+        purge.debut(premier or fin + 1)
+    if premier is None:
+        return T
     trains = [train(plan, n) for n in range(1, fin + 1)]
     X = np.array([p.X_reel[0]] + [p.mod.ligne(*etat_pneu(plan, n), n) for n in range(1, fin + 1)])
     pneus = (X - p.X_ref[:fin + 1]) @ tir.m.T
@@ -259,7 +269,8 @@ def rejouer(p: Pilote, par: Parametres, plan, tir: Tirages, forcer: bool = False
         if fenetre:
             entree = t if fenetre[0] == n else np.full(n_tir, p.T[fenetre[0] - 1])
             if file:
-                T[:, n:fenetre[1] + 1] = file(p, par, tir, fenetre[0], min(fenetre[1], fin), entree, entrees, plan)[:, n - fenetre[0]:]
+                T[:, n:fenetre[1] + 1] = file(p, par, tir, fenetre[0], min(fenetre[1], fin), entree, entrees, plan,
+                                                  purge)[:, n - fenetre[0]:]
             for x in range(n, min(fenetre[1], fin) + 1) if not file else ():
                 T[:, x] = _dans_la_file(p, par, tir, fenetre[0], x, entree, entrees, plan)
             t, n = T[:, min(fenetre[1], fin)].copy(), fenetre[1] + 1
@@ -286,6 +297,10 @@ def rejouer(p: Pilote, par: Parametres, plan, tir: Tirages, forcer: bool = False
                     x = x + p.surcout[n]
                 else:
                     x = x + tir.pertes[:, train(plan, e) + 1] * part * (par.autres.ratio_vsc if vsc else 1.0)
+        if purge:
+            if n in entrees:
+                purge.purger(n, t + x)
+            x = x + purge.surcout(n, vsc, entrees)
         libre = t + x
         if lutte and not vsc and not arret:
             libre = lutte.jouer(n, t, libre, p.niveau + niveau_pneu[n] + alea)
@@ -373,10 +388,16 @@ def _dans_la_file(p: Pilote, par: Parametres, tir: Tirages, a: int, x: int, t: n
     return place if p.coupe is not None else np.where(ecart == 0, p.T[x], place)
 
 
-def places(p: Pilote, t: np.ndarray, n: int | None = None) -> np.ndarray:
-    """Place sur la piste à la fin du tour n (l'arrivée par défaut), avant pénalités."""
+def places(p: Pilote, t: np.ndarray, n: int | None = None, reste: float | np.ndarray = 0.0) -> np.ndarray:
+    """Place à la fin du tour n (l'arrivée par défaut). À l'arrivée, si le pilote a été préparé avec les pénalités, celles
+    qui n'ont pas été purgées s'ajoutent aux temps ; reste : les siennes. Entre deux pilotes qui n'ont pas couru le même
+    nombre de tours, elles ne changent rien."""
     n = n or p.fin
     rivaux = p.TT[n]
+    if p.restes is not None and p.coupe is None and n == p.fin:
+        dernier = np.isfinite(p.TT[n + 1:]).sum(axis=0) == 0
+        devant = np.where(dernier, rivaux + p.restes < (t + reste)[:, None], rivaux < t[:, None])
+        return 1 + devant[:, [d in p.course.classes for d in p.rivaux]].sum(axis=1)
     if p.coupe is None and n == p.fin:       # un rival qui abandonne ensuite ne compte pas à l'arrivée
         rivaux = rivaux[[d in p.course.classes for d in p.rivaux]]
     return 1 + (rivaux[np.isfinite(rivaux)] < t[:, None]).sum(axis=1)

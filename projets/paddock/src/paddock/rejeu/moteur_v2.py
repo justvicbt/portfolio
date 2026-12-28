@@ -79,28 +79,83 @@ def tirer_v2(par: ParametresV2, n_rivaux: int, n_tours: int, n: int, rng: np.ran
 
 
 def rejouer_v2(p: Pilote, par: ParametresV2, plan, tir: TiragesV2, forcer: bool = False) -> np.ndarray:
-    return rejouer(p, par, plan, tir, forcer=forcer, file=file)
+    return arriver_v2(p, par, plan, tir, forcer)[0]
 
 
-def file(p: Pilote, par: ParametresV2, tir: TiragesV2, a: int, fin: int, entree: np.ndarray, entrees: set, plan) -> np.ndarray:
+def arriver_v2(p: Pilote, par: ParametresV2, plan, tir: TiragesV2, forcer: bool = False) -> tuple[np.ndarray, np.ndarray]:
+    """Heures de passage [tirage, tour], et pénalités à ajouter au temps final de chaque tirage."""
+    purge = Purges(p, par.part_entree, len(tir.m)) if p.penalites else None
+    T = rejouer(p, par, plan, tir, forcer=forcer, file=file, purge=purge)
+    return T, purge.dues @ purge.secondes if purge else np.zeros(len(tir.m))
+
+
+class Purges:
+    """Pénalités en temps du pilote rejoué, avec la règle de Course.purges appliquée aux heures de chaque tirage.
+
+    Le vrai tour d'un arrêt gardé contient déjà la vraie purge : seul l'écart avec la purge rejouée s'ajoute."""
+
+    def __init__(self, p: Pilote, part_entree: float, n_tir: int):
+        self.p, self.parts = p, (part_entree, 1 - part_entree)
+        self.heures, self.secondes = np.array(p.penalites, float).T
+        self.dues = np.ones((n_tir, len(self.heures)), bool)
+        self.faites: dict[int, np.ndarray] = {}              # tour d'entrée -> secondes purgées, par tirage
+
+    def debut(self, premier: int) -> None:
+        """Avant le tour où la course diverge, les purges sont celles de la vraie course."""
+        for k, e in enumerate(self.p.course.purges(self.p.nom)):
+            if e is not None and e < premier:
+                self.dues[:, k] = False
+        self.faites = {e: np.full(len(self.dues), self.p.purges.get(e, 0.0)) for e in self.p.entrees if e < premier}
+
+    def purger(self, e: int, heure: np.ndarray) -> None:
+        """Arrêt du tour e, fini à cette heure avant pénalité."""
+        ici = self.dues & (heure[:, None] > self.heures) & (self.p.etat[e] != "RED")
+        self.dues &= ~ici
+        self.faites[e] = ici @ self.secondes
+
+    def surcout(self, n: int, vsc: bool, entrees: set) -> np.ndarray:
+        """Secondes à ajouter au tour n, d'entrée ou de sortie, hors file."""
+        s = np.zeros(len(self.dues))
+        for e, part in zip((n, n - 1), self.parts):
+            if e in self.faites:
+                s += part * self.faites[e]
+            if e in self.p.purges and (vsc or e in entrees):   # sous VSC, on part toujours de son vrai tour
+                s -= part * self.p.purges[e]
+        return s
+
+
+def file(p: Pilote, par: ParametresV2, tir: TiragesV2, a: int, fin: int, entree: np.ndarray, entrees: set, plan,
+         purge: Purges | None = None) -> np.ndarray:
     """Heures [tirage, tour a à fin] dans une fenêtre neutralisée ouverte au tour a, entrée à l'heure entree.
 
     Sur le site, le vrai plan suit le même calcul avec les mêmes tirages : seul l'écart entre les deux s'ajoute à la
     course réelle. Sans changement, il est nul, et la vraie heure reste exacte."""
     perte, k = float(np.median(par.pertes)), min(p.fenetres.index(next(f for f in p.fenetres if f[0] == a)), FENETRES_MAX - 1)
     garde = set() if p.coupe is not None else p.entrees
-    choisi = attendre(p, par, tir, k, a, fin, entree, {
-        e: perte if e in garde else tir.pertes[:, train(plan, e) + 1] for e in sorted(entrees) if a - 1 <= e <= fin})
+    pertes = {e: perte if e in garde else tir.pertes[:, train(plan, e) + 1] for e in sorted(entrees) if a - 1 <= e <= fin}
     if p.coupe is not None:
-        return choisi
+        return attendre(p, par, tir, k, a, fin, entree, pertes)
     reel = attendre(p, par, tir, k, a, fin, np.full(len(entree), p.T[a - 1]),
-                    {e: perte for e in sorted(p.entrees) if a - 1 <= e <= fin})
-    return np.round(p.T[a:fin + 1] + (choisi - reel), 6)
+                    {e: perte for e in sorted(p.entrees) if a - 1 <= e <= fin}, p.purges)
+
+    def heures(purges):
+        return np.round(p.T[a:fin + 1] + (attendre(p, par, tir, k, a, fin, entree, pertes, purges) - reel), 6)
+    if not purge:
+        return heures({})
+    # Un premier calcul avec les vraies purges des arrêts gardés dit à quelle heure finit chaque arrêt, donc ce qu'il purge.
+    avant = {e: purge.faites.get(e, p.purges.get(e, 0.0)) for e in pertes}
+    T = heures(avant)
+    for e in pertes:
+        if e not in purge.faites:
+            purge.purger(e, T[:, e - a])
+    apres = {e: purge.faites[e] for e in pertes if e in purge.faites}
+    return T if all(np.all(apres[e] == avant[e]) for e in pertes) else heures(apres)
 
 
 def attendre(p: Pilote, par: ParametresV2, tir: TiragesV2, k: int, a: int, fin: int, entree: np.ndarray,
-             pertes: dict[int, float | np.ndarray]) -> np.ndarray:
-    """Heure attendue à chaque tour de la fenêtre, d'après les seuls rivaux ; pertes : tour d'entrée -> perte normale."""
+             pertes: dict[int, float | np.ndarray], purges: dict[int, float | np.ndarray] | None = None) -> np.ndarray:
+    """Heure attendue à chaque tour de la fenêtre, d'après les seuls rivaux ; pertes : tour d'entrée -> perte normale ;
+    purges : tour d'entrée -> pénalité purgée, qui coûte toute sa durée même derrière la safety car."""
     n_tours, TT = p.course.n_tours, p.TT
     with np.errstate(invalid="ignore"):
         tete = np.array([np.nan if np.isnan(t).all() else np.nanmin(t) for t in TT])
@@ -127,6 +182,9 @@ def attendre(p: Pilote, par: ParametresV2, tir: TiragesV2, k: int, a: int, fin: 
             un[e] = 1
             if e <= x:
                 moi = moi + valeur * _cout_neutralise(p, par, a, x, un)[0]
+        for e, s in (purges or {}).items():
+            if a - 1 <= e <= x:
+                moi = moi + s * (1 - par.part_entree if e < a else par.part_entree if e == x else 1.0)
         rang, m = np.searchsorted(v, moi), len(v)
         ia, ib = np.maximum(rang - 1, 0), np.minimum(rang, m - 1)
         resserre = _resserrement(v, passages, tours, mon_retard)

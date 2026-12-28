@@ -9,7 +9,7 @@ from paddock.rejeu.course import charger, fin_relance
 from paddock.rejeu.calibration_v2 import lire_v2
 from paddock.rejeu.modele import rythme_attendu
 from paddock.rejeu.moteur import Parametres, Pilote, central, rejouer
-from paddock.rejeu.moteur_v2 import rejouer_v2, tirer_v2
+from paddock.rejeu.moteur_v2 import arriver_v2, tirer_v2
 from paddock.rejeu.validation import cas_de_course, parametres_v2
 from paddock.rejeu.validation_v2 import comparer
 from paddock.socle.db import chemin_base, copie, get_engine, read_sql
@@ -33,9 +33,10 @@ def test_le_plan_reel_redonne_la_course_de_chaque_pilote_modifiable():
             pilote = Pilote(p.course, d, p.modele, r["air"], attendu=attendu)
             T = rejouer(pilote, par, pilote.plan, central(par, len(pilote.rivaux), p.course.n_tours), forcer=True)[0]
             assert np.abs(T[1:] - pilote.T[1:pilote.fin + 1]).max() < 1e-3, (p.course.nom, d)
-            pilote2 = Pilote(p.course, d, par2.modele, r["air"], attendu=attendu)
+            pilote2 = Pilote(p.course, d, par2.modele, r["air"], attendu=attendu, penalites=True)
             tir = tirer_v2(par2, len(pilote2.rivaux), p.course.n_tours, 5, np.random.default_rng(0))
-            assert (rejouer_v2(pilote2, par2, pilote2.plan, tir, forcer=True)[:, 1:] == pilote2.T[1:pilote2.fin + 1]).all(), d
+            T, reste = arriver_v2(pilote2, par2, pilote2.plan, tir, forcer=True)
+            assert (T[:, 1:] == pilote2.T[1:pilote2.fin + 1]).all() and (reste == pilote2.reste).all(), (p.course.nom, d)
             n += 1
     assert n > 500
 

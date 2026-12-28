@@ -23,7 +23,7 @@ from paddock.socle.db import get_engine, read_sql
 from .calibration import RESULTATS, SEED, Prete, calibrer, preparer, transversaux
 from .calibration_v2 import lire_v2
 from .moteur import Parametres, Pilote, central, places, refus, rejouer, tirer
-from .moteur_v2 import ParametresV2, central_v2, rejouer_v2, tirer_v2
+from .moteur_v2 import ParametresV2, arriver_v2, central_v2, tirer_v2
 from .validation import parametres_v2
 
 TIRAGES = 1000
@@ -59,15 +59,19 @@ def plan_choisi(reel, arrets: list[int], gommes: list[str] | None = None) -> lis
 
 
 def scenario(pilote: Pilote, par: Parametres, plan, tirages: int = TIRAGES) -> dict:
-    """Gain (s) et place à l'arrivée : scénario central, puis tirages."""
+    """Gain (s) et place à l'arrivée : scénario central, puis tirages. En version 2, pénalités en temps comprises."""
     n_r, n_t = len(pilote.rivaux), pilote.course.n_tours
-    reel = pilote.T[pilote.fin]
-    jouer, au_centre, au_hasard = (rejouer_v2, central_v2, tirer_v2) if isinstance(par, ParametresV2) else (rejouer, central, tirer)
-    centre = jouer(pilote, par, plan, au_centre(par, n_r, n_t))[:, -1]
-    fins = jouer(pilote, par, plan, au_hasard(par, n_r, n_t, tirages, np.random.default_rng(SEED)))[:, -1]
-    rangs, (bas, haut) = places(pilote, fins), np.percentile(reel - fins, [10, 90])
+    v2, reel = isinstance(par, ParametresV2), pilote.T[pilote.fin] + pilote.reste
+    au_centre, au_hasard = (central_v2, tirer_v2) if v2 else (central, tirer)
+
+    def finir(tir):
+        T, reste = arriver_v2(pilote, par, plan, tir) if v2 else (rejouer(pilote, par, plan, tir), 0.0)
+        return T[:, -1] + reste, places(pilote, T[:, -1], reste=reste)
+    centre, place = finir(au_centre(par, n_r, n_t))
+    fins, rangs = finir(au_hasard(par, n_r, n_t, tirages, np.random.default_rng(SEED)))
+    bas, haut = np.percentile(reel - fins, [10, 90])
     return {"arrets": " ".join(str(p[0] - 1) for p in plan[1:]), "gain_central_s": float(reel - centre[0]),
-            "place_centrale": int(places(pilote, centre)[0]), "gain_median_s": float(np.median(reel - fins)),
+            "place_centrale": int(place[0]), "gain_median_s": float(np.median(reel - fins)),
             "gain_bas_80": float(bas), "gain_haut_80": float(haut),
             **{f"part_place_{r}": float((rangs == r).mean()) for r in (1, 2, 3)},
             "part_place_4_ou_plus": float((rangs >= 4).mean())}
@@ -77,7 +81,7 @@ def reference(resultats=RESULTATS, version: int = 1) -> pd.DataFrame:
     """Le cas de référence : Norris à Suzuka 2025, arrêt déplacé."""
     saison, circuit, nom, tours = SUZUKA
     p, par = ouvrir(saison, circuit, resultats, version)
-    pilote = Pilote(p.course, nom, par.modele, par.autres.air)
+    pilote = Pilote(p.course, nom, par.modele, par.autres.air, penalites=version == 2)
     return pd.DataFrame([scenario(pilote, par, plan_choisi(pilote.plan, [n])) for n in tours])
 
 
@@ -132,16 +136,22 @@ def main() -> None:
             raise ValueError(f"{o.pilote} n'a pas couru à {p.course.nom}")
         if o.pilote in p.course.raisons:
             raise ValueError(f"{o.pilote} n'est pas modifiable : {p.course.raisons[o.pilote]}")
-        pilote = Pilote(p.course, o.pilote, par.modele, par.autres.air)
+        pilote = Pilote(p.course, o.pilote, par.modele, par.autres.air, penalites=o.version == 2)
         plan = plan_choisi(pilote.plan, o.arrets, o.gommes)
         if raison := refus(p.course, plan, p.modele.gommes):
             raise ValueError(f"plan refusé : {raison}")
     except ValueError as exc:
         sys.exit(str(exc))
     r = scenario(pilote, par, plan)
-    place = places(pilote, pilote.T[[pilote.fin]])[0]
+    place = places(pilote, pilote.T[[pilote.fin]], reste=pilote.reste)[0]
+    officielle = p.course.places.get(o.pilote)
     print(f"{p.course.nom}, {o.pilote} (confiance : {p.niveau}{f', {p.raison}' if p.raison else ''})")
-    print(f"Réel : {' - '.join(f'{g} (tour {d}, âge {n})' for d, g, n in pilote.plan)}, {place}e en piste, avant pénalités")
+    print(f"Réel : {' - '.join(f'{g} (tour {d}, âge {n})' for d, g, n in pilote.plan)}, {place}e "
+          + ("en piste, avant pénalités" if o.version == 1 else "pénalités comprises"))
+    if o.version == 2 and officielle != place:
+        print(f"Classement officiel : {officielle}e, voir docs/rejeu/results/classements.csv")
+    for (_, s), e in zip(pilote.penalites, p.course.purges(o.pilote)):
+        print(f"Pénalité de {s:.0f} s, " + (f"purgée à l'arrêt du tour {e}" if e else "ajoutée au temps final"))
     print(f"Si les autres n'avaient rien changé, arrêt au tour {r['arrets'].replace(' ', ' puis ')} :")
     print(f"  gain entre {r['gain_bas_80']:+.1f} et {r['gain_haut_80']:+.1f} s (80 % des simulations), "
           f"scénario central {r['gain_central_s']:+.1f} s")

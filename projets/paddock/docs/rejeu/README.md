@@ -27,7 +27,7 @@ tour rejoué = tour de référence + (pneus choisis - pneus de référence) + ai
 - Derrière une safety car, seule la place dans la file compte. Un arrêt sous drapeau rouge est gratuit.
 - Chaque résultat repose sur 1 000 tirages : usure, perte aux stands, niveau de chaque train de pneus, dépassements.
 
-Avec le vrai plan de pneus, le moteur recalcule tout et redonne la course exacte des 563 pilotes modifiables. C'est un contrôle de cohérence, pas une preuve qu'il prévoit bien.
+Avec le vrai plan de pneus, le moteur recalcule tout et redonne la course exacte des 562 pilotes modifiables. Ils étaient 563 avant les pénalités : Hülkenberg, à Mexico en 2026, a purgé la sienne sans changer de pneus, et je ne sais pas déplacer cette purge. C'est un contrôle de cohérence, pas une preuve qu'il prévoit bien.
 
 **Le dépassement.** J'ai relevé 8 145 tours où une voiture suit la précédente à moins d'une seconde, dont 1 101 dépassements. La chance de passer dépend de l'avantage de rythme, de l'écart, de la durée du duel, de la saison et du circuit. Chaque course est prédite sans elle : 1 092 dépassements attendus pour 1 101 observés. À Suzuka, Norris arrêté au tour 17 ne gagne plus que dans 32 % des tirages.
 
