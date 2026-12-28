@@ -9,7 +9,7 @@
     python -m paddock rejeu controler    # contrôle des données de 2023 et 2024, base à part, sans aucune prévision
     python -m paddock rejeu valider-v2   # versions 1 et 2 sur 2023 et 2024, base à part, une seule fois (protocole_v2.md)
 
---version 2 : le moteur de la version 2, pas encore validé (docs/rejeu/protocole_v2.md).
+--version 2 : le moteur retenu après la validation sur 2023 et 2024 (docs/rejeu/README.md). Par défaut, la version 1.
 --arrets : le dernier tour de chaque train. Sans --gommes, les gommes de la vraie course, dans le même ordre.
 """
 import argparse
