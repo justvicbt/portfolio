@@ -1,0 +1,164 @@
+"""Cas de référence pour le moteur TypeScript, calculés par le moteur Python à partir des seuls fichiers du site.
+
+    python scripts/ecrire_parite.py       # écrit site/tests/parite.json et site/tests/distributions.json
+
+parite.json : des scénarios de chaque situation (safety car, VSC, drapeau rouge, tours de retard, trafic, pénalité déplacée,
+arrêt déplacé, ajouté ou supprimé), heures attendues au scénario central puis avec 5 tirages fixés.
+distributions.json : médiane et intervalle à 80 % du gain sur 1 000 tirages, avec leur variation d'une graine à l'autre.
+"""
+import json
+from concurrent.futures import ProcessPoolExecutor
+
+import numpy as np
+
+from paddock.rejeu.calibration import SEED
+from paddock.rejeu.export import GOMMES, SITE, lire
+from paddock.rejeu.moteur import TRAINS_MAX, Pilote, etat_pneu, places, refus, rejouer
+from paddock.rejeu.moteur_v2 import FENETRES_MAX, arriver_v2, central_v2, file, rejouer_v2, tirer_v2
+
+TESTS = SITE.parent / "tests"
+PAR_SITUATION = 16
+TIRAGES_FIXES, TIRAGES, GRAINES = 5, 1000, 30
+SITUATIONS = ("drapeau rouge", "tours de retard", "pénalité déplacée", "safety car", "VSC", "arrêt supprimé", "arrêt ajouté", "trafic",
+              "arrêt déplacé")
+SUZUKA = ("2025-suzuka", "NOR", [(1, "MEDIUM", 0), (18, "HARD", 0)])
+
+
+class TiragesArrondis:
+    """Générateur de numpy dont les nombres sont arrondis et gardés, pour que TypeScript parte exactement des mêmes."""
+
+    def __init__(self, graine):
+        self.rng, self.lus = np.random.default_rng(graine), []
+
+    def _garder(self, x):
+        self.lus.append(x)
+        return x
+
+    def standard_normal(self, forme):
+        return self._garder(np.round(self.rng.standard_normal(forme), 6))
+
+    def random(self, forme):
+        return self._garder(np.round(self.rng.random(forme), 6))
+
+    def choice(self, valeurs, forme):
+        return valeurs[self._garder(self.rng.integers(0, len(valeurs), forme))]
+
+
+def plans_possibles(course, plan, gommes):
+    """(nom, plan) : arrêts déplacés, un arrêt ajouté au milieu du plus long relais, un arrêt supprimé."""
+    for pas in (-7, -4, -2, 3, 6):
+        for i in range(1, len(plan)):
+            yield "arrêt déplacé", [(d + pas * (k == i), g, a) for k, (d, g, a) in enumerate(plan)]
+    fins = [p[0] for p in plan[1:]] + [course.n_tours + 1]
+    i = max(range(len(plan)), key=lambda k: fins[k] - plan[k][0])
+    for g in gommes:
+        yield "arrêt ajouté", [*plan[:i + 1], ((plan[i][0] + fins[i]) // 2, g, 0), *plan[i + 1:]]
+    for i in range(1, len(plan)):
+        reste = plan[:i] + plan[i + 1:]
+        yield "arrêt supprimé", reste
+        for g in gommes:                 # le train gardé change de gomme si le règlement l'impose
+            yield "arrêt supprimé", [*reste[:-1], (reste[-1][0], g, 0)]
+
+
+def situations(p, par, plan, nom, tir) -> list[str]:
+    """Ce que traverse le pilote à partir du tour où sa course diverge."""
+    entrees = {x[0] - 1 for x in plan[1:]}
+    premier = next((n for n in range(2, p.fin + 1) if etat_pneu(plan, n) != etat_pneu(p.plan, n) or (n in entrees) != (n in p.entrees)), None)
+    if premier is None:
+        return []
+    out, etats = [nom], set(p.etat[premier:p.fin + 1])
+    out += [texte for texte, e in (("safety car", "SC"), ("VSC", "VSC"), ("drapeau rouge", "RED")) if e in etats]
+    if any(f[1] >= premier and np.nanmin(p.TT[f[0]]) <= p.T[f[0] - 1] for f in p.fenetres):
+        out.append("tours de retard")
+    T, reste = arriver_v2(p, par, plan, tir)
+    if p.penalites:
+        purges = [next((e for e in sorted(entrees) if p.etat[e] != "RED" and T[0, e] > h), None) for h, _ in p.penalites]
+        if purges != p.course.purges(p.nom):
+            out.append("pénalité déplacée")
+    elif np.abs(rejouer(p, par, plan, tir, duels=False, file=file) - T)[:, 1:].max() > 2:
+        out.append("trafic")
+    return out
+
+
+def candidats(chemin) -> list[tuple]:
+    course, par = lire(json.loads(chemin.read_text()))
+    out = []
+    for d in (sorted(set(course.pilotes) - set(course.raisons)) if par else ()):
+        p = Pilote(course, d, par.modele, par.autres.air, penalites=True)
+        tir = central_v2(par, len(p.rivaux), course.n_tours)
+        for nom, plan in plans_possibles(course, p.plan, par.modele.gommes):
+            if refus(course, plan, par.modele.gommes) is None and (s := situations(p, par, plan, nom, tir)):
+                out.append((chemin.stem, d, plan, s))
+    return out
+
+
+def choisir(tous: list[tuple]) -> list[tuple]:
+    """Au moins PAR_SITUATION scénarios par situation, en changeant de course puis de pilote autant que possible."""
+    rng, choisis = np.random.default_rng(SEED), [next(c for c in tous if (c[0], c[1], c[2]) == SUZUKA)]
+    for situation in SITUATIONS:
+        reste = [c for c in tous if situation in c[3] and c not in choisis]
+        rng.shuffle(reste)
+        while reste and sum(situation in c[3] for c in choisis) < PAR_SITUATION:
+            vus = [(c[0], c[1]) for c in choisis if situation in c[3]]
+            reste.sort(key=lambda c: (sum(c[0] == v[0] for v in vus), (c[0], c[1]) in vus))
+            choisis.append(reste.pop(0))
+    return choisis
+
+
+def cas(scenario) -> dict:
+    fichier, d, plan, s = scenario
+    course, par = lire(json.loads((SITE / "courses" / f"{fichier}.json").read_text()))
+    p = Pilote(course, d, par.modele, par.autres.air, penalites=True)
+    n_r = len(p.rivaux)
+    fige = TiragesArrondis([SEED, p.fin, course.col(d)])
+    # Ordre des nombres dans tirer_v2 : paramètres, pertes, aléas des trains, duels, rivaux, bruit (inutile ici), file.
+    tir = tirer_v2(par, n_r, course.n_tours, TIRAGES_FIXES, fige)
+    m, pertes, aleas, duel, hasard, _, dans_la_file = fige.lus
+    assert pertes.shape[1] == aleas.shape[1] == TRAINS_MAX and dans_la_file.shape[1] == FENETRES_MAX
+    out = {"course": fichier, "pilote": d, "plan": [[x, GOMMES[g], int(a)] for x, g, a in plan], "situations": s,
+           "tirages": [{"m": m[i].tolist(), "pertes": pertes[i].tolist(), "aleas": aleas[i].tolist(), "duel": duel[i].tolist(),
+                        "hasard": hasard[i].tolist(), "file": dans_la_file[i].tolist()} for i in range(TIRAGES_FIXES)], "attendus": []}
+    for t in (central_v2(par, n_r, course.n_tours), tir):
+        T, reste = arriver_v2(p, par, plan, t)
+        rangs = places(p, T[:, -1], reste=reste)
+        out["attendus"] += [{"passages": np.round(T[i, 1:], 6).tolist(), "reste": float(reste[i]), "place": int(rangs[i])} for i in range(len(T))]
+    return out
+
+
+def distribution(scenario) -> dict:
+    """Gain médian, bornes à 80 % et part de chaque place : moyenne et écart-type d'une graine à l'autre."""
+    fichier, d, plan, s = scenario
+    course, par = lire(json.loads((SITE / "courses" / f"{fichier}.json").read_text()))
+    p = Pilote(course, d, par.modele, par.autres.air, penalites=True)
+    lignes = []
+    for graine in range(GRAINES):
+        T, reste = arriver_v2(p, par, plan, tirer_v2(par, len(p.rivaux), course.n_tours, TIRAGES, np.random.default_rng([SEED, graine])))
+        gains = p.T[p.fin] + p.reste - (T[:, -1] + reste)
+        lignes.append([*np.percentile(gains, [10, 50, 90]), places(p, T[:, -1], reste=reste).mean()])
+    a = np.array(lignes)
+    return {"course": fichier, "pilote": d, "plan": [[x, GOMMES[g], int(age)] for x, g, age in plan], "situations": s, "graines": GRAINES,
+            "tirages": TIRAGES, **{nom: {"moyenne": float(a[:, k].mean()), "ecart_type": float(a[:, k].std(ddof=1))}
+                                   for k, nom in enumerate(("bas", "mediane", "haut", "place"))}}
+
+
+def main() -> None:
+    fichiers = sorted(p for p in (SITE / "courses").glob("*.json") if p.name != "index.json")
+    TESTS.mkdir(exist_ok=True)
+    with ProcessPoolExecutor() as pool:
+        choisis = choisir([c for lot in pool.map(candidats, fichiers) for c in lot])
+        parite = list(pool.map(cas, choisis))
+        dix = choisis[:1]                # Suzuka, puis pour chaque situation le scénario le plus simple d'une autre course
+        for s in SITUATIONS:
+            dix.append(min((c for c in choisis if s in c[3] and (c[0], c[1]) not in {x[:2] for x in dix}),
+                           key=lambda c: (c[0] in {x[0] for x in dix}, len(c[3]))))
+        lois = list(pool.map(distribution, dix))
+    for nom, t in (("parite", parite), ("distributions", lois)):
+        (TESTS / f"{nom}.json").write_text(json.dumps(t, ensure_ascii=False, separators=(",", ":"), allow_nan=False) + "\n")
+    print(f"{len(parite)} scénarios dans {len({c['course'] for c in parite})} courses, {(TESTS / 'parite.json').stat().st_size / 1000:.0f} Ko")
+    for s in SITUATIONS:
+        ici = [c for c in parite if s in c["situations"]]
+        print(f"  {s:20s} {len(ici):3d} scénarios, {len({c['course'] for c in ici})} courses")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,6 @@
+export { type Course, lireCourse, refus } from './course.ts'
+export { type Pilote, preparerPilote } from './pilote.ts'
+export { type Arrivee, rejouer } from './rejouer.ts'
+export { type Resultat, gain, place, simuler } from './resultat.ts'
+export { type Hasard, type Tirage, central, echelonner, tirer } from './tirages.ts'
+export type { FichierCourse, FichierPilote, Gomme, Plan } from './types.ts'
