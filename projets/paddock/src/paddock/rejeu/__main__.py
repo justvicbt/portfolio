@@ -7,6 +7,7 @@
     python -m paddock rejeu figure       # figure de la validation, à partir de ses CSV
     python -m paddock rejeu calibrer-v2  # version 2 : réglage sur 2025 et 2026, effet, paramètres figés pour 2023 et 2024
     python -m paddock rejeu controler    # contrôle des données de 2023 et 2024, base à part, sans aucune prévision
+    python -m paddock rejeu classer      # pénalités en temps et classement recalculé, saisons de la base
     python -m paddock rejeu valider-v2   # versions 1 et 2 sur 2023 et 2024, base à part, une seule fois (protocole_v2.md)
 
 --version 1 : le premier moteur, dont les intervalles sont trop étroits. Par défaut, la version 2 (docs/rejeu/README.md).
@@ -111,6 +112,11 @@ def main() -> None:
         for nom, t in controler().items():
             t.to_csv(RESULTATS / f"controle_2023_2024_{nom}.csv", index=False, float_format="%.6g")
             print(f"{nom} : {len(t)} lignes")
+        return
+    if sys.argv[1:2] == ["classer"]:
+        from .classement import controler_classements
+        for t in controler_classements():
+            print(t.to_string(index=False), "\n")
         return
     if sys.argv[1:2] == ["valider-v2"]:
         from .validation_v2 import valider_v2
