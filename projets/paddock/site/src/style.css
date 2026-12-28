@@ -347,7 +347,9 @@ footer p + p { margin-top: 4px; }
 
 @media (min-width: 1101px) {
   :root { --reponse: 92px; --pupitre: 182px; }
-  .confiance { max-width: 250px; margin-left: auto; padding-right: 8px; text-align: right; }
+  .confiance { margin-left: auto; padding-right: 8px; text-align: right; }
+  /* Une raison prend la place qui reste, sans passer l'en-tête sur deux lignes. */
+  .confiance.longue { flex: 1 1 0; min-width: 190px; max-width: 340px; }
   /* Les quatre premiers étages tiennent dans la fenêtre ; leur hauteur ne dépend pas de ce qu'ils disent. */
   .reponse { grid-template-columns: minmax(0, 1fr) 440px; height: var(--reponse); padding-top: 6px; }
   .reponse h1 { font-size: clamp(24px, 2vw, 28px); }

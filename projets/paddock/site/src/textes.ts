@@ -56,6 +56,7 @@ const RAISONS: [RegExp, string][] = [
   [/une seule gomme a une usure estimée/, "l'usure n'a pu être mesurée que pour une seule gomme"],
   [/(\d+) arrêts mesurés sous drapeau vert, il en faut (\d+)/, "on n'a que $1 arrêts mesurés sous drapeau vert, et il en faut $2"],
   [/des tours manquent dans les données/, 'il manque des tours dans les données'],
+  [/une gomme semble rajeunir en roulant/, "une gomme semble aller plus vite en vieillissant, la mesure n'est donc pas fiable"],
   [/moins de la moitié de la course/, 'moins de la moitié de la course parcourue'],
   [/un passage aux stands sans changement de pneus/, 'un passage aux stands sans changer de pneus'],
   [/un changement de pneus sans passage aux stands/, 'un changement de pneus sans passage aux stands dans les données'],

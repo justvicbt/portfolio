@@ -17,7 +17,7 @@ export default function Fiabilite() {
 
 const PARTIES = [
   ['question', "Comment j'ai testé le moteur"], ['verdict', 'Le résultat du test'], ['versions', 'Une première version a échoué'], ['defauts', 'Ce qui marche mal'],
-  ['silences', "Ce que je n'ai pas pu vérifier"], ['confirmation', 'Le même test sur une nouvelle saison'],
+  ['silences', "Ce que je n'ai pas vérifié"], ['confirmation', 'Le même test sur une nouvelle saison'],
 ] as const
 
 function Partie({ id, children }: { id: (typeof PARTIES)[number][0]; children: ReactNode }) {
@@ -41,7 +41,7 @@ export function Dossier({ f }: { f: Mesures }) {
 
   const CONDITIONS: Record<Condition['condition'], { nom: string; seuil: string }> = {
     C1: { nom: 'Se tromper de moins de secondes que le repère simple', seuil: "l'écart doit être sous zéro, marge d'erreur comprise" },
-    C2: { nom: "Bien estimer sa propre marge d'erreur", seuil: `une fourchette annoncée à ${visee} doit contenir le vrai temps dans ${enPourcent(min)} à ${enPourcent(max)} des cas` },
+    C2: { nom: 'Donner une fourchette juste', seuil: `une fourchette annoncée à ${visee} doit contenir le vrai temps dans ${enPourcent(min)} à ${enPourcent(max)} des cas` },
     C3: { nom: 'Ne pas se tromper de plus de places que le repère simple', seuil: `au plus ${decimal(regles.marge_places)} place de plus, marge d'erreur comprise` },
     C4: { nom: 'Faire mieux que le repère des autres pilotes', seuil: "sinon, le site doit dire que l'apport du modèle n'est pas démontré" },
   }
@@ -170,7 +170,7 @@ export function Dossier({ f }: { f: Mesures }) {
         </p>
         <p>
           La nouvelle ne prévoit pas mieux le temps, puisque son erreur ne change que
-          de {ecart(v.choix.v2_moins_v1_s, CENTIEMES)} s, avec une marge de {ecart(v.choix.bas_95, CENTIEMES)} à {ecart(v.choix.haut_95, CENTIEMES)} s. Par contre, elle estime mieux sa propre marge d'erreur, et c'est pour cela que je l'ai choisie.
+          de {ecart(v.choix.v2_moins_v1_s, CENTIEMES)} s, avec une marge de {ecart(v.choix.bas_95, CENTIEMES)} à {ecart(v.choix.haut_95, CENTIEMES)} s. Par contre, sa fourchette est plus juste, et c'est pour cela que je l'ai choisie.
         </p>
       </Partie>
 

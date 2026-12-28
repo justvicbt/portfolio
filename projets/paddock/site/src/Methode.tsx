@@ -26,7 +26,7 @@ export default function Methode() {
           </ul>
           <p>
             Aucune de ces valeurs n'est connue exactement. Le site refait donc le calcul {entier(TIRAGES)} fois, en tirant à chaque fois les valeurs au
-            hasard autour de ce qui a été mesuré. « Dans 30 % des simulations » veut dire dans 30 de ces calculs sur 100.
+            hasard autour de ce qui a été mesuré. « Dans 30 % des simulations » veut dire que c'est arrivé dans {entier(TIRAGES * 0.3)} de ces {entier(TIRAGES)} calculs.
           </p>
         </section>
         <section>
@@ -56,7 +56,7 @@ export default function Methode() {
               dans le tour, je suppose que chaque voiture ralentit et accélère aux mêmes endroits que lors d'un tour rapide.
             </li>
             <li>
-              <strong>La place à l'arrivée n'a pas été testée.</strong> Le test s'arrête quelques tours après l'arrêt aux stands. Les résultats, bons et
+              <strong>La place à l'arrivée n'a pas été testée.</strong> Le test se termine quelques tours après l'arrêt aux stands. Les résultats, bons et
               mauvais, sont sur la <a href="/fiabilite">page Fiabilité</a>.
             </li>
           </ul>

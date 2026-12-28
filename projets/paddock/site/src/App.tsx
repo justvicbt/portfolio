@@ -55,7 +55,7 @@ export function App() {
     </>
   )
   const confiance = fichier && (
-    <a className="confiance" href="/fiabilite#confiance">
+    <a className={fichier.confiance.raison ? 'confiance longue' : 'confiance'} href="/fiabilite#confiance">
       Confiance : {fichier.confiance.niveau}{fichier.confiance.raison && `, ${enClair(fichier.confiance.raison)}`}
     </a>
   )
@@ -117,7 +117,7 @@ function Rejeu({ fichier, code, adresse, onChange }: PropsRejeu) {
   const double = useMemo(() => resultat && { T: resultat.milieu, arrets: new Set(arrets(plan!)) }, [resultat])
   const ecart = useMemo(() => double && suivreEcart({ T, arrets: vraisArrets }, { T: double.T, arrets: [...double.arrets] }, fiche.etat_piste), [double])
   const coequipier = trouverCoequipier(fichier, code)
-  const legende = [double && '« Vous » suit votre plan. Une simulation sur deux va plus vite, l\'autre moins vite.', coequipier && !absence && `En pointillé, son coéquipier ${famille(coequipier.nom, coequipier.code)}.`].filter(Boolean).join(' ')
+  const legende = [double && `« Vous » est l'une des ${entier(TIRAGES)} simulations, ni la plus rapide ni la plus lente.`, coequipier && !absence && `En pointillé, son coéquipier ${famille(coequipier.nom, coequipier.code)}.`].filter(Boolean).join(' ')
   const horloge = useLecture(T, premier, tour, (t) => setTour(Math.max(t, premier)))
   const situation = fiche.place ? `Vraie course : ${rang(fiche.place)}${tours >= T.length ? `, avec ${enTours(tours - T.length + 1)} de retard` : ''}.` : `Vraie course : ${fiche.raison ? enClair(fiche.raison) : 'non classé'}.`
   return (
