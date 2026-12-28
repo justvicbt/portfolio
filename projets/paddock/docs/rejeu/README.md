@@ -341,6 +341,8 @@ npm run mesurer       # temps de calcul
 
 Tout s'écrit dans `docs/rejeu/results/`. Les tirages ont une graine fixe : relancer la validation doit redonner les mêmes fichiers.
 
+Pour retirer une course du site et de l'historique : [retrait.md](retrait.md).
+
 ## Stack
 
 - Python 3.14, numpy et pandas pour le moteur et ses tirages
