@@ -3,7 +3,7 @@ import { type Adresse, accueil, ecrireAdresse, lireAdresse, lirePlan } from '../
 import { type Plan, type Resultat, arrets, lireCourse, place, preparerPilote, refus, simuler } from '../src/moteur/index.ts'
 import { comparables, heures, passages, situer, suivreEcart, tourDeDepart, voiture } from '../src/piste.ts'
 import { ajouter, bornes, changerGomme, deplacer, dessinable, espacer } from '../src/plan.ts'
-import { arrondirEnsemble, de, encreSur, famille, finitAvec, issues, phrase, phraseEcart, phraseRetard, phraseSansTour, pourcent, sansCodes, signe } from '../src/textes.ts'
+import { arrondirEnsemble, causeClassement, de, enClair, encreSur, famille, finitAvec, issues, laPlace, phrase, phraseEcart, phraseRetard, phraseSansTour, pourcent, sansCodes, signe } from '../src/textes.ts'
 import { absente, fichierCourse, fichiers, nommer, parite } from './lire.ts'
 
 const lire = (chemin: string) => lireAdresse(new URL(chemin, 'http://x'))
@@ -123,6 +123,22 @@ describe('textes', () => {
     expect([famille('Lando NORRIS', 'NOR'), famille('Nico HULKENBERG', 'HUL'), famille(null, 'XXX')]).toEqual(['Norris', 'Hülkenberg', 'XXX'])
     expect([de('Norris'), de('Albon')]).toEqual(['de Norris', "d'Albon"])
     expect(sansCodes('décalé par PIA, COL', [{ code: 'PIA', nom: 'Oscar PIASTRI' }])).toBe('décalé par Piastri, COL')
+  })
+  it('dit simplement les raisons du Python et du moteur, et laisse passer celles qui sont nouvelles', () => {
+    expect(enClair("l'usure d'une gomme au moins est mal mesurée")).toBe("l'usure d'au moins une gomme est mal mesurée")
+    expect(enClair("relais trop long, personne n'a dépassé 30 tours en dur ce jour-là")).toBe("ce relais est trop long, personne n'a dépassé 30 tours en dur ce jour-là")
+    expect(enClair('18 pilotes : des tours manquent dans les données')).toBe('18 pilotes : il manque des tours dans les données')
+    expect(enClair('une raison encore inconnue')).toBe('une raison encore inconnue')
+    const pilotes = [{ code: 'PIA', nom: 'Oscar PIASTRI' }, { code: 'ALB', nom: 'Alexander ALBON' }]
+    expect(causeClassement('décalé par ALB', pilotes)).toBe("à cause du reclassement d'Albon")
+    expect(causeClassement('décalé par PIA, ALB', pilotes)).toBe("à cause du reclassement de Piastri et d'Albon")
+    expect(causeClassement('ALB : abandon, mais classé devant', pilotes)).toBe('Albon a abandonné, mais reste classé devant')
+    expect(causeClassement('PIA, ALB : abandon, mais classé devant', pilotes)).toBe('Piastri et Albon ont abandonné, mais restent classés devant')
+    expect(causeClassement("0,003 s entre PIA et ALB dans nos heures, 0,196 s à l'officiel", pilotes))
+      .toBe("0,003 s entre Piastri et Albon d'après les heures de passage, 0,196 s au classement officiel")
+    expect(causeClassement('sanction probable après enquête (yellow flag infringement), sans écart officiel pour la chiffrer', pilotes))
+      .toBe('sanction probable après enquête pour drapeaux jaunes non respectés, sans écart officiel pour la chiffrer')
+    expect([laPlace(1), laPlace(2)]).toEqual(['1re place', '2e place'])
   })
   it('les parts affichées s\'additionnent', () => {
     for (const v of [[-1.26, -0.14, 1.54], [0.05, 0.05, 0.05], [-0.04, 0.04, -0.04], [29.44, -0.94, 2.46, 0.14]]) {

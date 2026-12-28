@@ -63,7 +63,7 @@ export function Pourquoi({ gain, retard }: { gain: NonNullable<Resultat['gain']>
   const barre = (a: number, b: number) => ({ left: `${x(Math.min(a, b))}%`, width: `${x(Math.max(a, b)) - x(Math.min(a, b))}%` })
   return (
     <section aria-labelledby="t-causes">
-      <h2 id="t-causes">Pourquoi</h2>
+      <h2 id="t-causes">D'où vient le temps gagné ou perdu</h2>
       <table className="causes">
         <caption className="invisible">Secondes gagnées ou perdues, en moyenne sur les simulations</caption>
         <tbody>
@@ -88,12 +88,12 @@ export function Pourquoi({ gain, retard }: { gain: NonNullable<Resultat['gain']>
           </tr>
         </tfoot>
       </table>
-      <p className="legende">À droite du trait : temps gagné. À gauche : temps perdu. La ligne grise est l'intervalle à 80 %.</p>
+      <p className="legende">À droite du trait, c'est du temps gagné, à gauche du temps perdu. La ligne grise couvre 80&nbsp;% des simulations.</p>
       {retard.perdu + retard.gagne > 0 && (
         <p className="note">
-          {retard.perdu > 0 && `Un tour de retard${retard.reel ? ' de plus' : ''} dans ${pourcent(retard.perdu)} des simulations. `}
-          {retard.gagne > 0 && `Un tour de retard en moins dans ${pourcent(retard.gagne)} des simulations. `}
-          Ces simulations comptent pour la place, pas pour les secondes.
+          {retard.perdu > 0 && `Il perd un tour${retard.reel ? ' de plus' : ''} dans ${pourcent(retard.perdu)} des simulations. `}
+          {retard.gagne > 0 && `Il reprend un tour dans ${pourcent(retard.gagne)} des simulations. `}
+          Ces simulations comptent pour la place, mais pas pour les secondes.
         </p>
       )}
     </section>
@@ -107,7 +107,7 @@ export function PanneauResultat({ r: { places, gain }, reelle, enCours }: { r: R
       <section aria-labelledby="t-gain">
         <h2 id="t-gain" className="invisible">Temps gagné à l'arrivée</h2>
         {gain ? <p className="gain">Temps gagné : <strong>{signe(gain.moyenne)}&nbsp;s</strong> en moyenne. Dans 80&nbsp;% des simulations, entre {signe(gain.bas)} et {signe(gain.haut)}&nbsp;s.</p>
-          : <p className="gain">Le nombre de tours n'est plus celui de la vraie course : un écart en secondes n'aurait pas de sens.</p>}
+          : <p className="gain">Le nombre de tours n'est plus le même que dans la vraie course, donc un écart en secondes n'aurait pas de sens.</p>}
       </section>
     </div>
   )
@@ -133,7 +133,7 @@ export function PanneauReel({ place, retard, ecart, arrets, modifiable }: PropsR
         )}
         <div><dt>{arrets.length > 1 ? 'Arrêts' : 'Arrêt'}</dt><dd>{arrets.length ? `tour ${arrets.join(', ')}` : 'aucun'}</dd></div>
       </dl>
-      {modifiable && <p className="note">La place, le temps gagné et ses causes s'affichent ici dès que vous changez le plan.</p>}
+      {modifiable && <p className="note">Changez le plan pour voir ici la place à l'arrivée et le temps gagné, et plus bas d'où il vient.</p>}
     </section>
   )
 }

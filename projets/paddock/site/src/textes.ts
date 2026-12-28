@@ -7,9 +7,9 @@ export const GOMMES: Record<Gomme, { nom: string; forme: string }> = {
 }
 
 export const ETATS: Record<string, { nom: string; court: string; sens: string }> = {
-  S: { nom: 'Safety car', court: 'SC', sens: 'une voiture de sécurité mène le peloton au ralenti, les écarts disparaissent.' },
+  S: { nom: 'Safety car', court: 'SC', sens: 'une voiture de sécurité mène le peloton au ralenti, et les écarts disparaissent.' },
   V: { nom: 'Voiture de sécurité virtuelle', court: 'VSC', sens: 'tout le monde ralentit et garde son écart.' },
-  R: { nom: 'Drapeau rouge', court: 'Rouge', sens: 'course arrêtée. Les pneus se changent sans perdre de temps, et les écarts disparaissent.' },
+  R: { nom: 'Drapeau rouge', court: 'Rouge', sens: 'la course est arrêtée. On change de pneus sans perdre de temps, et les écarts disparaissent.' },
 }
 
 const nombre = new Intl.NumberFormat('fr-FR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })
@@ -45,6 +45,40 @@ export function famille(nom: string | null, code: string): string {
 export const sansCodes = (texte: string, pilotes: { code: string; nom: string | null }[]) =>
   texte.replace(/\b[A-Z]{3}\b/g, (c) => famille(pilotes.find((p) => p.code === c)?.nom ?? null, c))
 
+/**
+ * Les raisons écrites par le Python et par le moteur, dites plus simplement. Celle qui n'est pas ici s'affiche telle quelle : une
+ * raison nouvelle ne doit jamais empêcher de publier une course.
+ */
+const RAISONS: [RegExp, string][] = [
+  [/course en partie sous la pluie/, 'il a plu une partie de la course'],
+  [/l'usure d'une gomme au moins est mal mesurée/, "l'usure d'au moins une gomme est mal mesurée"],
+  [/perte aux stands reprise de l'autre saison/, "le temps perdu aux stands vient de l'autre saison"],
+  [/une seule gomme a une usure estimée/, "l'usure n'a pu être mesurée que pour une seule gomme"],
+  [/(\d+) arrêts mesurés sous drapeau vert, il en faut (\d+)/, "on n'a que $1 arrêts mesurés sous drapeau vert, et il en faut $2"],
+  [/des tours manquent dans les données/, 'il manque des tours dans les données'],
+  [/moins de la moitié de la course/, 'moins de la moitié de la course parcourue'],
+  [/un passage aux stands sans changement de pneus/, 'un passage aux stands sans changer de pneus'],
+  [/un changement de pneus sans passage aux stands/, 'un changement de pneus sans passage aux stands dans les données'],
+  [/une pénalité purgée sans changement de pneus/, 'une pénalité purgée sans changer de pneus'],
+  [/l'usure du pneu (\S+) n'est pas estimée sur cette course/, "l'usure du pneu $1 n'a pas pu être mesurée sur cette course"],
+  [/relais trop long, personne/, 'ce relais est trop long, personne'],
+  [/le règlement impose deux gommes/, 'le règlement impose au moins deux gommes'],
+  [/cette course imposait (\d+) trains/, 'cette course imposait au moins $1 trains'],
+  [/dans nos heures, (.+) à l'officiel/, "d'après les heures de passage, $1 au classement officiel"],
+  [/après enquête \((.+)\)/, 'après enquête pour $1'],
+  [/yellow flag infringement/, 'drapeaux jaunes non respectés'],
+  [/safety car infringement/, 'infraction sous safety car'],
+]
+export const enClair = (raison: string) => RAISONS.reduce((t, [ecrit, dit]) => t.replace(ecrit, dit), raison)
+
+const liste = new Intl.ListFormat('fr-FR')
+/** Pourquoi le classement officiel et les heures de passage ne donnent pas la même place. */
+export const causeClassement = (cause: string, pilotes: { code: string; nom: string | null }[]) =>
+  enClair(sansCodes(cause, pilotes))
+    .replace(/^décalé par (.+)$/, (_, noms: string) => `à cause du reclassement ${liste.format(noms.split(', ').map(de))}`)
+    .replace(/^(.+) : abandon, mais classé devant$/, (_, noms: string) =>
+      (noms.includes(', ') ? `${liste.format(noms.split(', '))} ont abandonné, mais restent classés devant` : `${noms} a abandonné, mais reste classé devant`))
+
 export const de = (nom: string) => (/^[aeioué]/i.test(nom) ? `d'${nom}` : `de ${nom}`)
 
 const EN_LETTRES = ['zéro', 'un', 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept', 'huit', 'neuf', 'dix']
@@ -58,7 +92,7 @@ export function finitAvec(simule: number, reel: number): string {
   return `avec ${tours(simule)} de retard${reel ? ` au lieu ${de(tours(reel))}` : ''}`
 }
 
-const laPlace = (n: number) => `${n}e place`
+export const laPlace = (n: number) => `${n === 1 ? '1re' : `${n}e`} place`
 
 /** Part des simulations où il finit mieux, pareil ou moins bien que dans la vraie course. */
 export function issues(r: Pick<Resultat, 'places'>, reelle: number) {

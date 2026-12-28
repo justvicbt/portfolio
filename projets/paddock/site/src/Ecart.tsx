@@ -132,8 +132,8 @@ export function Ecart({ fichier, code, rival, r, arrets, tour, onRival, onTour }
         </div>
         <Axe tours={tours} />
       </div>
-      {r && <p className="legende">Trait épais : la simulation du milieu, aussi montrée sur le circuit. Zone grise : 80 % des simulations{debords.length > 0 && ', coupée au bord du cadre'}.</p>}
-      {reperes.length > 0 && <p className="legende">« arrêt » : l'un des deux s'est arrêté et pas encore l'autre. La courbe sort alors du cadre.</p>}
+      {r && <p className="legende">Le trait épais suit la même simulation que « Vous » sur le circuit. À chaque tour, 80&nbsp;% des simulations passent dans la zone grise{debords.length > 0 && ', coupée au bord du cadre'}.</p>}
+      {reperes.length > 0 && <p className="legende">Là où il est écrit « arrêt », l'un des deux s'est arrêté mais pas encore l'autre, et la courbe sort du cadre.</p>}
     </section>
   )
 }

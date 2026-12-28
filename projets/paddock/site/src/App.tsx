@@ -2,7 +2,7 @@ import { type CSSProperties, useEffect, useMemo, useState } from 'react'
 import { type Adresse, ecrireAdresse, ecrirePlan, lireAdresse } from './adresse.ts'
 import { useCalcul } from './calcul.ts'
 import { Cadre } from './Cadre.tsx'
-import { ChoixCourse, ChoixPilote } from './Choix.tsx'
+import { ChoixCourse, ChoixPilote, courseFermee } from './Choix.tsx'
 import { type Index, useJson } from './donnees.ts'
 import { Ecart } from './Ecart.tsx'
 import {
@@ -16,7 +16,9 @@ import { CopierLien, Reglages } from './Reglages.tsx'
 import { Relais, neutralisations } from './Relais.tsx'
 import { Issues, PanneauReel, PanneauResultat, Pourquoi } from './Resultat.tsx'
 import { Scene } from './Scene.tsx'
-import { ETATS, de, entier, famille, majuscule, phrase, phraseRetard, phraseSansTour, rang, sansCodes, secondes, tours as enTours } from './textes.ts'
+import {
+  ETATS, causeClassement, de, enClair, entier, famille, laPlace, majuscule, phrase, phraseRetard, phraseSansTour, rang, secondes, tours as enTours,
+} from './textes.ts'
 
 /** Adresse et état de l'écran, toujours d'accord. Un nouveau pilote ou une nouvelle course s'ajoute à l'historique. */
 function useAdresse(): [Adresse, (a: Partial<Adresse>) => void] {
@@ -54,7 +56,7 @@ export function App() {
   )
   const confiance = fichier && (
     <a className="confiance" href="/fiabilite#confiance">
-      Confiance : {fichier.confiance.niveau}{fichier.confiance.raison && `, ${fichier.confiance.raison}`}
+      Confiance : {fichier.confiance.niveau}{fichier.confiance.raison && `, ${enClair(fichier.confiance.raison)}`}
     </a>
   )
   return (
@@ -65,7 +67,7 @@ export function App() {
           <p><a href="/">Revenir à l'accueil</a></p>
         </>
       )}
-      {!fichier && !erreur && <h1 className="attente">Lecture de la course</h1>}
+      {!fichier && !erreur && <h1 className="attente">Chargement de la course</h1>}
       {fichier && <Rejeu key={`${adresse.course} ${code}`} fichier={fichier} code={code!} adresse={adresse} onChange={changer} />}
     </Cadre>
   )
@@ -115,15 +117,15 @@ function Rejeu({ fichier, code, adresse, onChange }: PropsRejeu) {
   const double = useMemo(() => resultat && { T: resultat.milieu, arrets: new Set(arrets(plan!)) }, [resultat])
   const ecart = useMemo(() => double && suivreEcart({ T, arrets: vraisArrets }, { T: double.T, arrets: [...double.arrets] }, fiche.etat_piste), [double])
   const coequipier = trouverCoequipier(fichier, code)
-  const legende = [double && '« Vous » est la simulation du milieu.', coequipier && !absence && `Contour pointillé : ${famille(coequipier.nom, coequipier.code)}, son coéquipier.`].filter(Boolean).join(' ')
+  const legende = [double && '« Vous » suit votre plan. Une simulation sur deux va plus vite, l\'autre moins vite.', coequipier && !absence && `En pointillé, son coéquipier ${famille(coequipier.nom, coequipier.code)}.`].filter(Boolean).join(' ')
   const horloge = useLecture(T, premier, tour, (t) => setTour(Math.max(t, premier)))
-  const situation = fiche.place ? `Vraie course : ${rang(fiche.place)}${tours >= T.length ? `, avec ${enTours(tours - T.length + 1)} de retard` : ''}.` : `Vraie course : ${fiche.raison ?? 'non classé'}.`
+  const situation = fiche.place ? `Vraie course : ${rang(fiche.place)}${tours >= T.length ? `, avec ${enTours(tours - T.length + 1)} de retard` : ''}.` : `Vraie course : ${fiche.raison ? enClair(fiche.raison) : 'non classé'}.`
   return (
     <div className="rejouer" style={{ '--tours': tours } as CSSProperties}>
       <div className="reponse">
         <div>
           <h1 aria-live="polite">
-            {!pilote ? `La course ${de(nom)} se consulte, mais ne se modifie pas.`
+            {!pilote ? `Vous pouvez voir la course ${de(nom)}, mais pas la modifier.`
               : raison ? "Ce plan n'est pas possible."
                 : erreur ? 'Le calcul a échoué. Rechargez la page.'
                   : resultat ? phrase(nom, resultat, reelle!)
@@ -132,14 +134,14 @@ function Rejeu({ fichier, code, adresse, onChange }: PropsRejeu) {
           {resultat && !resultat.gain && <p className="retard">{phraseRetard(resultat)}</p>}
         </div>
         <div className="a-cote">
-          <p>{pilote ? situation : `${majuscule(fiche.raison ?? `course non rejouable : ${fichier.confiance.raison}`)}. ${fiche.place ? situation : ''}`}</p>
+          <p>{pilote ? situation : `${majuscule(fiche.raison ? enClair(fiche.raison) : courseFermee(fichier))}. ${fiche.place ? situation : ''}`}</p>
           {pilote && !modifie && (
             <p className="mode-d-emploi">
-              Faites glisser la barre <span className="si-clair">noire</span><span className="si-sombre">blanche</span> : la course est rejouée {entier(TIRAGES)} fois
+              Faites glisser la barre <span className="si-clair">noire</span><span className="si-sombre">blanche</span>. La course est alors rejouée {entier(TIRAGES)} fois,
               avec l'usure des pneus mesurée <span className="lie">ce jour-là</span>.
             </p>
           )}
-          <p className="refus" role="status">{raison && `Plan refusé : ${raison}.`}</p>
+          <p className="refus" role="status">{raison && `${majuscule(enClair(raison))}.`}</p>
           {resultat && <Issues r={resultat} reelle={reelle!} />}
         </div>
       </div>
@@ -208,28 +210,29 @@ function Avis({ pilote, plan, normal, purges, fiche, pilotes, onNormal }: PropsA
   const { ecart_classement: ecart } = fiche
   const rates = pilote && plan ? suivreRates(pilote, plan, normal) : null
   const purge = (tour: number | null) => (tour === null ? "ajoutée au temps d'arrivée" : `purgée à l'arrêt du tour ${tour}`)
+  const purgeVoulue = (reelle: number | null, tour: number | null) => (reelle !== null && tour !== null ? `à celui du tour ${tour}` : purge(tour))
   return (
     <div className="avis">
       {pilote && [...pilote.rates].map(([tour, s]) => (
         <p key={tour}>
           {rates!.disparus.has(tour)
-            ? `L'arrêt raté du tour ${tour} est supprimé : ses ${secondes(s)} perdues disparaissent avec lui.`
-            : `Arrêt raté au tour ${tour} : ${secondes(s)} de plus qu'un arrêt normal${normal ? ', retirées ici.' : '. Ce temps perdu suit l\'arrêt.'}`}
+            ? `Vous avez supprimé l'arrêt raté du tour ${tour}, et les ${secondes(s)} perdues disparaissent avec lui.`
+            : `L'arrêt raté du tour ${tour} a coûté ${secondes(s)} de plus qu'un arrêt normal. ${normal ? 'Ce temps est retiré ici.' : "Si vous déplacez l'arrêt, ce temps perdu le suit."}`}
         </p>
       ))}
       {!!pilote?.rates.size && (
-        <label className="case"><input type="checkbox" checked={normal} onChange={(e) => onNormal(e.target.checked)} />avec un arrêt normal</label>
+        <label className="case"><input type="checkbox" checked={normal} onChange={(e) => onNormal(e.target.checked)} />Retirer ce temps perdu</label>
       )}
       {pilote?.penalites.map(([heure, secondes], i) => (
         <p key={heure}>
-          Pénalité de {secondes} s : {purge(pilote.purgesReelles[i])} dans la vraie course
-          {purges && (purges[i] === pilote.purgesReelles[i] ? ', comme dans votre plan' : `, ${purge(purges[i])} dans votre plan`)}.
+          La pénalité de {secondes} s est {purge(pilote.purgesReelles[i])} dans la vraie course
+          {purges && (purges[i] === pilote.purgesReelles[i] ? ', comme dans votre plan' : `, et ${purgeVoulue(pilote.purgesReelles[i], purges[i])} dans votre plan`)}.
         </p>
       ))}
       {ecart && (
         <p>
-          Classement officiel : {rang(fiche.place!)}. D'après les heures de passage : {rang(ecart.calculee)}
-          {ecart.cause && ` (${sansCodes(ecart.cause, pilotes)})`}. Les simulations se comparent à la {rang(ecart.calculee)} place.
+          Le classement officiel donne la {laPlace(fiche.place!)}, et les heures de passage la {laPlace(ecart.calculee)}
+          {ecart.cause && ` (${causeClassement(ecart.cause, pilotes)})`}. Les simulations sont comparées à la {laPlace(ecart.calculee)}.
         </p>
       )}
     </div>

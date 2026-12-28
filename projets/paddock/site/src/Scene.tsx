@@ -478,8 +478,8 @@ export function Scene({ fichier, code, double, ecart, horloge, absence, legende 
         <div className="dire">
           <p className="etat">
             {neutre && <span className={`etat-${infos.etat}`}>{neutre.nom}</span>}
-            {infos.reel && <span>{nom}, vraie course : aux stands</span>}
-            {infos.double && <span>{nom}, votre plan : aux stands</span>}
+            {infos.reel && <span>{double && 'Le vrai '}{nom} est aux stands</span>}
+            {infos.double && <span>Vous êtes aux stands</span>}
           </p>
           <p ref={phrase} className="ecart-vous" />
         </div>

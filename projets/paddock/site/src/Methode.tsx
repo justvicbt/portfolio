@@ -13,20 +13,20 @@ export default function Methode() {
         <section>
           <h2>Le principe</h2>
           <p>
-            Le site n'invente pas une course. Il part des vrais temps d'un pilote, tour par tour, et ne change que ce que sa stratégie change. Avec
-            son vrai plan, il redonne donc exactement la vraie course.
+            Le site part des vrais temps d'un pilote, tour par tour, et ne change que ce qui dépend de sa stratégie. Si vous gardez son vrai plan,
+            vous retrouvez donc exactement la vraie course.
           </p>
-          <p>Quand vous déplacez un arrêt, chaque tour est recalculé avec :</p>
+          <p>Quand vous déplacez un arrêt, le site recalcule chaque tour avec :</p>
           <ul>
-            <li><strong>L'usure des pneus.</strong> Le temps perdu à chaque tour de vie d'un pneu, mesuré sur les tours sans trafic ni incident de cette course.</li>
-            <li><strong>L'arrêt.</strong> Le temps que les pilotes ont vraiment perdu aux stands ce jour-là.</li>
-            <li><strong>Le trafic.</strong> Une voiture qui en suit une autre de près roule moins vite.</li>
-            <li><strong>Les dépassements.</strong> Passer dépend de l'écart, de la différence de rythme et de la durée du duel, d'après les vrais dépassements des autres courses.</li>
-            <li><strong>Les neutralisations.</strong> Derrière une voiture de sécurité, les écarts disparaissent et seule la place dans la file compte.</li>
+            <li>l'usure des pneus, c'est-à-dire le temps perdu à chaque tour de vie d'un pneu, mesuré sur les tours sans trafic ni incident de cette course ;</li>
+            <li>le temps que les pilotes ont vraiment perdu aux stands ce jour-là ;</li>
+            <li>le trafic, parce qu'une voiture qui en suit une autre de près roule moins vite ;</li>
+            <li>les dépassements, plus ou moins faciles selon l'écart, la différence de rythme et la durée du duel, d'après les vrais dépassements des autres courses ;</li>
+            <li>les voitures de sécurité, derrière lesquelles les écarts disparaissent et seule la place dans la file compte.</li>
           </ul>
           <p>
-            Rien de tout cela n'est connu exactement. Le calcul est donc refait {entier(TIRAGES)} fois, en tirant chaque valeur au hasard autour de sa
-            mesure. « Dans 30 % des simulations » veut dire : dans 30 de ces calculs sur 100.
+            Aucune de ces valeurs n'est connue exactement. Le site refait donc le calcul {entier(TIRAGES)} fois, en tirant à chaque fois les valeurs au
+            hasard autour de ce qui a été mesuré. « Dans 30 % des simulations » veut dire dans 30 de ces calculs sur 100.
           </p>
         </section>
         <section>
@@ -34,25 +34,31 @@ export default function Methode() {
           <p>
             Les temps au tour, les pneus, les arrêts et les messages de la direction de course viennent
             d'<a href="https://openf1.org">OpenF1</a>.
-            {lu && ` Le site couvre ${pluriel(lu.courses.length, 'course')} de ${saisons.join(' et ')}, dont ${lu.courses.filter((c) => c.modifiables).length} où au moins un pilote est modifiable.`}
+            {lu && ` Le site contient ${pluriel(lu.courses.length, 'course')} de ${saisons.join(' et ')}, et vous pouvez modifier au moins un pilote dans ${lu.courses.filter((c) => c.modifiables).length} d'entre elles.`}
           </p>
-          <p>Un pilote n'est pas modifiable s'il a abandonné, si ses pneus sont inconnus ou si son arrêt a été une réparation. La liste des pilotes dit pourquoi.</p>
+          <p>
+            Certains pilotes ne sont pas modifiables, par exemple parce qu'ils ont abandonné, que leurs pneus sont inconnus ou que leur arrêt a été une
+            réparation. La raison est écrite sous leur nom, dans la liste des pilotes.
+          </p>
         </section>
         <section>
           <h2>Les limites</h2>
           <ul>
             <li><strong>Les autres pilotes ne réagissent pas.</strong> Ils gardent leur vraie course, même quand un arrêt avancé les menace.</li>
-            <li><strong>Un pneu ne s'effondre pas.</strong> L'usure est régulière dans le calcul. Un relais bien plus long que ceux vus ce jour-là est donc refusé.</li>
-            <li><strong>Un seul pilote change à la fois.</strong> Pas de stratégie commune entre coéquipiers.</li>
+            <li><strong>Dans le calcul, un pneu ne s'effondre jamais.</strong> Il s'use de façon régulière, et le site refuse donc un relais bien plus long que ceux vus ce jour-là.</li>
+            <li><strong>On ne modifie qu'un pilote à la fois.</strong> Vous ne pouvez donc pas essayer une stratégie commune à deux coéquipiers.</li>
             <li>
               <strong>La maquette n'a pas de relief.</strong> Le tracé vient des vraies positions, mais il est dessiné à plat. À Suzuka, le pont est surélevé
               seulement pour montrer quel passage est au-dessus.
             </li>
             <li>
-              <strong>Entre deux passages sur la ligne, la place des voitures est estimée.</strong> Je connais l'heure de chaque passage. Dans
-              le tour, je suppose que chaque voiture ralentit et accélère aux mêmes endroits que lors d'un tour rapide.
+              <strong>Entre deux passages sur la ligne, la place des voitures est estimée.</strong> Je connais l'heure de chaque passage et,
+              dans le tour, je suppose que chaque voiture ralentit et accélère aux mêmes endroits que lors d'un tour rapide.
             </li>
-            <li><strong>La place à l'arrivée n'a pas été testée.</strong> Le moteur l'a été quelques tours après l'arrêt. La <a href="/fiabilite">page Fiabilité</a> donne les résultats, bons et mauvais.</li>
+            <li>
+              <strong>La place à l'arrivée n'a pas été testée.</strong> Le test s'arrête quelques tours après l'arrêt aux stands. Les résultats, bons et
+              mauvais, sont sur la <a href="/fiabilite">page Fiabilité</a>.
+            </li>
           </ul>
         </section>
         <section>

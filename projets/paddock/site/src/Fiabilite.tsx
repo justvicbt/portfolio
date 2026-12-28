@@ -10,14 +10,14 @@ export default function Fiabilite() {
   const { lu, erreur } = useJson<Mesures>('/fiabilite.json')
   return (
     <Cadre page="/fiabilite" titre="Fiabilité">
-      {lu ? <Dossier f={lu} /> : <h1 className="titre-page">{erreur ? "Les mesures n'ont pas pu être lues. Rechargez la page." : 'Lecture des mesures'}</h1>}
+      {lu ? <Dossier f={lu} /> : <h1 className="titre-page">{erreur ? "Les mesures n'ont pas pu être lues. Rechargez la page." : 'Chargement des mesures'}</h1>}
     </Cadre>
   )
 }
 
 const PARTIES = [
-  ['question', 'La question posée'], ['verdict', 'Le verdict'], ['versions', 'Une première version a échoué'], ['defauts', 'Ce qui marche mal'],
-  ['silences', 'Ce que le test ne dit pas'], ['confirmation', 'La confirmation en cours'],
+  ['question', "Comment j'ai testé le moteur"], ['verdict', 'Le résultat du test'], ['versions', 'Une première version a échoué'], ['defauts', 'Ce qui marche mal'],
+  ['silences', "Ce que je n'ai pas pu vérifier"], ['confirmation', 'Le même test sur une nouvelle saison'],
 ] as const
 
 function Partie({ id, children }: { id: (typeof PARTIES)[number][0]; children: ReactNode }) {
@@ -25,9 +25,9 @@ function Partie({ id, children }: { id: (typeof PARTIES)[number][0]; children: R
 }
 
 const CHANGEMENTS = [
-  ['La file derrière la voiture de sécurité.', "Une voiture à un tour ne se cale plus derrière une voiture du tour d'avant."],
-  ['Des intervalles plus larges là où ils manquaient.', 'Dans cette file, et sur les courses où une mesure est incertaine.'],
-  ['Les gommes mal mesurées.', "Leur usure est ramenée vers celle des autres courses, d'autant plus que la mesure est mauvaise."],
+  "Derrière la voiture de sécurité, une voiture ne se cale plus que sur celles qui sont dans le même tour qu'elle.",
+  'La fourchette est plus large dans cette file, et sur les courses où une mesure est incertaine.',
+  "Quand une gomme est mal mesurée, son usure est rapprochée de celle des autres courses, d'autant plus que la mesure est mauvaise.",
 ]
 
 export function Dossier({ f }: { f: Mesures }) {
@@ -41,9 +41,9 @@ export function Dossier({ f }: { f: Mesures }) {
 
   const CONDITIONS: Record<Condition['condition'], { nom: string; seuil: string }> = {
     C1: { nom: 'Se tromper de moins de secondes que le repère simple', seuil: "l'écart doit être sous zéro, marge d'erreur comprise" },
-    C2: { nom: "Dire vrai sur sa propre incertitude", seuil: `un intervalle annoncé à ${visee} doit contenir le vrai temps dans ${enPourcent(min)} à ${enPourcent(max)} des cas` },
+    C2: { nom: "Bien estimer sa propre marge d'erreur", seuil: `une fourchette annoncée à ${visee} doit contenir le vrai temps dans ${enPourcent(min)} à ${enPourcent(max)} des cas` },
     C3: { nom: 'Ne pas se tromper de plus de places que le repère simple', seuil: `au plus ${decimal(regles.marge_places)} place de plus, marge d'erreur comprise` },
-    C4: { nom: 'Faire mieux que la moyenne des autres pilotes', seuil: "sinon, le site doit dire que l'apport du modèle n'est pas démontré" },
+    C4: { nom: 'Faire mieux que le repère des autres pilotes', seuil: "sinon, le site doit dire que l'apport du modèle n'est pas démontré" },
   }
   const mesure = (prevision: string, unite: string, nom: string) =>
     v.mesures.find((m) => m.horizon === regles.horizon && m.prevision === prevision && m.unite === unite && m.mesure === nom)!
@@ -72,13 +72,13 @@ export function Dossier({ f }: { f: Mesures }) {
     <article className="texte dossier">
       <h1 className="titre-page">Peut-on croire le rejeu ?</h1>
       <p>
-        J'ai caché au moteur la suite de {c2.cas} vrais arrêts, et je lui ai demandé de la prévoir. Il remplit
+        J'ai caché au moteur de calcul la suite de {c2.cas} vrais arrêts, puis je lui ai demandé de la prévoir. Il remplit
         les {enLettres(vues.length)} conditions écrites avant le test, dont une de justesse. Cette page montre aussi où il se trompe.
       </p>
       <nav className="sommaire" aria-label="Parties du dossier"><ol>{PARTIES.map(([id, nom]) => <li key={id}><a href={`#${id}`}>{nom}</a></li>)}</ol></nav>
 
       <div id="confiance" className="definitions">
-        <p>Le reste de cette page juge le moteur. Chaque course a en plus son propre niveau de confiance :</p>
+        <p>Cette page juge le moteur en général. Chaque course a en plus son propre niveau de confiance :</p>
         <dl className="niveaux">
           {(Object.keys(NIVEAUX) as Niveau[]).map((n) => <div key={n}><dt><span aria-hidden="true">{NIVEAUX[n].forme}</span> {majuscule(n)} :</dt><dd>{NIVEAUX[n].sens}</dd></div>)}
         </dl>
@@ -87,26 +87,27 @@ export function Dossier({ f }: { f: Mesures }) {
       <Partie id="question">
         <p className="cle">Un pilote vient de changer de pneus. Où sera-t-il {regles.horizon} tours plus tard ?</p>
         <p>
-          Je prends de vrais arrêts. Je cache au moteur tout ce que le pilote a fait ensuite, sauf ses pneus, puis je compare sa réponse à ce qui s'est
-          vraiment passé. Les conditions de réussite ont été écrites avant le premier calcul, et le test n'a été lancé qu'une fois.
+          C'est la question que je pose au moteur, sur de vrais arrêts. Je lui cache tout ce que le pilote a fait ensuite, sauf ses pneus, puis je
+          compare sa réponse à ce qui s'est vraiment passé. J'ai écrit les conditions de réussite avant le premier calcul, et je n'ai lancé le test
+          qu'une fois.
         </p>
         <p>Pour savoir si le moteur apporte quelque chose, je le compare à deux calculs que tout le monde peut faire :</p>
         <ul>
-          <li><strong>Le repère simple.</strong> Le pilote garde son rythme et perd le temps d'un arrêt ordinaire.</li>
-          <li><strong>Le repère des autres pilotes.</strong> Le même calcul, plus le temps que les autres ont gagné après leur propre arrêt.</li>
+          <li>dans le <strong>repère simple</strong>, le pilote garde son rythme et perd le temps d'un arrêt ordinaire ;</li>
+          <li>le <strong>repère des autres pilotes</strong> fait le même calcul, et ajoute le temps que les autres ont gagné après leur propre arrêt.</li>
         </ul>
         <h3>Les {enLettres(vues.length)} conditions</h3>
         <ol className="conditions">
-          {vues.map(({ condition: c }) => <li key={c}><strong>{CONDITIONS[c].nom}</strong> : {CONDITIONS[c].seuil}.</li>)}
+          {vues.map(({ condition: c }) => <li key={c}><strong>{CONDITIONS[c].nom}.</strong> {majuscule(CONDITIONS[c].seuil)}.</li>)}
         </ol>
       </Partie>
 
       <Partie id="verdict">
-        <p className="cle">{visee} visés, {enPourcent(c2.valeur)} mesurés.</p>
+        <p className="cle">Je visais {visee}, j'ai mesuré {enPourcent(c2.valeur)}.</p>
         <p>
-          Pour chaque arrêt, le moteur donne deux heures de passage entre lesquelles le pilote doit se trouver dans {visee} des cas. Il s'y trouvait
-          dans {enPourcent(c2.valeur)} des cas. C'est dans la zone acceptée, {entre(min, max)}, mais près du bord : la marge d'erreur de cette mesure
-          va {entre(c2.bas_95, c2.haut_95)}.
+          Pour chaque arrêt, le moteur donne une fourchette, c'est-à-dire deux heures de passage entre lesquelles le pilote doit se trouver
+          dans {visee} des cas. Il s'y trouvait dans {enPourcent(c2.valeur)} des cas. C'est dans la zone acceptée, {entre(min, max)}, mais près du
+          bord, et la marge d'erreur de cette mesure va {entre(c2.bas_95, c2.haut_95)}.
         </p>
         <Couvertures regles={regles} lignes={[{ nom: 'Tous les arrêts', cas: c2.cas, valeur: c2.valeur, bas: c2.bas_95, haut: c2.haut_95 }]} />
         <Conditions titre={`Les ${enLettres(vues.length)} conditions, sur ${saisons(v.saisons)}`} lignes={vues} noms={CONDITIONS} />
@@ -130,21 +131,21 @@ export function Dossier({ f }: { f: Mesures }) {
           </tbody>
         </table>
         <p>
-          Contre un rythme constant, l'avantage est net : {secondes(-c1.valeur)} d'erreur en moins en moyenne. Contre la moyenne des autres pilotes, il est
-          réel mais petit : {secondes(-c4.valeur)}.
+          Face au repère simple, l'avantage est net, avec {secondes(-c1.valeur)} d'erreur en moins en moyenne. Face au repère des autres pilotes, il se
+          vérifie aussi, mais il n'est que de {secondes(-c4.valeur)}.
         </p>
       </Partie>
 
       <Partie id="versions">
         <p>
-          Le premier test portait sur {premier.cas} arrêts de {saisons(v1.saisons)}. L'intervalle annoncé à {visee} ne contenait le vrai temps que
-          dans {enPourcent(premier.valeur)} des cas, il en fallait au moins {enPourcent(min)}. La version initiale était trop sûre d'elle : <strong>elle a échoué</strong>.
+          Le premier test portait sur {premier.cas} arrêts de {saisons(v1.saisons)}. La fourchette annoncée à {visee} ne contenait le vrai temps que
+          dans {enPourcent(premier.valeur)} des cas, alors qu'il en fallait au moins {enPourcent(min)}. Cette version était trop sûre d'elle, et <strong>elle a échoué</strong>.
         </p>
         <h3>Ce qui a changé ensuite</h3>
-        <ul>{CHANGEMENTS.map(([nom, detail]) => <li key={nom}><strong>{nom}</strong> {detail}</li>)}</ul>
+        <ul>{CHANGEMENTS.map((t) => <li key={t}>{t}</li>)}</ul>
         <p>
-          Ces courses avaient servi à corriger le moteur, elles ne pouvaient plus servir à le juger. J'ai donc
-          pris {saisons(v.saisons)}, que je n'avais jamais regardées, et testé les deux versions sur les mêmes arrêts.
+          Comme ces courses avaient servi à corriger le moteur, elles ne pouvaient plus servir à le juger. J'ai donc
+          pris {saisons(v.saisons)}, que je n'avais jamais regardées, et j'ai testé les deux versions sur les mêmes arrêts.
         </p>
         <div className="defile">
           <table>
@@ -164,12 +165,12 @@ export function Dossier({ f }: { f: Mesures }) {
           </table>
         </div>
         <p>
-          L'ancienne version échoue encore, de très peu : {dedans} arrêts dans l'intervalle, il en fallait {requis}. La règle était fixée d'avance, je ne
-          l'arrondis pas.
+          L'ancienne version échoue encore, de très peu, avec {dedans} arrêts dans la fourchette alors qu'il en fallait {requis}. La règle était fixée
+          d'avance, donc je ne l'arrondis pas.
         </p>
         <p>
-          La nouvelle ne prévoit pas mieux le temps : son erreur ne change que
-          de {ecart(v.choix.v2_moins_v1_s, CENTIEMES)} s, avec une marge de {ecart(v.choix.bas_95, CENTIEMES)} à {ecart(v.choix.haut_95, CENTIEMES)} s. Elle dit mieux ce qu'elle ne sait pas, et c'est pour cela que je l'ai choisie.
+          La nouvelle ne prévoit pas mieux le temps, puisque son erreur ne change que
+          de {ecart(v.choix.v2_moins_v1_s, CENTIEMES)} s, avec une marge de {ecart(v.choix.bas_95, CENTIEMES)} à {ecart(v.choix.haut_95, CENTIEMES)} s. Par contre, elle estime mieux sa propre marge d'erreur, et c'est pour cela que je l'ai choisie.
         </p>
       </Partie>
 
@@ -183,24 +184,24 @@ export function Dossier({ f }: { f: Mesures }) {
         ]} />
         <h3>{nomSpa}</h3>
         <p>
-          Le vrai temps n'est dans l'intervalle que pour {Math.round(spa.couverture * spa.cas)} arrêts sur {spa.cas}. Une averse l'explique en partie seulement.
-          J'ai gardé cette course, c'était décidé avant le test. Sans elle, la mesure d'ensemble serait
+          Le vrai temps n'est dans la fourchette que pour {Math.round(spa.couverture * spa.cas)} arrêts sur {spa.cas}, et une averse ne l'explique qu'en
+          partie. J'ai gardé cette course parce que je l'avais décidé avant le test. Sans elle, la mesure d'ensemble serait
           de {enPourcent(lire(v.sans_spa_2023, 'C2').valeur)} au lieu de {enPourcent(c2.valeur)}.
         </p>
         <h3>Les voitures de sécurité virtuelles (VSC)</h3>
         <p>
-          Tout le monde ralentit, mais pas pendant la même durée. Le moteur ne tombe juste que dans {enPourcent(vsc.couverture)} des cas, et
-          sur {vsc.cas} arrêts seulement. Ce défaut vient du test, qui cache le temps du pilote. Le site, lui, connaît ce temps.
+          Sous VSC, tout le monde ralentit, mais pas pendant la même durée. Le moteur ne tombe juste que dans {enPourcent(vsc.couverture)} des cas, et je
+          n'ai que {vsc.cas} arrêts pour le mesurer. Ce défaut vient du test, qui cache au moteur le temps du pilote. Le site, lui, connaît ce temps.
         </p>
         <h3>Des gains un peu sous-estimés</h3>
         <p>
-          Quand le vrai temps sort de l'intervalle, le pilote est arrivé plus tôt que prévu {tot} fois et plus tard {tard} fois. L'écart typique est
-          de {secondes(biais.valeur)}, avec une marge de {decimal(biais.bas_95)} à {secondes(biais.haut_95)}. Un arrêt rapporte donc un peu plus que ce que dit le site. Je ne l'ai pas corrigé : changer
+          Quand le vrai temps sort de la fourchette, le pilote est arrivé plus tôt que prévu {tot} fois et plus tard {tard} fois. L'écart typique est
+          de {secondes(biais.valeur)}, avec une marge de {decimal(biais.bas_95)} à {secondes(biais.haut_95)}. Un arrêt rapporte donc un peu plus que ce que dit le site. Je ne l'ai pas corrigé, parce que changer
           le moteur après avoir vu le résultat fausserait le test.
         </p>
         <h3>Les {enLettres(pires.length)} pires cas</h3>
         <p>
-          {pires.every((p) => p.erreur_s < 0) && 'Toujours dans le même sens : le pilote arrive bien plus tard que prévu. '}
+          {pires.every((p) => p.erreur_s < 0) && 'Ils vont tous dans le même sens, avec un pilote qui arrive bien plus tard que prévu. '}
           {majuscule(enLettres(incidents))} sur {enLettres(pires.length)} viennent d'un arrêt raté, d'un accrochage ou d'une pénalité, que personne ne peut prévoir.
         </p>
         <div className="defile">
@@ -224,14 +225,14 @@ export function Dossier({ f }: { f: Mesures }) {
         <ul>
           <li>
             <strong>Ce que vaut le moteur pour les voitures de {derniere}.</strong> Le règlement a changé, et le test porte sur les voitures d'avant.
-            Sur les {pluriel(recents.cas, 'arrêt')} de {derniere}, l'intervalle ne contient le vrai temps que dans {enPourcent(recents.couverture)} des cas, avec une marge
-            d'erreur {entre(recents.bas_95, recents.haut_95)}. C'est {enPourcent(recent('sans neutralisation').couverture)} quand rien ne neutralise la course après l'arrêt,
-            et {enPourcent(recent('avec neutralisation').couverture)} sinon. Ces courses ont servi à régler le moteur : ce n'est donc pas une validation.
-            La <a href="#confirmation">confirmation</a> viendra des prochaines courses.
+            Sur les {pluriel(recents.cas, 'arrêt')} de {derniere}, la fourchette ne contient le vrai temps que dans {enPourcent(recents.couverture)} des cas, avec une marge
+            d'erreur {entre(recents.bas_95, recents.haut_95)}. C'est {enPourcent(recent('sans neutralisation').couverture)} quand rien ne neutralise la course après
+            l'arrêt, et {enPourcent(recent('avec neutralisation').couverture)} dans le cas contraire. Comme ces courses ont servi à régler le moteur, ce n'est pas
+            une validation. La <a href="#confirmation">confirmation</a> viendra des prochaines courses.
           </li>
-          <li><strong>Ce qu'auraient fait les rivaux.</strong> Ils gardent leur vraie course. Un rival menacé se serait peut-être arrêté plus tôt.</li>
-          <li><strong>La place à l'arrivée.</strong> Le test s'arrête {regles.horizon} tours après l'arrêt. Plus loin, je n'ai rien mesuré.</li>
-          <li><strong>La justesse de chaque pourcentage.</strong> J'ai vérifié la place du milieu, pas « {enPourcent(min)} de chances de finir devant ».</li>
+          <li><strong>Ce qu'auraient fait les rivaux.</strong> Ils gardent leur vraie course, alors qu'un rival menacé se serait peut-être arrêté plus tôt.</li>
+          <li><strong>La place à l'arrivée.</strong> Le test se termine {regles.horizon} tours après l'arrêt aux stands, et je n'ai rien mesuré plus loin.</li>
+          <li><strong>La justesse de chaque pourcentage.</strong> J'ai vérifié la place prévue, celle du milieu des simulations. Je n'ai pas vérifié qu'un résultat annoncé à {enPourcent(min)} arrive vraiment aussi souvent.</li>
           <li><strong>La réponse après une voiture de sécurité.</strong> Elle est bonne dans le test, mais sur {pluriel(sc.cas, 'arrêt')} seulement.</li>
         </ul>
         <p>
@@ -242,13 +243,13 @@ export function Dossier({ f }: { f: Mesures }) {
 
       <Partie id="confirmation">
         <p>
-          Je refais le même test sur les courses de {suite.saison}, avec le moteur tel qu'il est : rien n'est réglé pendant la saison. Le verdict sera
-          rendu une seule fois, à {suite.cas_minimum} arrêts. <a href={`${PROJET}/docs/rejeu/protocole_${suite.saison}.md`}>Le protocole</a> est écrit d'avance.
+          Je refais le même test sur les courses de {suite.saison}, avec le moteur tel qu'il est et sans aucun réglage pendant la saison. Je
+          donnerai le verdict une seule fois, à {suite.cas_minimum} arrêts. <a href={`${PROJET}/docs/rejeu/protocole_${suite.saison}.md`}>Le protocole</a> est écrit d'avance.
         </p>
         {suite.cas === 0 ? <p className="cle">Aucune course de {suite.saison} pour l'instant.</p> : (
           <>
             <p className="cle">{pluriel(suite.cas, 'arrêt')} sur {suite.cas_minimum}, dans {pluriel(suite.courses, 'course')}.{!suite.verdict.length && ' Pas encore de verdict.'}</p>
-            {!suite.cumul.length && <p>Les chiffres seront publiés à partir de {suite.courses_minimum} courses : avant, leur marge d'erreur ne voudrait rien dire.</p>}
+            {!suite.cumul.length && <p>Je publierai les chiffres à partir de {suite.courses_minimum} courses. Avant, leur marge d'erreur ne voudrait rien dire.</p>}
           </>
         )}
         {suite.cumul.length > 0 && <Conditions titre="Chiffres cumulés, sans verdict" lignes={suite.cumul} noms={CONDITIONS} />}
@@ -296,7 +297,7 @@ function Couvertures({ regles, lignes }: { regles: Mesures['regles']; lignes: Li
   const place = (x: number) => ({ '--x': x }) as React.CSSProperties
   return (
     <figure className="couvertures">
-      <figcaption>Part des vrais temps dans l'intervalle annoncé à {enPourcent(regles.intervalle)}. Zone grise : {entre(min, max)}, la zone acceptée. Trait fin : la marge d'erreur, quand elle est connue.</figcaption>
+      <figcaption>Part des vrais temps qui tombent dans la fourchette annoncée à {enPourcent(regles.intervalle)}. La zone grise est la zone acceptée, {entre(min, max)}. Le trait fin est la marge d'erreur, quand elle est connue.</figcaption>
       <ul>
         {lignes.map((l) => (
           <li key={l.nom}>

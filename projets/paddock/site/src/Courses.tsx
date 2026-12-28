@@ -1,7 +1,7 @@
 import { Cadre } from './Cadre.tsx'
 import { type Index, useJson } from './donnees.ts'
 import { NIVEAUX, type Niveau } from './niveaux.ts'
-import { majuscule, pluriel } from './textes.ts'
+import { enClair, majuscule, pluriel } from './textes.ts'
 
 const mois = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'long', timeZone: 'UTC' })
 const jour = (date: string) => mois.format(new Date(date)).replace(/^1 /, '1er ')
@@ -34,7 +34,7 @@ export default function Courses() {
                       <tr key={c.fichier}>
                         <td className="date">{jour(c.date)}</td>
                         <th scope="row"><a href={adresse(c.fichier)}>{c.nom}</a></th>
-                        <td className="niveau"><span aria-hidden="true">{NIVEAUX[c.niveau].forme}</span> {c.niveau}{[c.raison, c.explication].map((t) => t && <small key={t}>{majuscule(t)}</small>)}</td>
+                        <td className="niveau"><span aria-hidden="true">{NIVEAUX[c.niveau].forme}</span> {c.niveau}{[c.raison, c.explication].map((t) => t && <small key={t}>{majuscule(enClair(t))}</small>)}</td>
                         <td className="chiffre">{c.modifiables || 'aucun'}</td>
                       </tr>
                     ))}

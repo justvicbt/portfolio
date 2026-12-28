@@ -1,7 +1,7 @@
 import { useRef } from 'react'
 import type { Index } from './donnees.ts'
 import type { FichierCourse } from './moteur/index.ts'
-import { famille, majuscule, rang } from './textes.ts'
+import { enClair, famille, majuscule, rang } from './textes.ts'
 
 export function ChoixCourse({ index, valeur, onChange }: { index: Index | null; valeur: string; onChange: (course: string) => void }) {
   const saisons = [...new Set(index?.courses.map((c) => c.saison))].reverse()
@@ -25,12 +25,15 @@ export function ChoixCourse({ index, valeur, onChange }: { index: Index | null; 
   )
 }
 
+/** Pourquoi personne n'est modifiable dans cette course. */
+export const courseFermee = (f: FichierCourse) => `course non rejouable, car ${enClair(f.confiance.raison!)}`
+
 /** Tous les pilotes, dans l'ordre d'arrivée. Ceux qui ne sont pas modifiables restent consultables, grisés, avec la raison. */
 export function ChoixPilote({ fichier, code, onChange }: { fichier: FichierCourse; code: string; onChange: (code: string) => void }) {
   const liste = useRef<HTMLDivElement>(null)
   const bouton = useRef<HTMLButtonElement>(null)
   const choisi = fichier.pilotes.find((p) => p.code === code)!
-  const course = fichier.modele ? null : `course non rejouable : ${fichier.confiance.raison}`
+  const course = fichier.modele ? null : courseFermee(fichier)
   return (
     <div className="choix pilote">
       <button ref={bouton} type="button" className="liste" popoverTarget="pilotes">
@@ -43,7 +46,7 @@ export function ChoixPilote({ fichier, code, onChange }: { fichier: FichierCours
         liste.current!.style.setProperty('--x', `${left + window.scrollX}px`)
         liste.current!.style.setProperty('--y', `${bottom + window.scrollY + 4}px`)
       }}>
-        <p>On modifie un pilote à la fois : en changer remet la vraie course.</p>
+        <p>On ne modifie qu'un pilote à la fois. Si vous en choisissez un autre, vous repartez de la vraie course.</p>
         <ol>
           {fichier.pilotes.map((p) => {
             const raison = p.modifiable ? null : (p.raison ?? course)
@@ -58,7 +61,7 @@ export function ChoixPilote({ fichier, code, onChange }: { fichier: FichierCours
                   <i className="pastille" style={{ background: `#${p.couleur}` }} />
                   <span>{famille(p.nom, p.code)}</span>
                   <small>{p.ecurie}</small>
-                  {raison && <small className="raison">{majuscule(raison)}</small>}
+                  {raison && <small className="raison">{majuscule(enClair(raison))}</small>}
                 </button>
               </li>
             )
