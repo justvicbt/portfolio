@@ -31,7 +31,7 @@ describe('mêmes heures que Python', () => {
       expect(place(p, a)).toBe(c.attendus[i].place)
     })
   })
-  test.skipIf(!toutes)('chaque situation est couverte', () => {
+  test.skipIf(!toutes || !!process.env.PARITE)('chaque situation est couverte', () => {
     const situations = ['safety car', 'VSC', 'drapeau rouge', 'tours de retard', 'trafic', 'pénalité déplacée', 'arrêt raté',
       'arrêt raté neutralisé', 'arrêt normal', 'tour perdu ou gagné', 'arrêt ajouté', 'arrêt supprimé', 'arrêt déplacé']
     for (const s of situations) expect(cas.filter((c) => c.situations.includes(s)).length).toBeGreaterThanOrEqual(5)

@@ -5,6 +5,7 @@ import { majuscule, pluriel } from './textes.ts'
 
 const mois = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'long', timeZone: 'UTC' })
 const jour = (date: string) => mois.format(new Date(date)).replace(/^1 /, '1er ')
+const complet = new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long', timeZone: 'UTC' })
 const adresse = (fichier: string) => `/${fichier.slice(0, 4)}/${fichier.slice(5)}`
 
 export default function Courses() {
@@ -16,6 +17,7 @@ export default function Courses() {
       <h1 className="titre-page">{erreur ? "La liste des courses n'a pas pu être lue. Rechargez la page." : 'Choisissez une course à rejouer'}</h1>
       {lu && (
         <>
+          <p>Chaque course s'ajoute le lendemain de l'arrivée. Dernière mise à jour : {complet.format(new Date(lu.genere_le)).replace(/^1 /, '1er ')}.</p>
           <dl className="niveaux">
             {(Object.keys(NIVEAUX) as Niveau[]).map((n) => (
               <div key={n}><dt><span aria-hidden="true">{NIVEAUX[n].forme}</span> {majuscule(n)}, {pluriel(compte(n), 'course')} :</dt><dd>{NIVEAUX[n].sens}</dd></div>

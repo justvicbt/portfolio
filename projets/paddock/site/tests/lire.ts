@@ -32,6 +32,7 @@ export type Mesure = 'bas' | 'mediane' | 'haut' | 'place' | 'change'
 /** 1 000 tirages de Python, refaits avec plusieurs graines. */
 export type Distribution = Scenario & { graines: number; tirages: number } & Record<Mesure, { moyenne: number; ecart_type: number }>
 
-export const parite = (): Cas[] => lire('./parite.json')
+/** PARITE : dossier où actualiser.py a mis les scénarios d'une seule course. */
+export const parite = (): Cas[] => lire(process.env.PARITE ? `file://${process.env.PARITE}/parite.json` : './parite.json')
 export const distributions = (): Distribution[] => lire('./distributions.json')
 export const nommer = (s: Scenario) => `${s.course} ${s.pilote} ${s.plan.map((t) => `${t[1]}${t[0]}`).join('-')} (${s.situations.join(', ')})`

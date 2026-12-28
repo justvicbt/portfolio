@@ -1,5 +1,6 @@
 """Fichiers du site : leur format, leur contenu, et le moteur nourri par eux seuls, comparé au moteur nourri par la base."""
 import json
+import shutil
 
 import numpy as np
 import pandas as pd
@@ -9,7 +10,7 @@ from jsonschema import Draft202012Validator
 from paddock.rejeu.calibration import RESULTATS, preparer
 from paddock.rejeu.calibration_v2 import parametrer
 from paddock.rejeu.classement import classer
-from paddock.rejeu.export import PUBLICATION, SANS_USURE, SITE, en_json, expliquer, fiabilite, lire, nom_de_fichier, publiable, publiees
+from paddock.rejeu.export import PUBLICATION, SANS_USURE, SITE, expliquer, exporter, fiabilite, lire, nom_de_fichier, publiable, publiees
 from paddock.rejeu.moteur import Pilote, places, refus
 from paddock.rejeu.moteur_v2 import arriver_v2, central_v2, tirer_v2
 from paddock.socle.db import chemin_base, get_engine
@@ -138,3 +139,19 @@ def test_le_fichier_seul_redonne_les_resultats_de_la_base(saison):
             n += 1
     print(f"{saison} : {n} pilotes, {deplaces} arrêts déplacés, écart maximal {pire:.1e} s")
     assert (n > 200 or not TOUTES) and deplaces >= 0.9 * n
+
+
+@pytest.mark.skipif(not chemin_base().exists(), reason="base Paddock absente (python -m paddock charger)")
+def test_un_export_local_garde_les_courses_ajoutees_par_l_automatisation(tmp_path):
+    """La base locale ne connaît pas la course : son fichier et sa ligne d'index restent, et les autres sont refaits à l'identique."""
+    shutil.copytree(SITE, tmp_path, dirs_exist_ok=True)
+    index = tmp_path / "donnees" / "index.json"
+    lu = json.loads(index.read_text())
+    ajoutee = lu["courses"][-1] | {"fichier": "2031-essai", "saison": 2031, "date": "2031-03-02"}
+    index.write_text(json.dumps(lu | {"courses": [*lu["courses"], ajoutee]}))
+    (tmp_path / "donnees" / "2031-essai.json").write_text("{}")
+    exporter(tmp_path)
+    assert json.loads(index.read_text())["courses"] == [*lu["courses"], ajoutee]
+    assert (tmp_path / "donnees" / "2031-essai.json").read_text() == "{}"
+    for chemin in FICHIERS:
+        assert (tmp_path / "donnees" / chemin.name).read_bytes() == chemin.read_bytes(), chemin.name
