@@ -4,6 +4,8 @@
 
 Le même jour, Victor a accepté le téléchargement et le contrôle des données, pas encore le lancement. Quatre points ont été ajoutés avant le téléchargement : la limite sur `stop_duration`, le repli sur `pit_duration`, la taille minimale et la couverture sans les VSC seules. Il a aussi décidé de laisser le défaut des VSC décrit plus bas.
 
+Le 28 décembre 2026, après le [contrôle des données](controle_2023_2024.md) et avant le lancement, Victor a accepté de lancer la validation. Il a fait ajouter la partie sur Spa 2023 et la couverture attendue.
+
 ## La question
 
 La [version 1](protocole.md) prévoit mieux que ses deux repères, mais ses intervalles à 80 % ne contiennent que 71 % des temps réels, et elle semble exagérer les gains. La version 2 corrige-t-elle ces défauts sur des courses qu'elle n'a jamais vues, sans prévoir moins bien ?
@@ -48,6 +50,12 @@ Même sur les données de son réglage, la version 2 ne passerait pas tout : 74 
 **Une limite connue avant de charger.** OpenF1 ne donne la durée d'immobilisation, `stop_duration`, qu'à partir d'Austin 2024. Avant, quand le peloton traverse la voie des stands derrière la safety car, la règle des pneus inconnus ne peut pas distinguer un arrêt d'un simple passage : elle suppose un simple passage. Un vrai arrêt absent des relais lui échappe alors, et le pilote garde de faux pneus. La règle ne change pas.
 - En effaçant `stop_duration` des réponses de 2025 et 2026 puis en rejouant le chargement, elle laisse passer 31 tours, dans 2 courses : Melbourne 2025 (10) et Kuala Lumpur 2026 (21). En partant de la base, où les relais sont déjà réunis, le compte est de 61 tours dans 3 courses, avec Monaco 2026.
 - Pour 2023 et 2024, le contrôle publie par course le nombre de passages concernés.
+
+### Spa 2023, décidé avant le lancement
+
+- La course est gardée, avec ses 34 cas, et compte dans tous les critères.
+- **Limite connue.** Une averse ralentit la course aux tours 20 à 22, puis la piste est environ 2 s plus rapide qu'avant, jusqu'à l'arrivée. Le test cache les tours du pilote après l'arrêt : ce changement de rythme lui échappe. Pour 25 cas sur 34, les tours de référence ou les 10 tours prévus touchent les tours 19 à 25, soit jusqu'à 3 points de couverture. Ce défaut n'existe pas sur le site, où les vrais tours du pilote sont connus.
+- Les résultats « sans Spa 2023 » sont publiés à côté, sans verdict, calculés depuis le fichier cas par cas.
 
 ### Le contrôle, avant tout calcul d'erreur
 
@@ -95,6 +103,8 @@ Les deux versions sont évaluées sur les mêmes cas, avec les mêmes repères e
 OpenF1 oublie parfois un passage : à Melbourne en 2026, Stroll a un tour de 1 168 s sans aucun passage enregistré. Un tour sous drapeau vert ou jaune compte donc aussi comme passage long s'il dépasse le tour propre médian d'au moins 2 fois cette durée médiane.
 
 **La couverture par situation**, publiée sans verdict : course solide ou fragile, avec ou sans neutralisation, et leurs croisements. VSC seule et safety car sont séparées. La couverture « sans les VSC seules » est publiée aussi : elle vaut 77 % [73 ; 80] pour la version 2 sur 2025 et 2026 (656 cas). C2 se juge sur tous les cas.
+
+**La couverture attendue**, estimée avant le lancement : environ 76 % pour la version 2, hors effet de Spa 2023. C'est ce que donnent ses couvertures de 2025 et 2026 appliquées aux cas de 2023 et 2024 : 78 % pour les 781 cas sans neutralisation, 60 % pour les 38 cas de safety car ou de drapeau rouge, 54 % pour les 20 VSC seules.
 
 ## Règles d'exécution
 
