@@ -1,0 +1,89 @@
+"""Fichiers du site : leur format, leur contenu, et le moteur nourri par eux seuls, comparé au moteur nourri par la base."""
+import json
+
+import numpy as np
+import pandas as pd
+import pytest
+from jsonschema import Draft202012Validator
+
+from paddock.rejeu.calibration import RESULTATS, preparer
+from paddock.rejeu.calibration_v2 import parametrer
+from paddock.rejeu.export import SITE, fiabilite, lire, nom_de_fichier
+from paddock.rejeu.moteur import Pilote, places, refus
+from paddock.rejeu.moteur_v2 import arriver_v2, central_v2, tirer_v2
+from paddock.socle.db import chemin_base, get_engine
+
+FICHIERS = sorted(p for p in (SITE / "courses").glob("*.json") if p.name != "index.json")
+PARAMETRES = pd.read_csv(RESULTATS / "parametres.csv")
+OCTETS_MAX = 60_000
+ECART_MAX_S = 1e-3
+
+
+def test_chaque_fichier_suit_le_schema_et_reste_leger():
+    schema = json.loads((SITE.parent / "schemas" / "course.json").read_text())
+    Draft202012Validator.check_schema(schema)
+    assert len(FICHIERS) == len(PARAMETRES)
+    for chemin in FICHIERS:
+        assert chemin.stat().st_size < OCTETS_MAX, chemin.name
+        f = json.loads(chemin.read_text())
+        Draft202012Validator(schema).validate(f)
+        for p in f["pilotes"]:
+            assert len(p["passages"]) == len(p["etat_piste"]) == len(p["stands"]) == len(p["propres"]), (chemin.name, p["code"])
+            assert p["modifiable"] == (f["modele"] is not None and p["raison"] is None)
+        assert (f["modele"] is None) == (f["confiance"]["niveau"] == "indisponible")
+        assert f["modele"] or (f["confiance"]["raison"] and not any(p["modifiable"] for p in f["pilotes"]))
+
+
+def test_index_et_fichiers_se_correspondent():
+    index = json.loads((SITE / "courses" / "index.json").read_text())["courses"]
+    assert sorted(c["fichier"] for c in index) == [p.stem for p in FICHIERS]
+    for c in index:
+        f = json.loads((SITE / "courses" / f"{c['fichier']}.json").read_text())
+        assert (c["niveau"], c["raison"]) == (f["confiance"]["niveau"], f["confiance"]["raison"])
+        assert c["modifiables"] == sum(p["modifiable"] for p in f["pilotes"])
+
+
+def test_la_page_fiabilite_vient_des_csv():
+    assert json.loads((SITE / "fiabilite.json").read_text()) == json.loads(json.dumps(fiabilite()))
+    a = fiabilite()["affichage"]
+    assert a == {"moteur": 2, "gain_en_secondes": True, "place": True, "intervalle": 0.8, "couverture_mesuree": 0.7712,
+                 "apport_du_modele": "apport démontré", "gains_exageres": False}
+
+
+def deplacer(course, plan, gommes):
+    """Premier arrêt déplacé de 3 tours, d'un côté ou de l'autre, puis d'un seul s'il le faut ; None si rien n'est permis."""
+    for pas in (-3, 3, -1, 1):
+        for i in range(1, len(plan)):
+            choisi = [(d + pas * (k == i), g, a) for k, (d, g, a) in enumerate(plan)]
+            if refus(course, choisi, gommes) is None:
+                return choisi
+
+
+@pytest.mark.skipif(not chemin_base().exists(), reason="base Paddock absente (python -m paddock charger)")
+@pytest.mark.parametrize("saison", [2025, 2026])
+def test_le_fichier_seul_redonne_les_resultats_de_la_base(saison):
+    """Tous les pilotes modifiables, vrai plan recalculé et arrêt déplacé, scénario central et 20 tirages."""
+    pire, n, deplaces = 0.0, 0, 0
+    for r in PARAMETRES[(PARAMETRES["annee"] == saison) & (PARAMETRES["niveau"] != "indisponible")].itertuples():
+        p = preparer(get_engine(), r.session_key, r.air)
+        par = parametrer(p)
+        f = json.loads((SITE / "courses" / f"{nom_de_fichier(saison, r.circuit)}.json").read_text())
+        course, lu = lire(f)
+        for d in (x["code"] for x in f["pilotes"] if x["modifiable"]):
+            base = Pilote(p.course, d, par.modele, par.autres.air, penalites=True)
+            seul = Pilote(course, d, lu.modele, lu.autres.air, penalites=True)
+            choisi = deplacer(p.course, base.plan, par.modele.gommes)
+            for plan, forcer in ((base.plan, True), (choisi, False)):
+                if plan is None:
+                    continue
+                deplaces += not forcer
+                for tir in (central_v2, lambda *a: tirer_v2(*a, 20, np.random.default_rng(7))):
+                    (T, reste), (U, autre) = (arriver_v2(q, x, plan, tir(x, len(q.rivaux), q.course.n_tours), forcer)
+                                              for q, x in ((base, par), (seul, lu)))
+                    pire = max(pire, np.abs(T[:, 1:] - U[:, 1:]).max(), np.abs(reste - autre).max())
+                    assert pire < ECART_MAX_S, (p.course.nom, d, plan)
+                    assert (places(base, T[:, -1], reste=reste) == places(seul, U[:, -1], reste=autre)).all(), (p.course.nom, d)
+            assert refus(course, base.plan, lu.modele.gommes) == refus(p.course, base.plan, par.modele.gommes)
+            n += 1
+    print(f"{saison} : {n} pilotes, {deplaces} arrêts déplacés, écart maximal {pire:.1e} s")
+    assert n > 200 and deplaces > 0.9 * n
