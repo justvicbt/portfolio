@@ -18,6 +18,7 @@ from paddock.socle import ingest, openf1
 from paddock.socle.db import create_schema, get_engine, read_sql
 from paddock.tableau.etl import transform_and_load
 
+POSITIONS_MIN = 0.8  # part de positions différentes ; Hongrie 2026 : 47 sur 293, la voiture reste figée dans les données
 MARGE_S = 1.0  # demandée de chaque côté du tour, pour interpoler sans extrapoler (comme la carte de vitesse)
 
 
@@ -37,6 +38,8 @@ def charger_trace(engine, sk: int) -> dict:
     if len(car["t"]) < 10 or len(loc["t"]) < 10:
         raise ValueError("vitesse ou positions absentes dans OpenF1")
     t = aligner(car, loc, duree)
+    if len(set(zip(t.x, t.y))) < POSITIONS_MIN * len(t.x):
+        raise ValueError("positions figées dans OpenF1")
     trace = pd.DataFrame({"session_key": sk, "sample_idx": range(len(t.x)), "x": t.x, "y": t.y, "speed_kmh": t.vitesse})
     with engine.begin() as conn:
         conn.execute(text("DELETE FROM circuit_trace WHERE session_key = :sk"), {"sk": sk})
