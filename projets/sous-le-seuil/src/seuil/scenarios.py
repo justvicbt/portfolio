@@ -1,8 +1,10 @@
 """Les quatre scénarios et leurs crans. Aucune étiquette n'est lue ici."""
 
-from seuil.charger import FIN_PERIODE, RACINE
+from seuil.charger import RACINE
 
-DEBUT_MESURE = "2022-09-05"
+# Début de la chauffe, début de la mesure, fin exclue.
+FENETRE_1 = ("2022-09-01", "2022-09-05", "2022-09-11")
+FENETRE_2 = ("2022-09-07", "2022-09-11", "2022-09-17")
 
 # Du plus permissif au plus strict. Valeurs rondes, espacées pour que le nombre de dossiers baisse
 # régulièrement sur HI-Small. Compte de passage a été resserré après une première lecture des résultats.
@@ -20,13 +22,13 @@ SCENARIOS = list(CRANS)
 REGLAGE = {"Montant élevé": None, "Dispersion": 16, "Collecte": 8, "Compte de passage": 5_000}
 
 
-def calculer(con, debut=DEBUT_MESURE, fin=FIN_PERIODE):
+def calculer(con, fenetre=FENETRE_1):
     """Crée flux, exclus, alertes, participations et scores (une ligne par compte et par scénario)."""
-    con.execute("SET VARIABLE debut_mesure = $d", {"d": debut})
-    con.execute("SET VARIABLE fin_mesure = $f", {"f": fin})
+    for nom, date in zip(("debut_chauffe", "debut_mesure", "fin_mesure"), fenetre):
+        con.execute(f"SET VARIABLE {nom} = $d", {"d": date})
     for fichier in ("taux.sql", "scenarios.sql"):
         con.execute((RACINE / "sql" / fichier).read_text(encoding="utf-8"))
-    con.execute("CREATE TEMP TABLE scores AS "
+    con.execute("CREATE OR REPLACE TEMP TABLE scores AS "
                 "SELECT scenario, compte, max(valeur) AS valeur FROM alertes GROUP BY ALL")
 
 

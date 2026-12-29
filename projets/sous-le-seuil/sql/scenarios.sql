@@ -1,26 +1,26 @@
 -- Les quatre scénarios. Ne lit que transactions et taux : ni étiquette, ni Patterns, ni mode de paiement.
 
--- Transferts vers soi-même écartés, montants en dollars.
-CREATE TEMP TABLE flux AS
+-- Une fenêtre : 4 jours de chauffe, puis 6 de mesure. Transferts vers soi-même écartés, montants en dollars.
+CREATE OR REPLACE TEMP TABLE flux AS
 SELECT id, horodatage,
        banque_de || '-' || compte_de AS de, banque_vers || '-' || compte_vers AS vers,
        montant_paye * paye.dollars AS envoye, montant_recu * recu.dollars AS recu
 FROM transactions
 JOIN taux paye ON paye.devise = devise_payee
 JOIN taux recu ON recu.devise = devise_recue
-WHERE horodatage < getvariable('fin_mesure')::TIMESTAMP
+WHERE horodatage >= getvariable('debut_chauffe')::TIMESTAMP AND horodatage < getvariable('fin_mesure')::TIMESTAMP
   AND (banque_de, compte_de) <> (banque_vers, compte_vers);
 
--- Très forte activité pendant la chauffe : 100 contreparties différentes ou plus du 1er au 4 septembre.
-CREATE TEMP TABLE exclus AS
+-- Très forte activité pendant la chauffe : 100 contreparties différentes ou plus.
+CREATE OR REPLACE TEMP TABLE exclus AS
 SELECT compte
 FROM (SELECT de AS compte, vers AS autre, horodatage FROM flux
       UNION ALL SELECT vers, de, horodatage FROM flux)
-WHERE horodatage < TIMESTAMP '2022-09-05'
+WHERE horodatage < getvariable('debut_mesure')::TIMESTAMP
 GROUP BY compte HAVING count(DISTINCT autre) >= 100;
 
 -- Contreparties différentes dans les 96 heures qui précèdent chaque paiement.
-CREATE TEMP TABLE compteurs AS
+CREATE OR REPLACE TEMP TABLE compteurs AS
 SELECT scenario, compte, id, horodatage,
        count(DISTINCT autre) OVER (PARTITION BY scenario, compte ORDER BY horodatage
            RANGE BETWEEN INTERVAL 96 HOUR PRECEDING AND CURRENT ROW) AS n
@@ -29,7 +29,7 @@ FROM (SELECT 'Dispersion' AS scenario, de AS compte, vers AS autre, id, horodata
 WHERE compte NOT IN (SELECT compte FROM exclus);
 
 -- Une somme reçue, puis une somme envoyée égale à 5 % près dans les 96 heures.
-CREATE TEMP TABLE passages AS
+CREATE OR REPLACE TEMP TABLE passages AS
 SELECT entree.vers AS compte, entree.id AS id_entree, sortie.id AS id_sortie,
        sortie.horodatage, entree.recu AS somme
 FROM flux entree
@@ -39,7 +39,7 @@ JOIN flux sortie ON sortie.de = entree.vers
 WHERE entree.vers NOT IN (SELECT compte FROM exclus);
 
 -- Valeur à comparer au seuil, à la date où elle est connue.
-CREATE TEMP TABLE alertes AS
+CREATE OR REPLACE TEMP VIEW alertes AS
 SELECT * FROM (
     SELECT 'Montant élevé' AS scenario, de AS compte, horodatage, envoye AS valeur FROM flux
     UNION ALL SELECT scenario, compte, horodatage, n FROM compteurs
@@ -47,7 +47,7 @@ SELECT * FROM (
 WHERE horodatage >= getvariable('debut_mesure')::TIMESTAMP;
 
 -- Valeur la plus forte parmi les alertes auxquelles chaque transaction a contribué.
-CREATE TEMP TABLE participations AS
+CREATE OR REPLACE TEMP TABLE participations AS
 SELECT 'Montant élevé' AS scenario, id, de AS compte, envoye AS valeur
 FROM flux WHERE horodatage >= getvariable('debut_mesure')::TIMESTAMP
 UNION ALL

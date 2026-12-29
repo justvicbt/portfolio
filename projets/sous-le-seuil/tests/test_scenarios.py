@@ -7,72 +7,33 @@ from datetime import datetime, timedelta
 import duckdb
 import numpy as np
 import pytest
-from conftest import bloc
+from conftest import alertes_directes, bloc, fabriquer, ligne_libre as ligne
 
 from seuil import regler, scenarios
 from seuil.reseaux import relier
-from seuil.scenarios import CRANS, SCENARIOS
-
-DEBUT, FIN = datetime(2022, 9, 5), datetime(2022, 9, 11)
-H96 = timedelta(hours=96)
-
-
-def ligne(date, de, vers, montant, blanchi=0, mode="ACH"):
-    return (f"{date:%Y/%m/%d %H:%M},1,{de},1,{vers},{montant:.2f},US Dollar,"
-            f"{montant:.2f},US Dollar,{mode},{blanchi}")
-
-
-def hasard(graine, n=1500, comptes=60):
-    """Paiements au hasard, avec des sommes proches pour créer des passages, douze tentatives,
-    et vingt paiements blanchis hors de toute tentative."""
-    alea = random.Random(graine)
-    paiements = []
-    for _ in range(n):
-        date = datetime(2022, 9, 1) + timedelta(minutes=alea.randrange(12 * 1440))
-        de, vers = (f"C{int(alea.triangular(0, comptes, x))}" for x in (0, comptes))
-        montant = alea.choice([300, 1500, 7000, 12000, 60000, 3e6]) * alea.uniform(0.9, 1.1)
-        paiements.append((date, de, vers, montant))
-    blanchis = alea.sample(range(n), 60)
-    groupes = [blanchis[i:40:12] for i in range(12)]
-    lignes = [ligne(*p, blanchi=int(i in blanchis)) for i, p in enumerate(paiements)]
-    return paiements, groupes, lignes, "".join(bloc("CYCLE", *(lignes[i] for i in g)) for g in groupes)
-
-
-def alertes_directes(paiements):
-    """(scénario, compte, valeur, paiements en cause), en suivant les définitions mot à mot."""
-    flux = [(i, *p) for i, p in enumerate(paiements) if p[1] != p[2] and p[0] < FIN]
-    sorties = []
-    for i, t, de, vers, montant in flux:
-        if t >= DEBUT:
-            sorties.append(("Montant élevé", de, montant, {i}))
-            for nom, compte, col, autre in (("Dispersion", de, 2, 3), ("Collecte", vers, 3, 2)):
-                vus = [f for f in flux if f[col] == compte and t - H96 <= f[1] <= t]
-                sorties.append((nom, compte, len({f[autre] for f in vus}), {f[0] for f in vus}))
-            for j, t0, _, vers0, recu in flux:
-                if vers0 == de and t0 <= t <= t0 + H96 and 0.95 * recu <= montant <= 1.05 * recu:
-                    sorties.append(("Compte de passage", de, recu, {i, j}))
-    return sorties
-
+from seuil.scenarios import CRANS, FENETRE_1, FENETRE_2, SCENARIOS
 
 @pytest.fixture(scope="module", params=[1, 2])
 def essai(request, tmp_path_factory):
-    from seuil import charger
-    dossier = tmp_path_factory.mktemp("essai")
-    paiements, groupes, lignes, patterns = hasard(request.param)
-    (dossier / "t.csv").write_text("\n".join([charger.ENTETE, *lignes]) + "\n")
-    (dossier / "p.txt").write_text(patterns)
-    charger.charger(dossier / "t.csv", dossier / "p.txt", dossier / "b.duckdb")
-    with duckdb.connect(dossier / "b.duckdb", read_only=True) as con:
+    paiements, groupes, base = fabriquer(request.param, tmp_path_factory.mktemp("essai"))
+    with duckdb.connect(base, read_only=True) as con:
         yield paiements, groupes, con, regler.mesurer(con)
 
 
-def test_reglages_au_hasard_comme_un_calcul_direct(essai):
-    paiements, groupes, _, mesures = essai
-    alertes = alertes_directes(paiements)
-    actives = [t for t, g in enumerate(groupes, 1) if any(DEBUT <= paiements[i][0] < FIN for i in g)]
+@pytest.mark.parametrize("fenetre", [FENETRE_2, FENETRE_1])
+def test_reglages_au_hasard_comme_un_calcul_direct(essai, fenetre):
+    paiements, groupes, con, mesures = essai
+    if fenetre != FENETRE_1:
+        with con.cursor() as autre:  # tables temporaires à part, pour ne pas gêner les autres tests
+            mesures = regler.mesurer(autre, fenetre)
+    chauffe, debut, fin = map(datetime.fromisoformat, fenetre)
+    alertes = alertes_directes(paiements, fenetre)
+    dates = [[paiements[i][0] for i in g] for g in groupes]
+    actives = [t for t, d in enumerate(dates, 1) if any(debut <= x < fin for x in d)]
     assert [t for t, *_ in mesures.tentatives] == actives
+    assert [t[3] for t in mesures.tentatives] == [any(not chauffe <= x < fin for x in dates[t - 1]) for t in actives]
     reseau = relier((t, c) for t, g in enumerate(groupes, 1) for i in g
-                    if paiements[i][0] < FIN for c in paiements[i][1:3])
+                    if chauffe <= paiements[i][0] < fin for c in paiements[i][1:3])
     tentatives, reseaux = (mesures.detectes(c) for c in (mesures.crans_tentatives, mesures.crans_reseaux))
 
     alea = random.Random(3)

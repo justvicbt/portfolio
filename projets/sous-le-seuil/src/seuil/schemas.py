@@ -36,7 +36,7 @@ BLEU, GRIS, BANDE, ENCRE, ENCRE_2 = "#1b64be", "#9c9c9c", "#efefef", "#191919", 
 
 def preparer(con):
     con.execute("SET VARIABLE fin_periode = $f", {"f": FIN_PERIODE})
-    for fichier in ("taux.sql", "schemas.sql"):
+    for fichier in ("taux.sql", "mouvements.sql", "schemas.sql"):
         con.execute((RACINE / "sql" / fichier).read_text(encoding="utf-8"))
 
 

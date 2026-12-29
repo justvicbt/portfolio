@@ -1,4 +1,4 @@
-"""Charge HI-Small dans DuckDB et compare le résultat aux valeurs attendues."""
+"""Charge un jeu AMLworld dans DuckDB et compare le résultat aux valeurs attendues."""
 
 import hashlib
 import re
@@ -9,8 +9,6 @@ import duckdb
 
 RACINE = Path(__file__).resolve().parents[2]
 BRUT = RACINE / "data" / "brut"
-TRANSACTIONS = BRUT / "HI-Small_Trans.csv"
-TENTATIVES = BRUT / "HI-Small_Patterns.txt"
 BASE = RACINE / "data" / "seuil.duckdb"
 CONTROLE = RACINE / "docs" / "donnees" / "controle.md"
 
@@ -20,34 +18,49 @@ ENTETE = (
 )
 BORNE = re.compile(r"(BEGIN|END) LAUNDERING ATTEMPT - ([^:]+?)\s*(?::\s*(.*))?")
 FIN_PERIODE = "2022-09-11"
-QUEUE = f"horodatage >= TIMESTAMP '{FIN_PERIODE}'"
+FIN_PERIODE_MEDIUM = "2022-09-17"
 
-# (mesure, requête, valeur attendue). Les valeurs viennent de projets tiers.
-ATTENDUS = [
-    ("Transactions", "SELECT count(*) FROM transactions", 5_078_345),
-    ("dont blanchiment", "SELECT count(*) FROM blanchiment", 5_177),
-    ("dont hors de toute tentative listée",
-     "SELECT count(*) FROM blanchiment WHERE tentative IS NULL", 1_968),
-    ("Tentatives listées", "SELECT count(*) FROM tentatives", 370),
-    ("Comptes actifs (banque sans zéros, numéro), toutes les lignes",
-     "SELECT count(*) FROM (SELECT banque_de, compte_de FROM transactions "
-     "UNION SELECT banque_vers, compte_vers FROM transactions)", 515_088),
-    ("Lignes après le 10 septembre", f"SELECT count(*) FROM transactions WHERE {QUEUE}", 1_108),
-    ("dont blanchiment, après le 10 septembre",
-     f"SELECT count(*) FROM transactions JOIN blanchiment USING (id) WHERE {QUEUE}", 655),
-    ("Schémas différents", "SELECT count(DISTINCT schema) FROM tentatives", 8),
-    ("Devises",
-     "SELECT count(*) FROM (SELECT devise_payee FROM transactions "
-     "UNION SELECT devise_recue FROM transactions)", 15),
-    ("Transactions de tentatives hors ACH",
-     "SELECT count(*) FROM transactions JOIN blanchiment USING (id) "
-     "WHERE tentative IS NOT NULL AND mode <> 'ACH'", 0),
-    ("Blanchiment par Wire ou Reinvestment",
-     "SELECT count(*) FROM transactions JOIN blanchiment USING (id) "
-     "WHERE mode IN ('Wire', 'Reinvestment')", 0),
-    ("Lignes de Patterns", "SELECT count(*) FROM lignes_tentatives", 3_209),
-    ("dont rattachées à une transaction", "SELECT count(ligne) FROM blanchiment", 3_209),
-]
+
+def queue(fin):
+    return f"horodatage >= TIMESTAMP '{fin}'"
+
+
+def attendus(fin, transactions, blanchiment, hors_tentative, tentatives, comptes, apres, blanchiment_apres):
+    """(mesure, requête, valeur attendue). Les valeurs viennent de projets tiers."""
+    jour = int(fin[-2:]) - 1
+    listees = blanchiment - hors_tentative
+    return [
+        ("Transactions", "SELECT count(*) FROM transactions", transactions),
+        ("dont blanchiment", "SELECT count(*) FROM blanchiment", blanchiment),
+        ("dont hors de toute tentative listée",
+         "SELECT count(*) FROM blanchiment WHERE tentative IS NULL", hors_tentative),
+        ("Tentatives listées", "SELECT count(*) FROM tentatives", tentatives),
+        ("Comptes actifs (banque sans zéros, numéro), toutes les lignes",
+         "SELECT count(*) FROM (SELECT banque_de, compte_de FROM transactions "
+         "UNION SELECT banque_vers, compte_vers FROM transactions)", comptes),
+        (f"Lignes après le {jour} septembre", f"SELECT count(*) FROM transactions WHERE {queue(fin)}", apres),
+        (f"dont blanchiment, après le {jour} septembre",
+         f"SELECT count(*) FROM transactions JOIN blanchiment USING (id) WHERE {queue(fin)}", blanchiment_apres),
+        ("Schémas différents", "SELECT count(DISTINCT schema) FROM tentatives", 8),
+        ("Devises",
+         "SELECT count(*) FROM (SELECT devise_payee FROM transactions "
+         "UNION SELECT devise_recue FROM transactions)", 15),
+        ("Transactions de tentatives hors ACH",
+         "SELECT count(*) FROM transactions JOIN blanchiment USING (id) "
+         "WHERE tentative IS NOT NULL AND mode <> 'ACH'", 0),
+        ("Blanchiment par Wire ou Reinvestment",
+         "SELECT count(*) FROM transactions JOIN blanchiment USING (id) "
+         "WHERE mode IN ('Wire', 'Reinvestment')", 0),
+        ("Lignes de Patterns", "SELECT count(*) FROM lignes_tentatives", listees),
+        ("dont rattachées à une transaction", "SELECT count(ligne) FROM blanchiment", listees),
+    ]
+
+
+ATTENDUS = attendus(FIN_PERIODE, 5_078_345, 5_177, 1_968, 370, 515_088, 1_108, 655)
+# Le mode de paiement n'entre dans aucun scénario, et la source arrondit sa part d'ACH : lu, mais pas exigé.
+ATTENDUS_MEDIUM = [mesure for mesure in attendus(
+    FIN_PERIODE_MEDIUM, 31_898_238, 35_230, 12_487, 2_756, 2_077_023, 6_987, 4_084)
+    if mesure[0] not in ("Transactions de tentatives hors ACH", "Blanchiment par Wire ou Reinvestment")]
 
 # Écarts compris : (mesure, valeur trouvée) -> explication. La valeur attendue ne bouge pas.
 EXPLICATIONS = {
@@ -122,7 +135,7 @@ def lister(titre, lignes):
     ]
 
 
-def controler(con, sources, attendus=ATTENDUS):
+def controler(con, sources, attendus=ATTENDUS, fin=FIN_PERIODE, jeu="HI-Small", commande="charger"):
     """Renvoie le texte de controle.md et le nombre d'écarts sans explication."""
     mesures = [(nom, attendu, con.execute(sql).fetchone()[0]) for nom, sql, attendu in attendus]
     ecarts = [(nom, mesure) for nom, attendu, mesure in mesures if attendu != mesure]
@@ -131,7 +144,7 @@ def controler(con, sources, attendus=ATTENDUS):
     inexpliques = len(ecarts) - len(expliques)
     tronquees, entieres = con.execute(
         f"SELECT count(*) FILTER (apres > 0 AND apres < n), count(*) FILTER (apres = n) FROM "
-        f"(SELECT count(*) AS n, count(*) FILTER ({QUEUE}) AS apres "
+        f"(SELECT count(*) AS n, count(*) FILTER ({queue(fin)}) AS apres "
         f"FROM transactions JOIN blanchiment USING (id) WHERE tentative IS NOT NULL GROUP BY tentative)"
     ).fetchone()
     soi_meme, total = con.execute(
@@ -163,8 +176,8 @@ def controler(con, sources, attendus=ATTENDUS):
     else:
         verdict = "Toutes les valeurs sont conformes."
     texte = [
-        "# Contrôle des données HI-Small", "",
-        "Données **simulées** (AMLworld, IBM). Page générée par `python -m seuil charger`. "
+        f"# Contrôle des données {jeu}", "",
+        f"Données **simulées** (AMLworld, IBM). Page générée par `python -m seuil {commande}`. "
         "Les valeurs attendues viennent de projets tiers.", "",
         verdict, "",
         "| Mesure | Attendu | Trouvé | |", "|---|---:|---:|---|",
@@ -195,14 +208,23 @@ def controler(con, sources, attendus=ATTENDUS):
     return "\n".join(texte) + "\n", inexpliques
 
 
+def sources(jeu):
+    return BRUT / f"{jeu}_Trans.csv", BRUT / f"{jeu}_Patterns.txt"
+
+
+def absents(jeu):
+    noms = [f.name for f in sources(jeu) if not f.exists()]
+    if noms:
+        print(f"Fichier(s) absent(s) de {BRUT} : {', '.join(noms)}", file=sys.stderr)
+    return noms
+
+
 def main():
-    absents = [f.name for f in (TRANSACTIONS, TENTATIVES) if not f.exists()]
-    if absents:
-        print(f"Fichier(s) absent(s) de {BRUT} : {', '.join(absents)}", file=sys.stderr)
+    if absents("HI-Small"):
         return 2
-    charger(TRANSACTIONS, TENTATIVES, BASE)
+    charger(*sources("HI-Small"), BASE)
     with duckdb.connect(BASE, read_only=True) as con:
-        texte, ecarts = controler(con, (TRANSACTIONS, TENTATIVES))
+        texte, ecarts = controler(con, sources("HI-Small"))
     CONTROLE.parent.mkdir(parents=True, exist_ok=True)
     CONTROLE.write_text(texte, encoding="utf-8")
     print(texte)

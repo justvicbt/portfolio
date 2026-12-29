@@ -14,9 +14,9 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 from seuil import scenarios, schemas
-from seuil.charger import BASE, FIN_PERIODE, RACINE, nombre
+from seuil.charger import BASE, RACINE, nombre
 from seuil.reseaux import relier
-from seuil.scenarios import CRANS, DEBUT_MESURE, REGLAGE, SCENARIOS
+from seuil.scenarios import CRANS, FENETRE_1, REGLAGE, SCENARIOS
 
 N_CRANS = 13  # 12 crans, puis « désactivé »
 JOURS = 6
@@ -44,6 +44,7 @@ class Mesures:
     crans_tentatives: np.ndarray
     reseaux: list
     crans_reseaux: np.ndarray
+    valeurs_tentatives: dict   # scénario -> valeur la plus forte par tentative
     valeurs_reseaux: dict      # scénario -> valeur la plus forte par réseau
 
     def detectes(self, crans):
@@ -52,9 +53,10 @@ class Mesures:
         return np.any(crans[:, :, None] > axes[None], axis=1)
 
 
-def mesurer(con, debut=DEBUT_MESURE, fin=FIN_PERIODE):
-    scenarios.calculer(con, debut, fin)
-    schemas.preparer(con)
+def mesurer(con, fenetre=FENETRE_1):
+    chauffe, debut, fin = fenetre
+    scenarios.calculer(con, fenetre)
+    con.execute((RACINE / "sql" / "mouvements.sql").read_text(encoding="utf-8"))
 
     colonnes = ", ".join(
         f"max({scenarios.cran(s)}) FILTER (scenario = '{s}') AS c{i}" for i, s in enumerate(SCENARIOS))
@@ -67,7 +69,7 @@ def mesurer(con, debut=DEBUT_MESURE, fin=FIN_PERIODE):
         sous_les_seuils = sous_les_seuils.cumsum(axis=axe)
     dossiers = effectifs.sum() - sous_les_seuils
 
-    con.execute("CREATE TEMP TABLE activite AS SELECT compte, count(*) AS valeur FROM "
+    con.execute("CREATE OR REPLACE TEMP TABLE activite AS SELECT compte, count(*) AS valeur FROM "
                 "(SELECT unnest([de, vers]) AS compte FROM flux WHERE horodatage >= $d::TIMESTAMP) "
                 "GROUP BY compte", {"d": debut})
     scores = {s: con.execute("SELECT valeur FROM scores WHERE scenario = $s ORDER BY valeur DESC",
@@ -76,11 +78,14 @@ def mesurer(con, debut=DEBUT_MESURE, fin=FIN_PERIODE):
         "SELECT valeur FROM activite ORDER BY valeur DESC").fetchnumpy()["valeur"].astype(float)
 
     reseau = relier(con.execute("SELECT DISTINCT tentative, unnest([de, vers]) FROM mouvements "
-                                "WHERE horodatage < $f::TIMESTAMP", {"f": fin}).fetchall())
+                                "WHERE horodatage >= $c::TIMESTAMP AND horodatage < $f::TIMESTAMP",
+                                {"c": chauffe, "f": fin}).fetchall())
     actives = con.execute("""
-        SELECT tentative, schema, any_value(apres) > 0 FROM mouvements JOIN mesures USING (tentative, schema)
-        WHERE horodatage >= $d::TIMESTAMP AND horodatage < $f::TIMESTAMP
-        GROUP BY ALL ORDER BY tentative""", {"d": debut, "f": fin}).fetchall()
+        SELECT tentative, schema,
+               bool_or(horodatage < $c::TIMESTAMP OR horodatage >= $f::TIMESTAMP) AS tronquee
+        FROM mouvements GROUP BY ALL
+        HAVING bool_or(horodatage >= $d::TIMESTAMP AND horodatage < $f::TIMESTAMP)
+        ORDER BY tentative""", {"c": chauffe, "d": debut, "f": fin}).fetchall()
     tentatives = [(t, reseau[t], schema, tronquee) for t, schema, tronquee in actives]
     valeurs = {}
     for t, s, v in con.execute("""
@@ -93,19 +98,24 @@ def mesurer(con, debut=DEBUT_MESURE, fin=FIN_PERIODE):
         valeurs[t, s] = float(v)
 
     reseaux = sorted({r for _, r, *_ in tentatives})
-    par_reseau = {s: np.array([max((valeurs.get((t, s), 0) for t, r2, *_ in tentatives if r2 == r), default=0)
-                               for r in reseaux]) for s in scores}
-    seuils = [np.array(CRANS[s]) for s in SCENARIOS]
+    rang = {r: i for i, r in enumerate(reseaux)}
+    par_tentative = {s: np.array([valeurs.get((t, s), 0.0) for t, *_ in tentatives]) for s in scores}
+    par_reseau = {s: np.zeros(len(reseaux)) for s in scores}
+    for s in scores:
+        np.maximum.at(par_reseau[s], [rang[r] for _, r, *_ in tentatives], par_tentative[s])
+
+    def crans(par_unite):
+        return np.array([np.searchsorted(CRANS[s], par_unite[s], side="right") for s in SCENARIOS]).T
+
     return Mesures(
         dossiers=dossiers,
         comptes_actifs=con.execute("SELECT count(*) FROM activite").fetchone()[0],
         scores=scores,
         tentatives=tentatives,
-        crans_tentatives=np.array([[np.sum(valeurs.get((t, s), 0) >= c) for s, c in zip(SCENARIOS, seuils)]
-                                   for t, *_ in tentatives]),
+        crans_tentatives=crans(par_tentative),
         reseaux=reseaux,
-        crans_reseaux=np.array([[np.sum(par_reseau[s][i] >= c) for s, c in zip(SCENARIOS, seuils)]
-                                for i in range(len(reseaux))]),
+        crans_reseaux=crans(par_reseau),
+        valeurs_tentatives=par_tentative,
         valeurs_reseaux=par_reseau)
 
 
@@ -152,12 +162,12 @@ def retenu():
     return tuple(N_CRANS - 1 if REGLAGE[s] is None else CRANS[s].index(REGLAGE[s]) for s in SCENARIOS)
 
 
-def hors_tentative(con, debut=DEBUT_MESURE, fin=FIN_PERIODE):
-    """Blanchiment hors tentative dans la fenêtre : vu par chaque scénario au cran 1, par tous, et total."""
-    planchers = " OR ".join(f"(scenario = '{s}' AND valeur >= {CRANS[s][0]})" for s in SCENARIOS)
+def hors_tentative(con, seuils, fenetre=FENETRE_1):
+    """Blanchiment hors tentative dans la fenêtre : vu par chaque scénario, par tous, total, et comptes exclus."""
+    planchers = " OR ".join(f"(scenario = '{s}' AND valeur >= {x})" for s, x in seuils.items() if x is not None)
     isolees = ("SELECT id, banque_de || '-' || compte_de AS de FROM transactions JOIN blanchiment USING (id) "
                "WHERE tentative IS NULL AND horodatage >= $d::TIMESTAMP AND horodatage < $f::TIMESTAMP")
-    dates = {"d": debut, "f": fin}
+    dates = {"d": fenetre[1], "f": fenetre[2]}
     vues = dict(con.execute(f"SELECT coalesce(scenario, 'Tous'), count(DISTINCT id) FROM participations "
                             f"JOIN ({isolees}) USING (id) WHERE {planchers} "
                             "GROUP BY GROUPING SETS ((scenario), ())", dates).fetchall())
@@ -283,7 +293,7 @@ def valeurs(con, mesures):
     completes, coupees = vu_tentatives[~tronquees].sum(axis=0), vu_tentatives[tronquees].sum(axis=0)
     gros, taille = Counter(t[1] for t in mesures.tentatives).most_common(1)[0]
     vu_gros = vu_reseaux[mesures.reseaux.index(gros)]
-    hors, hors_total, hors_exclus = hors_tentative(con)
+    hors, hors_total, hors_exclus = hors_tentative(con, {s: CRANS[s][0] for s in SCENARIOS})
 
     def par_jour(k):
         return nombre(round(dossiers[k] / JOURS))
