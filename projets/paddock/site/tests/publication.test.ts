@@ -28,6 +28,7 @@ describe('adresses servies par Vercel', () => {
     const adresses = [...Object.values(PAGES).flatMap(({ fr, en }) => [fr, en]), '/2025/suzuka', '/en/2025/suzuka'].filter((url) => url !== '/')
     for (const url of adresses) expect(destination(url), url).toBe(langueDe(url) === 'en' ? '/en.html' : '/index.html')
   })
+  it("une barre à la fin renvoie à l'adresse sans barre", () => expect(vercel.trailingSlash).toBe(false))
   it('seuls les fichiers dont le nom change à chaque version restent un an en cache', () => {
     const [{ source, headers }] = vercel.headers
     expect(vercel.headers.length).toBe(1)
