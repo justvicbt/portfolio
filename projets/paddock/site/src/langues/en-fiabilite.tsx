@@ -43,7 +43,7 @@ export const textes: TextesFiabilite = {
     methode: (
       <>
         That is the question I ask the model, on real stops. I hide from it everything the driver did next, except their tyres, then I compare its
-        answer with what really happened. I wrote the conditions for success before the first calculation, and I ran the test only once.
+        answer with what really happened. I set the conditions for success before the first calculation, and I ran the test only once.
       </>
     ),
     comparer: 'To find out whether the model adds anything, I compare it with two calculations that anyone can do:',
