@@ -32,7 +32,7 @@ export const textes = {
     methode: (
       <>
         C'est la question que je pose au moteur, sur de vrais arrêts. Je lui cache tout ce que le pilote a fait ensuite, sauf ses pneus, puis je
-        compare sa réponse à ce qui s'est vraiment passé. J'ai écrit les conditions de réussite avant le premier calcul, et je n'ai lancé le test
+        compare sa réponse à ce qui s'est vraiment passé. J'ai fixé les conditions de réussite avant le premier calcul, et je n'ai lancé le test
         qu'une fois.
       </>
     ),
