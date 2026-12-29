@@ -257,7 +257,7 @@ def ticket(gp: dict, nom: str, raison: str, presente: bool) -> dict:
     quoi = "Les corrections de cette course sont refusées. La version déjà publiée reste en ligne." if presente \
         else "Cette course n'est pas sur le site."
     return {"titre": f"Paddock : {nom} {gp['year']}, {'corrections refusées' if presente else 'course absente du site'}",
-            "corps": f"{quoi}\n\n**Raison au dernier passage** : {raison}\n\nLe programme réessaie deux fois par jour jusqu'au {fin}. "
+            "corps": f"{quoi}\n\n**Raison au dernier passage** : {raison}\n\nLe programme réessaie quatre fois par jour jusqu'au {fin}. "
                      f"Pour lancer un passage tout de suite : onglet Actions, « Paddock, nouvelles courses », « Run workflow ».\n"}
 
 

@@ -7,7 +7,7 @@
   carte      carte de vitesse d'un tour de qualification
   rejeu      rejoue une course avec d'autres arrêts (--saison 2025 --courses Suzuka --pilote NOR --arrets 18)
   exporter   écrit les fichiers du site : une course par fichier, l'index et la page Fiabilité
-  actualiser ajoute au site les Grands Prix terminés, après contrôles (lancé par GitHub deux fois par jour)
+  actualiser ajoute au site les Grands Prix terminés, après contrôles (lancé par GitHub quatre fois par jour)
   tableau    tableau de bord Streamlit (rejeu des courses)
 """
 import importlib

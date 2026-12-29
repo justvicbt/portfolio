@@ -311,7 +311,7 @@ Le site utilise la version 2, et les quatre conditions sont remplies pour elle. 
 
 ## La mise à jour automatique
 
-Deux fois par jour, à 10 h 13 et 23 h 13 UTC, [GitHub lance un programme](../../../../.github/workflows/paddock-courses.yml) qui cherche un Grand Prix terminé depuis au moins 6 heures et absent du site. Avec le calendrier de 2027, une course paraît entre 6 et 17 heures après l'arrivée prévue. Les sprints et les courses annulées sont ignorés.
+Quatre fois par jour, à 5 h 13, 11 h 13, 17 h 13 et 23 h 13 UTC, [GitHub lance un programme](../../../../.github/workflows/paddock-courses.yml) qui cherche un Grand Prix terminé depuis au moins 6 heures et absent du site. Avec le calendrier de 2027 et des passages à l'heure, une course paraît environ 6 à 11 heures après l'arrivée prévue. Ce délai n'est pas garanti : GitHub peut retarder un passage de plusieurs heures, ou le sauter. Les sprints et les courses annulées sont ignorés.
 
 **Ce qu'il charge.** La course seule, dans une base temporaire. S'il manque la perte aux stands ou le tracé, il charge aussi le même circuit une saison plus tôt, en passant les éditions annulées. Il fait environ 28 requêtes par minute, sous la limite gratuite d'OpenF1 (30).
 
@@ -337,7 +337,7 @@ gh workflow enable paddock-courses.yml                           # le réactiver
 python -m paddock actualiser --date 2026-12-07T10:13Z            # le même programme, sur ma machine
 ```
 
-**Ce qu'il faut surveiller.** GitHub peut retarder un passage, ou l'abandonner quand il est chargé. Il désactive aussi les tâches planifiées d'un dépôt public après 60 jours sans activité : c'est à vérifier avant chaque début de saison. Un circuit que je n'ai pas traduit garde son nom d'origine, et le commit le signale.
+**Ce qu'il faut surveiller.** GitHub désactive les tâches planifiées d'un dépôt public après 60 jours sans activité : c'est à vérifier avant chaque début de saison. Un circuit que je n'ai pas traduit garde son nom d'origine, et le commit le signale.
 
 ## Lancer le projet
 

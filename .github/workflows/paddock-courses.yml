@@ -4,8 +4,8 @@ name: Paddock, nouvelles courses
 
 on:
   schedule:
-    # 10 h 13 et 23 h 13 UTC. Pas à l'heure pile, où GitHub retarde ou abandonne des passages.
-    - cron: "13 10,23 * * *"
+    # 5 h 13, 11 h 13, 17 h 13 et 23 h 13 UTC. GitHub retarde ou saute des passages, surtout à l'heure pile : d'où la minute 13, et quatre passages.
+    - cron: "13 5,11,17,23 * * *"
   workflow_dispatch:
     inputs:
       date:
