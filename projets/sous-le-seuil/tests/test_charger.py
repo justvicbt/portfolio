@@ -207,6 +207,19 @@ def test_ecart_signale(ouvrir):
     assert "| Faux | 2 | 1 | **écart** |" in texte
 
 
+def test_ecart_explique_garde_la_valeur_attendue(ouvrir):
+    nom = "Transactions de tentatives hors ACH"
+    con = ouvrir([LISTEE])
+    texte, inexpliques = rapport(con, [(nom, "SELECT 1", 0)])
+    assert inexpliques == 0
+    assert f"| {nom} | 0 | 1 | **écart** |" in texte
+    assert "arrondi de 99,97 %" in texte
+    # L'explication ne vaut que pour la valeur constatée.
+    texte, inexpliques = rapport(con, [(nom, "SELECT 2", 0)])
+    assert inexpliques == 1
+    assert "99,97 %" not in texte
+
+
 def test_echec_ne_remplace_pas_la_base(tmp_path):
     transactions, tentatives, base = tmp_path / "t.csv", tmp_path / "p.txt", tmp_path / "essai.duckdb"
     transactions.write_text(f"{ENTETE}\n{LISTEE}\n")

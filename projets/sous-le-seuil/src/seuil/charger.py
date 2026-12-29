@@ -48,6 +48,13 @@ ATTENDUS = [
     ("dont rattachées à une transaction", "SELECT count(ligne) FROM blanchiment", 3_209),
 ]
 
+# Écarts compris : (mesure, valeur trouvée) -> explication. La valeur attendue ne bouge pas.
+EXPLICATIONS = {
+    ("Transactions de tentatives hors ACH", 1):
+        "la source annonçait 100 % d'ACH, un arrondi de 99,97 %. Une transaction sur 3 209 passe "
+        "en Bitcoin (ligne 3015 de Patterns). Elle est bien dans le fichier d'origine.",
+}
+
 
 def lire_tentatives(chemin):
     tentatives, lignes, ouvert = [], [], None
@@ -115,9 +122,12 @@ def lister(titre, lignes):
 
 
 def controler(con, sources, attendus=ATTENDUS):
-    """Renvoie le texte de controle.md et le nombre d'écarts."""
+    """Renvoie le texte de controle.md et le nombre d'écarts sans explication."""
     mesures = [(nom, attendu, con.execute(sql).fetchone()[0]) for nom, sql, attendu in attendus]
-    ecarts = sum(attendu != mesure for _, attendu, mesure in mesures)
+    ecarts = [(nom, mesure) for nom, attendu, mesure in mesures if attendu != mesure]
+    expliques = [f"- **{nom} :** {EXPLICATIONS[nom, mesure]}"
+                 for nom, mesure in ecarts if (nom, mesure) in EXPLICATIONS]
+    inexpliques = len(ecarts) - len(expliques)
     tronquees, entieres = con.execute(
         f"SELECT count(*) FILTER (apres > 0 AND apres < n), count(*) FILTER (apres = n) FROM "
         f"(SELECT count(*) AS n, count(*) FILTER ({QUEUE}) AS apres "
@@ -145,8 +155,12 @@ def controler(con, sources, attendus=ATTENDUS):
         "FROM transactions LEFT JOIN blanchiment USING (id) GROUP BY jour ORDER BY jour"
     ).fetchall()
 
-    verdict = "Toutes les valeurs sont conformes." if not ecarts else (
-        f"**{ecarts} écart(s) avec les valeurs attendues : on s'arrête là tant qu'ils ne sont pas expliqués.**")
+    if inexpliques:
+        verdict = f"**{inexpliques} écart(s) sans explication : on s'arrête là.**"
+    elif ecarts:
+        verdict = f"Valeurs conformes, sauf {len(ecarts)} écart(s) expliqué(s) sous le tableau."
+    else:
+        verdict = "Toutes les valeurs sont conformes."
     texte = [
         "# Contrôle des données HI-Small", "",
         "Données **simulées** (AMLworld, IBM). Page générée par `python -m seuil charger`. "
@@ -155,13 +169,15 @@ def controler(con, sources, attendus=ATTENDUS):
         "| Mesure | Attendu | Trouvé | |", "|---|---:|---:|---|",
         *(f"| {nom} | {nombre(attendu)} | {nombre(mesure)} | "
           f"{'conforme' if attendu == mesure else '**écart**'} |" for nom, attendu, mesure in mesures),
+        *(["", "Écarts expliqués, la valeur attendue reste celle de départ :", "", *expliques] if expliques else []),
         "", "## Sans valeur attendue exacte", "",
         f"- Tentatives coupées par la fin de la période utile : {tronquees}. "
         f"Entièrement après : {entieres}.",
         f"- Transferts d'un compte vers lui-même : {nombre(soi_meme)}, "
         f"soit {100 * soi_meme / total:.1f} % des lignes (attendu : environ 12 %).".replace(".", ",", 1),
         f"- Banques écrites avec et sans zéros de tête, ramenées à une seule écriture : {nombre(banques)}. "
-        f"Comptes que cela aurait comptés en double : {nombre(comptes)}.",
+        f"Comptes que cela aurait comptés en double : {nombre(comptes)}. "
+        "`010` et `0010` désignent la même banque.",
         "", "## Rattachement des lignes de Patterns", "",
         *lister("Lignes non rattachées", non_rattachees),
         *lister("Lignes qui correspondent à plusieurs transactions identiques", ambigues),
@@ -175,7 +191,7 @@ def controler(con, sources, attendus=ATTENDUS):
         with open(source, "rb") as fichier:
             empreinte = hashlib.file_digest(fichier, "sha256").hexdigest()
         texte.append(f"| `{source.name}` | {nombre(source.stat().st_size)} | `{empreinte}` |")
-    return "\n".join(texte) + "\n", ecarts
+    return "\n".join(texte) + "\n", inexpliques
 
 
 def main():
