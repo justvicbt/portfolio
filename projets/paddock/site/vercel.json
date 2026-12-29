@@ -8,6 +8,7 @@
     "deploymentEnabled": { "**": false, "main": true }
   },
   "ignoreCommand": "git diff --quiet \"$VERCEL_GIT_PREVIOUS_SHA\" HEAD -- . || exit 1",
+  "trailingSlash": false,
   "headers": [
     { "source": "/assets/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] }
   ],
