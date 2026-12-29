@@ -30,11 +30,11 @@ cd site && npm run types && npm test && npm run build
 
 Je peux donner plusieurs courses. Leurs noms sont ceux des fichiers de `site/public/donnees/`. L'automatisation lit le même réglage : elle ne remettra pas en ligne une course retirée. Je fusionne ensuite dans `main`, et Vercel reconstruit le site.
 
-Pour Suzuka 2025, il faut aussi remplacer deux images qui la montrent, `site/public/partage.png` et `docs/rejeu/ecran_rejouer.png`, et la description de la première dans `site/index.html`.
+Pour Suzuka 2025, il faut aussi remplacer trois images qui la montrent, `site/public/partage.png`, `site/public/partage-en.png` et `docs/rejeu/ecran_rejouer.png`, et la description des deux premières dans `site/index.html` et `site/en.html`.
 
 ### Toutes les courses
 
-J'arrête d'abord l'automatisation, sinon elle ajouterait la course suivante : `gh workflow disable paddock-courses.yml`. Je supprime le projet chez Vercel (Settings, General, « Delete Project »), ce qui supprime aussi tous ses déploiements. Puis je retire les fichiers, les liens vers le site et les deux images, et je fusionne dans `main` :
+J'arrête d'abord l'automatisation, sinon elle ajouterait la course suivante : `gh workflow disable paddock-courses.yml`. Je supprime le projet chez Vercel (Settings, General, « Delete Project »), ce qui supprime aussi tous ses déploiements. Puis je retire les fichiers, les liens vers le site et les trois images, et je fusionne dans `main` :
 
 ```bash
 git rm -r site/public/donnees site/tests/parite.json site/tests/distributions.json

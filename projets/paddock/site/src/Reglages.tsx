@@ -1,9 +1,9 @@
 import { type ReactNode, useEffect, useState } from 'react'
+import { t } from './langue.ts'
 import type { Course, Gomme, Pilote, Plan } from './moteur/index.ts'
 import { TRAINS_MAX, ajouter, bornes, changerGomme, deplacer } from './plan.ts'
-import { GOMMES, pluriel } from './textes.ts'
-
-const SOUS: Record<string, string> = { S: 'sous safety car', V: 'sous VSC', R: 'sous drapeau rouge' }
+import type { Neutre } from './piste.ts'
+import { FORMES } from './textes.ts'
 
 interface Props {
   course: Course
@@ -18,12 +18,13 @@ interface Props {
 
 /** Le même plan que la bande, relais par relais, avec des boutons et des listes. */
 export function Reglages({ course, pilote, plan, modifie, onPlan, onRetirer, onReinitialiser, children }: Props) {
+  const mots = t.reglages
   return (
     <div className="reglages">
       <table>
-        <caption className="invisible">Vos relais</caption>
+        <caption className="invisible">{mots.titre}</caption>
         <thead>
-          <tr><th scope="col">Relais</th><th scope="col">Pneus</th><th scope="col" className="chiffre">Durée</th><th scope="col">Arrêt</th></tr>
+          <tr><th scope="col">{mots.colonnes.relais}</th><th scope="col">{mots.colonnes.pneus}</th><th scope="col" className="chiffre">{mots.colonnes.duree}</th><th scope="col">{mots.colonnes.arret}</th></tr>
         </thead>
         <tbody>
           {plan.map(([debut, gomme, age], i) => {
@@ -31,28 +32,29 @@ export function Reglages({ course, pilote, plan, modifie, onPlan, onRetirer, onR
             const arret = i + 1 < plan.length
             const [min, max] = arret ? bornes(plan, i + 1, pilote.fin) : [0, 0]
             const n = i + 1
+            const sous = mots.sous[pilote.etat[fin] as Neutre] as string | undefined
             return (
               <tr key={i}>
-                <th scope="row">{n}</th>
+                <th scope="row" data-avant={`${mots.colonnes.relais} `}>{n}</th>
                 <td>
-                  <select value={gomme!} aria-label={`Pneus du relais ${n}`} onChange={(e) => onPlan(changerGomme(plan, i, e.target.value as Gomme, pilote.plan))}>
-                    {course.par.modele.gommes.map((g) => <option key={g} value={g}>{GOMMES[g].forme} {GOMMES[g].nom}</option>)}
+                  <select value={gomme!} aria-label={mots.pneusDuRelais(n)} onChange={(e) => onPlan(changerGomme(plan, i, e.target.value as Gomme, pilote.plan))}>
+                    {course.par.modele.gommes.map((g) => <option key={g} value={g}>{FORMES[g]} {t.gommes[g]}</option>)}
                   </select>
-                  {age > 0 && <small className="age">déjà {pluriel(age, 'tour')}</small>}
+                  {age > 0 && <small className="age">{mots.deja(t.nTours(age))}</small>}
                 </td>
-                <td className="chiffre">{pluriel(fin - debut + 1, 'tour')}</td>
+                <td className="chiffre">{t.nTours(fin - debut + 1)}</td>
                 <td>
                   {arret ? (
                     <div className="arret">
-                      <button type="button" disabled={fin <= min} aria-label={`Arrêt ${n} : un tour plus tôt`} title="Un tour plus tôt"
-                        onClick={() => onPlan(deplacer(plan, i + 1, fin - 1, pilote.fin))}>Plus tôt</button>
-                      <span className="tour-choisi">tour {fin}</span>
-                      <button type="button" disabled={fin >= max} aria-label={`Arrêt ${n} : un tour plus tard`} title="Un tour plus tard"
-                        onClick={() => onPlan(deplacer(plan, i + 1, fin + 1, pilote.fin))}>Plus tard</button>
-                      <button type="button" className="discret" aria-label={`Supprimer l'arrêt ${n}`} onClick={() => onRetirer(i + 1)}>Supprimer</button>
-                      {SOUS[pilote.etat[fin]] && <small>{SOUS[pilote.etat[fin]]}</small>}
+                      <button type="button" disabled={fin <= min} aria-label={mots.arretPlusTot(n)} title={mots.unTourPlusTot}
+                        onClick={() => onPlan(deplacer(plan, i + 1, fin - 1, pilote.fin))}>{mots.plusTot}</button>
+                      <span className="tour-choisi">{t.relais.tour(fin)}</span>
+                      <button type="button" disabled={fin >= max} aria-label={mots.arretPlusTard(n)} title={mots.unTourPlusTard}
+                        onClick={() => onPlan(deplacer(plan, i + 1, fin + 1, pilote.fin))}>{mots.plusTard}</button>
+                      <button type="button" className="discret" aria-label={mots.supprimerArret(n)} onClick={() => onRetirer(i + 1)}>{mots.supprimer}</button>
+                      {sous && <small>{sous}</small>}
                     </div>
-                  ) : <span className="arrivee">arrivée</span>}
+                  ) : <span className="arrivee">{mots.arrivee}</span>}
                 </td>
               </tr>
             )
@@ -60,8 +62,8 @@ export function Reglages({ course, pilote, plan, modifie, onPlan, onRetirer, onR
         </tbody>
       </table>
       <div className="actions">
-        <button type="button" id="ajouter" disabled={plan.length >= TRAINS_MAX} onClick={() => onPlan(ajouter(course, pilote, plan))}>Ajouter un arrêt</button>
-        <button type="button" disabled={!modifie} onClick={onReinitialiser}>Réinitialiser</button>
+        <button type="button" id="ajouter" disabled={plan.length >= TRAINS_MAX} onClick={() => onPlan(ajouter(course, pilote, plan))}>{mots.ajouter}</button>
+        <button type="button" disabled={!modifie} onClick={onReinitialiser}>{mots.reinitialiser}</button>
         {children}
       </div>
     </div>
@@ -95,8 +97,8 @@ export function CopierLien({ adresse }: { adresse: string }) {
   return (
     <button type="button" className="copier" onClick={async (e) => {
       const bouton = e.currentTarget
-      setEtat(await copier(location.origin + adresse) ? 'Lien copié' : 'Copie refusée')
+      setEtat(await copier(location.origin + adresse) ? t.reglages.copie : t.reglages.refusee)
       bouton.focus()
-    }}><span aria-live="polite">{etat || 'Copier le lien'}</span></button>
+    }}><span aria-live="polite">{etat || t.reglages.copier}</span></button>
   )
 }

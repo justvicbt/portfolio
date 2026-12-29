@@ -5,7 +5,7 @@
 ![Données OpenF1](https://img.shields.io/badge/donn%C3%A9es-OpenF1-e10600)
 ![47 Grands Prix](https://img.shields.io/badge/Grands%20Prix-47%20%282025--2026%29-6e7781)
 
-**Le site : [paddock-rejeu.vercel.app](https://paddock-rejeu.vercel.app)**. On y déplace l'arrêt d'un pilote dans une vraie course, et on voit où il aurait fini.
+**Le site : [paddock-rejeu.vercel.app](https://paddock-rejeu.vercel.app)**. On y déplace l'arrêt d'un pilote dans une vraie course, et on voit où il aurait fini. Il existe aussi [en anglais](https://paddock-rejeu.vercel.app/en).
 
 [![L'écran Rejouer : l'arrêt de Norris à Suzuka en 2025, avancé du tour 21 au tour 17](docs/rejeu/ecran_rejouer.png)](https://paddock-rejeu.vercel.app)
 

@@ -1,3 +1,6 @@
+import { t } from './langue.ts'
+import { nombre } from './textes.ts'
+
 /** Ce que la page Fiabilité lit dans public/fiabilite.json, écrit par python -m paddock exporter. */
 export interface Condition {
   condition: 'C1' | 'C2' | 'C3' | 'C4'
@@ -35,19 +38,16 @@ export const CENTIEMES = 2
 export const lire = (conditions: Condition[], c: Condition['condition']) => conditions.find((x) => x.condition === c)!
 export const passe = ({ resultat }: Condition) => resultat === 'remplie' || resultat === 'apport démontré'
 
-const LIE = '\u00a0'
-const cent = (x: number, chiffres: number) => (x * 100).toLocaleString('fr-FR', { minimumFractionDigits: chiffres, maximumFractionDigits: chiffres })
-export const enPourcent = (x: number, chiffres = 0) => `${cent(x, chiffres)}${LIE}%`
-/** « de 73 à 81 % » */
-export const entre = (a: number, b: number, chiffres = 0) => `de ${cent(a, chiffres)} à ${cent(b, chiffres)}${LIE}%`
+/** 0,77 donne « 77 », ou « 74,97 » avec deux chiffres. */
+export const cent = (x: number, chiffres = 0): string => nombre(x * 100, chiffres)
+export const enPourcent = (x: number, chiffres = 0): string => t.pourCent(cent(x, chiffres))
 
 /** Avec son signe : « −8,4 », ou « −0,06 » avec deux chiffres. */
-export const ecart = (x: number, chiffres = 1) =>
-  `${x < 0 ? '−' : '+'}${Math.abs(x).toLocaleString('fr-FR', { minimumFractionDigits: chiffres, maximumFractionDigits: chiffres })}`
+export const ecart = (x: number, chiffres = 1): string => `${x < 0 ? '−' : '+'}${nombre(Math.abs(x), chiffres)}`
 
-/** Une condition mesurée, dans son unité. */
-export const mesurer = (c: Condition, x: number) =>
-  c.condition === 'C2' ? enPourcent(x, Math.abs(x - 0.75) < 0.005 ? 2 : 0) : `${ecart(x)}${LIE}${c.condition === 'C3' ? 'place' : 's'}`
+/** Une condition mesurée, dans son unité. places : le mot de la langue. */
+export const mesurer = (c: Condition, x: number, places: string): string =>
+  c.condition === 'C2' ? enPourcent(x, Math.abs(x - 0.75) < 0.005 ? 2 : 0) : `${ecart(x)}\u00a0${c.condition === 'C3' ? places : 's'}`
 
 /** Cas dans l'intervalle, et cas qu'il aurait fallu. */
 export const compter = (c: Condition, seuil: number) => ({ dedans: Math.round(c.valeur * c.cas), requis: Math.ceil(seuil * c.cas) })

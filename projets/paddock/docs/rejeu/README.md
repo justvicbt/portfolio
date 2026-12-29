@@ -57,6 +57,8 @@ On fait glisser un arrêt sur la bande des relais, et la réponse change pendant
 
 La phrase principale donne toujours les deux côtés : « Norris aurait fait mieux que 2e dans 32 % des simulations, et moins bien dans 35 %. » Un test vérifie qu'elle cite chaque issue, favorable ou non, dès qu'elle atteint 1 %.
 
+**Les deux langues.** Le français garde ses adresses, l'anglais est sous `/en`, et c'est l'adresse qui choisit. Les textes sont dans `site/src/langues/`, un fichier par langue, avec le même type : un texte oublié empêche la compilation. Les raisons écrites par le Python sont traduites à l'affichage. Un test les relit dans le code, et une raison sans traduction s'affiche en français au lieu de bloquer une publication.
+
 **Les trois autres pages.** Courses donne la liste et le niveau de confiance. Méthode explique le principe. Fiabilité reprend cette page en plus court et en langage simple. Tous ses chiffres viennent de `site/public/fiabilite.json`, écrit à partir des CSV : un test change chaque nombre du fichier et vérifie que chacun change à l'écran. Seules les causes des dix pires cas sont écrites à la main, dans `results/v2_validation_pires_causes.csv`.
 
 ## Ce que ça donne

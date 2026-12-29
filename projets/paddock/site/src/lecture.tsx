@@ -1,4 +1,5 @@
 import { type CSSProperties, type RefObject, useEffect, useRef, useState } from 'react'
+import { t } from './langue.ts'
 import { mediane } from './moteur/nombres.ts'
 import { Axe } from './Relais.tsx'
 
@@ -37,7 +38,7 @@ export function useLecture(T: Float64Array, premier: number, tour: number, onTou
     peintre.current?.(ms)
     for (const el of document.getElementsByClassName('suit')) (el as HTMLElement).style.setProperty('--u', String(u.current))
     const bulle = document.getElementById('bulle')
-    const texte = `tour ${tourAffiche(u.current, fin)}`
+    const texte = t.relais.tour(tourAffiche(u.current, fin))
     if (bulle && bulle.textContent !== texte) bulle.textContent = texte
   }
 
@@ -88,9 +89,9 @@ export function useLecture(T: Float64Array, premier: number, tour: number, onTou
 export function Lecteur({ horloge: { lecture, basculer, vitesse, setVitesse }, vide }: { horloge: Horloge; vide: boolean }) {
   return (
     <div className="lecteur">
-      <button type="button" className="lire" disabled={vide} onClick={basculer}>{lecture ? 'Pause' : 'Lecture'}</button>
+      <button type="button" className="lire" disabled={vide} onClick={basculer}>{lecture ? t.lecteur.pause : t.lecteur.lire}</button>
       <fieldset className="vitesses">
-        <legend className="invisible">Vitesse de lecture</legend>
+        <legend className="invisible">{t.lecteur.vitesse}</legend>
         {VITESSES.map((v) => (
           <label key={v}><input type="radio" name="vitesse" checked={vitesse === v} onChange={() => setVitesse(v)} /><span>×{v}</span></label>
         ))}
@@ -104,7 +105,7 @@ export function Temps({ horloge: { u, premier, fin, aller }, tour, tours, vide }
   return (
     <div className="temps">
       <Axe tours={tours} />
-      <input type="range" disabled={vide} min={premier} max={fin} value={tour} aria-label="Tour affiché" aria-valuetext={`tour ${tourAffiche(u.current, fin)}`}
+      <input type="range" disabled={vide} min={premier} max={fin} value={tour} aria-label={t.lecteur.tourAffiche} aria-valuetext={t.relais.tour(tourAffiche(u.current, fin))}
         style={{ '--de': premier, '--a': fin } as CSSProperties} onChange={(e) => aller(Number(e.target.value))} />
       <div className="porte-bulle suit" aria-hidden="true"><span id="bulle" /></div>
     </div>

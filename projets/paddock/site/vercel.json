@@ -15,6 +15,11 @@
     { "source": "/:saison(\\d{4})/:circuit", "destination": "/index.html" },
     { "source": "/courses", "destination": "/index.html" },
     { "source": "/fiabilite", "destination": "/index.html" },
-    { "source": "/methode", "destination": "/index.html" }
+    { "source": "/methode", "destination": "/index.html" },
+    { "source": "/en", "destination": "/en.html" },
+    { "source": "/en/:saison(\\d{4})/:circuit", "destination": "/en.html" },
+    { "source": "/en/races", "destination": "/en.html" },
+    { "source": "/en/accuracy", "destination": "/en.html" },
+    { "source": "/en/method", "destination": "/en.html" }
   ]
 }

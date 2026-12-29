@@ -11,6 +11,9 @@ export function heures(p: FichierPilote): Float64Array {
 export const trouverCoequipier = ({ pilotes }: FichierCourse, code: string) =>
   pilotes.find((p) => p.code !== code && p.ecurie === pilotes.find((q) => q.code === code)!.ecurie)
 
+/** Safety car, VSC ou drapeau rouge. */
+export type Neutre = 'S' | 'V' | 'R'
+
 /** Tours d'entrée aux stands, d'après les passages relevés. */
 export function passages(p: FichierPilote): Set<number> {
   const out = new Set<number>()
