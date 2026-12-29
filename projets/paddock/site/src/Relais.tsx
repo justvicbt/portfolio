@@ -1,7 +1,9 @@
 import { type KeyboardEvent, type PointerEvent, type ReactNode, useLayoutEffect, useRef } from 'react'
+import { t } from './langue.ts'
 import type { FichierPilote, Gomme, Plan } from './moteur/index.ts'
+import type { Neutre } from './piste.ts'
 import { bornes, espacer } from './plan.ts'
-import { ETATS, GOMMES, pluriel } from './textes.ts'
+import { FORMES } from './textes.ts'
 
 interface Segment {
   debut: number
@@ -21,8 +23,8 @@ function segments(trains: [debut: number, gomme: Gomme | null, ...unknown[]][], 
 }
 
 /** Périodes neutralisées du pilote : [état, premier tour, dernier tour]. */
-export function neutralisations(etat: string): [etat: string, debut: number, fin: number][] {
-  return [...etat.matchAll(/S+|V+|R+/g)].map((m) => [m[0][0], m.index + 1, m.index + m[0].length])
+export function neutralisations(etat: string): [etat: Neutre, debut: number, fin: number][] {
+  return [...etat.matchAll(/S+|V+|R+/g)].map((m) => [m[0][0] as Neutre, m.index + 1, m.index + m[0].length])
 }
 
 /** Place d'une suite de tours sur l'axe. */
@@ -54,7 +56,7 @@ export function Reperes({ etat, tours, noms = false }: { etat: string; tours: nu
   return (
     <div className="reperes" aria-hidden="true" ref={ligne}>
       {zones.map(([e, debut, fin]) => <div key={debut} className={`zone zone-${e}`} style={etendue(debut, fin, tours)} />)}
-      {noms && zones.map(([e, debut]) => <span key={debut} className={`nom-zone nom-${e}`} data-part={(debut - 1) / tours}>{ETATS[e].court}</span>)}
+      {noms && zones.map(([e, debut]) => <span key={debut} className={`nom-zone nom-${e}`} data-part={(debut - 1) / tours}>{t.etats[e].court}</span>)}
       <div className="curseur suit" />
     </div>
   )
@@ -69,9 +71,9 @@ function Bande({ lot, etat, tours, classe }: { lot: Segment[]; etat: string; tou
       {lot.map(({ debut, fin, gomme }, i) => (
         <div key={debut} style={etendue(debut, fin, tours)}
           className={`segment texte-bande gomme-${gomme ?? 'inconnue'}${i ? ' poignee-avant' : ''}${i < lot.length - 1 ? ' poignee-apres' : ''}`}>
-          <span className="forme">{gomme ? GOMMES[gomme].forme : '?'}</span>
-          <span className="gomme">{gomme ? GOMMES[gomme].nom : 'Inconnus'}</span>
-          <span className="longueur">{pluriel(fin - debut + 1, 'tour')}</span>
+          <span className="forme">{gomme ? FORMES[gomme] : '?'}</span>
+          <span className="gomme">{gomme ? t.gommes[gomme] : t.relais.inconnus}</span>
+          <span className="longueur">{t.nTours(fin - debut + 1)}</span>
         </div>
       ))}
     </div>
@@ -99,14 +101,14 @@ export function Relais({ fiche, tours, vraisArrets, plan, refuse, onDeplacer, on
     <div className="relais">
       <div className="axe-commun">
         <Reperes etat={fiche.etat_piste} tours={tours} noms />
-        <span className="nom-bande">Réel</span>
+        <span className="nom-bande">{t.relais.reel}</span>
         <div className="arrets-reels" aria-hidden="true" ref={arretsReels}>
           {vraisArrets.map((n) => <span key={n} data-part={n / tours}>{n}</span>)}
         </div>
         <Bande lot={reels} etat={fiche.etat_piste} tours={tours} classe="reelle" />
         {plan && (
           <>
-            <span className="nom-bande vous">Vous</span>
+            <span className="nom-bande vous">{t.relais.vous}</span>
             <div className={`zone-vous${refuse ? ' refuse' : ''}`}>
               <Bande lot={segments(plan, fin)} etat={fiche.etat_piste} tours={tours} classe="choisie" />
               {plan.slice(1).map(([debut], k) => (
@@ -126,7 +128,7 @@ export function Axe({ tours }: { tours: number }) {
   const marques = Array.from({ length: Math.floor(tours / 10) }, (_, i) => (i + 1) * 10).filter((n) => n < tours - 3)
   return (
     <div className="axe" aria-hidden="true">
-      {[1, ...marques, tours].map((n) => <span key={n} style={{ left: `${((n - 0.5) / tours) * 100}%` }}>{n === 1 ? 'tour 1' : n}</span>)}
+      {[1, ...marques, tours].map((n) => <span key={n} style={{ left: `${((n - 0.5) / tours) * 100}%` }}>{n === 1 ? t.relais.tour(1) : n}</span>)}
     </div>
   )
 }
@@ -158,8 +160,8 @@ function Poignee({ rang, tour, tours, limites: [min, max], onDeplacer, onRetirer
     e.preventDefault()
   }
   return (
-    <div className="poignee" role="slider" tabIndex={0} aria-label={`Arrêt ${rang}`} aria-valuemin={min} aria-valuemax={max} aria-valuenow={tour}
-      aria-valuetext={`tour ${tour}`} style={{ left: `${(tour / tours) * 100}%` }} onKeyDown={touche}
+    <div className="poignee" role="slider" tabIndex={0} aria-label={t.relais.arret(rang)} aria-valuemin={min} aria-valuemax={max} aria-valuenow={tour}
+      aria-valuetext={t.relais.tour(tour)} style={{ left: `${(tour / tours) * 100}%` }} onKeyDown={touche}
       onPointerDown={(e) => {
         e.currentTarget.setPointerCapture(e.pointerId)
         geste.current = { x: e.clientX, tour }

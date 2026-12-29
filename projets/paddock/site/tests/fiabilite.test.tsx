@@ -1,14 +1,20 @@
 import { readFileSync } from 'node:fs'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { expect, test } from 'vitest'
+import { beforeEach, describe, expect, test } from 'vitest'
 import { Dossier } from '../src/Fiabilite.tsx'
+import { poser } from '../src/langue.ts'
+import { en } from '../src/langues/en.tsx'
+import { textes as textesEn } from '../src/langues/en-fiabilite.tsx'
+import { fr } from '../src/langues/fr.tsx'
+import { textes as textesFr } from '../src/langues/fr-fiabilite.tsx'
 import type { Fiabilite } from '../src/mesures.ts'
 
 const mesures: Fiabilite = JSON.parse(readFileSync(new URL('../public/fiabilite.json', import.meta.url), 'utf8'))
 /** Toutes les parties remplies, quel que soit l'avancement de la saison. */
 const complet: Fiabilite = { ...mesures, confirmation: { ...mesures.confirmation, cas: 120, courses: 7, cumul: mesures.validation.conditions['1'].map(({ resultat: _, ...c }) => c), verdict: [] } }
-const rendre = (f: Fiabilite) => renderToStaticMarkup(<Dossier f={f} />).replace(/<[^>]*>/g, ' ').replaceAll('&#x27;', "'")
-const nombres = (texte: string) => texte.match(/\d+(?:,\d+)?/g) ?? []
+const rendre = (f: Fiabilite, d = textesFr) => renderToStaticMarkup(<Dossier f={f} d={d} />).replace(/<[^>]*>/g, ' ').replaceAll('&#x27;', "'")
+const nombres = (texte: string) => texte.replace(/(\d)[.,](\d)/g, '$1,$2').match(/\d+(?:,\d+)?/g) ?? []
+beforeEach(() => poser(fr))
 
 /** Le même fichier où chaque nombre a changé, y compris dans les textes. */
 function fausser(x: unknown): unknown {
@@ -18,11 +24,20 @@ function fausser(x: unknown): unknown {
   return x && typeof x === 'object' ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, fausser(v)])) : x
 }
 
-test('tous les chiffres viennent de fiabilite.json : si le fichier change, chacun change', () => {
-  const [vrais, faux] = [nombres(rendre(complet)), nombres(rendre(fausser(complet) as Fiabilite))]
+describe.each([['fr', fr, textesFr], ['en', en, textesEn]] as const)('%s', (_, langue, textes) => {
+  beforeEach(() => poser(langue))
+  test('tous les chiffres viennent de fiabilite.json : si le fichier change, chacun change', () => {
+  const [vrais, faux] = [nombres(rendre(complet, textes)), nombres(rendre(fausser(complet) as Fiabilite, textes))]
   expect(vrais.length).toBeGreaterThan(100)
   expect(faux.length).toBe(vrais.length)
   expect(vrais.filter((n, i) => n === faux[i])).toEqual([])
+  })
+})
+
+test("l'anglais donne exactement les chiffres du français, ni plus ni moins", () => {
+  const enFrancais = nombres(rendre(complet)).sort()
+  poser(en)
+  expect(nombres(rendre(complet, textesEn)).sort()).toEqual(enFrancais)
 })
 
 test('la confirmation compte sans juger, puis donne le verdict', () => {

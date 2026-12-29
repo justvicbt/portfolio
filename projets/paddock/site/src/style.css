@@ -65,8 +65,8 @@ input[type='checkbox'], input[type='radio'], input[type='range'] { accent-color:
 header { padding: 7px 0; }
 .entete { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
 nav { display: flex; gap: 4px; }
-nav a { padding: 6px 10px; border-radius: 3px; color: var(--encre-2); text-decoration: none; }
-nav a:hover { background: var(--creux); }
+nav a, .langue { padding: 6px 10px; border-radius: 3px; color: var(--encre-2); text-decoration: none; }
+nav a:hover, .langue:hover { background: var(--creux); }
 nav a[aria-current] { color: var(--encre); font-weight: 640; background: var(--creux); }
 a { color: inherit; text-underline-offset: 3px; text-decoration-color: var(--axe); }
 a:hover { text-decoration-color: currentcolor; }
@@ -84,8 +84,8 @@ a:hover { text-decoration-color: currentcolor; }
 .liste small { font-weight: 400; }
 .pastille { flex: none; width: 10px; height: 10px; border-radius: 50%; border: 1px solid rgb(from var(--encre) r g b / 0.35); }
 .confiance { font-size: 14px; line-height: 1.25; color: var(--encre-2); }
-.theme { margin-left: auto; }
-.confiance ~ .theme { margin-left: 0; }
+.langue { margin-left: auto; }
+.langue + .theme, .confiance ~ .langue { margin-left: 0; }
 .theme select { color: var(--encre-2); background-color: transparent; }
 
 #pilotes {
@@ -202,7 +202,7 @@ a:hover { text-decoration-color: currentcolor; }
 .reperes { position: absolute; inset: 0; pointer-events: none; container-type: inline-size; }
 .zone { position: absolute; z-index: 0; top: 0; bottom: 20px; }
 .nom-zone { position: absolute; top: 0; font-size: 13px; line-height: 18px; white-space: nowrap; color: var(--encre-2); }
-.nom-R { color: var(--rouge); }
+.nom-R { color: color-mix(in srgb, var(--rouge) 75%, var(--encre)); }
 .zone-S { background: var(--voile-sc); }
 .zone-V { background: var(--voile-vsc); }
 .zone-R { background: var(--voile-rouge); }
@@ -380,7 +380,8 @@ footer p + p { margin-top: 4px; }
     border: 1px solid var(--axe); border-radius: 4px; background: var(--fond); color: inherit; box-shadow: 0 8px 28px rgb(0 0 0 / 0.18);
   }
   #menu nav { display: grid; gap: 2px; order: -1; }
-  #menu nav a { padding: 10px 12px; }
+  #menu nav a, .langue { padding: 11px 12px; }
+  .langue { margin: 0; }
   #menu .confiance { padding: 8px 12px; }
   #menu .theme { margin: 0; }
   #menu .theme select { width: 100%; min-height: 44px; background-color: var(--creux); }
@@ -399,6 +400,7 @@ footer p + p { margin-top: 4px; }
 
 @media (max-width: 640px) {
   :root { --gouttiere: 40px; }
+  :root:lang(en) { --gouttiere: 44px; }
   body { padding: 0 16px; }
   h1 { font-size: 20px; line-height: 1.25; text-wrap: wrap; }
   button, select { min-height: 44px; }
@@ -436,7 +438,7 @@ footer p + p { margin-top: 4px; }
   .reglages thead { display: none; }
   .reglages tr { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 6px 10px; padding: 8px 0; border-bottom: 1px solid var(--grille); }
   .reglages td, .reglages th { padding: 0; border: 0; width: auto !important; }
-  .reglages th[scope='row']::before { content: 'Relais '; }
+  .reglages th[scope='row']::before { content: attr(data-avant); }
   .reglages td:last-child { grid-column: 1 / -1; }
   .arrivee { display: none; }
   .arret { gap: 6px; }
@@ -535,7 +537,7 @@ main table:not(.causes, .reglages table) { width: 100%; border-collapse: collaps
   .courses .date { grid-area: date; }
   .courses .niveau { grid-area: niveau; }
   .courses .chiffre { grid-area: nombre; text-align: left; }
-  .courses .chiffre::after { content: ' modifiables'; font-size: 14px; color: var(--encre-2); }
+  .courses .chiffre::after { content: attr(data-apres); font-size: 14px; color: var(--encre-2); }
   .texte h2 { font-size: 20px; margin-top: 32px; }
   .texte p, .texte li { font-size: 16px; }
   .texte .cle { font-size: 19px; }
@@ -551,7 +553,7 @@ main table:not(.causes, .reglages table) { width: 100%; border-collapse: collaps
   .empile tr { display: grid; grid-template-columns: auto 1fr auto; gap: 0 14px; padding: 9px 0; border-bottom: 1px solid var(--grille); }
   .empile :is(th, td) { padding: 0; border: 0; }
   .empile th, .pires td:last-child { grid-column: 1 / -1; width: auto; }
-  .empile td.chiffre:nth-child(3)::before { content: 'marge '; }
+  .empile td.chiffre:nth-child(3)::before { content: attr(data-avant); }
   .empile td.chiffre { text-align: left; }
   .pires tr { grid-template-columns: 1fr auto; }
   .pires th { grid-column: 1; }

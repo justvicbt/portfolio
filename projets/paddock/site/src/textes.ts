@@ -1,35 +1,25 @@
+import { t } from './langue.ts'
 import type { Gomme, Resultat } from './moteur/index.ts'
 import type { EcartVous } from './piste.ts'
 
-export const GOMMES: Record<Gomme, { nom: string; forme: string }> = {
-  S: { nom: 'Tendre', forme: '▲' }, M: { nom: 'Médium', forme: '●' }, H: { nom: 'Dur', forme: '■' },
-  I: { nom: 'Intermédiaire', forme: '◆' }, W: { nom: 'Pluie', forme: '▼' },
-}
+export const FORMES: Record<Gomme, string> = { S: '▲', M: '●', H: '■', I: '◆', W: '▼' }
 
-export const ETATS: Record<string, { nom: string; court: string; sens: string }> = {
-  S: { nom: 'Safety car', court: 'SC', sens: 'une voiture de sécurité mène le peloton au ralenti, et les écarts disparaissent.' },
-  V: { nom: 'Voiture de sécurité virtuelle', court: 'VSC', sens: 'tout le monde ralentit et garde son écart.' },
-  R: { nom: 'Drapeau rouge', court: 'Rouge', sens: 'la course est arrêtée. On change de pneus sans perdre de temps, et les écarts disparaissent.' },
-}
-
-const nombre = new Intl.NumberFormat('fr-FR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })
-export const decimal = (x: number) => nombre.format(x)
+const FORMATS: Record<string, Intl.NumberFormat> = {}
+/** chiffres : combien après la virgule. */
+export const nombre = (x: number, chiffres: number): string =>
+  (FORMATS[`${t.locale} ${chiffres}`] ??= new Intl.NumberFormat(t.locale, { minimumFractionDigits: chiffres, maximumFractionDigits: chiffres })).format(x)
+export const decimal = (x: number): string => nombre(x, 1)
+export const entier = (n: number): string => nombre(n, 0)
 /** Avec son signe : « +4,2 », « −0,1 ». */
-export const signe = (x: number) => (Math.abs(x) < 0.05 ? decimal(0) : `${x > 0 ? '+' : '−'}${decimal(Math.abs(x))}`)
-
-/** Espace qui garde un nombre et son unité sur la même ligne. */
-const LIE = '\u00a0'
-export const secondes = (x: number) => `${decimal(x)}${LIE}s`
-export const entier = (n: number) => n.toLocaleString('fr-FR')
+export const signe = (x: number): string => (Math.abs(x) < 0.05 ? decimal(0) : `${x > 0 ? '+' : '−'}${decimal(Math.abs(x))}`)
+/** L'espace insécable garde un nombre et son unité sur la même ligne. */
+export const secondes = (x: number): string => `${decimal(x)}\u00a0s`
 
 export function pourcent(part: number): string {
-  if (part > 0 && part < 0.005) return `moins de 1${LIE}%`
-  if (part < 1 && part > 0.995) return `plus de 99${LIE}%`
-  return `${Math.round(part * 100)}${LIE}%`
+  if (part > 0 && part < 0.005) return `${t.moinsDe} ${t.pourCent('1')}`
+  if (part < 1 && part > 0.995) return `${t.plusDe} ${t.pourCent('99')}`
+  return t.pourCent(String(Math.round(part * 100)))
 }
-
-export const rang = (n: number) => (n === 1 ? '1er' : `${n}e`)
-export const pluriel = (n: number, mot: string) => `${n}${LIE}${mot}${n > 1 ? 's' : ''}`
 
 /** OpenF1 écrit les noms sans accent. */
 const ACCENTS: Record<string, string> = { Hulkenberg: 'Hülkenberg', Perez: 'Pérez', Camara: 'Câmara' }
@@ -42,58 +32,10 @@ export function famille(nom: string | null, code: string): string {
 }
 
 /** Remplace les codes des pilotes par leur nom : « décalé par BOR » donne « décalé par Bortoleto ». */
-export const sansCodes = (texte: string, pilotes: { code: string; nom: string | null }[]) =>
+export const sansCodes = (texte: string, pilotes: { code: string; nom: string | null }[]): string =>
   texte.replace(/\b[A-Z]{3}\b/g, (c) => famille(pilotes.find((p) => p.code === c)?.nom ?? null, c))
 
-/**
- * Les raisons écrites par le Python et par le moteur, dites plus simplement. Celle qui n'est pas ici s'affiche telle quelle : une
- * raison nouvelle ne doit jamais empêcher de publier une course.
- */
-const RAISONS: [RegExp, string][] = [
-  [/course en partie sous la pluie/, 'il a plu une partie de la course'],
-  [/l'usure d'une gomme au moins est mal mesurée/, "l'usure d'au moins une gomme est mal mesurée"],
-  [/perte aux stands reprise de l'autre saison/, "le temps perdu aux stands vient de l'autre saison"],
-  [/une seule gomme a une usure estimée/, "l'usure n'a pu être mesurée que pour une seule gomme"],
-  [/(\d+) arrêts mesurés sous drapeau vert, il en faut (\d+)/, "on n'a que $1 arrêts mesurés sous drapeau vert, et il en faut $2"],
-  [/des tours manquent dans les données/, 'il manque des tours dans les données'],
-  [/une gomme semble rajeunir en roulant/, "une gomme semble aller plus vite en vieillissant, la mesure n'est donc pas fiable"],
-  [/moins de la moitié de la course/, 'moins de la moitié de la course parcourue'],
-  [/un passage aux stands sans changement de pneus/, 'un passage aux stands sans changer de pneus'],
-  [/un changement de pneus sans passage aux stands/, 'un changement de pneus sans passage aux stands dans les données'],
-  [/une pénalité purgée sans changement de pneus/, 'une pénalité purgée sans changer de pneus'],
-  [/l'usure du pneu (\S+) n'est pas estimée sur cette course/, "l'usure du pneu $1 n'a pas pu être mesurée sur cette course"],
-  [/relais trop long, personne/, 'ce relais est trop long, personne'],
-  [/le règlement impose deux gommes/, 'le règlement impose au moins deux gommes'],
-  [/cette course imposait (\d+) trains/, 'cette course imposait au moins $1 trains'],
-  [/dans nos heures, (.+) à l'officiel/, "d'après les heures de passage, $1 au classement officiel"],
-  [/après enquête \((.+)\)/, 'après enquête pour $1'],
-  [/yellow flag infringement/, 'drapeaux jaunes non respectés'],
-  [/safety car infringement/, 'infraction sous safety car'],
-]
-export const enClair = (raison: string) => RAISONS.reduce((t, [ecrit, dit]) => t.replace(ecrit, dit), raison)
-
-const liste = new Intl.ListFormat('fr-FR')
-/** Pourquoi le classement officiel et les heures de passage ne donnent pas la même place. */
-export const causeClassement = (cause: string, pilotes: { code: string; nom: string | null }[]) =>
-  enClair(sansCodes(cause, pilotes))
-    .replace(/^décalé par (.+)$/, (_, noms: string) => `à cause du reclassement ${liste.format(noms.split(', ').map(de))}`)
-    .replace(/^(.+) : abandon, mais classé devant$/, (_, noms: string) =>
-      (noms.includes(', ') ? `${liste.format(noms.split(', '))} ont abandonné, mais restent classés devant` : `${noms} a abandonné, mais reste classé devant`))
-
-export const de = (nom: string) => (/^[aeioué]/i.test(nom) ? `d'${nom}` : `de ${nom}`)
-
-const EN_LETTRES = ['zéro', 'un', 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept', 'huit', 'neuf', 'dix']
-export const enLettres = (n: number) => EN_LETTRES[n] ?? String(n)
-export const tours = (n: number) => `${enLettres(n)} tour${n > 1 ? 's' : ''}`
-export const majuscule = (t: string) => t[0].toUpperCase() + t.slice(1)
-
-/** « avec un tour de retard au lieu de deux tours », « dans le même tour que le premier ». */
-export function finitAvec(simule: number, reel: number): string {
-  if (simule === 0) return `dans le même tour que le premier au lieu ${de(tours(reel))} de retard`
-  return `avec ${tours(simule)} de retard${reel ? ` au lieu ${de(tours(reel))}` : ''}`
-}
-
-export const laPlace = (n: number) => `${n === 1 ? '1re' : `${n}e`} place`
+export const majuscule = (texte: string): string => texte[0].toUpperCase() + texte.slice(1)
 
 /** Part des simulations où il finit mieux, pareil ou moins bien que dans la vraie course. */
 export function issues(r: Pick<Resultat, 'places'>, reelle: number) {
@@ -106,30 +48,32 @@ const PART_CITEE = 0.01
 /** À partir de là, garder sa place est la réponse. */
 const PART_GARDE = 0.9
 
-/** La réponse, en une phrase, toujours avec les deux côtés. reelle : sa place dans la vraie course. */
+/**
+ * La réponse, en une phrase, toujours avec les deux côtés. reelle : sa place dans la vraie course. Ce qui est dit se décide ici, une
+ * seule fois ; chaque langue ne donne que ses mots.
+ */
 export function phrase(nom: string, r: Pick<Resultat, 'places'>, reelle: number): string {
-  const debut = `Si les autres n'avaient rien changé, ${nom} aurait`
+  const p = t.phrase
   const { mieux, pareil, moins } = issues(r, reelle)
   const garde = pareil >= PART_GARDE
+  const dire = (verbe: string, part: number, suite: string) => `${p.debut(nom)} ${p.dans(verbe, pourcent(part))}${suite}.`
   /** « , et … dans 4 % », ou rien si la part ne se cite pas. */
-  const suite = (part: number, texte: string) => (part >= PART_CITEE ? `, et ${texte} dans ${pourcent(part)}` : '')
+  const suite = (part: number, verbe: string) => (part >= PART_CITEE ? p.et(verbe, pourcent(part)) : '')
   if (reelle === 1) {
-    return garde ? `${debut} gardé la 1re place dans ${pourcent(pareil)} des simulations${suite(moins, "l'aurait perdue")}.`
-      : `${debut} perdu la 1re place dans ${pourcent(moins)} des simulations${suite(pareil, "l'aurait gardée")}.`
+    return garde ? dire(p.garderLa1re, pareil, suite(moins, p.lAvoirPerdue)) : dire(p.perdreLa1re, moins, suite(pareil, p.lAvoirGardee))
   }
   if (garde) {
     const deux = mieux >= PART_CITEE && moins >= PART_CITEE
-    const reste = deux ? `, fait mieux dans ${pourcent(mieux)} et moins bien dans ${pourcent(moins)}` : suite(mieux, 'fait mieux') || suite(moins, 'fait moins bien')
-    return `${debut} gardé sa ${laPlace(reelle)} dans ${pourcent(pareil)} des simulations${reste}.`
+    return dire(p.garder(reelle), pareil, deux ? p.lesDeux(pourcent(mieux), pourcent(moins)) : suite(mieux, p.mieux) || suite(moins, p.moinsBien))
   }
-  if (moins < PART_CITEE) return `${debut} fait mieux que ${rang(reelle)} dans ${pourcent(mieux)} des simulations${suite(pareil, 'gardé sa place')}.`
-  if (mieux < PART_CITEE) return `${debut} fait moins bien que ${rang(reelle)} dans ${pourcent(moins)} des simulations${suite(pareil, 'gardé sa place')}.`
-  return `${debut} fait mieux que ${rang(reelle)} dans ${pourcent(mieux)} des simulations, et moins bien dans ${pourcent(moins)}.`
+  if (moins < PART_CITEE) return dire(p.mieuxQue(reelle), mieux, suite(pareil, p.garderSaPlace))
+  if (mieux < PART_CITEE) return dire(p.moinsBienQue(reelle), moins, suite(pareil, p.garderSaPlace))
+  return dire(p.mieuxQue(reelle), mieux, p.et(p.moinsBienCourt, pourcent(moins)))
 }
 
 /** Le tour perdu ou repris, quand c'est le cas de la majorité des simulations. */
-export const phraseRetard = ({ gain, retard }: Pick<Resultat, 'gain' | 'retard'>) =>
-  (gain ? null : `Il finit ${finitAvec(retard.simule, retard.reel)} dans ${pourcent(retard.part)} des simulations.`)
+export const phraseRetard = (nom: string, { gain, retard }: Pick<Resultat, 'gain' | 'retard'>): string | null =>
+  (gain ? null : t.phrase.retard(nom, retard.simule, retard.reel, pourcent(retard.part)))
 
 /** En dessous, les deux voitures sont à la même hauteur. */
 const A_HAUTEUR_S = 0.3
@@ -137,17 +81,10 @@ const A_HAUTEUR_S = 0.3
 /** Où en est « Vous » face au vrai pilote ; vide si l'écart ne se lit pas. */
 export function phraseEcart(nom: string, e: EcartVous | null): string {
   if (!e) return ''
-  if ('arrets' in e) {
-    const n = Math.abs(e.arrets)
-    return `Le vrai ${nom} a fait ${enLettres(n)} arrêt${n > 1 ? 's' : ''} ${e.arrets > 0 ? 'de plus' : 'de moins'}.`
-  }
+  if ('arrets' in e) return t.phrase.arrets(nom, Math.abs(e.arrets), e.arrets > 0)
   const s = Math.abs(e.avance)
-  return s < A_HAUTEUR_S ? `Vous êtes à hauteur du vrai ${nom}.` : `Vous avez ${secondes(s)} ${e.avance > 0 ? "d'avance" : 'de retard'} sur le vrai ${nom}.`
+  return s < A_HAUTEUR_S ? t.phrase.aHauteur(nom) : t.phrase.avance(nom, secondes(s), e.avance > 0)
 }
-
-/** Pourquoi la maquette n'a rien à montrer d'un pilote qui n'a bouclé aucun tour. */
-export const phraseSansTour = (nom: string, raison: string | null) =>
-  (raison === 'abandon' ? `${nom} a abandonné au premier tour.` : raison ? `${nom} ${raison}.` : `${nom} n'a bouclé aucun tour.`)
 
 /** Noir ou blanc : ce qui se lit le mieux sur cette couleur (rapport de contraste de WCAG). */
 export function encreSur(couleur: string): { encre: '#000' | '#fff'; contraste: number } {

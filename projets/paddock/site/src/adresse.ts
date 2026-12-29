@@ -1,7 +1,23 @@
 import publication from '../publication.json' with { type: 'json' }
 import type { Gomme, Plan, Train } from './moteur/index.ts'
 
-/** Le scénario affiché, entier dans l'adresse : /2025/suzuka?pilote=NOR&plan=M1-H18 */
+export const DEPOT = 'https://github.com/justvicbt/portfolio'
+export const PROJET = `${DEPOT}/tree/main/projets/paddock`
+export const LICENCE = 'https://creativecommons.org/licenses/by-nc-sa/4.0/'
+
+export type Langue = 'fr' | 'en'
+export type Page = 'rejouer' | 'courses' | 'fiabilite' | 'methode'
+/** L'adresse de chaque page dans chaque langue. L'écran Rejouer est aussi à l'adresse de chaque course. */
+export const PAGES: Record<Page, Record<Langue, string>> = {
+  rejouer: { fr: '/', en: '/en' },
+  courses: { fr: '/courses', en: '/en/races' },
+  fiabilite: { fr: '/fiabilite', en: '/en/accuracy' },
+  methode: { fr: '/methode', en: '/en/method' },
+}
+/** C'est l'adresse qui décide de la langue, jamais le navigateur. */
+export const langueDe = (chemin: string): Langue => (/^\/en(\/|$)/.test(chemin) ? 'en' : 'fr')
+
+/** Le scénario affiché, entier dans l'adresse : /2025/suzuka?pilote=NOR&plan=M1-H18, ou la même après /en. */
 export interface Adresse {
   course: string
   pilote: string | null
@@ -21,9 +37,13 @@ export function accueil({ courses, sauf = [] }: Publication): { course: string; 
   return { course, pilote: course === SUZUKA ? 'NOR' : null }
 }
 const ACCUEIL = accueil(publication)
-const COURSE = /^\/(\d{4})\/([a-z0-9-]+)\/?$/
-/** L'écran Rejouer : l'accueil, ou une course. Les autres pages ont chacune leur adresse dans main.tsx. */
-export const estRejouer = (chemin: string) => chemin === '/' || COURSE.test(chemin)
+const COURSE = /^(?:\/en)?\/(\d{4})\/([a-z0-9-]+)\/?$/
+/** null : la page n'existe pas. */
+export function pageDe(chemin: string): Page | null {
+  if (COURSE.test(chemin)) return 'rejouer'
+  const nu = chemin.replace(/(.)\/$/, '$1')
+  return (Object.keys(PAGES) as Page[]).find((p) => Object.values(PAGES[p]).includes(nu)) ?? null
+}
 /** Gomme, premier tour, puis l'âge du train s'il n'est pas neuf. */
 const TRAIN = /^([SMHIW])(\d{1,2})(?:a(\d{1,2}))?$/
 
@@ -46,10 +66,10 @@ export function lireAdresse(url: URL): Adresse {
   }
 }
 
-export function ecrireAdresse({ course, pilote, plan, normal }: Adresse): string {
+export function ecrireAdresse({ course, pilote, plan, normal }: Adresse, langue: Langue): string {
   const q = new URLSearchParams()
   if (pilote) q.set('pilote', pilote)
   if (plan) q.set('plan', ecrirePlan(plan))
   if (normal) q.set('arret', 'normal')
-  return `/${course.slice(0, 4)}/${course.slice(5)}${q.size ? `?${q}` : ''}`
+  return `${langue === 'en' ? '/en' : ''}/${course.slice(0, 4)}/${course.slice(5)}${q.size ? `?${q}` : ''}`
 }

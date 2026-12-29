@@ -1,9 +1,10 @@
 import { type PointerEvent, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { t } from './langue.ts'
 import { type Horloge, MOUVEMENT_REDUIT, tourAffiche } from './lecture.tsx'
 import { type Cadre, type Projection, cadrer, drapeau, glisser, meilleurCap, niveau, projeter, socle } from './maquette.ts'
 import type { FichierCourse } from './moteur/index.ts'
-import { type EcartVous, type Voiture, heures, passages, situer, tourA, trouverCoequipier, voiture } from './piste.ts'
-import { ETATS, encreSur, famille, phraseEcart } from './textes.ts'
+import { type EcartVous, type Neutre, type Voiture, heures, passages, situer, tourA, trouverCoequipier, voiture } from './piste.ts'
+import { encreSur, famille, phraseEcart } from './textes.ts'
 
 const TELEPHONE = '(max-width: 640px)'
 /**
@@ -128,7 +129,7 @@ export function Scene({ fichier, code, double, ecart, horloge, absence, legende 
     const [texte, rect] = [el<SVGTextElement>(`texte ${cle}`), el<SVGRectElement>(`rect ${cle}`)]
     if (!texte || !rect) return
     const { corps, marge } = style(cle)
-    const mots = cle === DOUBLE ? 'Vous' : cle === code ? (double ? (petit ? 'En vrai' : `${nom} en vrai`) : nom) : cle === designe.current ? famille(fiche(cle).nom, cle) : cle
+    const mots = cle === DOUBLE ? t.scene.vous : cle === code ? (double ? (petit ? t.scene.enVrai : t.scene.nomEnVrai(nom)) : nom) : cle === designe.current ? famille(fiche(cle).nom, cle) : cle
     const largeur = Math.ceil(mesurer(mots, corps) + 2 * marge)
     texte.textContent = mots
     texte.setAttribute('x', (largeur / 2).toFixed(1))
@@ -351,10 +352,11 @@ export function Scene({ fichier, code, double, ecart, horloge, absence, legende 
 
   /** Le même angle, à un tour près, le plus proche de celui d'aujourd'hui. */
   const proche = (cap: number) => cap + 2 * Math.PI * Math.round(((trajet.current?.vers ?? oeil.current).cap - cap) / (2 * Math.PI))
+  const suivreNom = `${t.scene.suivre} ${nom}`
   const VUES: [Mode, string, () => Partial<Oeil>][] = [
-    ['circuit', 'Tout le circuit', () => ({ cap: proche(depart.cap), haut: depart.haut, zoom: 0 })],
-    ['suivre', petit && ['Tout le circuit', `Suivre ${nom}`, 'Du dessus'].reduce((t, x) => t + mesurer(x, 14, 400), RANGEE_PX) > (taille?.l ?? 0) ? 'Suivre' : `Suivre ${nom}`, () => ({ haut: depart.haut, zoom: 1 })],
-    ['dessus', 'Du dessus', () => ({ haut: DESSUS, zoom: 0 })],
+    ['circuit', t.scene.circuit, () => ({ cap: proche(depart.cap), haut: depart.haut, zoom: 0 })],
+    ['suivre', petit && [t.scene.circuit, suivreNom, t.scene.dessus].reduce((t, x) => t + mesurer(x, 14, 400), RANGEE_PX) > (taille?.l ?? 0) ? t.scene.suivre : suivreNom, () => ({ haut: depart.haut, zoom: 1 })],
+    ['dessus', t.scene.dessus, () => ({ haut: DESSUS, zoom: 0 })],
   ]
 
   const designer = (e: PointerEvent<SVGSVGElement>) => {
@@ -397,7 +399,7 @@ export function Scene({ fichier, code, double, ecart, horloge, absence, legende 
   }
 
   const affiche = tourAffiche(horloge.u.current, horloge.fin)
-  const neutre = absence ? undefined : ETATS[infos.etat]
+  const neutre = absence ? undefined : t.etats[infos.etat as Neutre] as (typeof t.etats)[Neutre] | undefined
   const ordre = [...fichier.pilotes.filter((p) => p.code !== code).map((p) => p.code), code, DOUBLE]
   const classe = (c: string) => (c === DOUBLE ? ' vous' : c === code ? ' reel' : c === coequipier ? ' coequipier' : '')
   const couleur = (c: string) => (c === DOUBLE ? undefined : `#${fiche(c).couleur}`)
@@ -415,7 +417,7 @@ export function Scene({ fichier, code, double, ecart, horloge, absence, legende 
   )
   return (
     <section className="scene" aria-labelledby="t-scene" ref={boite}>
-      <h2 id="t-scene" className="invisible">Sur le circuit</h2>
+      <h2 id="t-scene" className="invisible">{t.scene.titre}</h2>
       <svg className="sol" aria-hidden="true">
         <g ref={sol}>
           <path ref={ombre} className="ombre" />
@@ -423,7 +425,7 @@ export function Scene({ fichier, code, double, ecart, horloge, absence, legende 
           <path ref={arrivee} className="arrivee" />
         </g>
       </svg>
-      <svg className="vif" ref={dessin} role="img" aria-label={`Maquette du circuit et position des voitures au tour ${affiche}`}
+      <svg className="vif" ref={dessin} role="img" aria-label={t.scene.maquette(affiche)}
         onPointerDown={(e) => {
           designer(e)
           e.currentTarget.setPointerCapture(e.pointerId)
@@ -458,9 +460,9 @@ export function Scene({ fichier, code, double, ecart, horloge, absence, legende 
         </g>
       </svg>
       <div className="rangee">
-        <div className="points-de-vue" role="group" aria-label="Point de vue">
+        <div className="points-de-vue" role="group" aria-label={t.scene.pointDeVue}>
           {VUES.map(([m, texte, vers]) => (
-            <button key={m} type="button" aria-pressed={mode === m} aria-label={m === 'suivre' ? `Suivre ${nom}` : undefined} disabled={m === 'suivre' && absence !== null} onClick={() => {
+            <button key={m} type="button" aria-pressed={mode === m} aria-label={m === 'suivre' ? suivreNom : undefined} disabled={m === 'suivre' && absence !== null} onClick={() => {
               setMode(m)
               viser(vers())
             }}>{texte}</button>
@@ -468,7 +470,7 @@ export function Scene({ fichier, code, double, ecart, horloge, absence, legende 
         </div>
         <div className="tourner">
           {([['gauche', -1, 'M5 6H2V3M2.4 6a6 6 0 1 1 .3 4.6'], ['droite', 1, 'M11 6h3V3m-.4 3a6 6 0 1 0-.3 4.6']] as const).map(([vers, sens, trait]) => (
-            <button key={vers} type="button" aria-label={`Tourner à ${vers}`} title={`Tourner à ${vers}`}
+            <button key={vers} type="button" aria-label={t.scene.tourner[vers]} title={t.scene.tourner[vers]}
               onClick={() => viser({ cap: (trajet.current?.vers ?? oeil.current).cap + sens * PAS_BOUTON })}>
               <svg viewBox="0 0 16 16" aria-hidden="true"><path d={trait} /></svg>
             </button>
@@ -478,8 +480,8 @@ export function Scene({ fichier, code, double, ecart, horloge, absence, legende 
         <div className="dire">
           <p className="etat">
             {neutre && <span className={`etat-${infos.etat}`}>{neutre.nom}</span>}
-            {infos.reel && <span>{double && 'Le vrai '}{nom} est aux stands</span>}
-            {infos.double && <span>Vous êtes aux stands</span>}
+            {infos.reel && <span>{t.scene.auxStands(nom, double !== null)}</span>}
+            {infos.double && <span>{t.scene.vousAuxStands}</span>}
           </p>
           <p ref={phrase} className="ecart-vous" />
         </div>

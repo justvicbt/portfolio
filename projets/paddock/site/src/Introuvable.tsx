@@ -1,11 +1,12 @@
 import { Cadre } from './Cadre.tsx'
+import { t } from './langue.ts'
 
 export default function Introuvable() {
   return (
-    <Cadre page="" titre="Page introuvable">
+    <Cadre titre={t.introuvable.onglet}>
       <article className="texte">
-        <h1 className="titre-page">Cette page n'existe pas</h1>
-        <p>L'adresse est peut-être mal écrite. Vous pouvez <a href="/">revenir à l'accueil</a> ou choisir une course dans <a href="/courses">la liste</a>.</p>
+        <h1 className="titre-page">{t.introuvable.titre}</h1>
+        <p>{t.introuvable.texte}</p>
       </article>
     </Cadre>
   )

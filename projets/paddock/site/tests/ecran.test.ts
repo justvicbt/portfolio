@@ -1,11 +1,15 @@
-import { describe, expect, it, test } from 'vitest'
-import { type Adresse, accueil, ecrireAdresse, lireAdresse, lirePlan } from '../src/adresse.ts'
+import { beforeEach, describe, expect, it, test } from 'vitest'
+import { type Adresse, accueil, ecrireAdresse, langueDe, lireAdresse, lirePlan, pageDe } from '../src/adresse.ts'
+import { poser, t } from '../src/langue.ts'
+import { en } from '../src/langues/en.tsx'
+import { de, fr } from '../src/langues/fr.tsx'
 import { type Plan, type Resultat, arrets, lireCourse, place, preparerPilote, refus, simuler } from '../src/moteur/index.ts'
 import { comparables, heures, passages, situer, suivreEcart, tourDeDepart, voiture } from '../src/piste.ts'
 import { ajouter, bornes, changerGomme, deplacer, dessinable, espacer } from '../src/plan.ts'
-import { arrondirEnsemble, causeClassement, de, enClair, encreSur, famille, finitAvec, issues, laPlace, phrase, phraseEcart, phraseRetard, phraseSansTour, pourcent, sansCodes, signe } from '../src/textes.ts'
+import { arrondirEnsemble, encreSur, entier, famille, issues, phrase, phraseEcart, phraseRetard, pourcent, sansCodes, secondes, signe } from '../src/textes.ts'
 import { absente, fichierCourse, fichiers, nommer, parite } from './lire.ts'
 
+beforeEach(() => poser(fr))
 const lire = (chemin: string) => lireAdresse(new URL(chemin, 'http://x'))
 
 describe('adresse', () => {
@@ -18,8 +22,19 @@ describe('adresse', () => {
   })
   it('garde tout le scénario, aller et retour', () => {
     const a: Adresse = { course: '2026-austin', pilote: 'ALO', plan: [[1, 'S', 0], [29, 'M', 0], [42, 'S', 3]], normal: true }
-    expect(ecrireAdresse(a)).toBe('/2026/austin?pilote=ALO&plan=S1-M29-S42a3&arret=normal')
-    expect(lire(ecrireAdresse(a))).toEqual(a)
+    expect(ecrireAdresse(a, 'fr')).toBe('/2026/austin?pilote=ALO&plan=S1-M29-S42a3&arret=normal')
+    expect(ecrireAdresse(a, 'en')).toBe('/en/2026/austin?pilote=ALO&plan=S1-M29-S42a3&arret=normal')
+    for (const langue of ['fr', 'en'] as const) expect(lire(ecrireAdresse(a, langue))).toEqual(a)
+  })
+  it("choisit la langue, et rien d'autre ne la choisit", () => {
+    for (const url of ['/en', '/en/', '/en/races', '/en/2025/suzuka', '/en/nimporte']) expect(langueDe(url), url).toBe('en')
+    for (const url of ['/', '/courses', '/2025/suzuka', '/english', '/nimporte']) expect(langueDe(url), url).toBe('fr')
+    expect([lire('/en').course, lire('/en').pilote]).toEqual([lire('/').course, lire('/').pilote])
+  })
+  it('trouve la même page dans les deux langues', () => {
+    expect(['/', '/2025/suzuka', '/courses', '/fiabilite', '/methode/'].map(pageDe)).toEqual(['rejouer', 'rejouer', 'courses', 'fiabilite', 'methode'])
+    expect(['/en', '/en/2025/suzuka', '/en/races', '/en/accuracy', '/en/method/'].map(pageDe)).toEqual(['rejouer', 'rejouer', 'courses', 'fiabilite', 'methode'])
+    for (const url of ['/en/courses', '/races', '/en/2025', '/en/en', '/nimporte']) expect(pageDe(url), url).toBeNull()
   })
   it.each(['', 'M1-', 'M1-X20', 'M1-H200', 'M-H20', '<script>'])('ignore un plan illisible : %s', (t) => expect(lirePlan(t)).toBeNull())
   it('un plan lisible mais absurde ne se dessine pas', () => {
@@ -91,16 +106,18 @@ describe('textes', () => {
   it('met le tour perdu sur une deuxième ligne, sans changer la phrase', () => {
     const r = resultat([[8, 0.26], [15, 0.74]], { simule: 1, part: 0.77 }, null)
     expect(phrase('Norris', r, 8)).toMatch(/aurait fait moins bien que 8e dans 74\u00a0% des simulations, et gardé sa place dans 26\u00a0%\.$/)
-    expect(phraseRetard(r)).toBe('Il finit avec un tour de retard dans 77\u00a0% des simulations.')
-    expect(phraseRetard(resultat([[8, 1]]))).toBeNull()
+    expect(phraseRetard('Norris', r)).toBe('Il finit avec un tour de retard dans 77\u00a0% des simulations.')
+    expect(phraseRetard('Norris', resultat([[8, 1]]))).toBeNull()
   })
-  it('cite toujours un côté qui atteint 1 %, favorable ou non', () => {
+  it.each([['fr', fr], ['en', en]] as const)('cite toujours un côté qui atteint 1 %%, favorable ou non : %s', (langue, textes) => {
+    poser(textes)
+    const mots = langue === 'fr' ? { mieux: /fait mieux/, moins: /moins bien/, perdue: /perdue?/, garde: /gardée?/ } : { mieux: /higher/, moins: /lower/, perdue: /lost/, garde: /kept/ }
     const verifier = (r: Resultat, reelle: number, ou: string) => {
       const s = phrase('X', r, reelle)
       const { mieux, pareil, moins } = issues(r, reelle)
-      const cite = [[mieux, /fait mieux/], [moins, reelle === 1 ? /perdue?/ : /moins bien/]] as const
-      for (const [part, mots] of cite) expect(mots.test(s), `${ou} : ${s}`).toBe(part >= 0.01)
-      if ((mieux < 0.01 || moins < 0.01) && pareil >= 0.01) expect(s, ou).toMatch(/gardée?/)
+      const cite = [[mieux, mots.mieux], [moins, reelle === 1 ? mots.perdue : mots.moins]] as const
+      for (const [part, motif] of cite) expect(motif.test(s), `${ou} : ${s}`).toBe(part >= 0.01)
+      if ((mieux < 0.01 || moins < 0.01) && pareil >= 0.01) expect(s, ou).toMatch(mots.garde)
     }
     for (let k = 0; k <= 200; k++) {                 // tous les partages, au demi-point près
       for (let m = 0; m <= 200 - k; m++) {
@@ -114,31 +131,39 @@ describe('textes', () => {
     }
   })
   it('dit le retard gagné ou perdu', () => {
-    expect(finitAvec(2, 1)).toBe("avec deux tours de retard au lieu d'un tour")
-    expect(finitAvec(0, 1)).toBe("dans le même tour que le premier au lieu d'un tour de retard")
+    expect(fr.phrase.retard('X', 2, 1, '77 %')).toBe("Il finit avec deux tours de retard au lieu d'un tour dans 77 % des simulations.")
+    expect(fr.phrase.retard('X', 0, 1, '77 %')).toBe("Il finit dans le même tour que le premier au lieu d'un tour de retard dans 77 % des simulations.")
+    expect(en.phrase.retard('X', 2, 1, '77%')).toBe('X finishes two laps down instead of one in 77% of simulations.')
+    expect(en.phrase.retard('X', 0, 1, '77%')).toBe('X finishes on the lead lap instead of one lap down in 77% of simulations.')
   })
   it('écrit les nombres et les noms', () => {
     expect([signe(4.23), signe(-0.12), signe(-0.04)]).toEqual(['+4,2', '−0,1', '0,0'])
     expect([pourcent(0.003), pourcent(0.998), pourcent(1)]).toEqual(['moins de 1\u00a0%', 'plus de 99\u00a0%', '100\u00a0%'])
     expect([famille('Lando NORRIS', 'NOR'), famille('Nico HULKENBERG', 'HUL'), famille(null, 'XXX')]).toEqual(['Norris', 'Hülkenberg', 'XXX'])
     expect([de('Norris'), de('Albon')]).toEqual(['de Norris', "d'Albon"])
+    poser(en)
+    expect([signe(4.23), secondes(2), pourcent(0.32), pourcent(0.003), entier(1000)]).toEqual(['+4.2', '2.0\u00a0s', '32%', 'less than 1%', '1,000'])
+    expect([1, 2, 3, 4, 11, 12, 13, 21, 22].map(t.rang)).toEqual(['1st', '2nd', '3rd', '4th', '11th', '12th', '13th', '21st', '22nd'])
+    expect([t.jour('2025-04-06'), fr.jour('2025-06-01')]).toEqual(['6 April', '1er juin'])
     expect(sansCodes('décalé par PIA, COL', [{ code: 'PIA', nom: 'Oscar PIASTRI' }])).toBe('décalé par Piastri, COL')
   })
   it('dit simplement les raisons du Python et du moteur, et laisse passer celles qui sont nouvelles', () => {
-    expect(enClair("l'usure d'une gomme au moins est mal mesurée")).toBe("l'usure d'au moins une gomme est mal mesurée")
-    expect(enClair("relais trop long, personne n'a dépassé 30 tours en dur ce jour-là")).toBe("ce relais est trop long, personne n'a dépassé 30 tours en dur ce jour-là")
-    expect(enClair('18 pilotes : des tours manquent dans les données')).toBe('18 pilotes : il manque des tours dans les données')
-    expect(enClair('une raison encore inconnue')).toBe('une raison encore inconnue')
+    const dire = (r: string) => fr.raison(sansCodes(r, pilotes))
     const pilotes = [{ code: 'PIA', nom: 'Oscar PIASTRI' }, { code: 'ALB', nom: 'Alexander ALBON' }]
-    expect(causeClassement('décalé par ALB', pilotes)).toBe("à cause du reclassement d'Albon")
-    expect(causeClassement('décalé par PIA, ALB', pilotes)).toBe("à cause du reclassement de Piastri et d'Albon")
-    expect(causeClassement('ALB : abandon, mais classé devant', pilotes)).toBe('Albon a abandonné, mais reste classé devant')
-    expect(causeClassement('PIA, ALB : abandon, mais classé devant', pilotes)).toBe('Piastri et Albon ont abandonné, mais restent classés devant')
-    expect(causeClassement("0,003 s entre PIA et ALB dans nos heures, 0,196 s à l'officiel", pilotes))
+    expect(dire("l'usure d'une gomme au moins est mal mesurée")).toBe("l'usure d'au moins une gomme est mal mesurée")
+    expect(dire("relais trop long, personne n'a dépassé 30 tours en dur ce jour-là")).toBe("ce relais est trop long, personne n'a dépassé 30 tours en dur ce jour-là")
+    expect(dire('18 pilotes : des tours manquent dans les données')).toBe('18 pilotes : il manque des tours dans les données')
+    expect(dire('une raison encore inconnue')).toBe('une raison encore inconnue')
+    expect(dire('décalé par ALB')).toBe("à cause du reclassement d'Albon")
+    expect(dire('décalé par PIA, ALB')).toBe("à cause du reclassement de Piastri et d'Albon")
+    expect(dire('ALB : abandon, mais classé devant')).toBe('Albon a abandonné, mais reste classé devant')
+    expect(dire('PIA, ALB : abandon, mais classé devant')).toBe('Piastri et Albon ont abandonné, mais restent classés devant')
+    expect(dire("0,003 s entre PIA et ALB dans nos heures, 0,196 s à l'officiel"))
       .toBe("0,003 s entre Piastri et Albon d'après les heures de passage, 0,196 s au classement officiel")
-    expect(causeClassement('sanction probable après enquête (yellow flag infringement), sans écart officiel pour la chiffrer', pilotes))
+    expect(dire('sanction probable après enquête (yellow flag infringement), sans écart officiel pour la chiffrer'))
       .toBe('sanction probable après enquête pour drapeaux jaunes non respectés, sans écart officiel pour la chiffrer')
-    expect([laPlace(1), laPlace(2)]).toEqual(['1re place', '2e place'])
+    expect(dire('1 tour de moins au classement officiel, après enquête (an unknown motive)')).toBe('1 tour de moins au classement officiel, après enquête')
+    expect([fr.place(1), fr.place(2)]).toEqual(['1re place', '2e place'])
   })
   it('les parts affichées s\'additionnent', () => {
     for (const v of [[-1.26, -0.14, 1.54], [0.05, 0.05, 0.05], [-0.04, 0.04, -0.04], [29.44, -0.94, 2.46, 0.14]]) {
@@ -212,11 +237,13 @@ describe('circuit', () => {
         return bon ? [] : [`${f} ${p.code} ${n}`]
       })
     })
-    // Bearman, Zandvoort 2026 : trois tours, puis le drapeau rouge.
-    expect(mauvais.filter((m) => !m.startsWith('2026-zandvoort.json BEA'))).toEqual([])
+    // Bearman, Zandvoort 2026 : trois tours, puis le drapeau rouge. Un cas pareil dans une nouvelle course ne doit pas la bloquer.
+    const pilotes = fichiers.reduce((s, f) => s + fichierCourse(f.replace('.json', '')).pilotes.length, 0)
+    expect(mauvais.length / pilotes, mauvais.join()).toBeLessThan(0.01)
   })
-  test('un pilote sans aucun tour : abandon ou absence au départ, jamais autre chose', () => {
-    const vus = fichiers.flatMap((f) => fichierCourse(f.replace('.json', '')).pilotes).filter((p) => !p.passages.some((t) => t !== null)).map((p) => phraseSansTour('X', p.raison))
-    expect(new Set(vus)).toEqual(new Set(['X a abandonné au premier tour.', "X n'a pas pris le départ."]))
+  test('un pilote sans aucun tour a toujours une phrase, même pour une raison nouvelle', () => {
+    const raisons = ['abandon', "n'a pas pris le départ", 'une raison nouvelle', null]
+    expect(raisons.map((r) => fr.phrase.sansTour('X', r))).toEqual(['X a abandonné au premier tour.', "X n'a pas pris le départ.", ...Array(2).fill("X n'a bouclé aucun tour.")])
+    expect(raisons.map((r) => en.phrase.sansTour('X', r))).toEqual(['X retired on the first lap.', 'X did not start.', ...Array(2).fill('X did not complete a lap.')])
   })
 })
