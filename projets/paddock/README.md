@@ -151,7 +151,7 @@ python -m paddock pneus       # usure des pneus (Hongrie, Norris contre Piastri)
 python -m paddock carte       # carte de vitesse (Monza, qualifications)
 python -m paddock tableau     # tableau de bord sur http://localhost:8501
 python -m paddock exporter    # fichiers du site de rejeu (courses de la base depuis 2025)
-python -m paddock actualiser  # ajoute au site les Grands Prix terminés (lancé par GitHub deux fois par jour)
+python -m paddock actualiser  # ajoute au site les Grands Prix terminés (lancé par GitHub quatre fois par jour)
 
 pytest                        # 360 tests ; 22 demandent la base locale et sont sautés sans elle
 ```
