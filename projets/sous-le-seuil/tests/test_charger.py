@@ -2,42 +2,14 @@ from datetime import datetime
 
 import duckdb
 import pytest
+from conftest import ENTETE, LISTEE, bloc
 
 from seuil import charger
 
-ENTETE = (
-    "Timestamp,From Bank,Account,To Bank,Account,Amount Received,Receiving Currency,"
-    "Amount Paid,Payment Currency,Payment Format,Is Laundering"
-)
 SOI_MEME = "2022/09/01 00:20,010,8000EBD30,010,8000EBD30,3697.34,US Dollar,3697.34,US Dollar,Reinvestment,0"
 SANS_ZERO = "2022/09/05 08:00,10,8000EBD30,03208,8000F4580,0.01,Euro,0.02,Yuan,Cheque,0"
-LISTEE = "2022/09/02 10:00,010,A1,020,B1,100.50,Euro,100.50,Euro,ACH,1"
 LISTEE_QUEUE = "2022/09/11 00:00,020,B1,030,C1,99.00,Euro,99.00,Euro,ACH,1"
 ISOLEE = "2022/09/10 23:59,010,A1,040,D1,50.00,Bitcoin,50.00,Bitcoin,Cheque,1"
-
-
-def bloc(schema, *lignes, detail=""):
-    return "\n".join([f"BEGIN LAUNDERING ATTEMPT - {schema}{detail}", *lignes,
-                      f"END LAUNDERING ATTEMPT - {schema}"]) + "\n\n"
-
-
-@pytest.fixture
-def ouvrir(tmp_path):
-    """Écrit les deux fichiers, les charge et rend la connexion."""
-    connexions = []
-
-    def _ouvrir(lignes, patterns=bloc("CYCLE", LISTEE), entete=ENTETE):
-        transactions, tentatives = tmp_path / "t.csv", tmp_path / "p.txt"
-        transactions.write_text("\n".join([entete, *lignes]) + "\n")
-        tentatives.write_text(patterns)
-        base = tmp_path / f"essai{len(connexions)}.duckdb"
-        charger.charger(transactions, tentatives, base)
-        connexions.append(duckdb.connect(base, read_only=True))
-        return connexions[-1]
-
-    yield _ouvrir
-    for con in connexions:
-        con.close()
 
 
 def rapport(con, attendus=()):

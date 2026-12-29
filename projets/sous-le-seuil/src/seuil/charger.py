@@ -19,7 +19,8 @@ ENTETE = (
     "Amount Paid,Payment Currency,Payment Format,Is Laundering"
 )
 BORNE = re.compile(r"(BEGIN|END) LAUNDERING ATTEMPT - ([^:]+?)\s*(?::\s*(.*))?")
-QUEUE = "horodatage >= TIMESTAMP '2022-09-11'"
+FIN_PERIODE = "2022-09-11"
+QUEUE = f"horodatage >= TIMESTAMP '{FIN_PERIODE}'"
 
 # (mesure, requête, valeur attendue). Les valeurs viennent de projets tiers.
 ATTENDUS = [

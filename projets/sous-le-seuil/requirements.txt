@@ -1,3 +1,4 @@
 # Versions testées avec Python 3.14 (macOS arm64).
 duckdb==2.0.1
+matplotlib==3.11.2
 pytest==9.2.0
