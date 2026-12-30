@@ -1,0 +1,29 @@
+{
+  "name": "sous-le-seuil",
+  "private": true,
+  "homepage": "https://sous-le-seuil.vercel.app",
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "build": "vite build && cp dist/index.html dist/404.html",
+    "ouvrir": "npm run build && vite preview --port 4174 --strictPort",
+    "telephone": "npm run build && vite preview --port 4174 --strictPort --host",
+    "types": "tsc",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "typescript": "7.1.2",
+    "vite": "8.4.6",
+    "vitest": "5.1.2"
+  },
+  "dependencies": {
+    "@fontsource-variable/archivo": "6.0.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  }
+}
