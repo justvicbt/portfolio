@@ -113,6 +113,6 @@ export const en: Textes = {
       `The cheapest way to detect it: ${SCENARIOS[scenario].nom} at ${seuil(scenario, valeur)}. That opens ${nombre(parJour)}${LIE}more ${parJour === 1 ? 'case' : 'cases'} a day.`,
     impossible: 'None of the four scenarios can detect it, even at the lowest step.',
     essayer: 'Try it',
-    autre: 'Another one that gets through',
+    autre: 'Show another',
   },
 }

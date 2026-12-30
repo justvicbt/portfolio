@@ -36,7 +36,7 @@ export const textes: TextesMethode = {
       <>
         <strong>Unfinished networks.</strong> With the settings I chose, {entier(s.passentEtContinuent)} of the {entier(s.passent)} networks that get through
         continue after 10{LIE}September. The settings detect {entier(s.finisVus)} of the {entier(s.finis)} finished networks ({pourCent(s.finisVus / s.finis)}), and {entier(s.autresVus)} of the other {entier(s.autres)} ({pourCent(s.autresVus / s.autres)}).
-        Nothing says that the unfinished ones would be detected later.
+        There is no way to tell whether the unfinished ones would have been detected later.
       </>
     ),
     isole: ({ hors_tentative, blanchiment, test_hors_tentative: test }) => {

@@ -75,7 +75,8 @@ test('les réserves restent entières en anglais', () => {
   expect(texte.match(/not demonstrated/g)?.length).toBe(4 + 2)
   for (const reserve of [
     'But it is the same simulated bank, four times the size.', 'I did not calculate a margin of error', 'it carries no verdict', 'or in a real bank',
-    'But on complete laundering attempts alone, the difference is not demonstrated: +0.6 points, between −1.4 and +2.4.',
+    'There is no guarantee these settings would hold in a bank whose customers behave differently.',
+    'But on complete laundering attempts alone, those whose payments all fall within the ten days studied, the difference is not demonstrated: +0.6 points, between −1.4 and +2.4.',
   ]) expect(texte).toContain(reserve)
   for (const { t } of Object.values(LANGUES)) expect(t.cadre.simulee).toMatch(/simul/i)
 })

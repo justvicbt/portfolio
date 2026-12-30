@@ -55,7 +55,7 @@ export const textes = {
   schemas: {
     titre: "Ce que ce réglage gagne, et ce qu'il perd",
     total: ({ reseaux, vus, passage, ecart, de, a }: Mesures['total'], completes: Mesures['completes']) =>
-      `Je le compare à Compte de passage seul, réglé pour ouvrir autant de dossiers. Au total, mon réglage voit ${entier(vus)}${LIE}réseaux sur ${entier(reseaux)}, au lieu de ${entier(passage)}${LIE}: ${points(ecart)}, ${entre(signe(de), signe(a))}. Mais sur les seules tentatives complètes, l'écart n'est pas démontré${LIE}: ${points(completes.ecart)}, ${entre(signe(completes.de), signe(completes.a))}.`,
+      `Je le compare à Compte de passage seul, réglé pour ouvrir autant de dossiers. Au total, mon réglage voit ${entier(vus)}${LIE}réseaux sur ${entier(reseaux)}, au lieu de ${entier(passage)}${LIE}: ${points(ecart)}, ${entre(signe(de), signe(a))}. Mais sur les seules tentatives complètes, dont tous les paiements tombent dans les dix jours étudiés, l'écart n'est pas démontré${LIE}: ${points(completes.ecart)}, ${entre(signe(completes.de), signe(completes.a))}.`,
     texte: (gagnes: number, perdus: number, autres: number) =>
       `À droite de la ligne, mon réglage voit plus de tentatives, et à gauche il en voit moins. Il gagne sur ${enLettres(gagnes)} schémas de blanchiment et perd sur ${enLettres(perdus)} autres. Pour les ${enLettres(autres)} derniers, l'écart n'est pas démontré${LIE}: son intervalle contient zéro.`,
     repere: 'Compte de passage seul',

@@ -71,7 +71,7 @@ test("la conclusion est celle de l'étude, mot pour mot", () => {
 
 test('le total vient avant les schémas, avec sa réserve', () => {
   expect(m.completes.de < 0 && m.completes.a > 0).toBe(true)
-  expect(fiabilite(m)).toContain("Au total, mon réglage voit 972 réseaux sur 1866, au lieu de 917 : +2,9 points, entre +1,3 et +4,6. Mais sur les seules tentatives complètes, l'écart n'est pas démontré : +0,6 point, entre −1,4 et +2,4.")
+  expect(fiabilite(m)).toContain("Au total, mon réglage voit 972 réseaux sur 1866, au lieu de 917 : +2,9 points, entre +1,3 et +4,6. Mais sur les seules tentatives complètes, dont tous les paiements tombent dans les dix jours étudiés, l'écart n'est pas démontré : +0,6 point, entre −1,4 et +2,4.")
 })
 
 test('les réseaux finis et les autres, au réglage retenu', () => {

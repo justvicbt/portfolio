@@ -11,7 +11,7 @@ export const textes: TextesFiabilite = {
   titre: (total, remplies) => `${majuscule(enLettres(total))} conditions written before the test, ${enLettres(remplies)} met.`,
   essai: ({ transactions }) => `I tested my settings only once, on ${entier(Math.round(transactions / 1e6))} million transactions I had never opened.`,
   reserve: ({ fois }) =>
-    `But it is the same simulated bank, ${enLettres(fois)} times the size. Nothing says these settings would hold in a bank whose customers behave differently.`,
+    `But it is the same simulated bank, ${enLettres(fois)} times the size. There is no guarantee these settings would hold in a bank whose customers behave differently.`,
 
   conditions: {
     titre: 'The conditions',
@@ -53,7 +53,7 @@ export const textes: TextesFiabilite = {
   schemas: {
     titre: 'What these settings gain, and what they lose',
     total: ({ reseaux, vus, passage, ecart, de, a }, completes) =>
-      `I compare them with Pass-through account alone, set to open the same number of cases. Overall, my settings detect ${entier(vus)}${LIE}networks out of ${entier(reseaux)}, compared with ${entier(passage)}: ${points(ecart)}, ${entre(signe(de), signe(a))}. But on complete laundering attempts alone, the difference is not demonstrated: ${points(completes.ecart)}, ${entre(signe(completes.de), signe(completes.a))}.`,
+      `I compare them with Pass-through account alone, set to open the same number of cases. Overall, my settings detect ${entier(vus)}${LIE}networks out of ${entier(reseaux)}, compared with ${entier(passage)}: ${points(ecart)}, ${entre(signe(de), signe(a))}. But on complete laundering attempts alone, those whose payments all fall within the ten days studied, the difference is not demonstrated: ${points(completes.ecart)}, ${entre(signe(completes.de), signe(completes.a))}.`,
     texte: (gagnes, perdus, autres) =>
       `To the right of the line, my settings detect more attempts; to the left, they detect fewer. They gain on ${enLettres(gagnes)} laundering patterns and lose on ${enLettres(perdus)} others. For the remaining ${enLettres(autres)}, the difference is not demonstrated: its interval contains zero.`,
     repere: 'Pass-through account alone',
