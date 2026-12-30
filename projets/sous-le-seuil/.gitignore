@@ -1,0 +1,28 @@
+# Données AMLworld et base DuckDB : trop lourdes pour GitHub, jamais versionnées
+data/
+# Les mêmes fichiers s'ils sont posés au mauvais endroit
+HI-*_Trans.csv*
+HI-*_Patterns.txt*
+*.duckdb
+*.duckdb.wal
+
+# Cadrage de travail : reste local
+docs/cadrage.md
+
+# Secrets
+.env
+.env.*
+
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Système et éditeurs
+.DS_Store
+.vscode/
+.idea/
