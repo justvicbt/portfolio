@@ -53,17 +53,23 @@ class Mesures:
         return np.any(crans[:, :, None] > axes[None], axis=1)
 
 
+def compter_par_crans(con, table):
+    """Nombre de comptes par quadruplet de crans franchis : un axe par scénario, 0 pour aucun cran."""
+    colonnes = ", ".join(
+        f"max({scenarios.cran(s)}) FILTER (scenario = '{s}') AS c{i}" for i, s in enumerate(SCENARIOS))
+    effectifs = np.zeros((N_CRANS,) * 4, dtype=np.int64)
+    for *c, n in con.execute(f"SELECT c0, c1, c2, c3, count(*) FROM (SELECT compte, {colonnes} "
+                             f"FROM {table} GROUP BY compte) GROUP BY ALL").fetchall():
+        effectifs[tuple(x or 0 for x in c)] += n
+    return effectifs
+
+
 def mesurer(con, fenetre=FENETRE_1):
     chauffe, debut, fin = fenetre
     scenarios.calculer(con, fenetre)
     con.execute((RACINE / "sql" / "mouvements.sql").read_text(encoding="utf-8"))
 
-    colonnes = ", ".join(
-        f"max({scenarios.cran(s)}) FILTER (scenario = '{s}') AS c{i}" for i, s in enumerate(SCENARIOS))
-    effectifs = np.zeros((N_CRANS,) * 4, dtype=np.int64)
-    for *c, n in con.execute(f"SELECT c0, c1, c2, c3, count(*) FROM (SELECT compte, {colonnes} "
-                             "FROM scores GROUP BY compte) GROUP BY ALL").fetchall():
-        effectifs[tuple(x or 0 for x in c)] += n
+    effectifs = compter_par_crans(con, "scores")
     sous_les_seuils = effectifs
     for axe in range(4):
         sous_les_seuils = sous_les_seuils.cumsum(axis=axe)

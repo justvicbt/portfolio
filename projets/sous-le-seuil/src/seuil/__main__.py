@@ -1,10 +1,10 @@
 import argparse
 import sys
 
-from seuil import charger, lire, regler, schemas, sous_le_seuil, tester
+from seuil import charger, exporter, lire, regler, schemas, sous_le_seuil, tester
 
 COMMANDES = {"schemas": schemas.main, "regler": regler.main,
-             "sous-le-seuil": sous_le_seuil.main, "lire": lire.main}
+             "sous-le-seuil": sous_le_seuil.main, "lire": lire.main, "exporter": exporter.main}
 
 analyseur = argparse.ArgumentParser(prog="python -m seuil")
 commandes = analyseur.add_subparsers(dest="commande", required=True)

@@ -26,6 +26,12 @@ POPULATIONS = {("HI-Small", 1): (BASE, FENETRE_1), ("HI-Medium", 1): (BASE_MEDIU
 ENTETE = ["jeu", "fenetre", "scenario", "seuil", "dossiers", "utiles", "dossiers de la zone", "utiles de la zone"]
 
 
+def noter_utiles(con):
+    """Crée scores_utiles : la valeur la plus forte à laquelle un compte reste signalé avec un dossier utile."""
+    con.execute("CREATE OR REPLACE TEMP TABLE scores_utiles AS SELECT scenario, compte, max(valeur) AS valeur "
+                "FROM participations SEMI JOIN blanchiment USING (id) GROUP BY ALL")
+
+
 def relever(con, fenetre):
     """[(scénario, seuil, dossiers, utiles, dossiers de la zone, utiles de la zone)].
 
@@ -34,8 +40,7 @@ def relever(con, fenetre):
     La dernière ligne est le réglage retenu, tous scénarios réunis.
     """
     scenarios.calculer(con, fenetre)
-    con.execute("CREATE OR REPLACE TEMP TABLE scores_utiles AS SELECT scenario, compte, max(valeur) AS valeur "
-                "FROM participations SEMI JOIN blanchiment USING (id) GROUP BY ALL")
+    noter_utiles(con)
 
     def compter(table, condition):
         return con.execute(f"SELECT count(DISTINCT compte) FROM {table} WHERE {condition}").fetchone()[0]
