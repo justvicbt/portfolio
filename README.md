@@ -16,6 +16,7 @@ Je l'enrichis au fur et à mesure, donc repassez de temps en temps.
 
 | Projet | En deux mots | Domaine | Stack | Statut |
 |---|---|---|---|---|
+| [Sous le seuil](./projets/sous-le-seuil) | Où placer un seuil d'alerte anti-blanchiment, et qui passe en dessous ? Quatre scénarios réglés sur une banque simulée, puis testés une seule fois sur une autre, quatre fois plus grande, avec un protocole écrit avant. Résultat : 52 % des réseaux détectés pour 54 % attendus, et environ un dossier utile sur dix | Conformité (LCB-FT) | Python, SQL (DuckDB), numpy, matplotlib, pytest | En cours (site à venir) |
 | [Paddock, le hub F1](./projets/paddock) | Mes analyses de Formule 1 réunies sur une seule base, chargée course par course : dégradation des pneus et 1 contre 2 arrêts, risque d'undercut en Monte Carlo, usure des pneus dans un duel, carte de vitesse d'un tour, tableau de bord qui rejoue les courses, et [un site](https://paddock-rejeu.vercel.app) pour déplacer un arrêt | Data | Python, SQL (SQLite), pandas, statsmodels, Streamlit, Plotly, TypeScript, React | En cours (v1 du hub) |
 | [Bot Figgie](./projets/bot-figgie) | Un bot pour Figgie, le jeu de marché de Jane Street : simulateur testé, adversaires variés et mesure par donnes dupliquées, avant un bot qui apprend de chaque partie | IA | Python | Version finale (phase 5v) |
 | [Régimes de marché](./projets/regimes) | Des bots de trading qui s'adaptent à la phase du marché, menés comme une recherche réfutable : protocoles préenregistrés, journal de tous les essais. Résultats : sur 5 marchés, un détecteur de régime ne fait pas mieux qu'un ciblage de volatilité, et le biais d'anticipation des backtests de régimes se réplique partout. Un outil vérifie que les signaux ne lisent pas le futur | Finance quantitative | Python, pandas, hmmlearn, jumpmodels, pytest | En cours (Plan F + outil anti-anticipation) |
@@ -27,6 +28,7 @@ Je l'enrichis au fur et à mesure, donc repassez de temps en temps.
 ├── README.md                    # cette page
 ├── .gitignore
 ├── projets/                     # un dossier par projet
+│   ├── sous-le-seuil/           # Sous le seuil (seuils d'alerte anti-blanchiment, données simulées)
 │   ├── paddock/                 # Paddock, le hub F1 (six analyses, une base commune)
 │   ├── bot-figgie/              # Bot Figgie (autonome)
 │   └── regimes/                 # Régimes de marché (veille, expériences, outil anti-anticipation)

@@ -202,3 +202,10 @@ def test_echec_ne_remplace_pas_la_base(tmp_path):
     with pytest.raises(duckdb.Error):
         charger.charger(transactions, tentatives, base)
     assert base.read_bytes() == avant
+
+
+def test_hi_medium_ferme_avant_le_test_final(tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(charger, "RACINE", tmp_path)
+    monkeypatch.setattr(charger, "charger", lambda *_: pytest.fail("fichier ouvert"))
+    assert charger.main("HI-Medium") == 3
+    assert "Avant le test final" in capsys.readouterr().err

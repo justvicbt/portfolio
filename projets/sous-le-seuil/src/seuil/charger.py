@@ -219,13 +219,21 @@ def absents(jeu):
     return noms
 
 
-def main():
-    if absents("HI-Small"):
+def main(jeu="HI-Small"):
+    base, page, attendu, fin, commande = {
+        "HI-Small": (BASE, CONTROLE, ATTENDUS, FIN_PERIODE, "charger"),
+        "HI-Medium": (BASE.with_name("hi-medium.duckdb"), CONTROLE.with_name("controle_hi_medium.md"),
+                      ATTENDUS_MEDIUM, FIN_PERIODE_MEDIUM, "tester HI-Medium"),
+    }[jeu]
+    if jeu == "HI-Medium" and not (RACINE / "docs" / "test" / "README.md").exists():
+        print("Avant le test final, seul « tester HI-Medium » ouvre ce fichier.", file=sys.stderr)
+        return 3
+    if absents(jeu):
         return 2
-    charger(*sources("HI-Small"), BASE)
-    with duckdb.connect(BASE, read_only=True) as con:
-        texte, ecarts = controler(con, sources("HI-Small"))
-    CONTROLE.parent.mkdir(parents=True, exist_ok=True)
-    CONTROLE.write_text(texte, encoding="utf-8")
+    charger(*sources(jeu), base)
+    with duckdb.connect(base, read_only=True) as con:
+        texte, ecarts = controler(con, sources(jeu), attendu, fin, jeu, commande)
+    page.parent.mkdir(parents=True, exist_ok=True)
+    page.write_text(texte, encoding="utf-8")
     print(texte)
     return 1 if ecarts else 0
