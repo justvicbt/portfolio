@@ -1,9 +1,17 @@
 import { describe, expect, it } from 'vitest'
-import { type Etat, ecrireAdresse, lireAdresse } from '../src/adresse.ts'
+import { type Etat, PAGES, ecrireAdresse, lireAdresse, pageDe } from '../src/adresse.ts'
 import { avec, donnees as d, reglages } from './lire.ts'
 
 const lire = (chemin: string) => lireAdresse(new URL(chemin, 'http://x'), d)
 const depart: Etat = { reglage: d.retenu, scenario: 3 }
+
+describe('pages', () => {
+  it('chaque page a son adresse, avec ou sans barre à la fin', () => {
+    expect(['/', '/fiabilite', '/methode', '/fiabilite/'].map(pageDe)).toEqual(['regler', 'fiabilite', 'methode', 'fiabilite'])
+    expect(Object.values(PAGES).map(pageDe)).toEqual(Object.keys(PAGES))
+  })
+  it.each(['/nimporte', '/Fiabilite', '/fiabilite/x', '/donnees', '/index.html'])("%s n'existe pas", (a) => expect(pageDe(a)).toBeNull())
+})
 
 describe('adresse', () => {
   it("reste nue au réglage retenu, et l'ouvre", () => {

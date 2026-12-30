@@ -39,12 +39,22 @@ export const fr = {
   cadre: {
     marque: 'Sous le seuil',
     simulee: 'Banque simulée, aucun compte réel',
-    pages: 'Pages',
-    regler: 'Régler',
+    navigation: 'Pages',
+    pages: { regler: 'Régler', fiabilite: 'Fiabilité', methode: 'Méthode' },
     test: `J'ai testé mon réglage une seule fois, sur une autre banque simulée, quatre fois plus grande. Il y voit 52${LIE}% des réseaux, pour 54${LIE}% attendus.`,
     lireLeTest: 'Lire le test',
     donnees: "Données AMLworld (IBM), licence CDLA-Sharing-1.0. Les seuils ne sont pas des seuils réglementaires, et un dossier n'est pas une déclaration de soupçon.",
+    mentions: 'Mentions et licence',
   },
+  introuvable: {
+    onglet: 'Page introuvable',
+    titre: "Cette page n'existe pas.",
+    texte: "L'adresse est peut-être mal écrite.",
+    accueil: 'Régler les seuils',
+  },
+  /** Chargés avec leur page. */
+  fiabilite: () => import('./fr-fiabilite.tsx').then((m) => m.textes),
+  methode: () => import('./fr-methode.tsx').then((m) => m.textes),
   chargement: 'Chargement des données…',
   erreur: "Les données n'ont pas pu être chargées. Rechargez la page.",
 
@@ -99,7 +109,9 @@ export const fr = {
       (tentatives > 1 ? `${tentatives} tentatives mêlées, surtout${LIE}: ${minuscule(FORMES[schema])}` : FORMES[schema]),
     chiffres: (comptes: number, paiements: number, montant: number) =>
       `${compte(comptes, 'compte')}, ${compte(paiements, 'paiement')}, ${dollars(montant)} en${LIE}tout.`,
-    morceaux: 'Certains paiements ne se touchent pas : le simulateur les range pourtant dans la même tentative.',
+    suite: `La suite, après le 10${LIE}septembre, n'est ni dessinée ni comptée.`,
+    grosAvant: `Son plus gros paiement date d'avant le 5${LIE}septembre, quand les alertes n'ont pas encore commencé.`,
+    morceaux: `Certains paiements ne se touchent pas${LIE}: le simulateur les range pourtant dans la même tentative.`,
     signale: (scenarios: number[]) => `Signalé par ${liste.format(scenarios.map((s) => SCENARIOS[s].nom))}.`,
     conseil: (scenario: number, valeur: number, parJour: number) =>
       `Le moins cher pour le voir${LIE}: ${SCENARIOS[scenario].nom} à ${seuil(scenario, valeur)}. Cela ouvre ${dossiers(parJour)} de plus par jour.`,

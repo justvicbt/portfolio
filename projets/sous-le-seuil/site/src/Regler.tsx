@@ -15,8 +15,17 @@ const ATTENTE_ANNONCE_MS = 600
 function useEtat(d: Donnees): [Etat, (e: Partial<Etat>) => void] {
   const [etat, setEtat] = useState(() => lireAdresse(new URL(location.href), d))
   useEffect(() => {                  // Safari refuse plus de 100 changements d'adresse en 30 s : on attend la fin du geste
-    const id = setTimeout(() => history.replaceState(null, '', ecrireAdresse(etat, d)), 250)
-    return () => clearTimeout(id)
+    const noter = () => history.replaceState(null, '', ecrireAdresse(etat, d))
+    const id = setTimeout(noter, 250)
+    // Même si l'on part aussitôt vers une autre page, Retour ramène à ce réglage.
+    const partir = (e: MouseEvent) => {
+      if ((e.target as Element).closest('a')) noter()
+    }
+    addEventListener('click', partir, true)
+    return () => {
+      clearTimeout(id)
+      removeEventListener('click', partir, true)
+    }
   }, [etat, d])
   return [etat, (e) => setEtat((avant) => ({ ...avant, ...e }))]
 }
@@ -107,7 +116,7 @@ export function Regler({ d, cotes, entete }: { d: Donnees; cotes: Cotes; entete:
           />
         )}
       </Scene>
-      <Pied>
+      <Pied page="regler">
         {!large && (
           <div className="sous-la-scene">
             <p>{marge}</p>

@@ -1,10 +1,13 @@
 import { readFileSync } from 'node:fs'
+import type { Mesures } from '../src/mesures.ts'
 import { type Fichier, type Reglage, lire } from '../src/moteur/index.ts'
 
 const json = (chemin: string) => JSON.parse(readFileSync(new URL(chemin, import.meta.url), 'utf8'))
 
 export const fichier: Fichier = json('../public/donnees/reglages.json')
 export const donnees = lire(fichier)
+export const mesures: Mesures = json('../public/donnees/mesures.json')
+export const texteDe = (chemin: string) => readFileSync(new URL(`../${chemin}`, import.meta.url), 'utf8')
 /** Calculé par Python depuis les valeurs brutes de la base, sans passer par le fichier du site. */
 export const parite: Record<'dossiers' | 'utiles' | 'reseaux', number[]> = json('./parite.json')
 

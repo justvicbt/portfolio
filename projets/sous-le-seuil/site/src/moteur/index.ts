@@ -10,6 +10,8 @@ export interface Fichier {
   scenarios: { nom: string; crans: number[] }[]
   retenu: number[]
   schemas: string[]
+  /** La page des données d'origine. */
+  origine: string
   /** Quatre crans franchis, puis le nombre de comptes, et ainsi de suite. */
   comptes: number[]
   utiles: number[]
@@ -23,6 +25,8 @@ export interface Fichier {
     tentatives: number
     schemas: number[]
     montant: number
+    suite: boolean
+    gros_avant: boolean
   }[]
 }
 
@@ -40,6 +44,10 @@ export interface Reseau {
   montant: number
   /** Nombre de morceaux sans paiement entre eux. */
   morceaux: number
+  /** Une de ses tentatives continue après la période étudiée. */
+  suite: boolean
+  /** Son plus gros paiement date d'avant les alertes, et aurait franchi un cran de Montant élevé plus haut. */
+  grosAvant: boolean
 }
 
 export interface Donnees {
@@ -75,6 +83,8 @@ export const lire = (f: Fichier): Donnees => ({
     schema: f.schemas[r.schemas[0]],
     montant: r.montant,
     morceaux: compterMorceaux(r.points.length / 2, r.liens),
+    suite: r.suite,
+    grosAvant: r.gros_avant,
   })),
 })
 
@@ -137,12 +147,13 @@ export function conseil(d: Donnees, r: Reglage, reseau: Pick<Reseau, 'crans'>): 
   return mieux
 }
 
-/** Les réseaux qui passent, du moins cher à attraper au plus cher, puis ceux qu'aucun scénario ne peut voir. */
+/** Les réseaux qui passent, du moins cher à attraper au plus cher, puis ceux qu'aucun scénario ne peut voir.
+ *  À prix égal, d'abord ceux dont on voit la fin, puis les plus petits. */
 export function quiPassent(d: Donnees, r: Reglage): Reseau[] {
   return d.reseaux
     .filter((x) => !estVu(x, r))
     .map((x) => ({ x, cout: conseil(d, r, x)?.cout ?? Infinity }))
-    .sort((a, b) => (a.cout === b.cout ? a.x.rang - b.x.rang : a.cout - b.cout))
+    .sort((a, b) => (a.cout === b.cout ? Number(a.x.suite) - Number(b.x.suite) || a.x.comptes - b.x.comptes || a.x.rang - b.x.rang : a.cout - b.cout))
     .map(({ x }) => x)
 }
 

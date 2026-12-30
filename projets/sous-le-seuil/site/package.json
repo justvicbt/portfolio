@@ -1,12 +1,13 @@
 {
   "name": "sous-le-seuil",
   "private": true,
+  "homepage": "https://adresse-a-fixer-a-l-etape-c.invalid",
   "type": "module",
   "engines": {
     "node": "24.x"
   },
   "scripts": {
-    "build": "vite build",
+    "build": "vite build && cp dist/index.html dist/404.html",
     "ouvrir": "npm run build && vite preview --port 4174 --strictPort",
     "telephone": "npm run build && vite preview --port 4174 --strictPort --host",
     "types": "tsc",

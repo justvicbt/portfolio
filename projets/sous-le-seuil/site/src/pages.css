@@ -1,0 +1,76 @@
+/* Fiabilité, Méthode et la page introuvable : chargé avec elles. */
+
+.ouverture { padding-bottom: 34px; }
+.ouverture p, .parties p, .parties li, .parties dd { text-wrap: pretty; }
+.ouverture p { margin-top: 14px; max-width: 74ch; font-size: 18px; }
+
+/* Une ligne de seuil par rangée : le jaune s'arrête où commence l'encre. */
+.conditions { isolation: isolate; background: var(--jaune); padding: 0 var(--marge); font-variant-numeric: tabular-nums; }
+.conditions .lire { max-width: 86ch; font-size: 16px; }
+.conditions ul { display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 32px; }
+.conditions li { display: grid; grid-row: span 3; grid-template-rows: subgrid; }
+.conditions h3 { font-size: 21px; line-height: 1.2; font-weight: 650; letter-spacing: -0.01em; text-wrap: balance; }
+.dit { padding: 26px 0 18px; }
+.dit p { margin-top: 6px; font-size: 16px; line-height: 1.35; }
+.releve { position: relative; }
+.releve i { position: absolute; background: var(--encre); }
+.releve .trait { left: 5px; width: 4px; }
+.releve .point { width: 14px; height: 14px; border-radius: 50%; translate: 0 50%; }
+.releve .plafond { left: 0; right: 0; height: 34px; }
+.mesure { position: absolute; translate: 0 50%; line-height: 1.25; font-size: 15px; }
+.mesure strong { display: block; font-size: 23px; letter-spacing: -0.015em; }
+.dessous { position: relative; padding: 38px 0 30px; color: var(--creme); }
+.dessous::before { content: ''; position: absolute; z-index: -1; inset: 0 -100vmax; background: var(--encre); }
+.etiquette-seuil { position: absolute; top: -10px; left: 0; padding: 5px 12px; background: #fff; color: var(--encre); font-weight: 650; font-size: 16px; }
+.verdict { font-size: 16px; font-weight: 650; }
+
+.parties { padding: 0 var(--marge) 30px; }
+.parties > section { padding-top: 44px; }
+.parties h2 { font-size: 27px; line-height: 1.15; font-weight: 650; letter-spacing: -0.015em; text-wrap: balance; }
+.parties a { color: var(--jaune); text-underline-offset: 4px; }
+.partie { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 12px 48px; }
+.partie > div { max-width: 70ch; }
+.partie p + p, .partie p + blockquote, .partie blockquote + p, .partie li + li, .partie dl > div + div { margin-top: 12px; }
+.partie dt, .partie dd { display: inline; }
+.partie dt { font-weight: 650; }
+blockquote { padding: 14px 18px; background: #fff; color: var(--encre); }
+
+.echange > p { margin-top: 12px; max-width: 86ch; }
+.schemas { margin-top: 24px; font-variant-numeric: tabular-nums; }
+.schemas ul { background: linear-gradient(to right, transparent calc((5 + 6 * var(--zero)) / 17 * 100%), var(--jaune) 0); box-shadow: var(--marge) 0 0 var(--jaune); }
+.schemas li, .repere { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) minmax(0, 6fr); }
+.repere span { grid-column: 2 / -1; justify-self: start; position: relative; z-index: 1; margin-left: calc(var(--zero) * 50%); padding: 5px 12px; background: #fff; color: var(--encre); font-weight: 650; font-size: 16px; }
+.schemas .nom { align-self: center; padding: 12px 24px 12px 0; line-height: 1.3; }
+.schemas .nom span { display: block; font-size: 14px; color: var(--gris); }
+.plan { position: relative; }
+.plan > div { position: absolute; inset: 0; }
+.plan .moins { color: #fff; clip-path: inset(0 calc((1 - var(--zero)) * 100%) 0 0); }
+.plan .plus { color: var(--encre); clip-path: inset(0 0 0 calc(var(--zero) * 100%)); }
+.plan i { position: absolute; top: 50%; background: currentcolor; }
+.plan .trait { height: 4px; translate: 0 -50%; }
+.plan .point { width: 14px; height: 14px; border-radius: 50%; translate: -50% -50%; }
+.valeur { padding: 12px 0 12px 24px; color: var(--encre); line-height: 1.35; font-size: 16px; }
+.valeur strong { font-size: 18px; }
+.valeur .tentatives { display: block; font-size: 15px; }
+.valeur b { font-weight: 650; }
+
+.ouverture:has(+ .introuvable) { display: grid; align-content: end; min-height: 34vh; }
+.introuvable { position: relative; padding: 48px var(--marge) 60px; }
+.introuvable .etiquette-seuil { top: -20px; left: var(--marge); padding: 0; }
+.introuvable .etiquette-seuil a { display: block; padding: 9px 16px; }
+.introuvable .etiquette-seuil a:focus-visible { outline-color: var(--encre); outline-offset: -5px; }
+
+.page[data-format='moyen'] .conditions ul { grid-template-columns: 1fr 1fr; }
+.page[data-format='etroit'] {
+  .conditions ul { grid-template-columns: 1fr; }
+  .partie { grid-template-columns: 1fr; }
+  .parties h2 { font-size: 23px; }
+  .schemas li, .repere { grid-template-columns: 1fr; }
+  .repere span { grid-column: 1; margin-left: calc((100% + var(--marge)) * var(--zero)); }
+  .schemas .nom { padding: 16px 0 6px; }
+  .schemas .nom span { display: inline; }
+  .schemas ul { background: none; box-shadow: none; }
+  .plan .plus { background: var(--jaune); }
+  .plan { height: 34px; margin-right: calc(-1 * var(--marge)); }
+  .valeur { padding: 6px 0 0; color: inherit; }
+}

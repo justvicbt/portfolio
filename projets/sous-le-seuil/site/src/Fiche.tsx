@@ -63,7 +63,9 @@ export function Fiche({ d, reseau, reglage, cotes, disposition, cran, ouverture,
           <path className="pointe" d={flecher(reseau, enDessin(POINTE_PX))} />
         </svg>
         <p className="forme">{forme}</p>
+        {reseau.suite && <p>{t.fiche.suite}</p>}
         <p>{t.fiche.chiffres(reseau.comptes, reseau.paiements, reseau.montant)}</p>
+        {reseau.grosAvant && <p className="morceaux">{t.fiche.grosAvant}</p>}
         {reseau.morceaux > 1 && <p className="morceaux">{t.fiche.morceaux}</p>}
         <p className="conseil">
           {vu ? t.fiche.signale(SCENARIOS.filter((s) => reseau.crans[s] > reglage[s]))

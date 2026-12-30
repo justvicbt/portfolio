@@ -1,7 +1,14 @@
 import { DESACTIVE, type Donnees, type Reglage, memes } from './moteur/index.ts'
 
-const DEPOT = 'https://github.com/justvicbt/portfolio'
-export const LIRE_LE_TEST = `${DEPOT}/blob/main/projets/sous-le-seuil/docs/test/lecture.md`
+export const DEPOT = 'https://github.com/justvicbt/portfolio'
+export const PROJET = `${DEPOT}/tree/main/projets/sous-le-seuil`
+export const DOCS = `${DEPOT}/blob/main/projets/sous-le-seuil/docs`
+
+export type Page = 'regler' | 'fiabilite' | 'methode'
+export const PAGES: Record<Page, string> = { regler: '/', fiabilite: '/fiabilite', methode: '/methode' }
+/** null : la page n'existe pas. */
+export const pageDe = (chemin: string): Page | null =>
+  (Object.keys(PAGES) as Page[]).find((p) => PAGES[p] === chemin.replace(/(.)\/$/, '$1')) ?? null
 
 /** Dans l'ordre des scénarios du fichier de données. */
 const CLES = ['montant', 'dispersion', 'collecte', 'passage']

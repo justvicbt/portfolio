@@ -75,6 +75,30 @@ test('les lignes au-dessus du seuil font les dossiers du scénario seul', () => 
   }
 })
 
+test('ce que la fiche dit en plus : valeurs attendues par la consigne', () => {
+  const compter = (cle: 'suite' | 'grosAvant') => {
+    const lot = d.reseaux.filter((x) => x[cle])
+    return [lot.length, lot.filter((x) => !estVu(x, d.retenu)).length]
+  }
+  expect(compter('suite')).toEqual([84, 48])
+  expect(compter('grosAvant')).toEqual([8, 5])
+})
+test("à prix égal, d'abord les réseaux finis, puis les plus petits", () => {
+  const ordre = quiPassent(d, d.retenu)
+  const prix = ordre.map((x) => conseil(d, d.retenu, x)?.cout)
+  let egaux = 0
+  for (let i = 1; i < ordre.length; i++) {
+    if (prix[i] !== prix[i - 1]) continue
+    egaux++
+    const [avant, apres] = [ordre[i - 1], ordre[i]]
+    expect(Number(avant.suite) <= Number(apres.suite)).toBe(true)
+    if (avant.suite === apres.suite) expect(avant.comptes).toBeLessThanOrEqual(apres.comptes)
+  }
+  expect(egaux).toBeGreaterThan(50)
+  // Le troisième montre 250 M$, et la fiche dit pourquoi Montant élevé ne le voit pas.
+  expect([ordre[2].montant, ordre[2].grosAvant, ordre[2].comptes]).toEqual([250_000_000, true, 9])
+})
+
 test('33 réseaux sont dessinés en plusieurs morceaux', () => {
   expect(d.reseaux.length).toBe(195)
   expect(d.reseaux.filter((x) => x.morceaux > 1).length).toBe(33)
