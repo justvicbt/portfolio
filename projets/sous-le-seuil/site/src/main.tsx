@@ -1,11 +1,11 @@
 import { type ComponentType, type ReactNode, StrictMode, Suspense, lazy } from 'react'
 import { createRoot } from 'react-dom/client'
 import { App } from './App.tsx'
-import { type Page, pageDe } from './adresse.ts'
+import { type Page, langueDe, pageDe } from './adresse.ts'
 import { Attente, Cadre } from './Cadre.tsx'
 import { json } from './json.ts'
 import { poser, t } from './langue.ts'
-import { fr } from './langues/fr.ts'
+import type { Textes } from './langues/fr.ts'
 import type { Mesures } from './mesures.ts'
 import type { Fichier } from './moteur/index.ts'
 import './style.css'
@@ -36,7 +36,12 @@ const Introuvable = charger(undefined, async () => {
   return <Cadre titre={t.introuvable.onglet}><Contenu /></Cadre>
 })
 
-poser(fr)
-const page = pageDe(location.pathname)
-const Ici = page ? ECRANS[page] : Introuvable
-createRoot(document.getElementById('racine')!).render(<StrictMode><Suspense fallback={<Attente page={page ?? undefined} />}><Ici /></Suspense></StrictMode>)
+function demarrer(textes: Textes) {
+  poser(textes)
+  document.documentElement.lang = textes.langue        // la page 404 est servie dans les deux langues
+  const page = pageDe(location.pathname)
+  const Ici = page ? ECRANS[page] : Introuvable
+  createRoot(document.getElementById('racine')!).render(<StrictMode><Suspense fallback={<Attente page={page ?? undefined} />}><Ici /></Suspense></StrictMode>)
+}
+if (langueDe(location.pathname) === 'en') import('./langues/en.ts').then(({ en }) => demarrer(en))
+else import('./langues/fr.ts').then(({ fr }) => demarrer(fr))

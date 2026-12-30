@@ -1,3 +1,5 @@
+import type { Langue } from '../adresse.ts'
+
 const LIE = '\u00a0'
 const entier = new Intl.NumberFormat('fr-FR')
 const nombre = (n: number) => entier.format(n)
@@ -35,11 +37,13 @@ const seuil = (scenario: number, valeur: number | null) => {
 }
 
 export const fr = {
-  langue: 'fr',
+  langue: 'fr' as Langue,
   cadre: {
     marque: 'Sous le seuil',
     simulee: 'Banque simulée, aucun compte réel',
     navigation: 'Pages',
+    /** Dit dans l'autre langue. */
+    autreLangue: 'English',
     pages: { regler: 'Régler', fiabilite: 'Fiabilité', methode: 'Méthode' },
     test: `J'ai testé mon réglage une seule fois, sur une autre banque simulée, quatre fois plus grande. Il y voit 52${LIE}% des réseaux, pour 54${LIE}% attendus.`,
     lireLeTest: 'Lire le test',
@@ -103,7 +107,7 @@ export const fr = {
   reseaux: 'Les réseaux de blanchiment',
   reseau: (vu: boolean, comptes: number) => `Réseau ${vu ? 'vu' : 'qui passe'}, ${compte(comptes, 'compte')}`,
   fiche: {
-    titre: (vu: boolean) => (vu ? 'Ce réseau est vu' : 'Ce réseau passe'),
+    titre: (vu: boolean): string => (vu ? 'Ce réseau est vu' : 'Ce réseau passe'),
     fermer: 'Fermer',
     forme: (schema: string, tentatives: number) =>
       (tentatives > 1 ? `${tentatives} tentatives mêlées, surtout${LIE}: ${minuscule(FORMES[schema])}` : FORMES[schema]),

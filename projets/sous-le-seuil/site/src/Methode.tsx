@@ -29,7 +29,7 @@ export function Methode({ m: { donnees }, fichier, x }: { m: Mesures; fichier: F
         </Partie>
         <Partie titre={x.donnees.titre}><p>{x.donnees.source(donnees, fichier.origine)}</p><p>{x.donnees.periode(fichier.jours)}</p></Partie>
         <Partie titre={x.angles.titre}>
-          <Liste de={{ finis: x.angles.finis(suites(fichier)), isole: x.angles.isole(donnees), exclus: x.angles.exclus(donnees), plafond: x.angles.plafond, client: x.angles.client }} />
+          <Liste de={{ finis: x.angles.finis(suites(fichier)), isole: x.angles.isole(donnees), exclus: x.angles.exclus(donnees, fichier.jours), plafond: x.angles.plafond, client: x.angles.client }} />
         </Partie>
         <Partie titre={x.pieges.titre}>
           <Liste de={{ queue: x.pieges.queue(donnees), paiement: x.pieges.paiement(donnees), devises: x.pieges.devises(donnees) }} />

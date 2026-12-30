@@ -1,12 +1,6 @@
-import { DEPOT, DOCS, PROJET } from '../adresse.ts'
+import { ARTICLE, CDLA, DEPOT, DOCS, PROJET, TEXTE_CDLA, TEXTE_OFL } from '../adresse.ts'
 import type { Mesures } from '../mesures.ts'
 import { LIE, enLettres, entier, pourCent } from './fr-chiffres.ts'
-
-const ARTICLE = 'https://arxiv.org/abs/2306.16424'
-const CDLA = 'https://cdla.dev/sharing-1-0/'
-/** Posés à côté des fichiers qu'ils couvrent. */
-const TEXTE_CDLA = '/donnees/LICENCE-CDLA-Sharing-1.0.txt'
-const TEXTE_OFL = '/LICENCE-Archivo-OFL.txt'
 
 /** Au réglage retenu. Un réseau est fini si aucune de ses tentatives ne continue après la période étudiée. */
 export interface Suites { passent: number; passentEtContinuent: number; finis: number; finisVus: number; autres: number; autresVus: number }
@@ -57,10 +51,10 @@ export const textes = {
         </>
       )
     },
-    exclus: ({ exclus, parti_des_exclus: [deChezEux, total] }: Mesures['donnees']) => (
+    exclus: ({ exclus, parti_des_exclus: [deChezEux, total] }: Mesures['donnees'], jours: number) => (
       <>
         <strong>Les {entier(exclus)} comptes très actifs.</strong> Ils déclencheraient Dispersion, Collecte et Compte de passage en permanence, donc je les en retire.
-        C'est un vrai angle mort{LIE}: {pourCent(deChezEux / total)} du blanchiment isolé part de chez eux.
+        C'est un vrai angle mort{LIE}: {pourCent(deChezEux / total)} du blanchiment isolé des {enLettres(jours)} jours mesurés part de chez eux.
       </>
     ),
     plafond: (

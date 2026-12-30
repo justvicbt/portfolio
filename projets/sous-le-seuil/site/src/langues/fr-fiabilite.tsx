@@ -1,8 +1,9 @@
 import { DOCS } from '../adresse.ts'
 import type { Mesures } from '../mesures.ts'
-import { LIE, decimal, enLettres, entier, majuscule, pourCent, signe } from './fr-chiffres.ts'
+import { LIE, decimal, enLettres, entier, pourCent, signe } from './fr-chiffres.ts'
+import { majuscule } from './nombres.ts'
 
-const points = (x: number) => `${signe(x)}${LIE}points`
+const points = (x: number) => `${signe(x)}${LIE}point${Math.abs(x) < 2 ? '' : 's'}`
 const entre = (de: string, a: string) => `entre ${de} et ${a}`
 const plusDe = (x: string) => `Il fallait plus de${LIE}${x}`
 
@@ -34,7 +35,7 @@ export const textes = {
       nom: "Ouvrir à peu près autant de dossiers d'une banque à l'autre",
       detail: (pour: number) => `Pour ${entier(pour)} comptes actifs, dans chacune des périodes du test.`,
       mesure: (x: number[]) => `${x.map(decimal).join(' et ')} dossiers`,
-      marge: "Mesurés sans marge d'erreur",
+      marge: "Je n'ai pas calculé de marge d'erreur",
       plafond: (x: number) => `Il fallait moins de${LIE}${decimal(x)}`,
       plancher: (x: number) => `et plus de${LIE}${decimal(x)}`,
     },
@@ -53,8 +54,10 @@ export const textes = {
 
   schemas: {
     titre: "Ce que ce réglage gagne, et ce qu'il perd",
+    total: ({ reseaux, vus, passage, ecart, de, a }: Mesures['total'], completes: Mesures['completes']) =>
+      `Je le compare à Compte de passage seul, réglé pour ouvrir autant de dossiers. Au total, mon réglage voit ${entier(vus)}${LIE}réseaux sur ${entier(reseaux)}, au lieu de ${entier(passage)}${LIE}: ${points(ecart)}, ${entre(signe(de), signe(a))}. Mais sur les seules tentatives complètes, l'écart n'est pas démontré${LIE}: ${points(completes.ecart)}, ${entre(signe(completes.de), signe(completes.a))}.`,
     texte: (gagnes: number, perdus: number, autres: number) =>
-      `Je le compare à Compte de passage seul, réglé pour ouvrir autant de dossiers. À droite de la ligne, mon réglage voit plus de tentatives, et à gauche il en voit moins. Il gagne sur ${enLettres(gagnes)} schémas de blanchiment et perd sur ${enLettres(perdus)} autres. Pour les ${enLettres(autres)} derniers, l'écart n'est pas démontré${LIE}: son intervalle contient zéro.`,
+      `À droite de la ligne, mon réglage voit plus de tentatives, et à gauche il en voit moins. Il gagne sur ${enLettres(gagnes)} schémas de blanchiment et perd sur ${enLettres(perdus)} autres. Pour les ${enLettres(autres)} derniers, l'écart n'est pas démontré${LIE}: son intervalle contient zéro.`,
     repere: 'Compte de passage seul',
     ecart: points,
     marge: (de: number, a: number) => entre(signe(de), signe(a)),
@@ -80,11 +83,11 @@ export const textes = {
 
   etude: {
     titre: 'Relire juste sous le seuil',
-    question: "Pour savoir si un seuil est trop haut, on peut relire quelques dossiers juste en dessous. J'ai cherché combien il en faut.",
+    question: <>Pour savoir si un seuil est trop haut, on peut relire quelques dossiers juste en dessous{LIE}: les professionnels parlent de <i lang="en">below-the-line testing</i>. J'ai cherché combien il en faut.</>,
     /** La phrase de conclusion de docs/sous-le-seuil/README.md, mot pour mot. */
     conclusion: ({ relus, chances, collecte }: Mesures['etude']) =>
       `Relire ${relus} dossiers juste sous le seuil suffit pour Compte de passage, avec au moins ${chances}${LIE}% de chances de conclure juste${LIE}; pour Collecte, même ${collecte} ne suffisent pas, et pour Dispersion la règle ne sait pas reconnaître un bon seuil.`,
-    limite: <>Ma règle ne marche donc que pour Compte de passage. Elle ne marche ni pour Collecte, ni pour Dispersion. <a href={`${DOCS}/sous-le-seuil/README.md`}>Lire l'étude</a></>,
+    limite: <>Ma règle ne marche donc que pour Compte de passage. <a href={`${DOCS}/sous-le-seuil/README.md`}>Lire l'étude</a></>,
   },
 
   liens: {

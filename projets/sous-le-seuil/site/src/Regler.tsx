@@ -1,6 +1,6 @@
-import { type ReactNode, type RefObject, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { type RefObject, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { type Etat, ecrireAdresse, lireAdresse } from './adresse.ts'
-import { Pied } from './Cadre.tsx'
+import { Entete, Pied } from './Cadre.tsx'
 import { Fiche } from './Fiche.tsx'
 import { t } from './langue.ts'
 import {
@@ -15,7 +15,7 @@ const ATTENTE_ANNONCE_MS = 600
 function useEtat(d: Donnees): [Etat, (e: Partial<Etat>) => void] {
   const [etat, setEtat] = useState(() => lireAdresse(new URL(location.href), d))
   useEffect(() => {                  // Safari refuse plus de 100 changements d'adresse en 30 s : on attend la fin du geste
-    const noter = () => history.replaceState(null, '', ecrireAdresse(etat, d))
+    const noter = () => history.replaceState(null, '', ecrireAdresse(etat, d, t.langue))
     const id = setTimeout(noter, 250)
     // Même si l'on part aussitôt vers une autre page, Retour ramène à ce réglage.
     const partir = (e: MouseEvent) => {
@@ -30,8 +30,9 @@ function useEtat(d: Donnees): [Etat, (e: Partial<Etat>) => void] {
   return [etat, (e) => setEtat((avant) => ({ ...avant, ...e }))]
 }
 
-export function Regler({ d, cotes, entete }: { d: Donnees; cotes: Cotes; entete: ReactNode }) {
-  const [{ reglage, scenario }, poser] = useEtat(d)
+export function Regler({ d, cotes }: { d: Donnees; cotes: Cotes }) {
+  const [etat, poser] = useEtat(d)
+  const { reglage, scenario } = etat
   const [choix, setChoix] = useState<number | null>(null)
   /** Une par ouverture de la fiche : elle prend alors le focus. */
   const [ouverture, setOuverture] = useState(0)
@@ -80,7 +81,7 @@ export function Regler({ d, cotes, entete }: { d: Donnees; cotes: Cotes; entete:
   return (
     <>
       <div className="jour">
-        {entete}
+        <Entete page="regler" adresses={{ fr: ecrireAdresse(etat, d, 'fr'), en: ecrireAdresse(etat, d, 'en') }} />
         <main>
           <h1><span>{titre[0]} </span><span>{titre[1]}</span></h1>
           <p className="invisible" role="status">{annonce}</p>

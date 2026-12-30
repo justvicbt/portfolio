@@ -116,5 +116,8 @@ def test_pages_publiees_relues_sans_base():
     assert [s["schema"] for s in mesures["schemas"]] and {s["schema"] for s in mesures["schemas"]} == set(NOMS)
     for s in mesures["schemas"]:
         assert s["demontre"] == (s["de"] * s["a"] > 0) and s["de"] <= s["ecart"] <= s["a"]
+    # Le total compte des réseaux, pas des tentatives : la page a une ligne « Ensemble » pour chacun.
+    assert mesures["total"] == {"reseaux": 1866, "vus": 972, "passage": 917, "ecart": 2.9, "de": 1.3, "a": 4.6}
+    assert mesures["completes"] == {"ecart": 0.6, "de": -1.4, "a": 2.4}
     with pytest.raises(ValueError, match="0 passage"):
         publies.trouver("protocole.md", "phrase absente")

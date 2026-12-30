@@ -20,3 +20,11 @@ export const avec = (...seuils: (number | null)[]): Reglage => seuils.map((s, i)
   if (cran < 0) throw new Error(`${s} n'est pas un cran du scénario ${i}`)
   return cran
 }) as unknown as Reglage
+
+/** Le même fichier où chaque nombre a changé. Les petits restent petits : ils s'écrivent en lettres.
+ *  Les grands grandissent plus vite que les moyens : les pourcentages changent aussi. */
+export function fausser<V>(v: V): V {
+  if (typeof v === 'number') return (!Number.isInteger(v) ? v * 1.7 + 0.13 : v <= 15 ? (v + 1) % 16 : Math.round(v ** 1.1) + 3) as V
+  if (Array.isArray(v)) return v.map(fausser) as V
+  return v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([cle, y]) => [cle, fausser(y)])) as V : v
+}

@@ -48,6 +48,7 @@ def publies():
         return nombres(jeu[mesure][1])[0]
 
     prevu, perte = trouver("protocole.md", r"donne en moyenne [\d,]+ % à ce budget\. J'accepte d'en perdre \d+ points")
+    reseaux, vus, *_, passage, ecart, de, a = trouver("test/README.md", r"### Réseaux\n\n.*\n.*\n(\| Ensemble .*)")
     relus, chances, collecte = trouver("sous-le-seuil/README.md", r"\*\*Relire \d+ dossiers .*\*\*")
     return {
         "mention": "Chiffres mesurés sur des données simulées (AMLworld, IBM), relus dans docs/ par python -m seuil exporter.",
@@ -55,6 +56,8 @@ def publies():
         "conditions": conditions(test, lecture),
         "prevu": prevu,
         "perte": perte,
+        "total": {"reseaux": reseaux, "vus": vus, "passage": int(passage), "ecart": ecart, "de": de, "a": a},
+        "completes": dict(zip(("ecart", "de", "a"), nombres(test["Complètes"][4]), strict=True)),
         "schemas": [dict(zip(("schema", "tentatives", "vues", "passage", "ecart", "de", "a", "demontre"),
                              (s, *(nombres(x)[0] for x in cases[:3]), *nombres(cases[4]), "non démontré" not in cases[4]),
                              strict=True))

@@ -1,7 +1,7 @@
 {
   "name": "sous-le-seuil",
   "private": true,
-  "homepage": "https://adresse-a-fixer-a-l-etape-c.invalid",
+  "homepage": "https://sous-le-seuil.vercel.app",
   "type": "module",
   "engines": {
     "node": "24.x"

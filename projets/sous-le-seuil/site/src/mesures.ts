@@ -28,6 +28,9 @@ export interface Mesures {
   /** Part des réseaux que la première banque laissait attendre, et points que j'acceptais de perdre. */
   prevu: number
   perte: number
+  /** Le réglage face à Compte de passage seul : tous les réseaux, puis les seules tentatives complètes. */
+  total: { reseaux: number; vus: number; passage: number; ecart: number; de: number; a: number }
+  completes: { ecart: number; de: number; a: number }
   schemas: Schema[]
   /** Celle du test, comparée à la première. */
   banque: { transactions: number; fois: number; ecart: number; exclus: number; volume: number[] }

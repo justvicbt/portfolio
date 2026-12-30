@@ -55,6 +55,7 @@ export function Fiabilite({ m, f }: { m: Mesures; f: TextesFiabilite }) {
         <Partie titre={f.attente.titre}><p>{f.attente.texte(toutes.filter((c) => c.attendue).length)}</p></Partie>
         <section className="echange">
           <h2>{f.schemas.titre}</h2>
+          <p>{f.schemas.total(m.total, m.completes)}</p>
           <p>{f.schemas.texte(gagnes, demontres.length - gagnes, m.schemas.length - demontres.length)}</p>
           <Schemas schemas={m.schemas} f={f.schemas} />
         </section>

@@ -1,5 +1,5 @@
 import { type CSSProperties, type ReactNode, useEffect, useState } from 'react'
-import { PAGES, type Page } from './adresse.ts'
+import { LANGUES, type Langue, PAGES, type Page } from './adresse.ts'
 import { t } from './langue.ts'
 import { type Cotes, coter } from './scene.ts'
 
@@ -23,16 +23,22 @@ export function Ecran({ cotes, children }: { cotes: Cotes; children: ReactNode }
   )
 }
 
-/** page absente : l'adresse n'existe pas. */
-export function Entete({ page }: { page?: Page }) {
+/** page absente : l'adresse n'existe pas. adresses : la même page dans chaque langue, avec le réglage en cours. */
+export function Entete({ page, adresses = PAGES[page ?? 'regler'] }: { page?: Page; adresses?: Record<Langue, string> }) {
+  const autre = t.langue === 'fr' ? 'en' : 'fr'
+  const complete = (langue: Langue) => location.origin + adresses[langue].split('?')[0]
   return (
     <header>
+      {/* React les pose dans <head>. Chaque page annonce ses deux versions, elle-même comprise. */}
+      {page && LANGUES.map((l) => <link key={l} rel="alternate" hrefLang={l} href={complete(l)} />)}
+      {page && <link rel="alternate" hrefLang="x-default" href={complete('fr')} />}
       <div className="titre-site">
-        <a href="/" className="marque">{t.cadre.marque}</a>
+        <a href={PAGES.regler[t.langue]} className="marque" lang="fr">{t.cadre.marque}</a>
         <span className="simulee">{t.cadre.simulee}</span>
       </div>
       <nav aria-label={t.cadre.navigation}>
-        {(Object.keys(PAGES) as Page[]).map((p) => <a key={p} href={PAGES[p]} aria-current={p === page ? 'page' : undefined}>{t.cadre.pages[p]}</a>)}
+        {(Object.keys(PAGES) as Page[]).map((p) => <a key={p} href={PAGES[p][t.langue]} aria-current={p === page ? 'page' : undefined}>{t.cadre.pages[p]}</a>)}
+        <a href={adresses[autre]} hrefLang={autre} lang={autre}>{t.cadre.autreLangue}</a>
       </nav>
     </header>
   )
@@ -44,8 +50,8 @@ export function Pied({ page, children }: { page?: Page; children?: ReactNode }) 
     <footer className="nuit">
       {children}
       <div className="notes">
-        {page !== 'fiabilite' && <p>{t.cadre.test} <a href={PAGES.fiabilite}>{t.cadre.lireLeTest}</a></p>}
-        <p className="discret">{t.cadre.donnees} <a href={`${PAGES.methode}#mentions`}>{t.cadre.mentions}</a></p>
+        {page !== 'fiabilite' && <p>{t.cadre.test} <a href={PAGES.fiabilite[t.langue]}>{t.cadre.lireLeTest}</a></p>}
+        <p className="discret">{t.cadre.donnees} <a href={`${PAGES.methode[t.langue]}#mentions`}>{t.cadre.mentions}</a></p>
       </div>
     </footer>
   )
@@ -56,7 +62,7 @@ export function Cadre({ page, titre, children }: { page?: Page; titre: string; c
   const cotes = useCotes()
   useEffect(() => {
     document.title = `${titre}, ${t.cadre.marque}`
-    document.getElementById(location.hash.slice(1))?.scrollIntoView()       // le navigateur cherche l'ancre avant que la page existe
+    if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView()       // le navigateur cherche l'ancre avant que la page existe
   }, [titre])
   return (
     <Ecran cotes={cotes}>
