@@ -2,6 +2,10 @@
 
 *Où placer un seuil d'alerte anti-blanchiment, et qui passe en dessous ? J'ai réglé quatre scénarios sur une banque simulée, puis je les ai testés une seule fois sur une autre, quatre fois plus grande.*
 
+**Le site : [sous-le-seuil.vercel.app](https://sous-le-seuil.vercel.app)**. On y déplace les quatre seuils, et on voit aussitôt les dossiers à ouvrir et les réseaux qui passent. Il existe aussi [en anglais](https://sous-le-seuil.vercel.app/en).
+
+[![L'écran Régler, sur une banque simulée : 924 dossiers ouverts par jour, et 87 réseaux de blanchiment sur 195 qui passent quand même](docs/ecran-regler.png)](https://sous-le-seuil.vercel.app)
+
 > **Toutes les données sont simulées** (AMLworld, IBM). Rien ici ne décrit une vraie banque, et mes seuils ne sont pas des seuils réglementaires.
 
 ## Pourquoi ce projet
@@ -20,6 +24,7 @@ Mon métier est la conformité, et un seuil se justifie. Trop bas, il noie les a
 4. **Écrire le protocole avant le test**, conditions de réussite comprises ([le protocole](docs/protocole.md)).
 5. **Tester une seule fois** sur 32 millions de transactions jamais ouvertes ([les résultats bruts](docs/test/README.md), [ma lecture](docs/test/lecture.md)).
 6. **Relire sous le seuil** : combien de dossiers suffisent pour voir qu'il est mal placé ? ([l'étude](docs/sous-le-seuil/README.md))
+7. **En faire un site** qui recalcule tout dans le navigateur. Son moteur TypeScript donne les mêmes résultats que Python sur les 28 561 réglages possibles.
 
 Un **réseau** réunit les tentatives de blanchiment reliées par des comptes communs. Un **dossier** est un compte signalé au moins une fois en six jours.
 
@@ -62,7 +67,26 @@ Le prix : neuf dossiers sur dix ne mènent à aucun blanchiment. Et au test, à 
 - **Quinze comptes très actifs sont exclus** de trois scénarios. Un tiers de ce blanchiment isolé part de chez eux.
 - Seize jours d'historique au plus, et aucune connaissance du client : ni revenus, ni métier, ni patrimoine.
 
+## Comment c'est rangé
+
+```
+sous-le-seuil/
+├── sql/        # chargement, taux de change et scénarios, en DuckDB
+├── src/seuil/  # les calculs, une commande par étape
+├── tests/      # les tests Python
+├── docs/       # les pages citées plus haut, avec leurs figures
+├── data/       # les données d'IBM et la base, jamais versionnées
+└── site/
+    ├── src/moteur/      # le calcul, sans affichage
+    ├── src/langues/     # tous les textes, en français et en anglais
+    ├── public/donnees/  # les chiffres du site, écrits par Python
+    ├── tests/
+    └── vercel.json      # la mise en ligne
+```
+
 ## Lancer le projet
+
+### Les calculs
 
 Il faut Python 3.14. Les tests tournent sans les données :
 
@@ -86,9 +110,22 @@ python -m seuil tester HI-Small    # répétition du test
 python -m seuil charger HI-Medium  # 9 Go de mémoire pour la suite
 python -m seuil sous-le-seuil
 python -m seuil lire
+python -m seuil exporter           # les chiffres du site
 ```
 
 `python -m seuil tester HI-Medium` refuse de tourner : le résultat est déjà publié, et le test ne se lance qu'une fois.
+
+### Le site
+
+Il faut Node 24, mais ni Python ni les données : les chiffres du site sont déjà dans le dépôt.
+
+```bash
+cd site
+npm ci
+npm test
+npm run types
+npm run ouvrir     # http://localhost:4174, et http://localhost:4174/en
+```
 
 ## Stack
 
@@ -97,12 +134,14 @@ python -m seuil lire
 - numpy pour essayer les 28 561 combinaisons de seuils et pour les intervalles
 - matplotlib pour les figures
 - pytest, avec un second calcul écrit à part pour vérifier les scénarios
+- TypeScript et React pour le site, construit avec Vite, testé avec Vitest et hébergé par Vercel, sans serveur ni base
 
 ## Statut
 
-En cours (site à venir). Prochaine étape : un site où l'on déplace les seuils et où l'on voit aussitôt les dossiers à ouvrir et les réseaux qui passent.
+Terminé (v1), en ligne. Pistes pour la suite : un rapport Power BI sur les effectifs publiés, puis un modèle statistique comparé aux règles, au même nombre de dossiers.
 
 ## Sources et licence
 
-- **Données :** AMLworld, IBM ([Kaggle](https://www.kaggle.com/datasets/ealtman2019/ibm-transactions-for-anti-money-laundering-aml)), sous licence CDLA-Sharing-1.0. Article : Altman et al., *Realistic Synthetic Financial Transactions for Anti-Money Laundering Models*, NeurIPS 2023 ([arXiv](https://arxiv.org/abs/2306.16424)). Les huit tentatives dessinées sont un extrait de ces données, publié sous la même licence ([texte](docs/schemas/LICENCE-CDLA-Sharing-1.0.txt)).
+- **Données :** AMLworld, IBM ([Kaggle](https://www.kaggle.com/datasets/ealtman2019/ibm-transactions-for-anti-money-laundering-aml)), sous licence CDLA-Sharing-1.0. Article : Altman et al., *Realistic Synthetic Financial Transactions for Anti-Money Laundering Models*, NeurIPS 2023 ([arXiv](https://arxiv.org/abs/2306.16424)). Les huit tentatives dessinées et les réseaux du site sont des extraits transformés de ces données, publiés sous la même licence ([texte](docs/schemas/LICENCE-CDLA-Sharing-1.0.txt)).
+- **Police du site :** Archivo, sous licence SIL OFL 1.1 ([texte](site/public/LICENCE-Archivo-OFL.txt)).
 - **Projet voisin :** [financial-crime-monitoring](https://github.com/angelariasus/financial-crime-monitoring) utilise les mêmes données et m'a fourni les totaux de contrôle. Il va bien plus loin sur les modèles (apprentissage automatique, réseau de neurones sur graphe, flux en temps réel). Ici, les règles et leurs seuils sont au centre.
